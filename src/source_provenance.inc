@@ -1,9 +1,7 @@
-
 /*
- * Street Fighter Alpha Anthology RC1.1 Disc Edition, public source checkout
+ * Street Fighter Alpha Anthology RC 1.2
  * Project integration credit goes to Jayde SheLion (Alpha Anthology Dev).
- * SHA-256 fingerprint of the Ed25519 public key for this checkout
- * 4c081806d434d1cc05aa6b88b23bcb84ac76422a3aeb0b479b1fe54b3f23be1d
+ * SHA-256 fingerprint of this release's Ed25519 public key
+ * 37e8829ad774cffd2d00c3345c8156ecb921cafe6f7a50ad0c90c245e2d5e4e5
  * See SOURCE_PROVENANCE.json, README.md, and credit.md.
  */
-

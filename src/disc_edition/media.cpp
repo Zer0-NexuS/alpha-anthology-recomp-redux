@@ -115,14 +115,19 @@ public:
         }
     }
 
-    std::string track(unsigned index) const {
+    std::string track(unsigned index, bool gdrom = false) const {
         if (!chd_) return {};
         std::array<char, 512> text{};
-        if (chd_get_metadata(chd_.get(), CDROM_TRACK_METADATA2_TAG, index, text.data(),
-                             text.size() - 1, nullptr, nullptr, nullptr) != CHDERR_NONE &&
-            chd_get_metadata(chd_.get(), CDROM_TRACK_METADATA_TAG, index, text.data(),
-                             text.size() - 1, nullptr, nullptr, nullptr) != CHDERR_NONE) return {};
-        return text.data();
+        const auto read_metadata = [&](uint32_t tag) {
+            text.fill(0);
+            return chd_get_metadata(chd_.get(), tag, index, text.data(), text.size() - 1,
+                                    nullptr, nullptr, nullptr) == CHDERR_NONE;
+        };
+        if (gdrom && (read_metadata(GDROM_TRACK_METADATA_TAG) || read_metadata(GDROM_OLD_METADATA_TAG)))
+            return text.data();
+        if (read_metadata(CDROM_TRACK_METADATA2_TAG) || read_metadata(CDROM_TRACK_METADATA_TAG))
+            return text.data();
+        return {};
     }
 };
 
@@ -439,18 +444,21 @@ void validate_dreamcast(Image& image) {
     require(image.compressed() && image.unit() == 2448, "Select the Matching Service Dreamcast GD-ROM CHD.");
     uint64_t position = 0;
     for (unsigned index = 0; index < 99; ++index) {
-        const auto text = image.track(index);
+        const auto text = image.track(index, true);
         if (text.empty()) break;
         unsigned number = 0, frames = 0, pregap = 0;
         char type[32]{}, subtype[32]{};
-        require(std::sscanf(text.c_str(), "TRACK:%u TYPE:%31s SUBTYPE:%31s FRAMES:%u PREGAP:%u",
-                            &number, type, subtype, &frames, &pregap) >= 4 && frames <= 750000 &&
+        require(std::sscanf(text.c_str(), "TRACK:%u TYPE:%31s SUBTYPE:%31s FRAMES:%u",
+                            &number, type, subtype, &frames) == 4 && frames && frames <= 750000 &&
                 position + frames <= image.size() / image.unit(), "Invalid Dreamcast CHD track.");
-        if (std::string_view(type).starts_with("MODE1")) {
+        if (const auto field = text.find(" PREGAP:"); field != std::string::npos)
+            require(std::sscanf(text.c_str()+field, " PREGAP:%u", &pregap) == 1, "Invalid Dreamcast CHD pregap.");
+        const std::string_view layout(type);
+        if (layout == "MODE1" || layout == "MODE1_RAW" || layout == "MODE1/2352") {
             for (unsigned offset : {0u, pregap}) {
                 if (offset >= frames) continue;
                 std::array<unsigned char, 128> sector{};
-                image.read((position + offset) * image.unit() + (std::string_view(type) == "MODE1_RAW" ? 16 : 0), sector);
+                image.read((position + offset) * image.unit() + (layout == "MODE1" ? 0 : 16), sector);
                 const std::string_view header(reinterpret_cast<const char*>(sector.data()), sector.size());
                 if (header.starts_with("SEGA SEGAKATANA ") && header.substr(0x40, 10).starts_with("T1230M") &&
                     header.substr(0x4a, 6) == "V1.002") return;
@@ -458,7 +466,7 @@ void validate_dreamcast(Image& image) {
         }
         position += (frames + 3u) / 4u * 4u;
     }
-    throw std::runtime_error("Select Japanese Zero 3 for Matching Service, T1230M V1.002.");
+    throw std::runtime_error("The CHD has no matching Dreamcast boot header. Use a CHD made from the complete Japanese Zero 3 for Matching Service GD-ROM, T1230M V1.002.");
 }
 
 const HandheldProfile& handheld(Media media) {
@@ -491,6 +499,19 @@ fs::path named_image(const fs::path& root, Media media) {
         if (!name.empty() && file_exists(root / "media" / name)) return root / "media" / name;
     }
     return {};
+}
+
+bool ps2_player_data_ready(const fs::path& data, std::string_view key) {
+    const auto board = data/key;
+    if (!file_exists(board/"program.bin") || !file_exists(board/"graphics.bin") ||
+        !file_exists(board/"tables/carte.txt") || !file_exists(data/"menu/anthology-logo.rgba"))
+        return false;
+    if (key == "hyper-max") {
+        const auto options = board/"native-options";
+        return file_exists(board/"program_extra.bin") && file_exists(options/"hyper.module") &&
+               file_exists(options/"resident.module");
+    }
+    return key == "hyper" || file_exists(board/"sound_program.bin");
 }
 
 Imported imported(const fs::path& root, Media media) {
@@ -535,11 +556,15 @@ Imported import_image(const fs::path& root, Media media, const fs::path& path, c
         case Media::PSP: psp_assets(image, assets, progress); break;
         case Media::Saturn: validate_saturn(image); break;
         case Media::Dreamcast: validate_dreamcast(image); break;
-        case Media::Naomi:
-            require(!image.compressed() && image.size() == 180355072 &&
-                    transfer(image, 0, image.size(), {}, progress, 10, 95, "Checking the NAOMI game image") == naomi_sha,
-                    "Select the verified 180,355,072-byte sfz3ugd.bin game image.");
+        case Media::Naomi: {
+            require(!image.compressed() && image.size() == 180355072,
+                    "Select the extracted 180,355,072-byte sfz3ugd.bin game image. The selected file contains " +
+                    std::to_string(bytes) + " bytes.");
+            const auto actual = transfer(image, 0, image.size(), {}, progress, 10, 95, "Checking the NAOMI game image");
+            require(actual == naomi_sha, "This NAOMI image has a different SHA-256.\n\nExpected: " +
+                    std::string(naomi_sha) + "\nReceived: " + actual);
             break;
+        }
         case Media::GBC: case Media::GBA: case Media::SNES: {
             const auto& game = handheld(media);
             require(!image.compressed() && image.size() == game.bytes &&

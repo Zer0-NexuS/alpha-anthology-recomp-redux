@@ -6,7 +6,7 @@ import json
 ROOT=Path(__file__).resolve().parents[1]
 
 def main():
-    sources=set()
+    sources={ROOT/'tools/prepare_gemfighter_widescreen.py'}
     for directory in ['src','third_party/cps2recomp','third_party/RecompHostKit/src','third_party/RecompHostKit/include']:
         sources.update(p for p in (ROOT/directory).rglob('*') if p.suffix in {'.h','.hpp','.cpp','.c'} and p.name!='online_build_id.h')
     for directory in (ROOT/'cache/aot').iterdir():
@@ -19,7 +19,9 @@ def main():
     raw=digest.digest();target=ROOT/'src/online_build_id.h'
     text='#pragma once\n#include <array>\n#include <cstdint>\nnamespace alpha { inline constexpr std::array<std::uint8_t,32> onlineBuildId={'+','.join('0x%02x'%b for b in raw)+'}; }\n'
     if not target.exists() or target.read_text()!=text:target.write_text(text)
-    (ROOT/'evidence/online_build_identity.json').write_text(json.dumps({'sha256':raw.hex(),'files':records},indent=2)+'\n')
+    evidence = ROOT/'evidence'
+    evidence.mkdir(exist_ok=True)
+    (evidence/'online_build_identity.json').write_text(json.dumps({'sha256':raw.hex(),'files':records},indent=2)+'\n')
     print('Online native build fingerprint: '+raw.hex())
 
 if __name__=='__main__':main()

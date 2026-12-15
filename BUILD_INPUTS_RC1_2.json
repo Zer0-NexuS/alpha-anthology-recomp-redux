@@ -1,0 +1,13 @@
+{
+  "release": "RC 1.2",
+  "developer_baseline": {
+    "Alpha_Anthology_RC1.1_HUD_Windows_x64_No_Music_1_of_2.zip": "198cbdaa1235370ea17a1c72a18f3d29ec94cb1201b5f990dcc652d15d763c0f",
+    "Alpha_Anthology_RC1.1_HUD_Windows_x64_No_Music_2_of_2.zip": "1e6aea8df0e76c866ee427334cc244cc3acb41a64cceaa1ce2671ee29b0e4ef7"
+  },
+  "developer_collection_sha256": "8601afc372df79f101cfbde8ff2ac82ccc5865dd6990131a4fd2476029392a6e",
+  "disc_launcher_sha256": "9ad7164b86eeeaf43897abaed935836ba115d2772f1999279c44c3c061c8604b",
+  "disc_saturn_sha256": "2455e97b0ea4ad3f9d8d85458f57c2d1c3e93498ecdda021c0acde31466826cb",
+  "toolchain_archive_sha256": "a6e2251b0e80035795726afe6b8f5be7c095826ff28434188ce18c4b82f0802b",
+  "restored_collection_receipt_sha256": "670646206ffb10a98df6e900997041da3c02a4d90a4addf0916c1665587ce818",
+  "restored_generated_files": 1121
+}

@@ -1224,7 +1224,7 @@ class App {
         // the next simulation tick. Wide play uses the native 512-column
         // limits; authentic/integer modes use the original 384-column rules.
         // MAX has its own component; handheld cards never enter this path.
-        game.wideGameplay(!original&&assets->hasArenaHooks());
+        game.wideGameplay(!original);
         game.machine().video.wide.side=0;
         auto gamePads=pads;
         // The original selector builds confirmation/cancel from fixed raw
@@ -1521,7 +1521,7 @@ public:
             sceneReady=oldSceneReady;sceneFrame=oldSceneFrame;lastTickPads=oldPads;blockActionButtons=oldBlock;feedback.stop();};
         for(auto mode:{alpha::DisplayMode::Wide,alpha::DisplayMode::Authentic,alpha::DisplayMode::IntegerPixels}){
             restore();displayMode(mode);menu.close(true);lastTickPads={};blockActionButtons=false;
-            const bool arenaWide=mode==alpha::DisplayMode::Wide&&assets->hasArenaHooks();
+            const bool arenaWide=mode==alpha::DisplayMode::Wide;
             alpha::NativeGame expected(assets);expected.load(before);
             expected.wideGameplay(arenaWide&&!alpha::UsesAuthenticIntro(expected));
             expected.step({});expected.wideGameplay(arenaWide);
@@ -1531,8 +1531,7 @@ public:
         restore();displayMode(!savedSettings.original?alpha::DisplayMode::Wide:savedSettings.integerPixels?alpha::DisplayMode::IntegerPixels:alpha::DisplayMode::Authentic);
         need(settings()==savedSettings&&game.save()==before,"Native arena control check failed restoration");
         menu.open(true,"video");std::cout<<"Native video controls: "<<checked<<" verified cases; 3 display choices, 5 rendered filters, CRT strength, window/fullscreen/defaults and persisted restoration; game state unchanged. VSync driver support="<<vsyncSupported<<".\n";
-        if(!assets->hasArenaHooks())std::cout<<assets->title()<<" display controls: 3/3 choices preserve the original arena; true widescreen is pending; exact pre-check state/pictures restored.\n";
-        else std::cout<<"Native arena controls: 3/3 display choices apply original/wide gameplay rules at the next tick and match an independently restored game; exact pre-check state/pictures restored.\n";
+        std::cout<<"Native arena controls: 3/3 display choices apply original/wide gameplay rules at the next tick and match an independently restored game; exact pre-check state/pictures restored.\n";
     }
     void checkOriginalGoldStorage168(const std::filesystem::path &output){
         auto need=[](bool value,const char* why){if(!value)throw std::runtime_error(why);};
@@ -2808,7 +2807,6 @@ public:
         if(rejected!=4)throw std::runtime_error("Invalid save was accepted");
         std::cout<<"Frontend capture "<<completed<<" ticks; file save/load and cold restore matched; 4/4 invalid saves rejected without changing state; main interpreted="<<game.machine().cpu.interpreted<<" sound interpreted="<<game.machine().soundCpu.interpreted<<"\n";
         std::cout<<"Paused pictures: exact 384x224 original and 512x224 presentation buffer restored from file; 3/3 loaded display choices preserve paused picture/state; 4/4 corrupt presentation files rejected transactionally; schema 6 preserves active arena rules.\n";
-        if(!assets->hasArenaHooks())std::cout<<"The wide buffer preserves the original arena; this game still requires its true widescreen adaptation.\n";
     }
     void run(alpha::StartupSequence* startup=nullptr) {
         if(startup)startup->timeline().beginSelector();

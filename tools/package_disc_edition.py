@@ -1,12 +1,13 @@
-"""Package the asset-free Windows RC1.1 Disc Edition after verification."""
+"""Package the asset-free Windows Disc Edition after verification."""
 
 import argparse
 import json
 from pathlib import Path, PurePosixPath
 import re
+from shutil import copyfileobj
 import subprocess
 from tempfile import TemporaryDirectory
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from build_cache_guard import sha, verify_link
 from package_full_anthology import ROOT, need, windows_imports
@@ -14,10 +15,19 @@ from package_full_anthology import SYSTEM_DLLS
 from prepare_handheld_runtime import pe_imports
 
 
+def archive_info(name):
+    info = ZipInfo(name, (2026, 12, 14, 0, 0, 0))
+    info.compress_type = ZIP_DEFLATED
+    info.external_attr = 0o100644 << 16
+    return info
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ('ui', 'saturn', 'source', 'handheld', 'readobj', 'nm', 'proof', 'output'):
         parser.add_argument('--'+key, type=lambda value: Path(value).resolve(), required=True)
+    parser.add_argument('--setup', type=Path, default=ROOT/'docs/RC1_1_DISC_EDITION_SETUP.txt')
+    parser.add_argument('--reproducible', action='store_true', help='Use stable ZIP metadata for RC 1.2')
     args = parser.parse_args(argv)
     players = {
         'AlphaAnthologyDisc.exe': args.ui,
@@ -26,6 +36,7 @@ def main(argv=None):
     receipts = {name: verify_link(path)['artifact_sha256'] for name, path in players.items()}
     proof = json.loads(args.proof.read_text())
     need(proof['windows_executables'] == receipts, 'Verification identifies another build.')
+    need(proof['source_archive_sha256'] == sha(args.source), 'Verification identifies another source archive.')
     need(proof['ps2_chd']['passed'] and proof['ps2_chd']['verified_modules'] == 9 and
          proof['saturn_disc']['boot_to_battle'] and proof['wrong_media_rejected'] and
          proof['compiled_saturn_shaders_passed'], 'Disc import or Saturn acceptance is incomplete.')
@@ -50,7 +61,7 @@ def main(argv=None):
     payload = {
         **players,
         'SDL3.dll': args.saturn.parent/'SDL3.dll',
-        'README.txt': ROOT/'docs/RC1_1_DISC_EDITION_SETUP.txt',
+        'README.txt': args.setup,
         'credit.md': ROOT/'credit.md',
         'DISCLAIMER.md': ROOT/'DISCLAIMER.md',
         'Corresponding_Source.zip': args.source,
@@ -93,10 +104,14 @@ def main(argv=None):
         candidate = work/args.output.name
         with ZipFile(candidate, 'w', ZIP_DEFLATED, compresslevel=4) as archive:
             for name, path in payload.items():
-                archive.write(path, name)
-            archive.writestr('BUILD_MANIFEST.json', json.dumps(manifest, indent=2)+'\n')
-            for name, text in instructions.items():
-                archive.writestr(name, text)
+                if args.reproducible:
+                    with path.open('rb') as source, archive.open(archive_info(name), 'w') as destination:
+                        copyfileobj(source, destination, 1024 * 1024)
+                else:
+                    archive.write(path, name)
+            contents = {'BUILD_MANIFEST.json': json.dumps(manifest, indent=2)+'\n', **instructions}
+            for name, text in contents.items():
+                archive.writestr(archive_info(name) if args.reproducible else name, text)
         install = work/'clean-install'
         with ZipFile(candidate) as archive:
             names = archive.namelist()

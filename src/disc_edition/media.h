@@ -65,6 +65,7 @@ struct Imported {
 };
 
 fs::path named_image(const fs::path& root, Media media);
+bool ps2_player_data_ready(const fs::path& data, std::string_view key);
 Imported imported(const fs::path& root, Media media);
 Imported import_image(const fs::path& root, Media media, const fs::path& image, const Progress& progress);
 std::string utf8(const fs::path& path);

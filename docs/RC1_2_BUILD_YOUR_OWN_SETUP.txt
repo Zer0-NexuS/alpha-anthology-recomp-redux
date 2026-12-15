@@ -1,0 +1,47 @@
+ALPHA ANTHOLOGY RC 1.2
+Build Your Own Edition for Windows 10 and 11
+
+START HERE
+
+1. Unzip the download into one folder.
+2. Double-click AlphaAnthologyDisc.exe.
+3. Pick a game. Click Import Game File and choose your own game file.
+4. When it says Ready to play, click Play.
+
+WHICH GAMES CAN I PLAY RIGHT AWAY?
+
+These four have players included. Bring a matching game file.
+
+  Saturn       Street Fighter Zero 3 (Japan) — CHD with all tracks
+  Game Boy Color    Street Fighter Alpha (USA) — GBC file
+  Game Boy Advance  Street Fighter Alpha 3 (USA) — GBA file
+  Super Nintendo    Street Fighter Alpha 2 (USA) — SFC file
+
+WHAT DOES LOCAL BUILD REQUIRED MEAN?
+
+Your game file passed. The card still needs its Windows player and data.
+If you already have a prepared player, put its EXE next to
+AlphaAnthologyDisc.exe and copy its data folder there too.
+
+  Alpha Anthology and HYPER MAX both use AlphaAnthology.exe.
+  The PSP Alpha 3 MAX uses AlphaMax.exe.
+  Dreamcast uses AlphaDreamcast.exe. NAOMI uses AlphaNaomi.exe.
+  CPS Changer uses AlphaPublicity.exe.
+
+For the build steps, open Corresponding_Source.zip and read
+docs/DISC_EDITION_REBUILD.md. HYPER MAX needs the Fan Edition files too.
+
+WON'T IMPORT? CHECK THE FILE
+
+  CPS Changer  Use the complete ZIP. sfzch.zip is Japanese.
+               sfach.zip is USA. Keep all parts in the same ZIP.
+  Dreamcast    Use the complete Japanese Zero 3 for Matching Service CHD.
+               Look for T1230M V1.002. Its English translation is partial.
+  NAOMI        Use the original Japanese Zero 3 Upper file, sfz3ugd.bin.
+               It should be 180,355,072 bytes. The enhanced edition has
+               separate English translation work and fixes.
+  PS2          Use Alpha Anthology USA, SLUS-21317, in ISO or CHD format.
+  PSP          Use Alpha 3 MAX USA, ULUS-10062 v1.00, in ISO format.
+
+For exact file details and checksums, open docs/RC1_2_MEDIA_REFERENCE.txt
+inside Corresponding_Source.zip.

@@ -25,7 +25,7 @@ public:
     void reset(std::uint64_t seed)override{
         game_.reset(seed);game_.options(rules_.game);
         if(game_.data().gold)game_.goldOptions(rules_.gold);
-        game_.wideGameplay(rules_.wide&&game_.data().hasArenaHooks());
+        game_.wideGameplay(rules_.wide);
         pictureReady_=false;
     }
     rhk::net::Bytes save()const override{return game_.save();}
@@ -40,6 +40,7 @@ public:
     std::vector<std::uint32_t> picture(bool original)const{
         if(!pictureReady_)return std::vector<std::uint32_t>((original?384:wideWidth)*224,0xff000000);
         if(!original){auto p=scene_.picture().pixels;for(auto& c:p)c|=0xff000000;return p;}
+        if(game_.data().hyperMax)return ReadAuthenticFrame(game_,&scene_);
         const auto& machine=game_.machine();const auto width=machine.PictureWidth();
         if(width<384)throw std::runtime_error("Invalid online native canvas");
         std::vector<std::uint32_t> p(384*224);

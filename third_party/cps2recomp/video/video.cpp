@@ -176,7 +176,7 @@ void Video::DrawScroll(int which, int rasterLine, uint16_t *pens, uint8_t *prior
         if (gap > 0 && gap < 16) scrollY += gap;
     }
     const int width = kWide ? Width() : +kWidth;
-    const int sourceWidth = kWide && which == wide.plateLayer && wide.plateSourceWidth
+    const int sourceWidth = kWide && (which == wide.plateLayer || wide.plateLayer == -1) && wide.plateSourceWidth
         ? wide.plateSourceWidth : width;
     const bool resample = sourceWidth < width;
     const int inset = resample ? (width - sourceWidth) / 2 : 0;

@@ -1,0 +1,86 @@
+STREET FIGHTER ALPHA ANTHOLOGY RC 1.2
+Build Your Own Edition for Windows 10 and 11 x64
+
+1. Extract the ZIP into a writable folder and open AlphaAnthologyDisc.exe.
+2. Use Import Game File to select an image from your own game media.
+3. Select Play when its status reads Ready to play. Keep your image accessible.
+
+The included Saturn player runs Street Fighter Zero 3 (Japan) from the
+complete T-1246G V1.002 CHD. Home or Esc opens the options. The Saturn
+player requires Direct3D 11. The three cartridge titles use the included
+portable RetroArch cores and bezels with your matching game files.
+
+WHEN A CARD SAYS LOCAL BUILD REQUIRED
+
+The game file passed verification. The status panel names the native player
+that needs to be installed. Put its EXE and matching DLLs next to
+AlphaAnthologyDisc.exe, then add the prepared data under data. Open Setup
+Guide returns here. The source archive has a build guide with commands,
+the expected output locations and the development prerequisites.
+
+  Anthology, HYPER, Gem Fighter   AlphaAnthology.exe + data/<game>
+  HYPER MAX Fan Edition           AlphaAnthology.exe + data/hyper-max
+  PSP Alpha 3 MAX                 AlphaMax.exe + data/max
+  Dreamcast Matching Service      AlphaDreamcast.exe
+  NAOMI Zero 3 Upper              AlphaNaomi.exe
+  CP System Changer               AlphaPublicity.exe
+
+PS2 import extracts nine modules to cache/anthology for the native build.
+HYPER MAX also requires the Fan Edition program and four-fighter graphics
+graft in data/hyper-max. PSP import extracts the UMD files to
+data/max/files/disc. The PSP build also needs the prepared image.bin,
+original font directory and generated native program. See
+docs/DISC_EDITION_REBUILD.md inside Corresponding_Source.zip for the
+development recipe. Saturn and the three cartridge entries include
+playable Windows players.
+
+IF IMPORT REJECTS A GAME FILE
+
+Choose the game card first, then click Import Game File and select the
+original game file that matches the revision below. The file picker accepts
+other filenames. The names below let the launcher find files in the media
+folder automatically.
+
+The CP System Changer ZIP needs the complete board set in one archive.
+Import looks for four program files, sixteen graphics files, one sound
+program and two sample files by their size and CRC. For Japanese sfzch the
+first 512 KiB program CRC is 1140743F. For USA sfach it is 02A1A853.
+Use the complete set when exporting an archive that was originally split.
+
+The Dreamcast card reads the original Japanese Matching Service disc.
+Its English localization in the project is partial. The original NAOMI
+Upper card runs the Japanese game. The English translation and game fixes
+belong to the separately enhanced NAOMI edition.
+
+Original media and drop locations
+
+  PS2         Street Fighter Alpha Anthology USA (SLUS-21317)
+              media/anthology-usa.iso or media/anthology-usa.chd
+              Import extracts and verifies the nine local PS2 modules.
+  PSP         Street Fighter Alpha 3 MAX USA (ULUS-10062, v1.00)
+              media/alpha3-max-usa.iso
+  Saturn      Street Fighter Zero 3 Japan (T-1246G V1.002)
+              media/zero3-saturn-japan.chd with all original tracks
+  Dreamcast   Street Fighter Zero 3 for Matching Service (T1230M V1.002)
+              media/zero3-matching-service-japan.chd from the full GD-ROM
+              with all original tracks. The boot header supplies the ID.
+  NAOMI       Street Fighter Zero 3 Upper
+              media/sfz3ugd.bin, 180,355,072 bytes of extracted game data
+              SHA-256 270668c7d28ab3cc0bbf04aa4b13a58313b8bda9f1bff960f65dd806877bd9a2
+              Check it with Get-FileHash .\media\sfz3ugd.bin in PowerShell.
+  CP Changer  Street Fighter Zero Japan or Alpha USA
+              media/sfzch.zip or media/sfach.zip
+  GBC         Street Fighter Alpha USA (AFZE)
+              data/gbc-alpha/game.gbc
+  GBA         Street Fighter Alpha 3 USA (AZUE)
+              data/gba-alpha3/game.gba
+  SNES        Street Fighter Alpha 2 USA, revision 0, headerless
+              data/snes-alpha2/game.sfc
+
+Corresponding_Source.zip contains the Windows build guide, component
+licenses and the source for the RC 1.2 changes. Start with
+docs/DISC_EDITION_REBUILD.md and docs/BUILD.md.
+
+Keep locally built players beside AlphaAnthologyDisc.exe with their data
+folders. The launcher keeps separate saves for each title. The original
+game files and locally prepared game assets are supplied on your PC.

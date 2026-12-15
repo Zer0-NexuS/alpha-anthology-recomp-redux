@@ -1,6 +1,29 @@
-# Street Fighter Alpha Anthology RC1.1 source
+# Street Fighter Alpha Anthology RC 1.2
 
-RC1.1 Disc Edition is a Windows x64 fan project. This checkout contains the Anthology launcher and player source, build scripts, and tests. Use your own matching game media when preparing local inputs.
+A Windows x64 fan project with the Alpha series, Super Gem Fighter Mini Mix and HYPER Street Fighter Alpha MAX. Pick widescreen or classic 4:3 on supported games and play compatible peer-to-peer matches with rollback.
+
+## RC 1.2 in play
+
+**Gem Fighter** restores the original 4:3 intro and transitions to 16:9 at the title. All eight arenas were played through their full widescreen camera travel.
+
+[![Gem Fighter intro, before and after](docs/rc1.2/gem-fighter-intro-4k.png)](docs/rc1.2/gem-fighter-intro-4k.png)
+
+**HYPER MAX** uses Alpha 3 MAX-style gradient health bars, extended in 16:9 with the timer centered. The stock bar dimensions are preserved in 4:3.
+
+[![HYPER MAX health bar comparison](docs/rc1.2/hyper-max-bars-4k.png)](docs/rc1.2/hyper-max-bars-4k.png)
+
+[Watch the title transition](docs/rc1.2/gem-fighter-title-transition.mp4?raw=1) · [See all eight stage comparisons](docs/rc1.2/README.md) · [Read the release notes and game list](docs/RC1_2_RELEASE_NOTES.md)
+
+## Build Your Own Edition
+
+1. Unzip the Windows download.
+2. Open `AlphaAnthologyDisc.exe`.
+3. Pick a game and click **Import Game File**. Select your own matching game file.
+4. When it says **Ready to play**, click **Play**.
+
+**Start with Saturn, Game Boy Color, Game Boy Advance or Super Nintendo.** These four have players included.
+
+**Local build required** means your game file passed and the card needs its Windows player. Open the [short setup guide](docs/RC1_2_BUILD_YOUR_OWN_SETUP.txt) to see which one. The original NAOMI Upper card runs the Japanese game. Dreamcast Matching Service has partial English localization.
 
 | Edition | Original media |
 | --- | --- |
@@ -14,19 +37,15 @@ RC1.1 Disc Edition is a Windows x64 fan project. This checkout contains the Anth
 | Game Boy Color | *Street Fighter Alpha*. Place your dump in `data/gbc-alpha/game.gbc`. |
 | Super Nintendo | *Street Fighter Alpha 2*. Place your dump in `data/snes-alpha2/game.sfc`. |
 
-Read the [Disc Edition setup guide](docs/RC1_1_DISC_EDITION_SETUP.txt) for accepted formats, import outputs, and player requirements.
+The [media reference](docs/RC1_2_MEDIA_REFERENCE.txt) lists exact file formats and checksums. See the [native build guide](docs/BUILD.md) and the [Disc Edition rebuild steps](docs/DISC_EDITION_REBUILD.md) for the build inputs and commands.
 
-The [build guide](docs/BUILD.md) describes local source dependencies and the native player targets. The [Disc Edition build guide](docs/DISC_EDITION_REBUILD.md) lists the Windows launcher and Saturn build commands. The Saturn Disc Edition player uses the Mednafen SH-2 core and reads the CHD at runtime. The PSP tools generate the PAC report from the player's ISO and verify it against a pinned digest.
-
-See [credits](credit.md), the [fan project disclaimer](DISCLAIMER.md), and the [component license notices](licenses/).
+See [credits](credit.md), the [fan project disclaimer](DISCLAIMER.md) and the [component licenses](licenses/).
 
 ## Source provenance
 
-The Ed25519 signature in `SOURCE_PROVENANCE.json` authenticates the aggregate SHA-256 of this public checkout. The watermark in `src/source_provenance.inc` credits Jayde SheLion (Alpha Anthology Dev) for the project integration. The third-party contributions retain their original notices.
-
-Verify a fresh checkout or extracted source archive with the release key fingerprint below.
+`SOURCE_PROVENANCE.json` authenticates this checkout. The source watermark credits Jayde SheLion (Alpha Anthology Dev) for project integration. RC 1.2 uses a release-specific Ed25519 key.
 
 ```sh
 python -m pip install cryptography
-python tools/verify_source_provenance.py . --fingerprint 4c081806d434d1cc05aa6b88b23bcb84ac76422a3aeb0b479b1fe54b3f23be1d
+python tools/verify_source_provenance.py . --fingerprint 37e8829ad774cffd2d00c3345c8156ecb921cafe6f7a50ad0c90c245e2d5e4e5
 ```

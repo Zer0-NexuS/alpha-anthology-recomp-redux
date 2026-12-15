@@ -12,6 +12,33 @@ from build_cache_guard import compiler_identity,reusable_object,record_object,re
 
 ROOT = Path(__file__).resolve().parents[1]
 
+def verify_restored_generated_cache(receipt):
+    configuration = json.loads((ROOT / 'BUILD_INPUTS_RC1_2.json').read_text())
+    if hashlib.sha256(receipt.read_bytes()).hexdigest() != configuration['restored_collection_receipt_sha256']:
+        raise ValueError('The restored collection receipt differs from the RC 1.2 build inputs')
+    inputs = json.loads(receipt.read_text())['inputs']
+    prefix = '/Alpha_Anthology/cache/aot/'
+    checks = {row['path'].split(prefix, 1)[1]: row['sha256'] for row in inputs if prefix in row['path']}
+    if len(checks) != configuration['restored_generated_files']:
+        raise ValueError('The restored collection receipt has an incomplete generated inventory')
+    cache = ROOT / 'cache/aot'
+    for name, digest in checks.items():
+        path = (cache / name).resolve()
+        if not path.is_relative_to(cache) or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError('Restored generated collection input differs: ' + name)
+    print(f'Verified {len(checks)} restored Windows AOT input files', flush=True)
+    return {cache / name for name in checks}
+
+
+def verify_restored_frames(game, revision):
+    record = json.loads((ROOT / f'reference/original_{game}_frame_data{revision}.json').read_text())
+    frame_data = ROOT / f'cache/menu/native-options/{game}-frames.bin'
+    payload = frame_data.read_bytes()
+    if len(payload) != record['bytes'] or hashlib.sha256(payload).hexdigest() != record['sha256']:
+        raise ValueError('Restored frame data differs: ' + frame_data.name)
+    print('Verified restored original frame data: ' + frame_data.name, flush=True)
+
+
 def prepare_original_color(tool, vectors, receipt):
     if (ROOT / 'cache/tests' / vectors).is_file():
         subprocess.run(['python3', str(ROOT / 'tools' / tool)], check=True)
@@ -50,14 +77,19 @@ def main():
     p.add_argument('--vendor', type=Path)
     p.add_argument('--sdl-library', type=Path)
     p.add_argument('--sodium-library', type=Path)
+    p.add_argument('--restored-receipt', type=Path,
+                   help='Verify the RC 1.2 owner cache against its archived Windows link receipt')
     a = p.parse_args(); a.work.mkdir(parents=True, exist_ok=True)
-    if a.additional_generated:subprocess.run(['python3',str(ROOT/'tools/generate_upper_native182.py'),'--check'],check=True)
-    if any(name=='hyper'for name,_,_ in a.linked_game):subprocess.run(['python3',str(ROOT/'tools/generate_hyper_native183.py'),'--check'],check=True)
+    if a.restored_receipt and (not a.app or a.test_source or a.scene_proof or 'mingw' not in a.compiler):
+        p.error('--restored-receipt requires the Windows collection app target')
+    restored_sources = verify_restored_generated_cache(a.restored_receipt) if a.restored_receipt else None
+    if not restored_sources and a.additional_generated:subprocess.run(['python3',str(ROOT/'tools/generate_upper_native182.py'),'--check'],check=True)
+    if not restored_sources and any(name=='hyper'for name,_,_ in a.linked_game):subprocess.run(['python3',str(ROOT/'tools/generate_hyper_native183.py'),'--check'],check=True)
     for name, main, _ in a.linked_game:
         if name == 'hyper_max':
             from hyper_max_stage_entries import verify_native_stage_entries
             verify_native_stage_entries(Path(main))
-    if any(name=='gemfighter'for name,_,_ in a.linked_game):
+    if not restored_sources and any(name=='gemfighter'for name,_,_ in a.linked_game):
         subprocess.run(['python3',str(ROOT/'tools/generate_gemfighter_native184.py'),'--check'],check=True)
         subprocess.run(['python3',str(ROOT/'tools/generate_gemfighter_sound184.py'),'--check'],check=True)
     base = ROOT/'third_party/cps2recomp'
@@ -81,6 +113,11 @@ def main():
         if name in linked_sources:raise ValueError('Duplicate linked-game name')
         units=sorted(Path(main).glob('native_*.cpp'))+sorted(Path(sound).glob('z80_*.cpp'))
         if not units:raise ValueError('Missing linked game AOT')
+        if a.app and name=='gemfighter':
+            if restored_sources and any(unit.resolve() not in restored_sources for unit in units):
+                raise ValueError('Unverified Gem Fighter input in the restored cache')
+            from prepare_gemfighter_widescreen import prepare
+            units=prepare(units,a.work/'gemfighter-widescreen')
         linked_sources[name]=units;sources+=units
     if a.app:
         if not all([a.vendor,a.sdl_library,a.sodium_library]): raise ValueError('Provide the SDL3/libsodium SDK and libraries')
@@ -120,21 +157,30 @@ def main():
             if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=digest:raise ValueError('Original Alpha3 menu generated source differs: '+name)
         for name,key in [('generate_original_alpha3181.py','generator_sha256'),('audit_alpha3_native181.py','audit_source_sha256'),('generate_original_options157.py','compiler_source_sha256')]:
             if hashlib.sha256((ROOT/'tools'/name).read_bytes()).hexdigest()!=alpha3_recipe[key]:raise ValueError('Regenerate original Alpha3 menu sources after compiler/audit changes')
-        subprocess.run(['python3',str(ROOT/'tools/prepare_original_alpha3_frames181.py')],check=True)
+        if restored_sources:
+            verify_restored_frames('alpha3', 181)
+        else:
+            subprocess.run(['python3',str(ROOT/'tools/prepare_original_alpha3_frames181.py')],check=True)
         prepare_original_color('prepare_original_alpha3_color181.py', 'alpha3_color_preview_vectors181.bin', 'original_alpha3_color181.json')
         upper_recipe=json.loads((ROOT/'reference/original_options_upper182.json').read_text())
         for name,digest in upper_recipe['outputs'].items():
             if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=digest:raise ValueError('Original Upper menu generated source differs: '+name)
         for name,key in [('generate_original_upper182.py','generator_sha256'),('audit_upper_native182.py','audit_source_sha256'),('generate_original_options157.py','compiler_source_sha256')]:
             if hashlib.sha256((ROOT/'tools'/name).read_bytes()).hexdigest()!=upper_recipe[key]:raise ValueError('Regenerate original Upper menu after compiler/audit changes')
-        subprocess.run(['python3',str(ROOT/'tools/prepare_original_upper_frames182.py')],check=True)
+        if restored_sources:
+            verify_restored_frames('upper', 182)
+        else:
+            subprocess.run(['python3',str(ROOT/'tools/prepare_original_upper_frames182.py')],check=True)
         prepare_original_color('prepare_original_upper_color182.py', 'upper_color_preview_vectors182.bin', 'original_upper_color182.json')
         hyper_recipe=json.loads((ROOT/'reference/original_options_hyper183.json').read_text())
         for name,digest in hyper_recipe['outputs'].items():
             if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=digest:raise ValueError('Original Hyper menu generated source differs: '+name)
         for name,key in [('generate_original_hyper183.py','generator_sha256'),('audit_hyper_native183.py','audit_source_sha256'),('generate_original_options157.py','compiler_source_sha256')]:
             if hashlib.sha256((ROOT/'tools'/name).read_bytes()).hexdigest()!=hyper_recipe[key]:raise ValueError('Regenerate original Hyper menu after compiler/audit changes')
-        subprocess.run(['python3',str(ROOT/'tools/prepare_original_hyper_frames183.py')],check=True)
+        if restored_sources:
+            verify_restored_frames('hyper', 183)
+        else:
+            subprocess.run(['python3',str(ROOT/'tools/prepare_original_hyper_frames183.py')],check=True)
         gem_recipe=json.loads((ROOT/'reference/original_options_gemfighter184.json').read_text())
         for name,digest in gem_recipe['outputs'].items():
             if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=digest:raise ValueError('Original Gem Fighter menu generated source differs: '+name)
@@ -173,6 +219,11 @@ def main():
     sources.append(gfx_source)
     generated = sorted(a.generated.glob('native_*.cpp'))
     if not generated: raise ValueError('No native generated code')
+    if restored_sources:
+        for source in sources + generated:
+            location = source.resolve()
+            if location.is_relative_to(ROOT/'cache/aot') and location not in restored_sources:
+                raise ValueError('Unverified compilation input in the restored cache: ' + str(source))
     flags = ['-std=c++20','-O1','-g0','-ffunction-sections','-fdata-sections','-DCPS2RECOMP_STRICT_NATIVE',
              '-I'+str(base/'runtime'),'-I'+str(base/'machine'),'-I'+str(base/'recomp-common'),'-I'+str(a.generated),'-I'+str(a.sound_generated)]
     windows = 'mingw' in a.compiler

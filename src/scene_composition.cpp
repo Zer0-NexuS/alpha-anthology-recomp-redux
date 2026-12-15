@@ -5,6 +5,7 @@
 #include "upper_scene_layout.h"
 #include "wide_rules.h"
 #include "power_meter_fill.h"
+#include "gemfighter_widescreen.h"
 #include <algorithm>
 #include <stdexcept>
 #include "../third_party/cps2recomp/fight/wide_ends.h"
@@ -96,10 +97,15 @@ bool Alpha3TitleReveal(unsigned cue,unsigned flags) {
 
 bool UsesAuthenticIntro(const NativeGame &game) {
     const auto &data=game.data();
-    if(data.gemfighter||data.hyper)return false;
+    if(data.hyper)return false;
     const auto &ram=game.machine().ram;
     const auto sceneWord=[&](unsigned offset){return (unsigned(ram[offset])<<8)|ram[offset+1];};
     const unsigned main=sceneWord(0x8000),sub=sceneWord(0x8004);
+    if(data.gemfighter){
+        if(main==0x18)return sceneWord(0x800c)<0x4c; // The title builds from white at step 4C.
+        return game.machine().frame<30||(main>=0x0c&&main<=0x16)||
+            (main>=0x2e&&main<=0x34);
+    }
     // The power-on QSound and Capcom screens are separate from the
     // cinematic task. Their title logos and fades use the original canvas.
     if(main>=6&&main<=14)return true;
@@ -121,7 +127,42 @@ bool UsesAuthenticIntro(const NativeGame &game) {
     return true;
 }
 
-static void DrawSceneLine(NativeGame &game,SceneFrame &frame,std::vector<uint32_t> &panelPixels,int line) {
+static void DrawHyperMaxHealth(cps2recomp::Video &video, int line, bool wide,
+                               uint32_t *panelRow, uint32_t *authenticRow) {
+    using namespace hyper_max_hud;
+    using cps2recomp::native_video::kPanelPenPixel;
+    video.wide={};
+    video.layerMask=1;
+    video.markObjects=true;
+    video.markLayers=cps2recomp::native_video::panelPenMask(1u<<2);
+    video.panelObject=liveFill;
+    video.placeObject=[](uint32_t tile,uint16_t attr,int&,int&){return healthStrip(tile,attr);};
+    std::array<uint32_t,sourceWidth> strip;
+    video.RenderLine(line,strip.data());
+
+    for(unsigned side=0;side<2;++side){
+        const int half=int(side)*sourceWidth/2;
+        const auto live=[&](int x){return (strip[x]&kPanelPenPixel)!=0;};
+        int first=half,last=half+sourceWidth/2;
+        while(first<last&&!live(first))++first;
+        while(last>first&&!live(last-1))--last;
+        const int wideFirst=wideBoundary(first),wideLast=wideBoundary(last);
+        for(int x=half;x<half+sourceWidth/2;++x){
+            if(!(strip[x]&0x80000000u))continue;
+            const bool shade=live(x)&&line>=fillTop&&line<fillBottom;
+            const uint32_t native=shade?fillColour(side?last-1-x:x-first,last-first,side):strip[x]&0xffffffu;
+            if(shade)authenticRow[x]=native|0x40000000u;
+            if(!wide)continue;
+            for(int dest=wideBoundary(x);dest<wideBoundary(x+1);++dest){
+                const auto rgb=shade?fillColour(side?wideLast-1-dest:dest-wideFirst,wideLast-wideFirst,side):native;
+                panelRow[dest]=rgb|0xc0000000u;
+            }
+        }
+    }
+}
+
+static void DrawSceneLine(NativeGame &game,SceneFrame &frame,std::vector<uint32_t> &panelPixels,
+                          uint32_t *authenticHealth,int line) {
     auto &machine=game.machine();
     auto &v=machine.video;
     struct Restore {
@@ -237,6 +278,8 @@ static void DrawSceneLine(NativeGame &game,SceneFrame &frame,std::vector<uint32_
         if(alpha2||zero2alpha)return tile>=0x6B600&&tile<0x6BC70;
         int px=((x+((attr&0x80)?regX:0)+64-regX)&0x3FF)-64;
         int py=((y+((attr&0x80)?regY:0)+16-regY)&0x3FF)-16;
+        if(hyperMax&&(x>>13)==7&&py>=-16&&py<32&&
+           (px<48||px>=320)&&((attr&31)<0x15||(attr&31)==0x16))return true;
         return panel(attr&0x1F,(x>>13)&7,px,py);
     };
     bool hasHud=alpha1; // Alpha's connected HUD is its first scroll screen.
@@ -258,6 +301,32 @@ static void DrawSceneLine(NativeGame &game,SceneFrame &frame,std::vector<uint32_
     const bool wide=game.wideGameplay();
     const bool lower=line>=meterFirstRow;
     const unsigned battleStep=machine.Read16(0xff800c);
+    if(hyperMax&&line<hyper_max_hud::rows){
+        auto *panelRow=panelPixels.data()+line*wideWidth;
+        const auto nativePlacement=v.placeObject;
+        DrawHyperMaxHealth(v,line,wide,panelRow,authenticHealth+line*sourceWidth);
+        v.markLayers=0;
+        v.panelObject=markedHud;
+        if(wide){
+            v.wide.side=wideSide;
+            v.placeObject=[=](uint32_t tile,uint16_t attr,int &x,int &y){
+                currentHudObject=isHud(tile,attr,x,y)&&!hyper_max_hud::healthStrip(tile,attr);
+                if(!currentHudObject)return false;
+                const int nativeX=NativeObjectX(x,attr,regX);
+                const int top=((y+16-((attr&0x80)?0:regY))&0x3ff)-16;
+                // Names and portraits travel with the outward end of each bar.
+                if(top<24&&(nativeX<48||nativeX>=320)&&((attr&31)<0x15||(attr&31)==0x16))
+                    x+=nativeX<sourceWidth/2?-wideSide:wideSide;
+                return true;
+            };
+            std::array<uint32_t,wideWidth> row;
+            v.RenderLine(line,row.data());
+            for(int x=0;x<wideWidth;++x)if(row[x]&0x40000000u)panelRow[x]=row[x];
+            return;
+        }
+        v.layerMask=restore.layers;
+        v.placeObject=nativePlacement;
+    }
     const bool extendedAnnouncement=alpha3Hud&&wide&&(battleStep==4||battleStep==8);
     if((alpha3Hud&&lower)||extendedAnnouncement){
         // ROUND and KO are palette 30 throughout their animation. Place the
@@ -757,6 +826,12 @@ static void DrawNativeMenuLine(NativeGame &game,SceneFrame &frame,int row) {
     const bool alpha3Title=alpha3Family&&((main==4&&sub==0)||alpha3AttractTitle);
     const bool finalePlate=data.alpha2Family()&&Alpha2FinalePlate(m,main,sub);
     const unsigned part=m.Read16(0xff8008),detail=m.Read16(0xff800c);
+    const bool gemTitle=data.gemfighter&&(main==4||main==0x36||main==0x38||main==0x1a||
+        (main==0x18&&detail>=0x50));
+    const bool gemVersus=data.gemfighter&&main==2&&sub==4&&part==2;
+    const bool gemWipe=gemVersus&&detail>=0x0a&&detail<=0x0c;
+    const bool gemMatchPlate=data.gemfighter&&(gemVersus||
+        (main==2&&(sub==2||sub==8))||main==8||main==0x24||main==0x42);
     const bool alpha3Versus=alpha3Family&&main==2&&sub==4&&part==4;
     const bool alpha3Wipe=alpha3Versus&&detail>=2;
     const auto art=data.upper?alpha3_scene::Art::Upper:alpha3_scene::Art::Arcade;
@@ -785,7 +860,26 @@ static void DrawNativeMenuLine(NativeGame &game,SceneFrame &frame,int row) {
         zero[plane]=game.resourceMap().PlaneCodeForRender(plane,0);
     const auto &blank=game.data().transparentTiles;
     v.wide={};v.wide.side=wideSide;
+    if(gemMatchPlate){
+        // Use a centered crop of the menu backdrop underneath the original
+        // portraits, lettering and other objects.
+        v.wide.plateLayer=-1;
+        v.wide.plateSourceWidth=sourceWidth;
+        v.wide.plateBottom=sourceHeight/2;
+    }else if(gemTitle){
+        // Scroll 1's sky is painted for the original viewport. Anchor its
+        // wider crop at the waterline so the far edge joins without a seam.
+        v.wide.plateLayer=0;
+        v.wide.plateSourceWidth=sourceWidth;
+        v.wide.plateBottom=176;
+    }
     v.tileOverride=[&](int plane,int column,int tileRow,int x,uint16_t &code,uint16_t &attr) {
+        if(gemTitle&&plane==2){
+            // Scroll 3 is the title's horizontally repeating water. The
+            // logo and its oval use their own unscaled layers.
+            ReadTitleWallpaper(m,TitleWallpaperColumn(m,column,true),tileRow,code,attr);
+            return true;
+        }
         if(alpha2Title&&plane==2){
             // Keep the filled 384-dot title page through the completed
             // logo. The unused outer cells do not participate in its wipe.
@@ -837,7 +931,23 @@ static void DrawNativeMenuLine(NativeGame &game,SceneFrame &frame,int row) {
         v.markObjects=true;v.markLayers=0;
         v.panelObject=[](uint32_t,uint16_t){return true;};
     }
+    if(gemWipe){
+        // Pen 13 of the original wipe sprites is the blue matte. Track it
+        // separately from the colored logo pens that share the same tiles.
+        v.markObjects=true;
+        v.markLayers=1u<<(16+13);
+        v.panelObject=[](uint32_t tile,uint16_t attr){
+            return (attr&31)==0x0f&&(tile==0x3b5ce||(tile>=0x3c000&&tile<0x3c300));
+        };
+    }
     v.RenderLine(row,dest);
+    if(gemWipe){
+        constexpr auto pen=cps2recomp::native_video::kPanelPenPixel;
+        constexpr int right=wideSide+sourceWidth;
+        if(dest[wideSide]&pen)std::fill_n(dest,wideSide,dest[wideSide]);
+        if(dest[right-1]&pen)std::fill_n(dest+right,wideSide,dest[right-1]);
+        for(int x=0;x<wideWidth;++x)dest[x]&=0xffffff;
+    }
     if(finalePlate)ContinueFinalePlate(m,row,dest);
     if(data.zero2alpha&&alpha2Title&&InOpening(main))ContinueTitleMatte(dest);
     if(alpha3Title){
@@ -894,6 +1004,69 @@ static void DrawAlpha2GrassLine(cps2recomp::Video &video,int row,bool slidingPor
     video.RenderLine(row,portraits);
 }
 
+static bool DrawGemFighterLine(NativeGame &game, SceneFrame &frame, int row) {
+    auto &machine = game.machine();
+    auto &video = machine.video;
+    const bool round = gemfighter::Round(machine) && gemfighter::StageLoaded(machine);
+    if (!round) {
+        DrawNativeMenuLine(game, frame, row);
+        const unsigned phase = machine.Read16(0xff800c);
+        if (machine.Read16(0xff8000) == 0x18 && phase >= 0x4c && phase < 0x50)
+            ContinueTitleMatte(frame.pixels.data() + row * wideWidth);
+        return false;
+    }
+
+    // Pocket Fighter's arcade stage measurements, in its own stage order.
+    // The PS2 port retains the same near maps and parallax travel.
+    // cps2recomp/games/pocket_fighter/src/widescreen.cpp (GPL-3.0-only).
+    static constexpr int16_t farPlanes[][3][2] = {
+        {{0, 128}, {0, 0}, {0, 0}},
+        {{0, 128}, {0, 0}, {0, 0}},
+        {{48, 112}, {0, 0}, {88, 168}},
+        {{0, 128}, {0, 0}, {0, 0}},
+        {{400, 624}, {0, 0}, {0, 0}},
+        {{0, 128}, {0, 0}, {112, 144}},
+        {{32, 224}, {0, 0}, {64, 192}},
+        {{0, 128}, {0, 0}, {32, 224}},
+    };
+    const unsigned stage = machine.Read16(0xff8180) / 2;
+    const int left = machine.Read16(gemfighter::cameraLeft);
+    const int right = machine.Read16(gemfighter::cameraRight);
+    // The live Scroll 2 register already contains the camera for this raster.
+    // Gem Fighter subtracts the native left blanking interval when uploading it.
+    const int shown = std::clamp(int(int16_t(machine.cpsA[8])) + 64, left, right);
+    const int shift = cps2recomp::wide::ViewShift(shown, left, right, wideSide, {});
+
+    const auto previousWide = video.wide;
+    auto previousPlacement = std::move(video.placeObject);
+    const bool previousKeepsY = video.placeObjectKeepsY;
+    video.wide = {};
+    video.wide.side = wideSide;
+    std::fill(std::begin(video.wide.scroll), std::end(video.wide.scroll), shift);
+    if (stage < std::size(farPlanes))
+        cps2recomp::wide::FarPlanes(video.wide.scroll, farPlanes[stage], shown, left, right, true, wideSide, {});
+    video.placeObjectKeepsY = true;
+    video.placeObject = [shift, regX=machine.objectRegs[4], regY=machine.objectRegs[5]]
+                        (uint32_t tile, uint16_t attr, int &x, int &y) {
+        const unsigned palette = attr & 31;
+        const int top = ((y + 16 - ((attr & 0x80) ? 0 : regY)) & 0x3ff) - 16;
+        const bool gemGauge = top >= 184 && palette < 0x10 && palette != 0x0a;
+        const bool panelFace = palette < 0x1a && (tile == 0x34460 || (tile >= 0x34b00 && tile < 0x34c00));
+        if (gemGauge) {
+            const int nativeX = NativeObjectX(x, attr, regX);
+            x += nativeX < sourceWidth/2 ? -wideSide : wideSide;
+        } else if (!panelFace && (palette >= 0x10 || palette == 0x0a)) {
+            x += shift;
+        }
+        return true;
+    };
+    video.RenderLine(row, frame.pixels.data() + row * wideWidth);
+    video.placeObjectKeepsY = previousKeepsY;
+    video.placeObject = std::move(previousPlacement);
+    video.wide = previousWide;
+    return true;
+}
+
 void WideScene::line(NativeGame &game,int row) {
     auto &m=game.machine();
     const int camera=m.Read16(0xFF82A2),leftEnd=m.Read16(0xFF82C4),rightEnd=m.Read16(0xFF82C6);
@@ -913,9 +1086,17 @@ void WideScene::line(NativeGame &game,int row) {
         const int stride=m.PictureWidth();
         std::copy_n(m.Picture()+row*stride+(stride-sourceWidth)/2,sourceWidth,
                     frame.pixels.data()+row*wideWidth+wideSide);
+    } else if(game.data().gemfighter) {
+        if(DrawGemFighterLine(game,frame,row)){
+            composedCombat=true;
+            ++nativeStageLines;
+        }else{
+            nativeMenuRows[row]=true;
+            ++nativeMenuLines;
+        }
     } else if(game.data().hasArenaHooks() && onStage && ((main==2&&(battle||hyperStageTail))||alpha3Demo)){
         composedCombat=true;
-        DrawSceneLine(game,frame,panel,row);
+        DrawSceneLine(game,frame,panel,authenticHealth.data(),row);
         ++nativeStageLines;
     }
     else if(game.data().alpha1) {
@@ -930,19 +1111,16 @@ void WideScene::line(NativeGame &game,int row) {
         shiftedMenuRows[row]=DrawHyperMenuLine(game,frame,row);
         nativeMenuRows[row]=true;
         ++nativeMenuLines;
-    } else if(!game.data().gemfighter) {
+    } else {
         DrawNativeMenuLine(game,frame,row);
         nativeMenuRows[row]=true;
         ++nativeMenuLines;
-    } else {
-        const int sourceWidth=m.PictureWidth(),width=std::min(sourceWidth,wideWidth);
-        const int sourceLeft=(sourceWidth-width)/2,left=(wideWidth-width)/2;
-        std::copy_n(m.Picture()+row*sourceWidth+sourceLeft,width,frame.pixels.data()+row*wideWidth+left);
     }
 }
 rhk::net::Output WideScene::step(NativeGame &game,rhk::net::Pads pads,const std::function<void(int)> &review) {
     std::fill(frame.pixels.begin(),frame.pixels.end(),0x000F0D0A);
     std::fill(panel.begin(),panel.end(),0);
+    if(game.data().hyperMax)authenticHealth.fill(0);
     auto &m=game.machine();
     composedCombat=false;nativeStageLines=0;nativeMenuLines=0;nativeMenuRows.fill(false);shiftedMenuRows.fill(false);
     if(m.pictureLine)throw std::runtime_error("A picture observer is already attached");
@@ -1007,6 +1185,11 @@ std::vector<uint32_t> ReadAuthenticFrame(const NativeGame &game, const WideScene
                 if (pixel & 0x40000000u) picture[y * sourceWidth + x] = pixel;
             }
         }
+    }
+    if(scene&&game.data().hyperMax){
+        const auto &hud=scene->authenticHealthPixels();
+        for(size_t i=0;i<hud.size();++i)
+            if(hud[i]&0x40000000u)picture[i]=hud[i];
     }
     for (auto &pixel : picture) pixel |= 0xFF000000u;
     return picture;

@@ -152,7 +152,7 @@ public:
         bool signedCps1X = false; // keep software sprite positions beyond the edges of the 512-column raster
         // Resample an authored distant plate centered in the viewport.
         // A zero source width preserves native tile geometry.
-        int plateLayer = 0;
+        int plateLayer = 0; // -1 for an authored plate spread across the scroll layers.
         int plateSourceWidth = 0;
         int plateBottom = 0; // vertical pivot, in visible rows
         // Map a screen-wide object matte from the original viewport to the

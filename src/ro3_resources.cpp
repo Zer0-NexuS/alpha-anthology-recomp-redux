@@ -104,6 +104,15 @@ Ro3Resources::Ro3Resources(cps2recomp::Machine &machine, const std::filesystem::
             DrawIngridPreviewPalette(m);
         }
         if (profile.directPalette) {
+            if (profile.videoPageSelectors) {
+                // Gem Fighter's three scroll maps, row table and CLUT are selected
+                // in work RAM. Recovery relocated these pages from 680000 to 900000.
+                for (unsigned page = 0; page < 5; ++page) {
+                    const auto bank = m.Read16(profile.videoPageSelectors + 2 * page);
+                    if (bank >= 0x6800 && bank < 0x6c00)
+                        m.cpsA[page + 1] = bank + 0x2800;
+                }
+            }
             m.video.CopyPalette();
             if (m.nativeVideo.Active()) m.nativeVideo.BoardPalette(m.video.DecodePalette());
         }
@@ -243,8 +252,12 @@ void Ro3Resources::Publish(uint32_t page, uint32_t end) {
         }
         unsigned nx = ((attr >> 8) & 15) + 1, ny = ((attr >> 12) & 15) + 1;
         for (unsigned row = 0; row < ny; ++row) for (unsigned col = 0; col < nx; ++col) {
-            unsigned local = code + ((attr & 0x20) ? nx - 1 - col : col) +
-                             16 * ((attr & 0x40) ? ny - 1 - row : row);
+            const unsigned cx = (attr & 0x20) ? nx - 1 - col : col;
+            const unsigned cy = (attr & 0x40) ? ny - 1 - row : row;
+            // A plain Gem Fighter block wraps inside its sixteen-tile row.
+            const unsigned firstRow = profile.wrapUnflippedObjects && !(attr & 0x60)
+                ? (code & ~15u) | ((code + cx) & 15u) : code + cx;
+            unsigned local = firstRow + 16 * cy;
             if (!table || local >= table->size() || (*table)[local] == 0xFFFFFFFF) { ++missing; continue; }
             uint32_t global = (*table)[local];
             if (output.size() >= 1023 * 4) { ++truncated; continue; }

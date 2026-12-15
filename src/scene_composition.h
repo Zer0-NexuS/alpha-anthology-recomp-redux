@@ -1,6 +1,7 @@
 #pragma once
 #include "native_game.h"
 #include "video_geometry.h"
+#include "hyper_max_health_hud.h"
 
 namespace alpha {
 bool UsesAuthenticIntro(const NativeGame &);
@@ -10,6 +11,7 @@ struct SceneFrame { int width=0,height=0;std::vector<uint32_t> pixels; };
 class WideScene {
     SceneFrame frame{wideWidth,wideHeight,std::vector<uint32_t>(widePixels)};
     std::vector<uint32_t> panel=std::vector<uint32_t>(widePixels);
+    std::array<uint32_t,sourceWidth*hyper_max_hud::rows> authenticHealth{};
     bool composedCombat=false;
     bool authenticIntro=false;
     bool grassShot=false;
@@ -26,6 +28,7 @@ public:
     bool originalIntro() const { return authenticIntro; }
     const SceneFrame &picture() const { return frame; }
     const std::vector<uint32_t> &hudPixels() const { return panel; }
+    const auto &authenticHealthPixels() const { return authenticHealth; }
     unsigned stageLines() const { return nativeStageLines; }
     unsigned menuLines() const { return nativeMenuLines; }
     bool menuRow(unsigned row) const { return row<sourceHeight&&nativeMenuRows[row]; }

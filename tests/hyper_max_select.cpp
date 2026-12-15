@@ -214,8 +214,12 @@ void auditIngridPortraits(const Assets& assets, bool wide, const Path& out) {
     match.fields(10);
     match.fields(1,{0,kPunch3});
     match.capture(out/"ingrid-battle-right.ppm",{0,kPunch3});
-    check((match.scene.picture().pixels[29*width+488]&0xffffffu)==0x88ddff,
-          "Ingrid's face entered the HUD layer at the right boundary");
+    const auto& rightPicture=match.scene.picture().pixels;
+    // The widened bar moves the name over the jumping fighter. Check the
+    // name ink and the visible fighter pixels below it at the edge.
+    check((rightPicture[29*width+488]&0xffffffu)==0xffffddu &&
+          (rightPicture[43*width+488]&0xffffffu)==0x88aaffu,
+          "Ingrid's name and jumping fighter lost their right-edge draw order");
     check(!match.board().cpu.interpreted,"Ingrid mirror left the native translation");
 }
 
@@ -576,7 +580,10 @@ void auditPowerMeterFrame(Match& match,const Path& path,bool wide,unsigned charg
         writeFrame(path,wideFrame,512);
     }else{
         const auto authentic=alpha::ReadAuthenticFrame(match.game,&match.scene);
-        check(authentic==alpha::ReadAuthenticFrame(match.game),"The authentic HYPER MAX frame was tinted");
+        const auto original=alpha::ReadAuthenticFrame(match.game);
+        constexpr auto lower=200*alpha::sourceWidth;
+        check(std::equal(authentic.begin()+lower,authentic.end(),original.begin()+lower),
+              "The authentic HYPER MAX power meters were tinted");
         preserved=authentic.size();
         writeFrame(path,authentic,384);
     }
@@ -657,6 +664,73 @@ void auditPowerMeterGradients(const Assets& assets,const Path& out) {
         }
     }
 }
+
+void auditLifeBarFrame(Match& match,const Path& path,bool wide,bool damaged){
+    match.board().drawing=true;
+    match.scene.step(match.game,{});
+    const auto raw=alpha::ReadAuthenticFrame(match.game);
+    const auto authentic=alpha::ReadAuthenticFrame(match.game,&match.scene);
+    const auto& picture=wide?match.scene.picture().pixels:authentic;
+    const int width=wide?alpha::wideWidth:alpha::sourceWidth;
+    unsigned comparisons=0;
+    for(int y=18;y<24;++y){
+        for(bool right:{false,true}){
+            const int nativeStart=right?208:32,nativeEnd=right?352:176;
+            const auto original=[&](int x){return (raw[y*384+x]&0xffffffu)==0x00eeffu;};
+            int start=nativeStart,end=nativeEnd;
+            while(start<end&&!original(start))++start;
+            while(end>start&&!original(end-1))--end;
+            check(end>start,"Missing original life fill");
+            check(damaged?(end-start<144):(end-start==144),"Unexpected native life fill length");
+            if(wide){
+                start=alpha::hyper_max_hud::wideBoundary(start);
+                end=alpha::hyper_max_hud::wideBoundary(end);
+                if(!damaged)check(end-start==208,"Full 16:9 life bar does not span 208 pixels");
+            }
+            for(int x=start;x<end;++x){
+                const auto ink=alpha::hyper_max_hud::fillColour(right?end-1-x:x-start,end-start,right);
+                check((picture[y*width+x]&0xffffffu)==ink,"MAX life gradient has the wrong color or position");
+                ++comparisons;
+            }
+            check((picture[y*width+(right?end-1:start)]&0xffffffu)==(right?0xefd600u:0x00f700u),
+                  "The outside life colors must match PSP MAX");
+            check((picture[y*width+(right?start:end-1)]&0xffffffu)==0x00e7efu,
+                  "The inside life colors must match PSP MAX");
+        }
+    }
+    if(!wide){
+        for(unsigned i=0;i<raw.size();++i){
+            if(i/384>=18&&i/384<24&&(raw[i]&0xffffffu)==0x00eeffu)continue;
+            check(raw[i]==authentic[i],"An original 4:3 pixel outside the life fills changed");
+        }
+    }
+    check(!match.board().cpu.interpreted,"HYPER MAX health replay interpreted code");
+    writeFrame(path,picture,width);
+    match.board().drawing=false;
+    std::cout<<"LIFE_BAR "<<path.stem().string()<<" fill_pixels="<<comparisons<<" native_width="<<width<<'\n';
+}
+
+void auditLifeBars(const Assets& assets,const Path& out){
+    constexpr rhk::net::Pads confirm{kPunch1,kPunch1};
+    for(bool wide:{false,true}){
+        Match match(assets,wide);
+        match.start();
+        match.point({&yun,&eagle});
+        match.press(confirm,74);
+        match.press(confirm,74);
+        const std::string mode=wide?"wide":"4x3";
+        match.battle({yun.id,eagle.id},confirm,out/(mode+"-battle.ppm"));
+        auditLifeBarFrame(match,out/(mode+"-full.ppm"),wide,false);
+
+        // Normal controller input moves the fighters into range, then deals
+        // damage to each side while the game draws its live damage strips.
+        match.fields(53,{kRight,kLeft});
+        for(unsigned i=0;i<7;++i)match.press({kPunch3,0},27);
+        match.fields(45,{kRight,kLeft});
+        for(unsigned i=0;i<7;++i)match.press({0,kPunch3},27);
+        auditLifeBarFrame(match,out/(mode+"-damaged.ppm"),wide,true);
+    }
+}
 }
 
 int main(int argc, char** argv) try {
@@ -699,6 +773,8 @@ int main(int argc, char** argv) try {
         auditIngridPortraits(assets, true, output);
     } else if (suite == "power-meter-gradients") {
         auditPowerMeterGradients(assets,output);
+    } else if (suite == "life-bar-gradients") {
+        auditLifeBars(assets,output);
     } else {
         throw std::runtime_error("Unknown HYPER MAX selection audit");
     }

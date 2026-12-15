@@ -25,6 +25,8 @@ struct ResourceProfile {
     bool alpha2Banks=false;
     std::array<int,8> staticObjectBanks={};
     bool graftPlaneSwitches = false;
+    bool wrapUnflippedObjects = false;
+    uint32_t videoPageSelectors = 0;
     static ResourceProfile HyperMax() {
         auto p = Hyper();
         p.graftPlaneSwitches = true;
@@ -59,6 +61,8 @@ struct ResourceProfile {
         p.portBase=0xE00000;p.portBytes=0x130000;
         p.planeBases={0x1000000,0x1800000,0x2000000};
         p.staticObjectBanks={537,538,539,0,0,0,0,0};
+        p.wrapUnflippedObjects=true;
+        p.videoPageSelectors=0xff801c;
         return p;
     }
 };

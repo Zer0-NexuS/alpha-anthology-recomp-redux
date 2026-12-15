@@ -18,7 +18,7 @@
 
 namespace {
 using namespace alpha::discs;
-constexpr wchar_t title[] = L"Street Fighter Alpha Anthology (RC1.1)";
+constexpr wchar_t title[] = L"Street Fighter Alpha Anthology (RC1.2)";
 constexpr UINT progress_message = WM_APP + 21, done_message = WM_APP + 22;
 constexpr int browse_id = 100, play_id = 101, media_id = 102, guide_id = 103, list_id = 104;
 
@@ -60,8 +60,7 @@ Player player_for(const fs::path& root, const Game& game, const Imported& input)
     case Media::PS2: {
         const auto board = data / game.key;
         return {root / "AlphaAnthology.exe", {L"--launch-game", wide(game.key), L"--data", board.wstring()},
-                regular(board / "program.bin") && regular(board / "graphics.bin") &&
-                regular(board / "sound_program.bin") && regular(data / "menu/anthology-logo.rgba")};
+                ps2_player_data_ready(data, game.key)};
     }
     case Media::GBC: case Media::GBA: case Media::SNES: {
         const auto* profile = alpha::handheldProfile(game.key);
@@ -244,8 +243,12 @@ class App {
         const bool dropped_rom = cartridge(game.media) && !named_image(root_, game.media).empty();
         const bool ready = (!input.image.empty() || dropped_rom) && player.ready && regular(player.executable);
         std::wstring status = L"Choose your game image or place the named file in the media folder.";
-        if (!input.image.empty()) status = ready ? L"Ready to play." :
-            L"Media verified. This edition needs the locally built player and its game data. See the setup guide.";
+        if (!input.image.empty()) {
+            if (ready) status = L"Ready to play.";
+            else if (!regular(player.executable)) status = L"Media verified. Install " + player.executable.filename().wstring() +
+                L" and its matching data beside this launcher. Open Setup Guide for the build steps.";
+            else status = L"Media verified. The player needs its prepared data. Open Setup Guide for the expected folders.";
+        }
         else if (dropped_rom && ready) status = L"Game file found. Choose Play to verify it and open RetroArch.";
         else if (!named_image(root_, game.media).empty()) status = L"Game file found. Choose Import Game File to verify and prepare it.";
         SetWindowTextW(state_, status.c_str());
