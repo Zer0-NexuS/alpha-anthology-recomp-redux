@@ -1,0 +1,10 @@
+{
+  "format": "mp3",
+  "sample_rate_hz": 44100,
+  "bitrate_bps": 192000,
+  "channels": 2,
+  "bitrate_mode": "CBR",
+  "mono_permitted": false,
+  "applies_to": "Future music encoding and delivery; current test update reuses installed HYPER music",
+  "hyper_music_in_current_update": false
+}

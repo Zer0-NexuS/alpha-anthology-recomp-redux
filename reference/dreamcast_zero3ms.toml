@@ -1,0 +1,13 @@
+# Owner's Japanese GD-ROM, verified T1230M V1.002.
+[game]
+id = "zero3ms"
+title = "Street Fighter Zero 3 Saikyo-ryu Dojo for Matching Service"
+region = "Japan"
+product = "T1230M"
+[disc]
+image = "media/zero3-matching-service-japan.chd"
+[binary]
+path = "./cache/dreamcast/zero3ms/1ST_READ.BIN"
+load_address = 0x8C010000
+link_address = 0x0C010000
+entry = 0x8C010000

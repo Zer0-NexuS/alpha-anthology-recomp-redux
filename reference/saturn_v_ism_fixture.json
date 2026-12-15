@@ -1,0 +1,9 @@
+{
+  "archive": "cache/oracle/saturn/v_ism_meter.tar.xz",
+  "archive_sha256": "f7c7321985befbf5a933f18d060ce051ecdbe9a63fc59167443471e1e124aa9a",
+  "member": "v-ism-both.render",
+  "bytes": 10314816,
+  "sha256": "1f3148892ae2baf5ef4b5df8d605468262a674c264ea840c10a8e229935d667e",
+  "source": "Cold original menu input selecting Versus, both players V-ISM; field2399 before activation",
+  "execution_resume_permitted": false
+}

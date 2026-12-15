@@ -1,0 +1,6 @@
+{
+  "source_file": "cache/oracle/saturn/compositor_before_cache.c.xz",
+  "source_sha256": "e6fa9e7c4c19af8c2b2c2f3849f7cd26aa9f5c495ade40b0334e3a47a6fb0e2e",
+  "compressed_sha256": "2cf77814568f3ed9bdb4e6254dd727c75bf6b397267d7f9e33933eb1afd27804",
+  "purpose": "Exact before-cache host compositor for graphics-only regression checks; original pinned renderer remains unchanged"
+}

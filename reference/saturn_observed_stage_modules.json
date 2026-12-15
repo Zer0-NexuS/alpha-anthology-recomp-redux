@@ -1,0 +1,203 @@
+{
+  "primary_source": "Original cold-run disc reads resolved through original ISO index; never inferred from the selected character ID",
+  "cases": [
+    {
+      "route": "RYU",
+      "character_id": 0,
+      "stage_module": "/STG00.Z",
+      "original_log_sha256": "d008e86019e3845aa0a0518912e6e64b800650a980bb8b9431ce052c4f2adf3a"
+    },
+    {
+      "route": "E_HONDA",
+      "character_id": 24,
+      "stage_module": "/STG18.Z",
+      "original_log_sha256": "86e9513ae4dab4d698f5ae06365364e718cfa2f57096b2a1f9351bd9596cac0d"
+    },
+    {
+      "route": "BLANKA",
+      "character_id": 25,
+      "stage_module": "/STG19.Z",
+      "original_log_sha256": "29a365d60c14fd19dcf9dc06b3fe1eb2aa288ee7f9467d42571e46a7238f1e7e"
+    },
+    {
+      "route": "CHUN_LI",
+      "character_id": 4,
+      "stage_module": "/STG04.Z",
+      "original_log_sha256": "8b9bd6e011b1c112ddd83571dd4de828dfb1784939c8959645f010d2348003d7"
+    },
+    {
+      "route": "ZANGIEF",
+      "character_id": 16,
+      "stage_module": "/STG10.Z",
+      "original_log_sha256": "320b0959f27ffb0d30a2a1bb3bea3296470b8b7dd4244a4fe3994b1a1cbc1930"
+    },
+    {
+      "route": "DHALSIM",
+      "character_id": 15,
+      "stage_module": "/STG0F.Z",
+      "original_log_sha256": "40ab4d65f62d47db499e60d5e41548ede12296ff3b24e8a61d92728948630e13"
+    },
+    {
+      "route": "KEN",
+      "character_id": 1,
+      "stage_module": "/STG01.Z",
+      "original_log_sha256": "1518eed39c600f573fa5222c0a8ec44f125b2ee7d6ebd6269bf5b057aa005030"
+    },
+    {
+      "route": "VEGA",
+      "character_id": 10,
+      "stage_module": "/STG0A.Z",
+      "original_log_sha256": "2dff28c55b514c0ec5825ca844bed2eb3c90151573d28586fde5302cad051c36"
+    },
+    {
+      "route": "SAGAT",
+      "character_id": 11,
+      "stage_module": "/STG0B.Z",
+      "original_log_sha256": "f1488027777fc5b8610ef90caa400a83fc48aa4189480886185878806c591963"
+    },
+    {
+      "route": "BALROG",
+      "character_id": 28,
+      "stage_module": "/STG1C.Z",
+      "original_log_sha256": "c1ed271543cc69d5dc0565afc82c91c1aed2ee30f4e47d792db88708ec39d41c"
+    },
+    {
+      "route": "M_BISON",
+      "character_id": 37,
+      "stage_module": "/STG15.Z",
+      "original_log_sha256": "21caeb1d4960c78e4d1396635266433502fc774b54bd978a82ce5bd4fd492267"
+    },
+    {
+      "route": "CAMMY",
+      "character_id": 22,
+      "stage_module": "/STG16.Z",
+      "original_log_sha256": "53c34ac075fa013c4425dac1653a65111c5810e0eea5f928c0d328e78da0f87e"
+    },
+    {
+      "route": "NASH",
+      "character_id": 3,
+      "stage_module": "/STG03.Z",
+      "original_log_sha256": "d600e1c29556ff8b306b2abcb82ac19a473641586f4b080200b2e23984ffa222"
+    },
+    {
+      "route": "GOUKI",
+      "character_id": 2,
+      "stage_module": "/STG02.Z",
+      "original_log_sha256": "6eee83f6293b4544459be33c4f19e078b26f79bab11c406cf090963eae77a648"
+    },
+    {
+      "route": "ADON",
+      "character_id": 5,
+      "stage_module": "/STG05.Z",
+      "original_log_sha256": "72949135b31b835ffd402f5ae88e39dd1f05ab025dfcc9b3c0eb27cc4f336689"
+    },
+    {
+      "route": "GEN",
+      "character_id": 17,
+      "stage_module": "/STG11.Z",
+      "original_log_sha256": "f8d58229d0416840f5217514d26b10ad1e3b6a652b15056dc68bf5b79fd7f980"
+    },
+    {
+      "route": "BIRDIE",
+      "character_id": 8,
+      "stage_module": "/STG08.Z",
+      "original_log_sha256": "f69ab9df79bf0526811fd1ea0d47d9372eb0ee638e873fbd8800074273c2c7c2"
+    },
+    {
+      "route": "CODY",
+      "character_id": 27,
+      "stage_module": "/STG1B.Z",
+      "original_log_sha256": "7645150cdd9da4fd76ee8b911d3e8fa13da2c1036143db790745315609a615a0"
+    },
+    {
+      "route": "GUY",
+      "character_id": 7,
+      "stage_module": "/STG07.Z",
+      "original_log_sha256": "f19a733069ad7575f9bdf057b43ded89b5b4bd8804fa0f558478c03e3ae2707d"
+    },
+    {
+      "route": "ROLENTO",
+      "character_id": 14,
+      "stage_module": "/STG0E.Z",
+      "original_log_sha256": "910dfdae7d7b9ca15c6f229b74508e9f628cac28c472ce1930d615c1d37f828c"
+    },
+    {
+      "route": "SODOM",
+      "character_id": 6,
+      "stage_module": "/STG06.Z",
+      "original_log_sha256": "5466c9fc4110d34fc0537e4b365b576a00d6266baac599830cfedf6d9ab8805a"
+    },
+    {
+      "route": "JUNI",
+      "character_id": 31,
+      "stage_module": "/STG0A.Z",
+      "original_log_sha256": "1ef84113b83e00972514a1544521aa251a4684d3f86b820eccc777ced80b26bd"
+    },
+    {
+      "route": "JULI",
+      "character_id": 30,
+      "stage_module": "/STG0A.Z",
+      "original_log_sha256": "9822ab79cc77c4b1ac6bc4af727079b83f39023871f28c6858bfea892b14c098"
+    },
+    {
+      "route": "R_MIKA",
+      "character_id": 26,
+      "stage_module": "/STG1A.Z",
+      "original_log_sha256": "0c308cc5e9d2c0868cfc34b19c6c6a273956e4eca6b9ad4ab82d9c68622e3f0c"
+    },
+    {
+      "route": "DAN",
+      "character_id": 12,
+      "stage_module": "/STG0C.Z",
+      "original_log_sha256": "b937b783e8fca66d9c4c9427c8a2ea872e74827da2489087f8308725c9aafab1"
+    },
+    {
+      "route": "KARIN",
+      "character_id": 29,
+      "stage_module": "/STG13.Z",
+      "original_log_sha256": "1b9027057ebb5cd447b32646e8d23a76acd7e94d40976484dd259ad19b810891"
+    },
+    {
+      "route": "SAKURA",
+      "character_id": 13,
+      "stage_module": "/STG0D.Z",
+      "original_log_sha256": "c87cc429862061f74d300781d6ef3893666699873c99baea54854161267ae0f6"
+    },
+    {
+      "route": "ROSE",
+      "character_id": 9,
+      "stage_module": "/STG09.Z",
+      "original_log_sha256": "40f1f67cbd406e9d942bca7c5ce4c2f1b05ea9237bdf033c32eeead1021864ab"
+    },
+    {
+      "route": "DARK_RYU",
+      "character_id": 23,
+      "stage_module": "/STG02.Z",
+      "original_log_sha256": "99d18f33f00e1d7d35fe34a0500bb652f6567b22efee604a54e0675445624660"
+    },
+    {
+      "route": "FEI_LONG",
+      "character_id": 33,
+      "stage_module": "/STG21.Z",
+      "original_log_sha256": "a06b707628dca325c5f8a83290a82356eff4abf4c6f4d8dc45fe20fb1e91a942"
+    },
+    {
+      "route": "DEE_JAY",
+      "character_id": 34,
+      "stage_module": "/STG22.Z",
+      "original_log_sha256": "032df42b3f6535729f08ebfa20693361f5ee4f548e38c6c6f370c87c18b16067"
+    },
+    {
+      "route": "T_HAWK",
+      "character_id": 35,
+      "stage_module": "/STG23.Z",
+      "original_log_sha256": "a5856a67fa67a746eb6c1fd9fd43d5bf1b46e67b3ddc3938787cd467ea3bae67"
+    },
+    {
+      "route": "GUILE",
+      "character_id": 32,
+      "stage_module": "/STG20.Z",
+      "original_log_sha256": "b9023526e03862ab0742836824ae77bbd452c8dd30d8e5f045ad638cb62c52f0"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "path": "build/saturn150_intermediate_reference.tar.xz",
+  "bytes": 78912488,
+  "sha256": "a3fe89f32c25f8ae27486fb4fce46e36f305ffaa7334a9d7e38dbdf40113bf68",
+  "files": 542,
+  "all_payloads_verified": true,
+  "freed_original_bytes": 636315811,
+  "restore_to": "/dev/shm/alpha-saturn150-observatory",
+  "scope": "Lossless compaction of private Saturn150 intermediates; ordered evidence remains separately in the150 source warm cache.",
+  "required_to_restore_source_checkpoint": false,
+  "regeneration": "Source150 stream-check_registration150; original Saturn disc, Ryu original input sequence, stage-number1D, selected fields2700..5000 every100; never resume the graphics snapshots as CPU state."
+}

@@ -1,0 +1,18 @@
+{
+  "compiler_sha256": "b8bf14977f63ecc6a4bb3a93e75648d8f12e6c973394ddb0eee1627f53f9ae4b",
+  "offline_only": true,
+  "shaders": [
+    {
+      "source": "src/publicity/shaders/presentation.vert",
+      "source_sha256": "c4c4734fa51a88b3e2d8cfde7a28411b7db07e7e6f5159b91669f2d91e450aa1",
+      "spirv_sha256": "2cd753830524b8a0a30cfb6f0629ff8fefcaaab4d6c3dab087b2c4e4da814a92",
+      "bytes": 956
+    },
+    {
+      "source": "src/publicity/shaders/presentation.frag",
+      "source_sha256": "9ea09df81bb4e9cf3d3fb5c99abb219d753546906a811b895e674fc52189a60d",
+      "spirv_sha256": "b44888a2348d94b9fd825ffb1078f57a1f17987839cc05bb46c536280ceefab4",
+      "bytes": 5140
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "target": "0xa20",
+  "original_opcode": "0xe1a04084",
+  "observed_missing_target_log_sha256": "9787d645ec8e28018603f0add28b2653f8bfbbe7e9d88893359eb0ad8a475706",
+  "source_sha256": "1b1b017027253b51a528f658d82a300a5ba269e1489b3721038c54485d9bacb4",
+  "flow": "Computed voice-format branch at0A1C to0A20/0A28/0A30; alternative0A20 reached by native English battle. Opcode remains runtime-verified by execute_native."
+}

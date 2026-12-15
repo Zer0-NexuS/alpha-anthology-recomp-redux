@@ -1,0 +1,26 @@
+{
+  "original_media_unchanged": true,
+  "aligned_allocations_unchanged": true,
+  "resources": [
+    {
+      "name": "/WR_LOAD.PAC",
+      "key": "02000021",
+      "lba": 539905,
+      "slot_offset": 6144,
+      "slot_bytes": 30720,
+      "slot_source": "WR_LOAD_PAC_02000021_japanese_slot.bin",
+      "slot_sha256": "621272dc9e1a0bd9f26ebf5eb131e33d98b3d6b91f7cc6bb9a7f366b92e82c53",
+      "header_size_offset": 20,
+      "original_bytes": 29091,
+      "english_bytes": 29358,
+      "donor_source": "WR_LOAD_PAC_02000021_usa.bin",
+      "donor_sha256": "9e65017bf1d01a87d27886b0c1a56c309a18db48f2cc4e10ebd769e3cc6b0980",
+      "header_before": [
+        163,
+        113,
+        0,
+        0
+      ]
+    }
+  ]
+}

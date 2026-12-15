@@ -1,0 +1,13 @@
+# Original two-player selection, both choose character0; no stage RAM writes
+360 400 0
+363 0 0
+430 10 0
+433 0 0
+500 0 400
+503 0 0
+560 0 2
+562 0 0
+600 10 10
+603 0 0
+630 10 10
+633 0 0

@@ -1,0 +1,5 @@
+# Original Arcade route, Source144: strict missing callback before final boss.
+# Recovery map: 048e56 MOVE.B #$6,$032d(A6); 048e5c RTS.
+048e56
+# Continuing the same original Arcade route after the Ryu/Ken event.
+048c7c

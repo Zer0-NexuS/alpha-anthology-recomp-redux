@@ -1,0 +1,25 @@
+{
+  "source": "cache/saturn/zero3/1STREAD.PRG",
+  "source_sha256": "a209e65e40828903c502a082b778b658b4fe1794543c3ade3fe42e8d24e5286f",
+  "pc": 100729240,
+  "words": [
+    25536,
+    25404,
+    9177,
+    13264,
+    35834
+  ],
+  "instructions": 5,
+  "cycles": 7,
+  "poll_address": 4294966801,
+  "poll_register": 12,
+  "mask_register": 13,
+  "mask": 128,
+  "result_register": 3,
+  "eligible_core": "slave",
+  "scope": "Fold only complete stable FTCSR.ICF-clear iterations within one original scheduler slice; perform original cache fetch effects and preserve clocks, instruction counts and interrupts",
+  "measured_profile": "evidence/saturn_loading_profile.json",
+  "default_enabled": true,
+  "unit_report": "evidence/saturn_idle_wait.json",
+  "live_report": "evidence/saturn_idle_optimization.json"
+}

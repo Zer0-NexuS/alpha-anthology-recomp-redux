@@ -1,0 +1,14 @@
+{
+  "purpose": "Private PUBLICITY GPU reference only; never a Windows deliverable",
+  "source_repository": "libsdl-org/SDL",
+  "artifact_id": 16009105861,
+  "workflow_run": 47698948685,
+  "artifact_sha256": "8346a412fd335e8cada60a128ff65ab9b29a7ce40f7992a3527047842d7c8507",
+  "library_name": "libSDL3.so.0",
+  "library_sha256": "72c89a5d74a5cc637d1fbc3c7e08c71f72dd9137d2f2e7394c09f810f976cf28",
+  "version": "3.4.23",
+  "archive": "cache/build/publicity_validation_sdk.tar.xz",
+  "bytes": 5121540,
+  "sha256": "b7a69338a5d65f666411bb7b7ee6ee721ee643d1ad381f3b9f177cd201e98a5f",
+  "source_commit": "eba58ed263daaff061905a69f1089e5ddd7307b6"
+}

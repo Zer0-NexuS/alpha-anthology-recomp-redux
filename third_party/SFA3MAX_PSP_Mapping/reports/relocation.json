@@ -1,0 +1,19 @@
+{
+  "source_sha256": "3b613b5a580bb67bf380d130b57c61b6355d7c792886c3a89292f6aaef294acb",
+  "base": 142622720,
+  "entry": 142622720,
+  "gp": 0,
+  "executable_end": 144689404,
+  "initialized_bytes": 2969492,
+  "memory_bytes": 13771796,
+  "relocation_count": 90076,
+  "relocations_by_type": {
+    "4": 33814,
+    "5": 14308,
+    "6": 15172,
+    "2": 26782
+  },
+  "relocation_code_pointers": 10201,
+  "image_sha256": "83ac6c65003e034502a392703ded5c5bc5995b55b7d56a2706b15cd270ec28f5",
+  "fixed_elf_sha256": "c0489ae08638b85edf537f2fab87ba080ff127323416a85d05662bb9eb8e7a7d"
+}

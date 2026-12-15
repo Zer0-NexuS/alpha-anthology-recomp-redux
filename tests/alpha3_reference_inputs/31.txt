@@ -1,0 +1,17 @@
+# Original native random-cell choice: player1=31, player2=Ryu. No game-memory writes.
+360 400 0
+363 0 0
+430 10 0
+433 0 0
+500 0 400
+503 0 0
+560 1 2
+562 0 0
+600 8 2
+602 0 0
+640 8 2
+642 0 0
+721 10 10
+724 0 0
+751 10 10
+754 0 0

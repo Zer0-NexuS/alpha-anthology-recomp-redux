@@ -1,0 +1,58 @@
+[
+  {
+    "name": "alpha",
+    "file": "cache/menu-sources/alpha-logo.png",
+    "source_sha256": "fe264d5449f6f6bfa2d9aa271b194907c28ec5a5c2abf87c4cee77e62d6917f4",
+    "source_library_file_id": "private backup reference",
+    "uploaded_name": "alpha-logo.png"
+  },
+  {
+    "name": "alpha2",
+    "file": "cache/menu-sources/alpha2-logo.png",
+    "source_sha256": "f83e428e28d41275ba5a6feeaa27bea5e4162d5ccce51e0f53fc5ac4c1b01a6a",
+    "source_library_file_id": "private backup reference",
+    "uploaded_name": "Street Fighter Alpha 2 logo.png"
+  },
+  {
+    "name": "alpha2gold",
+    "file": "cache/menu-sources/alpha2gold-logo.png",
+    "source_sha256": "01f455da4f486e25bbe3b16d0dfb68283ba044c2cd6dc86c741e8252279ab352",
+    "source_library_file_id": "private backup reference",
+    "uploaded_name": "sfa2g-logo.png"
+  },
+  {
+    "name": "alpha3",
+    "file": "cache/menu-sources/alpha3-logo.png",
+    "source_sha256": "6f7bcdac7cdcbdc73dfb05e5aee14ec683c41a7d88361e5f758e572b30249c25",
+    "source_library_file_id": "private backup reference",
+    "uploaded_name": "alpha3-log.png"
+  },
+  {
+    "name": "gemfighter",
+    "file": "cache/menu-sources/gemfighter-logo.png",
+    "source_sha256": "ff708ab3d1ed35d1ebc645c487cee030dcb2edd0df3edab68849735913624cc7",
+    "source_library_file_id": "private backup reference",
+    "uploaded_name": "sgemf-logo.png"
+  },
+  {
+    "name": "zero2alpha",
+    "file": "cache/menu-sources/zero2alpha-logo.png",
+    "source_sha256": "9fd0cf9d45bfe10775256a249d90f27710b2ddf7b3ce4603e865267740854084",
+    "source_library_file_id": "private backup reference",
+    "uploaded_name": "sfz2a-logo.png"
+  },
+  {
+    "name": "hyper",
+    "file": "cache/menu-sources/hyper-logo.png",
+    "source_sha256": "e5d2adcf3f4ba59e1618a9b92e016e3a2dc8553f627cf8f0d82190431e81d1ef",
+    "source_library_file_id": "private backup reference",
+    "uploaded_name": "hsfa-logo.png"
+  },
+  {
+    "name": "hyper-max",
+    "file": "reference/frontend/logos/hyper-max.png",
+    "source_sha256": "6da9bafd3f13bdd72ee51d1af9436c923b009bb399df1e0718b521b40bcf9c08",
+    "source_library_file_id": "private backup reference",
+    "uploaded_name": "Hyper_Street_Fighter_Alpha_MAX_ico.png"
+  }
+]

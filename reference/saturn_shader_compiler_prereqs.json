@@ -1,0 +1,44 @@
+[
+  {
+    "Package": "bison",
+    "Version": "2:3.8.2+dfsg-1+b2",
+    "Filename": "pool/main/b/bison/bison_3.8.2+dfsg-1+b2_amd64.deb",
+    "SHA256": "ce6eb1f7aad18850e32d223a68f54bcbe756d74f138c8ec5460ad9d220f4d335"
+  },
+  {
+    "Package": "flex",
+    "Version": "2.6.4-8.2+b4",
+    "Filename": "pool/main/f/flex/flex_2.6.4-8.2+b4_amd64.deb",
+    "SHA256": "75f963765232c356d0a2fb70e780dfa9de2425aca036ec60eefb7fc98a2c905b"
+  },
+  {
+    "Package": "libjson-perl",
+    "Version": "4.10000-1",
+    "Filename": "pool/main/libj/libjson-perl/libjson-perl_4.10000-1_all.deb",
+    "SHA256": "db1c2e7465d8fe9f5e7e19ee3603446ee3310e672c2a92b6b3754281d4ef92e2"
+  },
+  {
+    "Package": "m4",
+    "Version": "1.4.19-8",
+    "Filename": "pool/main/m/m4/m4_1.4.19-8_amd64.deb",
+    "SHA256": "221b3e224708c1da2a1a88b6824380593579b2254ae7d914afa14cbd5d343334"
+  },
+  {
+    "Package": "spirv-headers",
+    "Version": "1.6.1+1.4.309.0-1",
+    "Filename": "pool/main/s/spirv-headers/spirv-headers_1.6.1+1.4.309.0-1_all.deb",
+    "SHA256": "dc18db866d63680351c40ac6b6bece34cb52da64a7799ce1cc4f16f6bff4d064"
+  },
+  {
+    "Package": "libvulkan-dev",
+    "Version": "1.4.309.0-1",
+    "Filename": "pool/main/v/vulkan-loader/libvulkan-dev_1.4.309.0-1_amd64.deb",
+    "SHA256": "8d329d465e16168afff58b1bd0dd6db46aac2cc3f56054a481b25a04e90b345a"
+  },
+  {
+    "Package": "libvulkan1",
+    "Version": "1.4.309.0-1",
+    "Filename": "pool/main/v/vulkan-loader/libvulkan1_1.4.309.0-1_amd64.deb",
+    "SHA256": "f47da79cd140264fe21cceb08bc87a71bc7fec05819e4a421f3f518d21101a37"
+  }
+]

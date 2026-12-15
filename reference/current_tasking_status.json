@@ -1,0 +1,41 @@
+{
+  "last_saved_checkpoint": 110,
+  "in_progress_checkpoint": 111,
+  "verified_milestones": [
+    "English 3.0b standard one-pass map: all 480 files and unchanged CD audio checked; English/Japanese menu routing implemented; native English fight and complete intro trace pass.",
+    "Story outer containers extend in 16:9 for both verified language templates; colour words preserved for all variants; normal format and centre unchanged. Windows player compiled.",
+    "New Alpha 2 logo, Saturn cover/disc/description/language page, three Upper disc slots with Dreamcast unconnected, MAX before HYPER. Actual UI renderer and hit regions checked; Windows collection compiled.",
+    "Corrected Arcade P1/P2: complete 128-pixel portrait groups anchored to edges without width clipping; full 16-pixel banner rows at y=0/208. Fresh P1/P2 state/timing/stereo regressions pass. Windows player and supplied-description collection compile.",
+    "VS complete portrait/name groups moved to edges and backings extended in both languages; FIGHT/KO horizontal strips extended; original central commands and 4:3 pixels unchanged. New Windows player compiles.",
+    "Full-width A/X/V decorative ISM wipes: 62 retained graphics frames checked, shared boundaries remain continuous and 17 Alpha/Zero-logo frames unchanged. Normal-format frames remain identical; fresh X/V state, clocks and stereo hashes unchanged."
+  ],
+  "reference_image_correction": "Owner identified seam/grid issue in shared reference, not running game. Re-exported with exact 7x9 integer pixels (16:9). 1024 compiled SM5 tile-join samples pass. Owner visual acceptance remains pending.",
+  "next": [
+    "Gen music delay and special Akuma entry: affected mode requested; ordinary VS does not reproduce the delay.",
+    "Windows GPU visual acceptance and measured cadence; retain first-run self-tests.",
+    "Compact two-player selection and complete outcome/collection coverage."
+  ],
+  "naomi": "Paused as requested; Dreamcast matching service is a future connection only.",
+  "windows_runtime_validation": "Update 14 failed owner visual acceptance; Update 16 is now delivered. User Windows intro/title check and affected Gen/Akuma mode are pending. No local Windows runtime or hardware GPU is available.",
+  "delivery": "Update 16 correction candidate saved; inherits sealed Update 15 fixes and generalizes quote atlas/banner/ticker geometry. Windows acceptance pending; no HYPER music or game files.",
+  "checkpoint_106_write_failed": true,
+  "description": "Supplied Special Edition description inserted verbatim (apostrophe glyph normalized for the ASCII UI font); duplicate bottom credit removed. Current Mednafen architecture accuracy caveat explained to owner.",
+  "active_priority": "Reproduce the reported Gen/Akuma route and music delay; obtain Update 15 Windows GPU acceptance; continue compact VS/outcome coverage and remaining collection work.",
+  "delivery_bytes": 49758806,
+  "delivery_sha256": "811f51d8522c53b3a07a45db41ff3727aa75b030af2a6b3b58d97c54fd398964",
+  "in_progress_fixes": [
+    "33/33 cold Arcade roster paths, two story pages each: 198 image comparisons. Current production command replay matches corrected references in both formats. Windows visual acceptance pending.",
+    "33/33 cold VS home-stage paths, both camera extremes. Uniform distant-backdrop cover removes reproduced gaps; 66 developer stage images reviewed. All 66 normal-format image/command comparisons identical at the same retained camera states.",
+    "Health backing inserts the interior two-column checker; portrait decoration stays with its portrait. Six healthy/damaged image comparisons change only meter pixels. Isolated renderer runs preserve state, clocks and stereo.",
+    "ROUND backing, FIGHT and KO strips extend through the wider canvas. 62 retained ISM timeline captures and three pure VS frames rechecked; intended map-clip and later ROUND changes verified separately.",
+    "Intro/title final shot keeps fixed logo bounds in both formats through the old 2066 transition. Flash/fade wing brightness checked every two fields from 1940 to 1956. Both 2240-field intro cold flows preserve state, clocks and stereo.",
+    "Common English/Japanese Sakura quote decorations and six continue frames checked; complete all-character outcome acceptance pending.",
+    "F12 now saves Windows BMP and AGPUSN01 GPU resources with original source sprite banks. Production music/mixer/device queue diagnostics added for the remaining route-specific report.",
+    "Arcade Gen first-match win exposed character-dependent quote atlas and a two-column right ticker. Corrected generically by tile identity and complete-group bounds; six quote frames and 13 unrelated scenes rechecked in both formats. Included in Update 16."
+  ],
+  "checkpoint_109_write_failed": true,
+  "checkpoint_109_local_sha256": "d796d735826fccf004bb3a991381c1317fc4ff8ed2eece7acfed7871f589a090",
+  "delivery_library_version": 20,
+  "architecture": "Hardware D3D11, no software rasterizer/fallback; requested Mednafen SH7095 interpreter CPU. Completed static recompilation is not claimed.",
+  "source_checkpoint_library_id": "private backup reference"
+}

@@ -1,0 +1,15 @@
+{
+  "cases": 454,
+  "all_individual_values": true,
+  "combined_corners_and_seeded_cases": true,
+  "scope": "Original native display math, original GS register writes and ratio rounding; no GPU emulator/player",
+  "original_ranges": [
+    "4B92A0..4B9374",
+    "14AD50..14AE68",
+    "149BA0..149F6C"
+  ],
+  "elf_sha256": "45023320e27d6b1bfa2c1f4ebbb66aa93e5b9117650fe78d87667dbcfbf469be",
+  "module_sha256": "38946309c1a01b3ea0c63465c12e21fdec6a178dcd67e3a12e789f26b59c20c5",
+  "vectors_sha256": "fcbbc3332d4e2e2f8030520414ae4d6cab216d889157a7cdf6c724f28f0ddd36",
+  "generator_sha256": "095b53257e60a43fb28ccc9e3ddd9d1a9f12a68a8a0a64ee2a7e82dd7eb2f83d"
+}

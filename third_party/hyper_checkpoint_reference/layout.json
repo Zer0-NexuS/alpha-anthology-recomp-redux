@@ -1,0 +1,487 @@
+{
+  "status": "LINKED_HYPER_M68K_BANKS_NOT_RUNTIME_VALIDATED",
+  "module_sha256": "4ae0a7353287d5bdc3cbf915b6ef50765a66dcdeb18dce4ef0582dbc58ef9f43",
+  "game_blocks": 102935,
+  "shared_blocks": 13916,
+  "total_blocks": 116851,
+  "banks": [
+    {
+      "index": 0,
+      "source": "upper_000.o",
+      "file": "upper_000.bin",
+      "bytes": 252662,
+      "sha256": "8dc6c4621034a52ca532ab47adbcd0120f98086cbe113645f5b09725989ae487"
+    },
+    {
+      "index": 1,
+      "source": "upper_001.o",
+      "file": "upper_001.bin",
+      "bytes": 323810,
+      "sha256": "0ea6c70ef9c624af263a1c32cd64eac189def76dfa331326e2cdcd94fc6b2190"
+    },
+    {
+      "index": 2,
+      "source": "upper_002.o",
+      "file": "upper_002.bin",
+      "bytes": 408256,
+      "sha256": "68c11b78ee647b243d97132ab29728f2ff257f83f81cd03a773081fc28864dcc"
+    },
+    {
+      "index": 3,
+      "source": "upper_003.o",
+      "file": "upper_003.bin",
+      "bytes": 278744,
+      "sha256": "117c2fa0f4e31aa56a96ba3b3ee6d4d81fdc19d20e61c84e917b26306487c4ea"
+    },
+    {
+      "index": 4,
+      "source": "upper_004.o",
+      "file": "upper_004.bin",
+      "bytes": 331258,
+      "sha256": "004f93f02642e2e1e844e9886356e16b88fde815ce088dc5fe1ef299c5903694"
+    },
+    {
+      "index": 5,
+      "source": "upper_005.o",
+      "file": "upper_005.bin",
+      "bytes": 296438,
+      "sha256": "3f9eea553b9cbd03c7c95f90a40e3457c7d51c1fbf75785a0765cabe6895afbb"
+    },
+    {
+      "index": 6,
+      "source": "upper_006.o",
+      "file": "upper_006.bin",
+      "bytes": 325358,
+      "sha256": "5fd567b4b407d58d83972a3a5666e580df64bad5529b907977e8dad6402f99c5"
+    },
+    {
+      "index": 7,
+      "source": "upper_007.o",
+      "file": "upper_007.bin",
+      "bytes": 348438,
+      "sha256": "f3687e1e388bb369b013d834226eb9983192aac64fdf0ff27aff79e97ebe9066"
+    },
+    {
+      "index": 8,
+      "source": "upper_008.o",
+      "file": "upper_008.bin",
+      "bytes": 379108,
+      "sha256": "f6820250068e0125c82dfaf7bd73f64912e48c25c47322243f55c46ef392f576"
+    },
+    {
+      "index": 9,
+      "source": "upper_009.o",
+      "file": "upper_009.bin",
+      "bytes": 317152,
+      "sha256": "2b30c6243482ab725ec6258de15040cb8d32f1ebb705cdf98672be7f25b8fe20"
+    },
+    {
+      "index": 10,
+      "source": "upper_010.o",
+      "file": "upper_010.bin",
+      "bytes": 306986,
+      "sha256": "435e90ddbcaa3ae6cc8a7850ffc24d80b10086e77617aa68460936931f6bbdd3"
+    },
+    {
+      "index": 11,
+      "source": "upper_011.o",
+      "file": "upper_011.bin",
+      "bytes": 336112,
+      "sha256": "6824d3da54e5f79bd075027361310ab3c68cb2b532da01d4c74e528f64817837"
+    },
+    {
+      "index": 12,
+      "source": "upper_012.o",
+      "file": "upper_012.bin",
+      "bytes": 329246,
+      "sha256": "4ee1a0162c1ba491559a876697b664323481d4e299816325d7786758a483ff47"
+    },
+    {
+      "index": 13,
+      "source": "upper_013.o",
+      "file": "upper_013.bin",
+      "bytes": 323650,
+      "sha256": "0c395796c5a1793170092aa64bfc60e8cecfb3ddcca82a4283532f21af28affa"
+    },
+    {
+      "index": 14,
+      "source": "upper_014.o",
+      "file": "upper_014.bin",
+      "bytes": 325012,
+      "sha256": "e7e3d7e886742b74bae451195c48e56c2ae1eafc721a1d134475a67c60173a7f"
+    },
+    {
+      "index": 15,
+      "source": "upper_015.o",
+      "file": "upper_015.bin",
+      "bytes": 338764,
+      "sha256": "46e26d461fdad7c088c359a7f5e9ad247f03cf4527b070e7330c360aed78753a"
+    },
+    {
+      "index": 16,
+      "source": "upper_016.o",
+      "file": "upper_016.bin",
+      "bytes": 340964,
+      "sha256": "ce6b4a556f97d50d8482a01acd875258b8de8d1103dd6fb99b79e31eb6d4858a"
+    },
+    {
+      "index": 17,
+      "source": "upper_017.o",
+      "file": "upper_017.bin",
+      "bytes": 350504,
+      "sha256": "dcf8ed1d32130174f83a688ce147c73e7574a73c9d14dbc834529987f82c5925"
+    },
+    {
+      "index": 18,
+      "source": "upper_018.o",
+      "file": "upper_018.bin",
+      "bytes": 346938,
+      "sha256": "cea400c64a62f8173264d931d0dbe00e00c3fff872638b5d137706c3a364e240"
+    },
+    {
+      "index": 19,
+      "source": "upper_019.o",
+      "file": "upper_019.bin",
+      "bytes": 323028,
+      "sha256": "658201a284819781a9cd5f480e613ebd6ac1ace44c0a1afbbb3d56ef8742adea"
+    },
+    {
+      "index": 20,
+      "source": "upper_020.o",
+      "file": "upper_020.bin",
+      "bytes": 337716,
+      "sha256": "1a2b46d9ea58aeb0870f2ab464a216cc8d769d9e78d914c7cc989f7932e453b0"
+    },
+    {
+      "index": 21,
+      "source": "upper_021.o",
+      "file": "upper_021.bin",
+      "bytes": 334858,
+      "sha256": "b45f7daf794d9fbf16697a8690038e1251f4da020196e14637b9362a75e409b4"
+    },
+    {
+      "index": 22,
+      "source": "upper_022.o",
+      "file": "upper_022.bin",
+      "bytes": 333674,
+      "sha256": "3ab2a2da32ff4801182fc4743cbb89df2ebcff2bf2efb363d706406c8a87021b"
+    },
+    {
+      "index": 23,
+      "source": "upper_023.o",
+      "file": "upper_023.bin",
+      "bytes": 336154,
+      "sha256": "13b1ef48a1d77de333b7a3a44d36eb116153e51e69fbdf87575afd1e8c79621b"
+    },
+    {
+      "index": 24,
+      "source": "upper_024.o",
+      "file": "upper_024.bin",
+      "bytes": 324236,
+      "sha256": "e42b318a879bd54d72057af59591e9ffcdc0e46fbebcb8c890f40a85ff412130"
+    },
+    {
+      "index": 25,
+      "source": "upper_025.o",
+      "file": "upper_025.bin",
+      "bytes": 329344,
+      "sha256": "369cdad9578b6051461ea93840fe6516741af3ea3ae5dd18b1a8996642cf910f"
+    },
+    {
+      "index": 26,
+      "source": "upper_026.o",
+      "file": "upper_026.bin",
+      "bytes": 327890,
+      "sha256": "9302c9791f69102b99807800ca7a85c627e7e1f558a8609d263ebd25dddc1088"
+    },
+    {
+      "index": 27,
+      "source": "upper_027.o",
+      "file": "upper_027.bin",
+      "bytes": 333090,
+      "sha256": "7362321bba50fe39d24f477560998f96679e82c9d5ca1c8c8e936fabbe739e9d"
+    },
+    {
+      "index": 28,
+      "source": "upper_028.o",
+      "file": "upper_028.bin",
+      "bytes": 353700,
+      "sha256": "27125b91502667556aa91bc8703c002b878438691273ff970d0cf143bacb368b"
+    },
+    {
+      "index": 29,
+      "source": "upper_029.o",
+      "file": "upper_029.bin",
+      "bytes": 327924,
+      "sha256": "a7934bf7b433904b34bd0dc1f1afe552ddaf96e4628b457033cba4e6c2440732"
+    },
+    {
+      "index": 30,
+      "source": "upper_030.o",
+      "file": "upper_030.bin",
+      "bytes": 332502,
+      "sha256": "5299128ab95c93d3ff8b9b4f5cf9d0a9516a56eaeec2ce495829b134abdb01ed"
+    },
+    {
+      "index": 31,
+      "source": "upper_031.o",
+      "file": "upper_031.bin",
+      "bytes": 335830,
+      "sha256": "ebbdc112c9a98dd23f881f2135277a4df49bb3e1ca0e5cb83aaa2cabc817a09c"
+    },
+    {
+      "index": 32,
+      "source": "upper_032.o",
+      "file": "upper_032.bin",
+      "bytes": 327738,
+      "sha256": "23c85f4183a57f14365f9d38f808815ee4b684e8d3c493f697ab6787af8adfa0"
+    },
+    {
+      "index": 33,
+      "source": "upper_033.o",
+      "file": "upper_033.bin",
+      "bytes": 372536,
+      "sha256": "ed66e4af9680a943920079ae1e927338378c81eeb63f9a9aa219165ab9fdbd81"
+    },
+    {
+      "index": 34,
+      "source": "upper_034.o",
+      "file": "upper_034.bin",
+      "bytes": 348956,
+      "sha256": "185ed7b56d33e125003813c365e2f6d980f1dbc3b41536e63137479815c997f6"
+    },
+    {
+      "index": 35,
+      "source": "upper_035.o",
+      "file": "upper_035.bin",
+      "bytes": 350310,
+      "sha256": "605f47235256a3af6e7c7c5d1aaec947589334a3af6265d208e4ee4cf7dfef93"
+    },
+    {
+      "index": 36,
+      "source": "upper_036.o",
+      "file": "upper_036.bin",
+      "bytes": 344792,
+      "sha256": "17513faa775d59776ccc82fa9bdd44d477d58f90ff0df99456b78aecd3eb5284"
+    },
+    {
+      "index": 37,
+      "source": "upper_037.o",
+      "file": "upper_037.bin",
+      "bytes": 335330,
+      "sha256": "ae6e31d0fa5f561a8b1ab1e392ee73d173ebce6e4713fcec5f93529dc37be0b8"
+    },
+    {
+      "index": 38,
+      "source": "upper_038.o",
+      "file": "upper_038.bin",
+      "bytes": 330694,
+      "sha256": "fff841eb90570413bf87e4be00aa2c112f1728d58ca3aa9e11f46d1f7dcc96fc"
+    },
+    {
+      "index": 39,
+      "source": "upper_039.o",
+      "file": "upper_039.bin",
+      "bytes": 339500,
+      "sha256": "c0e8c268c9f4fa2afd49d6ca87f857e387fab1ee495dfcbd12b06ef13ff79308"
+    },
+    {
+      "index": 40,
+      "source": "upper_040.o",
+      "file": "upper_040.bin",
+      "bytes": 339982,
+      "sha256": "9dfc272947edef6720905c87e6b24c0b76c224fb38b5b73e26ed867eff66b184"
+    },
+    {
+      "index": 41,
+      "source": "upper_041.o",
+      "file": "upper_041.bin",
+      "bytes": 329654,
+      "sha256": "0aad228ed4d6a558f6a6ec13acf85b5dd69096c3836f6fe71a1079b7e6aa6e37"
+    },
+    {
+      "index": 42,
+      "source": "upper_042.o",
+      "file": "upper_042.bin",
+      "bytes": 359278,
+      "sha256": "d336ffcc4b0e796a9d32f9565c8e5092db8379a934aebbb5b695238e7ea5a9de"
+    },
+    {
+      "index": 43,
+      "source": "upper_043.o",
+      "file": "upper_043.bin",
+      "bytes": 313532,
+      "sha256": "ca614ef92a4b44afc02c5c3e6fe0ef5ede92b3b47b73bdd643138aa52265a1f5"
+    },
+    {
+      "index": 44,
+      "source": "upper_044.o",
+      "file": "upper_044.bin",
+      "bytes": 341898,
+      "sha256": "97b9943b0a685eb42f8e28a9d53eb205ef668becbf77ab2569e7bec2f06f56dd"
+    },
+    {
+      "index": 45,
+      "source": "upper_045.o",
+      "file": "upper_045.bin",
+      "bytes": 333802,
+      "sha256": "2d8de63d6ba90596a97645c53b8fbf896b0ca3033b80ef75ae0de2a2f15fb5ad"
+    },
+    {
+      "index": 46,
+      "source": "upper_046.o",
+      "file": "upper_046.bin",
+      "bytes": 328232,
+      "sha256": "aa4e87fd1b5dbaca93a5416c3836758ba1f0bee8540f49cd68535e8f128455a7"
+    },
+    {
+      "index": 47,
+      "source": "upper_047.o",
+      "file": "upper_047.bin",
+      "bytes": 297822,
+      "sha256": "b90a3efa14d1fb2cfc23b5390de4f52c27319dec573886e638cdd07a11d4e3c8"
+    },
+    {
+      "index": 48,
+      "source": "upper_048.o",
+      "file": "upper_048.bin",
+      "bytes": 294452,
+      "sha256": "7c9039d6d8416af05eab347f96cf659ba36db41213a43698dbffacae8f1eb796"
+    },
+    {
+      "index": 49,
+      "source": "upper_049.o",
+      "file": "upper_049.bin",
+      "bytes": 280528,
+      "sha256": "f8d2f16adcf38f3127140623ee4e8b36ef1540fe57b5a7df1fa033bc3c4dcd7a"
+    },
+    {
+      "index": 50,
+      "source": "upper_050.o",
+      "file": "upper_050.bin",
+      "bytes": 301312,
+      "sha256": "f557b65a8b6c03403ab4df01d11b4c4a2df9f2518bccd9ad42fd6144f81f10da"
+    },
+    {
+      "index": 51,
+      "source": "upper_051.o",
+      "file": "upper_051.bin",
+      "bytes": 297586,
+      "sha256": "0c32d503e566a800f1bcce3d7abf260009f308015002396ddfea993f4e43a988"
+    },
+    {
+      "index": 52,
+      "source": "upper_052.o",
+      "file": "upper_052.bin",
+      "bytes": 293054,
+      "sha256": "c7fea1f17de784b78c0ad5b0f6cc5dfb99783cac67b8adcb5e738db53ac82276"
+    },
+    {
+      "index": 53,
+      "source": "upper_053.o",
+      "file": "upper_053.bin",
+      "bytes": 324070,
+      "sha256": "63c70c8282e905aa8b2cdc87455b0cb4a3facd59bd1c4aeb4a8836c81f04b279"
+    },
+    {
+      "index": 54,
+      "source": "upper_054.o",
+      "file": "upper_054.bin",
+      "bytes": 301818,
+      "sha256": "8a95ad469a2a0557da339c88571725c50058ad478c78eaeb20cb7b79d468f94a"
+    },
+    {
+      "index": 55,
+      "source": "upper_055.o",
+      "file": "upper_055.bin",
+      "bytes": 317508,
+      "sha256": "6b44c236397f299c5f80f1c8e1b2bd2f28221454b3a5e556076e3ce2dc3887e3"
+    },
+    {
+      "index": 56,
+      "source": "upper_056.o",
+      "file": "upper_056.bin",
+      "bytes": 306398,
+      "sha256": "3c4d8948ae1bdf5a044f17495cbcd4918ebae0f61bb80f52b68554ee17917e89"
+    },
+    {
+      "index": 57,
+      "source": "upper_057.o",
+      "file": "upper_057.bin",
+      "bytes": 247380,
+      "sha256": "37f91968602eb27585d975db781df76fe238ec22ff9c1be9d71431dc0455053f"
+    },
+    {
+      "index": 58,
+      "source": "upper_058.o",
+      "file": "upper_058.bin",
+      "bytes": 263862,
+      "sha256": "0e46f3a4e1ed5e4da79fadffed41c0d78db77d76253fc8814fd4739ff4591c95"
+    },
+    {
+      "index": 59,
+      "source": "upper_059.o",
+      "file": "upper_059.bin",
+      "bytes": 304428,
+      "sha256": "644757db700764b04c7ecb0de34fd7a843ac16a334ad76e4f72bda1c127fcf05"
+    },
+    {
+      "index": 60,
+      "source": "upper_100.o",
+      "file": "upper_100.bin",
+      "bytes": 365912,
+      "sha256": "0ce35afc26d1f4c12511080c4f9c553a3d61144ee82e08f9e84b0f3257b56635"
+    },
+    {
+      "index": 61,
+      "source": "upper_101.o",
+      "file": "upper_101.bin",
+      "bytes": 477270,
+      "sha256": "387be63de0493d6497adf1e62e2902f0a64100637a0c312829fd1a020ab697b9"
+    },
+    {
+      "index": 62,
+      "source": "upper_102.o",
+      "file": "upper_102.bin",
+      "bytes": 344586,
+      "sha256": "3861327b41c3384bb0279a8156926d1b7e580c8bd4aef985702da28ad0c099e8"
+    },
+    {
+      "index": 63,
+      "source": "upper_103.o",
+      "file": "upper_103.bin",
+      "bytes": 279102,
+      "sha256": "1c0eb97940734cccb1866eb07b46e3345728ee1de042f20ca7e5c32499156419"
+    },
+    {
+      "index": 64,
+      "source": "upper_104.o",
+      "file": "upper_104.bin",
+      "bytes": 327588,
+      "sha256": "08a1fc5d0ab0395f86591a77cd02a797ca14e2f341714dfca9566c3c29fbe93b"
+    },
+    {
+      "index": 65,
+      "source": "upper_105.o",
+      "file": "upper_105.bin",
+      "bytes": 374040,
+      "sha256": "fccd2feb20367b43625e2697296d2ef941bd06decb1688d79d746612933460f9"
+    },
+    {
+      "index": 66,
+      "source": "upper_112.o",
+      "file": "upper_112.bin",
+      "bytes": 322290,
+      "sha256": "c4a90806a2cbed9dcedae64691fc9b44682f593c5305a465cc5feae27d23b53e"
+    },
+    {
+      "index": 67,
+      "source": "upper_113.o",
+      "file": "upper_113.bin",
+      "bytes": 72442,
+      "sha256": "37491b87342519ff4e5a0560b625bb6d8cb142070581eff4c2e1473354660521"
+    }
+  ],
+  "source_initial": "Upper static image with X544 module substituted; not a validated Hyper startup state",
+  "runtime": "Reuses Upper board root ABI; Hyper services, assets, menu, sound and video still need adaptation"
+}

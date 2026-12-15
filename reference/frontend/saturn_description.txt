@@ -1,0 +1,5 @@
+Sega Saturn (Special Edition)
+
+This port of Street Fighter Zero 3 is beloved by many fans, delivering gorgeous sprite animation, with controls that felt right at home on Sega’s beloved six-button pad. An expanded roster, the rewarding World Tour mode, and the one-against-two challenge of Reverse Dramatic Battle make this a release fans can keep coming back to long after mastering their favorite fighter. Released exclusively in Japan in 1999, this late-era gem is a prized import and a fitting celebration of the Saturn’s extraordinary 2D fighting legacy.
+
+This static recompilation seamlessly integrates Lemongrwab’s complete English translation while delivering no loading, exceptionally responsive controls, and an optional enhanced 16:9 widescreen experience.

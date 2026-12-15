@@ -1,0 +1,17 @@
+{
+  "original_sha256": "3a1e668e175ebcc4e3c21af1030ab0605be8c538018f6db9c508e6ecd9de94c5",
+  "source_guards": [
+    {"start": "00000278", "end": "000002a4", "sha256": "3ad983c2b066438b134c5bb8da592ba88b9a95a551b4cc2370185fd9a6a6fa8d"},
+    {"start": "000049a4", "end": "00004b24", "sha256": "dd0a858b4c76bba9eedead0523780bd02bb8e7507bac4dba1ad35dd89643d5f8"}
+  ],
+  "tables": [
+    {"base": "00000284", "entries": 8, "dispatcher": "00000280", "bound": "AND index,7; LSL index,2", "purpose": "FIQ event branches"},
+    {"base": "000049e4", "entries": 64, "dispatcher": "000049c4", "bound": "LSL command,2; CMP byte_offset,256; conditional return", "purpose": "primary sound commands"},
+    {"base": "00004ae4", "entries": 16, "dispatcher": "000049e0", "bound": "AND byte_offset,255; CMP byte_offset,64; conditional return", "purpose": "secondary sound commands"}
+  ],
+  "entry_width": 4,
+  "entry_format": "original unconditional ARM branch instruction",
+  "observed_missing_pc": "00004a20",
+  "observed_pause_handler": "000050e0",
+  "runtime_instruction_decoder": false
+}

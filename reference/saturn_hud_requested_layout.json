@@ -1,0 +1,34 @@
+{
+  "status": "native_implementation_and_desktop_verified_windows_rebuilt",
+  "super_meters": "Flush left and right",
+  "health": "Extend health geometry to put portraits flush with screen edges, preserving correct pixel aspect and connected centered KO/timer",
+  "alternative_allowed": "Extended horizontal green gradient",
+  "source_images": [
+    {
+      "path": "assets/source/saturn-hud-super-reference.png",
+      "library_file_id": "private backup reference",
+      "sha256": "8ec1324308f8b462f329f6d7ab05f3d9f75d482eeb8c8ece5b42e9795b9b581f",
+      "dimensions": [
+        1063,
+        98
+      ]
+    },
+    {
+      "path": "assets/source/saturn-hud-health-reference.png",
+      "library_file_id": "private backup reference",
+      "sha256": "05a0db2d99564b5e5ffc3711136a5f96441fb81f79596d697289d30a0933ffdc",
+      "dimensions": [
+        118,
+        91
+      ]
+    }
+  ],
+  "verification": [
+    "evidence/saturn_meter_layout.json",
+    "evidence/saturn_health_layout.json",
+    "evidence/saturn_hud_live_check.json"
+  ],
+  "desktop_check": "evidence/saturn_desktop_hud.json",
+  "windows_build": "evidence/saturn_windows_build.json",
+  "windows_runtime_verified": false
+}

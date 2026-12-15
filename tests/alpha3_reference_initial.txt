@@ -1,0 +1,11 @@
+# Original UI, default two-player choices; not a mirror-character traversal.
+360 400 0
+363 0 0
+430 10 0
+433 0 0
+500 0 400
+503 0 0
+560 10 10
+563 0 0
+590 10 10
+593 0 0

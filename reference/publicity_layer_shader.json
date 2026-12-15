@@ -1,0 +1,16 @@
+{
+  "offline_only": true,
+  "compiler_sha256": "b8bf14977f63ecc6a4bb3a93e75648d8f12e6c973394ddb0eee1627f53f9ae4b",
+  "flags": [
+    "-O",
+    "-Ithird_party/cps2recomp/video/shaders"
+  ],
+  "source": "src/publicity/shaders/layers.frag",
+  "source_sha256": "b96bddd17c7918689c33af7af43242bc8ef60a6e63bc64e746e0428bd2460bec",
+  "common_source": "third_party/cps2recomp/video/shaders/common.glsl",
+  "common_sha256": "02cd56908baee39a1f289089a8be5c143caa965fa04c352140a3dcb74d6e7154",
+  "spirv_sha256": "f93fc7f8009d3fe76f272ca3242c5dc2e8d8c9fe4a94b6f728920a730ad98398",
+  "bytes": 86240,
+  "embedded_header_sha256": "df33a6bf17cf6be97a719e66bbc05571252a5503abda9a14ccbc072da0c34ac8",
+  "windows_backend": "SDL GPU / Vulkan"
+}

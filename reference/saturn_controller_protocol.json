@@ -1,0 +1,35 @@
+{
+  "commit": "166a7fd117f3579a198e283cbcfb2f46df9d8a15",
+  "sources": [
+    {
+      "url": "https://github.com/ymir-emu/Ymir/blob/166a7fd117f3579a198e283cbcfb2f46df9d8a15/libs/ymir-core/src/ymir/hw/smpc/peripheral/peripheral_impl_control_pad.cpp",
+      "git_blob": "62049e33d52b2f827afe255579f0c968a4b03e4e"
+    },
+    {
+      "url": "https://github.com/ymir-emu/Ymir/blob/166a7fd117f3579a198e283cbcfb2f46df9d8a15/libs/ymir-core/include/ymir/hw/smpc/peripheral/peripheral_port.hpp"
+    },
+    {
+      "url": "https://github.com/ymir-emu/Ymir/blob/166a7fd117f3579a198e283cbcfb2f46df9d8a15/libs/ymir-core/src/ymir/hw/smpc/smpc.cpp",
+      "git_blob": "5bea81cef9d09340be207fc87e4c0815ac835798"
+    }
+  ],
+  "lo_bits_7_to_0": [
+    "Right",
+    "Left",
+    "Down",
+    "Up",
+    "Start",
+    "A",
+    "C",
+    "B"
+  ],
+  "hi_bits_7_to_3": [
+    "R",
+    "X",
+    "Y",
+    "Z",
+    "L"
+  ],
+  "wire_data": "Active low; high-byte low three bits fixed high",
+  "source_machine_abi_unchanged": true
+}

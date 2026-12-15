@@ -1,0 +1,147 @@
+{
+  "original_module_sha256": "38946309c1a01b3ea0c63465c12e21fdec6a178dcd67e3a12e789f26b59c20c5",
+  "original_task_runtime": "4B4330",
+  "compiled_file_range": [
+    "2C4330",
+    "2C9BE0"
+  ],
+  "instructions": 5676,
+  "original_platform_imports": [
+    "1189C8",
+    "118A60",
+    "14A450",
+    "14A980",
+    "14A990",
+    "14AEE0",
+    "14B310",
+    "14B3A0",
+    "14B3E0",
+    "14B420",
+    "14B460",
+    "14B610",
+    "14B630",
+    "150250",
+    "150270",
+    "150290",
+    "150340",
+    "1507B0",
+    "155780",
+    "155A90",
+    "155AC0",
+    "155F40",
+    "156730",
+    "1CB320",
+    "1CB520",
+    "1CBA50",
+    "1CD540",
+    "1CD600",
+    "1CD620",
+    "1CD640",
+    "1CD840",
+    "1CD8E0",
+    "2001D0",
+    "2003A0",
+    "200620"
+  ],
+  "unbound_imports_are_errors": true,
+  "interpreter_fallback": false,
+  "runtime_instruction_fetch": false,
+  "native_menu_restored": false,
+  "original_helper_instructions": 7996,
+  "original_sprite_callbacks": {
+    "table": "4ECE00",
+    "targets": [
+      "2BEE40",
+      "2BF400",
+      "2BFAB0",
+      "2C0160",
+      "2C0C00",
+      "2C16B0",
+      "2C16C0",
+      "2C1AB0",
+      "2C1EB0",
+      "2C2260",
+      "2C2A90",
+      "2C32C0",
+      "2C3670",
+      "2C3B10",
+      "2C4000"
+    ]
+  },
+  "original_platform_instruction_ranges": [
+    [
+      "14B0E0",
+      "14B338"
+    ],
+    [
+      "149BA0",
+      "149F6C"
+    ],
+    [
+      "14AD50",
+      "14AE68"
+    ],
+    [
+      "14B610",
+      "14B640"
+    ],
+    [
+      "1CD540",
+      "1CD6EC"
+    ],
+    [
+      "1CD8E0",
+      "1CD8F0"
+    ]
+  ],
+  "semantic_block_boundaries": [
+    "4B54F8",
+    "4B9768",
+    "4B9BD0"
+  ],
+  "all_access_root_adapter": {
+    "flag": "1DE0000",
+    "source_sites": [
+      "4B45F0",
+      "4B45F4",
+      "4B4678",
+      "4B469C",
+      "4B46A8"
+    ],
+    "original_data_unmodified_on_disk": true
+  },
+  "source_generator_sha256": "b1147176aaeca58d3f7b82edfcabf9373a655d3d4ca77b918991d85fc8ee89d0",
+  "outputs": {
+    "cache/aot/native_options_gold/original_000.cpp": "3a193722056c011fcf6a1876472f17aac7c0018c37a0ea32a8d130af9a51cadf",
+    "cache/aot/native_options_gold/original_001.cpp": "6f65f62e0645706ef1cc6d820128c277bc96b2d61d87ae4fa04e501bb1f5b963",
+    "cache/aot/native_options_gold/original_002.cpp": "958d7091cc01282d247ff73683f3cfe3af5f7ac1805425b4daa416cf93cea227",
+    "cache/aot/native_options_gold/original_003.cpp": "3a3415e705e2fdc0a6a5cfa19937935ae89979a069cb74131e44b138d6a8ebf4",
+    "cache/aot/native_options_gold/original_004.cpp": "562ab95ca1f58e48abdbd55877b97096a6a14445f7e9c4029f3de54085abaf9c",
+    "cache/aot/native_options_gold/original_005.cpp": "623417749493571b10a7d79d25c781c5e09016886c7cf6d7a08049d3ddc2a56a",
+    "cache/aot/native_options_gold/original_006.cpp": "b5af145bb34d0ba339b9a5cbabaf8b6df823b84d4e602134017832d9d8d9f304",
+    "cache/aot/native_options_gold/original_007.cpp": "31d7bcee43fbff97eb57f9f11119b455d5137819d9744affae48d3b30c1244a0",
+    "cache/aot/native_options_gold/original_008.cpp": "552af5c1b6c6d6df667e0221c4637aef8e403f82deeadda1c10a887a8a67dde8",
+    "cache/aot/native_options_gold/original_009.cpp": "2d3e4baa41de683d9407dfd7253e10a9a38435e6c6ca8dc41d1e1085481395bd",
+    "cache/aot/native_options_gold/original_010.cpp": "110404c83a4ebedbbe69ef66fa666349500b6f3572d3c249303733370bf92b6e",
+    "cache/aot/native_options_gold/original_011.cpp": "0336e1f869946bf69caea70acee2b4cdb2238cda4e5b277fd2afee3d049843ab",
+    "cache/aot/native_options_gold/original_helper_000.cpp": "3fecc469a9726f73c72c3bf78b4ede86e2b0d9037b2acafe8f2a2b1a593b1350",
+    "cache/aot/native_options_gold/original_helper_001.cpp": "37d8caf4cdee974b0a0af61c8b1dc0ef9e27138dcc44ee6cc46d2b2ccbbf9f57",
+    "cache/aot/native_options_gold/original_helper_002.cpp": "709c64acc188e4818db531e3ba2781ad26a0530e2342e3339dbb41cb968306c5",
+    "cache/aot/native_options_gold/original_helper_003.cpp": "0e54b4e02a74cfbc838084146ba97330bc3616cea0014f1fa48a03512e8b3063",
+    "cache/aot/native_options_gold/original_helper_004.cpp": "a08056a43b7385e5764e1884706e2af54f75070b9144976fc9c0bd3d54687eb3",
+    "cache/aot/native_options_gold/original_helper_005.cpp": "97d752bd90074432d36577a7eb5505c5da0e91ce3ee0cb833be4d59dd4054b91",
+    "cache/aot/native_options_gold/original_helper_006.cpp": "16dac58f26f3eb275c38478ad2c98c0acef0b9d4a9e85c03f417fa367ffa31c1",
+    "cache/aot/native_options_gold/original_helper_007.cpp": "cfd4702273af4ec58ec92e56b4a05e131e2cb2a49cfc4d974b21bfe99f08096f",
+    "cache/aot/native_options_gold/original_helper_008.cpp": "675f5ec2270d389e83bfeabf9680a18ff1e80426c91ce39d0698eede74dec9f4",
+    "cache/aot/native_options_gold/original_helper_009.cpp": "77b6ef635a4cfb0218dc9edd4ace0be87b718bf792138a3a582d556270442bcb",
+    "cache/aot/native_options_gold/original_helper_010.cpp": "814d4ed91049ba19f106d47f7fe6dd0f8cbd0ac126ffb57340fbd4570d881886",
+    "cache/aot/native_options_gold/original_helper_011.cpp": "357001c08a40a688973b7237cdf38bf7598d9421f35ffe6b86cf8375e6d33e80",
+    "cache/aot/native_options_gold/original_helper_012.cpp": "f6684ff9ff5c47b21cafdf43f1dde914e9fba37585855e67a3cd5a854499d997",
+    "cache/aot/native_options_gold/original_helper_013.cpp": "374424814d4a311a2470ef656162e8f1acd9c05db125e5367aacede641e08311",
+    "cache/aot/native_options_gold/original_helper_014.cpp": "bc4d0c12981f493d428152a6eb4bdfced1147b4c7d84c4865ac52da04fdb8b2e",
+    "cache/aot/native_options_gold/original_helper_015.cpp": "9ce7f1c1eaa7d40a3a7151548f2d48525b72eb66ec11ff0cccdd6b26c6451602",
+    "cache/aot/native_options_gold/original_system.cpp": "e4ba10fe8f07606f66a36375b7ae9b708b603cf8ec154b12066f60bcf9e553ea",
+    "cache/aot/native_options_gold/original_dispatch.cpp": "61bba695390a84d0592720b0d57e3f6377e83a8381be7d405d4dd53fe55955db",
+    "cache/aot/native_options_gold/original_menu.h": "8bdd47d03f4f6e94a791469877639249344cc64008f592df4755cc1a72e30331"
+  }
+}

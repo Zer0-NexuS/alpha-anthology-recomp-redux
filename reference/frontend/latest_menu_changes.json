@@ -1,0 +1,24 @@
+{
+  "alpha2_logo": "Street Fighter Alpha 2 logo.png",
+  "alpha2_source_id": "private backup reference",
+  "saturn_carousel_art": "assets/source/sfz3-sat-cover.jpg",
+  "saturn_flow": [
+    "cover",
+    "disc and description with English/Japanese choice",
+    "launch selected language"
+  ],
+  "saturn_default_language": "English",
+  "upper_discs": [
+    "PlayStation 2",
+    "NAOMI GD-ROM",
+    "Dreamcast Zero 3 for Matching Service"
+  ],
+  "dreamcast_connected": false,
+  "max_immediately_before_hyper": true,
+  "render_checks": "evidence/anthology_menu_review.json",
+  "windows_execution_verified": false,
+  "saturn_description": "reference/frontend/saturn_description.txt",
+  "description_supplied_by_owner": true,
+  "duplicate_translation_credit_removed": true,
+  "description_architecture_claim": "Owner supplied static recompilation wording is retained as requested; owner was informed that current CPU execution is Mednafen interpretation."
+}

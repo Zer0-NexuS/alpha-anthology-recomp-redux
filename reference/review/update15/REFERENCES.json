@@ -1,0 +1,117 @@
+[
+  {
+    "path": "reference/review/update15/Title_16x9.png",
+    "source": "build/saturn_intro_title/current-wide/field-2066.update15-512.ppm",
+    "source_sha256": "ed641c4211b44cd59ea3ff9708fc45740eecb0ae7d9dc54c711db2f36635bd95",
+    "pixel_aspect_scale": [
+      7,
+      9
+    ],
+    "detail_crop": null,
+    "windows_gpu_execution": false
+  },
+  {
+    "path": "reference/review/update15/Title_4x3.png",
+    "source": "build/saturn_intro_title/current-wide/field-2066.update15-384.ppm",
+    "source_sha256": "e8c561ece2b97d740e10849a4c3761dec8779545b42ba4496e488810480ce620",
+    "pixel_aspect_scale": [
+      7,
+      9
+    ],
+    "detail_crop": null,
+    "windows_gpu_execution": false
+  },
+  {
+    "path": "reference/review/update15/Select_Ryu.png",
+    "source": "build/saturn_all_character_layout/ryu/field-1400.corrected-512.ppm",
+    "source_sha256": "a7ddbe90055868c2f9355d1b9649776deadb82a3ae05d58e78f8add64b3bf011",
+    "pixel_aspect_scale": [
+      7,
+      9
+    ],
+    "detail_crop": null,
+    "windows_gpu_execution": false
+  },
+  {
+    "path": "reference/review/update15/Story_Gen.png",
+    "source": "build/saturn_all_character_layout/gen/field-1800.corrected-512.ppm",
+    "source_sha256": "587aa895582f13d0f6628f0e1a09ea57bb6507cb5a55d27fb0ee9dca55815109",
+    "pixel_aspect_scale": [
+      7,
+      9
+    ],
+    "detail_crop": null,
+    "windows_gpu_execution": false
+  },
+  {
+    "path": "reference/review/update15/Map_Clip.png",
+    "source": "build/saturn_reported_scenes/map-arcade/field-1500.update15-512.ppm",
+    "source_sha256": "ffa3f6a8978d631f59a47623e9186de8f270923df1d86eec3140b3c1e232ba30",
+    "pixel_aspect_scale": [
+      7,
+      9
+    ],
+    "detail_crop": null,
+    "windows_gpu_execution": false
+  },
+  {
+    "path": "reference/review/update15/HUD_Damaged.png",
+    "source": "build/saturn_hud_backing/damage-after/field-3500.reference.ppm",
+    "source_sha256": "c9f5a22029481b226c7053d591620d557a52d6339545079cd8c023394dbefe47",
+    "pixel_aspect_scale": [
+      7,
+      9
+    ],
+    "detail_crop": null,
+    "windows_gpu_execution": false
+  },
+  {
+    "path": "reference/review/update15/Round_Detail.png",
+    "source": "build/saturn_ready/field-2280.update15-512.ppm",
+    "source_sha256": "d5324dade4a8ecd7f7f771311fbe6c86b969001919656931ec441939f2ea7b24",
+    "pixel_aspect_scale": [
+      7,
+      9
+    ],
+    "detail_crop": [
+      0,
+      80,
+      512,
+      140
+    ],
+    "windows_gpu_execution": false
+  },
+  {
+    "path": "reference/review/update15/Versus.png",
+    "source": "build/saturn_transition/field-1800.update15-512.ppm",
+    "source_sha256": "72a1c529e364e4d357155e8625b736b32d6447f153c6b216eaba5daed5cbe067",
+    "pixel_aspect_scale": [
+      7,
+      9
+    ],
+    "detail_crop": null,
+    "windows_gpu_execution": false
+  },
+  {
+    "path": "reference/review/update15/ISM_Wipe.png",
+    "source": "build/saturn_ism_transitions/field-2080.update15-512.ppm",
+    "source_sha256": "6b403e9e31e80c2a9d318758d4e14cb575c99af8e137b2b2bf9138daa01d3890",
+    "pixel_aspect_scale": [
+      7,
+      9
+    ],
+    "detail_crop": null,
+    "windows_gpu_execution": false
+  },
+  {
+    "path": "reference/review/update15/Quote_English.png",
+    "source": "build/saturn_match_flow/field-7500.update15-512.ppm",
+    "source_sha256": "2881f46419315178592cb00501747b66973f987416399063f5873bdf882f0d54",
+    "pixel_aspect_scale": [
+      7,
+      9
+    ],
+    "detail_crop": null,
+    "windows_gpu_execution": false
+  }
+]

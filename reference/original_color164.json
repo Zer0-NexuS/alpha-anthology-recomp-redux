@@ -1,0 +1,48 @@
+{
+  "original_records_sha256": "a6d607c2f0cc5c18edd688e32ad8e3e21470f68f63d87a0821ee4843eced39d8",
+  "records": 5760,
+  "characters": 30,
+  "samples": 6,
+  "original_poses_are_static": true,
+  "source_banks": {
+    "0": {
+      "entry": 527,
+      "sha256": "07a44bf8f4832ce86af7bdfaa71730a2b334e9121a457460fd01f6e39c27cf3c"
+    },
+    "2": {
+      "entry": 530,
+      "sha256": "c157349a63880e1345bd6719a146822ee6bef0fcdf456c9552071ec3e73bb5c6"
+    },
+    "3": {
+      "entry": 531,
+      "sha256": "ac9cabbd4200c6c8f1fb3a5d2bbda5dfcb1c48fe8d16f58ceaffd394c9cc4e71"
+    }
+  },
+  "outputs": [
+    {
+      "name": "color-preview/masks-000.rgba",
+      "bytes": 3932176,
+      "sha256": "239dfa9d3add76a5231f8a1da06ad17c07faf20bd8bcfbabbed8f0a6573381a3",
+      "width": 512,
+      "height": 1920
+    },
+    {
+      "name": "color-preview/masks-001.rgba",
+      "bytes": 3932176,
+      "sha256": "785c4e13dad64adc6eeabd24a41fb42fcd8859ec585b35e28b9d05004d1e3c02",
+      "width": 512,
+      "height": 1920
+    },
+    {
+      "name": "color-preview/masks-002.rgba",
+      "bytes": 491536,
+      "sha256": "4970d9acf72258212c61764bfcebd20307159efedcef3aa69464b1dd5d6df131",
+      "width": 512,
+      "height": 240
+    }
+  ],
+  "generator_sha256": "e74e2fc38cdde75974310117bbadaef0026617579805c6f2c417795a6d4387df",
+  "runtime_pixel_decoding": false,
+  "runtime_palette_tint": "GPU",
+  "mask_transparency_index": 15
+}

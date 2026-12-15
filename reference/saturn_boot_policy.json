@@ -1,0 +1,23 @@
+{
+  "status": "implemented_local_checks_pass_windows_startup_measurement_pending",
+  "prebuilt_direct3d_programs": 4,
+  "bytecode_bytes": 562128,
+  "normal_player_source_compilation": false,
+  "first_run_progress": true,
+  "persistent_source_bound_bytecode_cache": true,
+  "persistent_gpu_validation_cache": true,
+  "validation_bound_to": [
+    "all four actual bytecodes",
+    "GPU PCI identifiers",
+    "driver version when available",
+    "selftest revision"
+  ],
+  "source_change_rebuild": "Only changed HLSL source is recompiled during development; GPU checks rerun for changed native code or hardware identity",
+  "runtime_renderer": "Windows hardware Direct3D 11",
+  "runtime_vulkan_dependency": false,
+  "tests": [
+    "evidence/saturn_precompiled_sources.json",
+    "evidence/saturn_gpu_startup_cache.json",
+    "evidence/saturn_precompiled_pixels.json"
+  ]
+}

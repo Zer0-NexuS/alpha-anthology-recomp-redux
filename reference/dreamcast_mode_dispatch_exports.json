@@ -1,0 +1,1209 @@
+{
+  "original_sha256": "497b38ee883280be3dfc788fd2d4355ed583c1e9af84486a196bdf2b6dc4cca9",
+  "scope": "Original absolute aligned pointer exports in World Tour and Entry Mode code neighborhoods, inferred from observed task entries; direct-code discovery only after seeding",
+  "observed_task_entries": [
+    "0x8c0352b8",
+    "0x8c036f2a",
+    "0x8c093434",
+    "0x8c09371a"
+  ],
+  "code_ranges": [
+    [
+      "0x8c035000",
+      "0x8c03a000"
+    ],
+    [
+      "0x8c093000",
+      "0x8c096000"
+    ]
+  ],
+  "entries": [
+    {
+      "entry": "0x8c035094",
+      "original_pointer_addresses": [
+        "0x8c0214ec",
+        "0x8c0218fc",
+        "0x8c021e88",
+        "0x8c02210c",
+        "0x8c02b074",
+        "0x8c02b2a4",
+        "0x8c02b3e0",
+        "0x8c02ddf0",
+        "0x8c02ecb8",
+        "0x8c02ef30",
+        "0x8c02f90c",
+        "0x8c02fc70",
+        "0x8c032220",
+        "0x8c0324bc",
+        "0x8c032738",
+        "0x8c032ad0",
+        "0x8c032e50",
+        "0x8c0372a4",
+        "0x8c038098",
+        "0x8c038434",
+        "0x8c038d9c",
+        "0x8c039510",
+        "0x8c03a0e0",
+        "0x8c03a818",
+        "0x8c0687d4",
+        "0x8c068e40",
+        "0x8c069148",
+        "0x8c0697d8",
+        "0x8c06ecc4",
+        "0x8c06ef3c",
+        "0x8c06f1f8",
+        "0x8c070224",
+        "0x8c07068c",
+        "0x8c070aa0",
+        "0x8c076664",
+        "0x8c0768d8",
+        "0x8c076b04",
+        "0x8c07a5f4",
+        "0x8c080698",
+        "0x8c08235c",
+        "0x8c085f70",
+        "0x8c08781c",
+        "0x8c087e10",
+        "0x8c093074",
+        "0x8c093508",
+        "0x8c097684",
+        "0x8c098010",
+        "0x8c098c70",
+        "0x8c0b4c84",
+        "0x8c0b519c"
+      ]
+    },
+    {
+      "entry": "0x8c0350e4",
+      "original_pointer_addresses": [
+        "0x8c02b2a8",
+        "0x8c02b3e4",
+        "0x8c02ddf8",
+        "0x8c038da4",
+        "0x8c039518",
+        "0x8c03a0e4",
+        "0x8c06ecc8",
+        "0x8c06ef40",
+        "0x8c06f1fc",
+        "0x8c070aa4",
+        "0x8c07a5fc",
+        "0x8c085f74",
+        "0x8c087820",
+        "0x8c093504"
+      ]
+    },
+    {
+      "entry": "0x8c035134",
+      "original_pointer_addresses": [
+        "0x8c02b29c",
+        "0x8c02b3d8",
+        "0x8c087814"
+      ]
+    },
+    {
+      "entry": "0x8c035268",
+      "original_pointer_addresses": [
+        "0x8c02b084",
+        "0x8c02b2b4",
+        "0x8c02b3f0",
+        "0x8c02b6b0",
+        "0x8c02ddf4",
+        "0x8c02ecbc",
+        "0x8c02ef34",
+        "0x8c0372a8",
+        "0x8c038da8",
+        "0x8c03a0ec",
+        "0x8c07a5f8",
+        "0x8c087320",
+        "0x8c087434",
+        "0x8c087828",
+        "0x8c093520",
+        "0x8c098014",
+        "0x8c098c74"
+      ]
+    },
+    {
+      "entry": "0x8c0352b8",
+      "original_pointer_addresses": [
+        "0x8c06956c",
+        "0x8c0a32f0"
+      ]
+    },
+    {
+      "entry": "0x8c03536c",
+      "original_pointer_addresses": [
+        "0x8c0e3b1c"
+      ]
+    },
+    {
+      "entry": "0x8c0353dc",
+      "original_pointer_addresses": [
+        "0x8c0e3b20"
+      ]
+    },
+    {
+      "entry": "0x8c035434",
+      "original_pointer_addresses": [
+        "0x8c0e3b28"
+      ]
+    },
+    {
+      "entry": "0x8c035796",
+      "original_pointer_addresses": [
+        "0x8c0e3b2c"
+      ]
+    },
+    {
+      "entry": "0x8c03579c",
+      "original_pointer_addresses": [
+        "0x8c0e3b30"
+      ]
+    },
+    {
+      "entry": "0x8c0357a2",
+      "original_pointer_addresses": [
+        "0x8c0e3b24"
+      ]
+    },
+    {
+      "entry": "0x8c0357b4",
+      "original_pointer_addresses": [
+        "0x8c0e3b38"
+      ]
+    },
+    {
+      "entry": "0x8c0357e8",
+      "original_pointer_addresses": [
+        "0x8c0e3b3c"
+      ]
+    },
+    {
+      "entry": "0x8c035862",
+      "original_pointer_addresses": [
+        "0x8c0e3b40"
+      ]
+    },
+    {
+      "entry": "0x8c035868",
+      "original_pointer_addresses": [
+        "0x8c0e3b44"
+      ]
+    },
+    {
+      "entry": "0x8c0358d4",
+      "original_pointer_addresses": [
+        "0x8c0e3b60"
+      ]
+    },
+    {
+      "entry": "0x8c035c84",
+      "original_pointer_addresses": [
+        "0x8c0e3b70"
+      ]
+    },
+    {
+      "entry": "0x8c035e88",
+      "original_pointer_addresses": [
+        "0x8c0e3b48"
+      ]
+    },
+    {
+      "entry": "0x8c035ec2",
+      "original_pointer_addresses": [
+        "0x8c0e3b4c"
+      ]
+    },
+    {
+      "entry": "0x8c035ec8",
+      "original_pointer_addresses": [
+        "0x8c0e3b50"
+      ]
+    },
+    {
+      "entry": "0x8c035ecc",
+      "original_pointer_addresses": [
+        "0x8c0e3b34"
+      ]
+    },
+    {
+      "entry": "0x8c035f30",
+      "original_pointer_addresses": [
+        "0x8c037e6c",
+        "0x8c0b4858"
+      ]
+    },
+    {
+      "entry": "0x8c036048",
+      "original_pointer_addresses": [
+        "0x8c038450"
+      ]
+    },
+    {
+      "entry": "0x8c0361ce",
+      "original_pointer_addresses": [
+        "0x8c032ac8",
+        "0x8c032fac"
+      ]
+    },
+    {
+      "entry": "0x8c036382",
+      "original_pointer_addresses": [
+        "0x8c031284"
+      ]
+    },
+    {
+      "entry": "0x8c036a0c",
+      "original_pointer_addresses": [
+        "0x8c0359e0"
+      ]
+    },
+    {
+      "entry": "0x8c036a80",
+      "original_pointer_addresses": [
+        "0x8c02d970"
+      ]
+    },
+    {
+      "entry": "0x8c036b04",
+      "original_pointer_addresses": [
+        "0x8c0359bc"
+      ]
+    },
+    {
+      "entry": "0x8c036b8a",
+      "original_pointer_addresses": [
+        "0x8c0328b8",
+        "0x8c037174",
+        "0x8c0b4868"
+      ]
+    },
+    {
+      "entry": "0x8c036ba0",
+      "original_pointer_addresses": [
+        "0x8c0770c8"
+      ]
+    },
+    {
+      "entry": "0x8c036c2c",
+      "original_pointer_addresses": [
+        "0x8c0372c8"
+      ]
+    },
+    {
+      "entry": "0x8c036ebc",
+      "original_pointer_addresses": [
+        "0x8c037524"
+      ]
+    },
+    {
+      "entry": "0x8c036f08",
+      "original_pointer_addresses": [
+        "0x8c035418"
+      ]
+    },
+    {
+      "entry": "0x8c036f2a",
+      "original_pointer_addresses": [
+        "0x8c0e3d48"
+      ]
+    },
+    {
+      "entry": "0x8c036f9c",
+      "original_pointer_addresses": [
+        "0x8c0e3d4c"
+      ]
+    },
+    {
+      "entry": "0x8c037082",
+      "original_pointer_addresses": [
+        "0x8c0e3d50"
+      ]
+    },
+    {
+      "entry": "0x8c037190",
+      "original_pointer_addresses": [
+        "0x8c035f18",
+        "0x8c09342c",
+        "0x8c097cc4"
+      ]
+    },
+    {
+      "entry": "0x8c0371d2",
+      "original_pointer_addresses": [
+        "0x8c0e3da0"
+      ]
+    },
+    {
+      "entry": "0x8c037360",
+      "original_pointer_addresses": [
+        "0x8c0e3da4"
+      ]
+    },
+    {
+      "entry": "0x8c037372",
+      "original_pointer_addresses": [
+        "0x8c0e3db0"
+      ]
+    },
+    {
+      "entry": "0x8c0373b2",
+      "original_pointer_addresses": [
+        "0x8c0e3db4"
+      ]
+    },
+    {
+      "entry": "0x8c03743e",
+      "original_pointer_addresses": [
+        "0x8c0e3db8"
+      ]
+    },
+    {
+      "entry": "0x8c0374c0",
+      "original_pointer_addresses": [
+        "0x8c0e3dbc"
+      ]
+    },
+    {
+      "entry": "0x8c037550",
+      "original_pointer_addresses": [
+        "0x8c0e3dc0"
+      ]
+    },
+    {
+      "entry": "0x8c037592",
+      "original_pointer_addresses": [
+        "0x8c0e3dc4"
+      ]
+    },
+    {
+      "entry": "0x8c03762e",
+      "original_pointer_addresses": [
+        "0x8c0e3dc8",
+        "0x8c0e3dd4",
+        "0x8c0e3ddc",
+        "0x8c0e3de0",
+        "0x8c0e3de8",
+        "0x8c0e3df0",
+        "0x8c0e3df4"
+      ]
+    },
+    {
+      "entry": "0x8c037654",
+      "original_pointer_addresses": [
+        "0x8c0e3dcc"
+      ]
+    },
+    {
+      "entry": "0x8c0376ca",
+      "original_pointer_addresses": [
+        "0x8c0e3dd0"
+      ]
+    },
+    {
+      "entry": "0x8c0376ec",
+      "original_pointer_addresses": [
+        "0x8c0e3dd8"
+      ]
+    },
+    {
+      "entry": "0x8c0377a8",
+      "original_pointer_addresses": [
+        "0x8c0e3de4"
+      ]
+    },
+    {
+      "entry": "0x8c037860",
+      "original_pointer_addresses": [
+        "0x8c0e3dec"
+      ]
+    },
+    {
+      "entry": "0x8c037890",
+      "original_pointer_addresses": [
+        "0x8c0e3df8"
+      ]
+    },
+    {
+      "entry": "0x8c037926",
+      "original_pointer_addresses": [
+        "0x8c0e3dfc"
+      ]
+    },
+    {
+      "entry": "0x8c03794a",
+      "original_pointer_addresses": [
+        "0x8c0e3e00"
+      ]
+    },
+    {
+      "entry": "0x8c0379c4",
+      "original_pointer_addresses": [
+        "0x8c0e3da8"
+      ]
+    },
+    {
+      "entry": "0x8c037c58",
+      "original_pointer_addresses": [
+        "0x8c0930bc",
+        "0x8c0931f4",
+        "0x8c097b7c"
+      ]
+    },
+    {
+      "entry": "0x8c037d08",
+      "original_pointer_addresses": [
+        "0x8c035f24"
+      ]
+    },
+    {
+      "entry": "0x8c037d2c",
+      "original_pointer_addresses": [
+        "0x8c0e3e1c",
+        "0x8c0e3e2c"
+      ]
+    },
+    {
+      "entry": "0x8c037fb8",
+      "original_pointer_addresses": [
+        "0x8c0e3e20",
+        "0x8c0e3e30"
+      ]
+    },
+    {
+      "entry": "0x8c03803a",
+      "original_pointer_addresses": [
+        "0x8c0e3e24",
+        "0x8c0e3e34"
+      ]
+    },
+    {
+      "entry": "0x8c038068",
+      "original_pointer_addresses": [
+        "0x8c0e3e3c"
+      ]
+    },
+    {
+      "entry": "0x8c038146",
+      "original_pointer_addresses": [
+        "0x8c0e3e40"
+      ]
+    },
+    {
+      "entry": "0x8c038324",
+      "original_pointer_addresses": [
+        "0x8c0e3e28",
+        "0x8c0e3e38"
+      ]
+    },
+    {
+      "entry": "0x8c038352",
+      "original_pointer_addresses": [
+        "0x8c0e3e44"
+      ]
+    },
+    {
+      "entry": "0x8c03839c",
+      "original_pointer_addresses": [
+        "0x8c0e3e48"
+      ]
+    },
+    {
+      "entry": "0x8c0383ec",
+      "original_pointer_addresses": [
+        "0x8c0e3e4c"
+      ]
+    },
+    {
+      "entry": "0x8c0383f2",
+      "original_pointer_addresses": [
+        "0x8c0e3e50"
+      ]
+    },
+    {
+      "entry": "0x8c038414",
+      "original_pointer_addresses": [
+        "0x8c0e3e54"
+      ]
+    },
+    {
+      "entry": "0x8c038484",
+      "original_pointer_addresses": [
+        "0x8c03775c",
+        "0x8c038468",
+        "0x8c03a40c",
+        "0x8c093220",
+        "0x8c093bf0"
+      ]
+    },
+    {
+      "entry": "0x8c03854a",
+      "original_pointer_addresses": [
+        "0x8c037760",
+        "0x8c03846c",
+        "0x8c03a418",
+        "0x8c093224",
+        "0x8c093330",
+        "0x8c093bfc"
+      ]
+    },
+    {
+      "entry": "0x8c038c80",
+      "original_pointer_addresses": [
+        "0x8c03541c"
+      ]
+    },
+    {
+      "entry": "0x8c038cb2",
+      "original_pointer_addresses": [
+        "0x8c0e3e74"
+      ]
+    },
+    {
+      "entry": "0x8c038d00",
+      "original_pointer_addresses": [
+        "0x8c0e3e78"
+      ]
+    },
+    {
+      "entry": "0x8c038d6a",
+      "original_pointer_addresses": [
+        "0x8c0e3e84"
+      ]
+    },
+    {
+      "entry": "0x8c038d78",
+      "original_pointer_addresses": [
+        "0x8c0e3e88"
+      ]
+    },
+    {
+      "entry": "0x8c038dec",
+      "original_pointer_addresses": [
+        "0x8c0e3e8c"
+      ]
+    },
+    {
+      "entry": "0x8c038e54",
+      "original_pointer_addresses": [
+        "0x8c0e3e90"
+      ]
+    },
+    {
+      "entry": "0x8c038fe0",
+      "original_pointer_addresses": [
+        "0x8c0e3e94"
+      ]
+    },
+    {
+      "entry": "0x8c0390ac",
+      "original_pointer_addresses": [
+        "0x8c0e3e98"
+      ]
+    },
+    {
+      "entry": "0x8c0390b6",
+      "original_pointer_addresses": [
+        "0x8c0e3e9c"
+      ]
+    },
+    {
+      "entry": "0x8c0391ea",
+      "original_pointer_addresses": [
+        "0x8c0e3e7c"
+      ]
+    },
+    {
+      "entry": "0x8c0392d8",
+      "original_pointer_addresses": [
+        "0x8c0e3e80"
+      ]
+    },
+    {
+      "entry": "0x8c039400",
+      "original_pointer_addresses": [
+        "0x8c03566c",
+        "0x8c0379b4",
+        "0x8c038470",
+        "0x8c098738",
+        "0x8c0b5064"
+      ]
+    },
+    {
+      "entry": "0x8c039434",
+      "original_pointer_addresses": [
+        "0x8c0e3ec0"
+      ]
+    },
+    {
+      "entry": "0x8c039496",
+      "original_pointer_addresses": [
+        "0x8c0e3ec4"
+      ]
+    },
+    {
+      "entry": "0x8c03955c",
+      "original_pointer_addresses": [
+        "0x8c0e3ed0"
+      ]
+    },
+    {
+      "entry": "0x8c0395ba",
+      "original_pointer_addresses": [
+        "0x8c0379a8"
+      ]
+    },
+    {
+      "entry": "0x8c0395f4",
+      "original_pointer_addresses": [
+        "0x8c0e3ed4"
+      ]
+    },
+    {
+      "entry": "0x8c039644",
+      "original_pointer_addresses": [
+        "0x8c0e3ed8"
+      ]
+    },
+    {
+      "entry": "0x8c0398ba",
+      "original_pointer_addresses": [
+        "0x8c0e3edc"
+      ]
+    },
+    {
+      "entry": "0x8c039a72",
+      "original_pointer_addresses": [
+        "0x8c0e3ee0"
+      ]
+    },
+    {
+      "entry": "0x8c039ba2",
+      "original_pointer_addresses": [
+        "0x8c0e3ee4"
+      ]
+    },
+    {
+      "entry": "0x8c039bb6",
+      "original_pointer_addresses": [
+        "0x8c0e3ee8"
+      ]
+    },
+    {
+      "entry": "0x8c039cb4",
+      "original_pointer_addresses": [
+        "0x8c0e3ec8"
+      ]
+    },
+    {
+      "entry": "0x8c039d2e",
+      "original_pointer_addresses": [
+        "0x8c0e3ecc"
+      ]
+    },
+    {
+      "entry": "0x8c039eb4",
+      "original_pointer_addresses": [
+        "0x8c098278",
+        "0x8c0984cc"
+      ]
+    },
+    {
+      "entry": "0x8c039efc",
+      "original_pointer_addresses": [
+        "0x8c032adc"
+      ]
+    },
+    {
+      "entry": "0x8c093028",
+      "original_pointer_addresses": [
+        "0x8c10d5f0"
+      ]
+    },
+    {
+      "entry": "0x8c093110",
+      "original_pointer_addresses": [
+        "0x8c10d5f4"
+      ]
+    },
+    {
+      "entry": "0x8c0931b0",
+      "original_pointer_addresses": [
+        "0x8c10d5f8"
+      ]
+    },
+    {
+      "entry": "0x8c093228",
+      "original_pointer_addresses": [
+        "0x8c10d5fc"
+      ]
+    },
+    {
+      "entry": "0x8c093286",
+      "original_pointer_addresses": [
+        "0x8c10d600"
+      ]
+    },
+    {
+      "entry": "0x8c09335c",
+      "original_pointer_addresses": [
+        "0x8c10d604"
+      ]
+    },
+    {
+      "entry": "0x8c0933a0",
+      "original_pointer_addresses": [
+        "0x8c10d608"
+      ]
+    },
+    {
+      "entry": "0x8c0933ee",
+      "original_pointer_addresses": [
+        "0x8c10d60c"
+      ]
+    },
+    {
+      "entry": "0x8c0933f4",
+      "original_pointer_addresses": [
+        "0x8c10d610"
+      ]
+    },
+    {
+      "entry": "0x8c093434",
+      "original_pointer_addresses": [
+        "0x8c069558"
+      ]
+    },
+    {
+      "entry": "0x8c09371a",
+      "original_pointer_addresses": [
+        "0x8c10d63c"
+      ]
+    },
+    {
+      "entry": "0x8c09374c",
+      "original_pointer_addresses": [
+        "0x8c10d640"
+      ]
+    },
+    {
+      "entry": "0x8c09385e",
+      "original_pointer_addresses": [
+        "0x8c10d644"
+      ]
+    },
+    {
+      "entry": "0x8c09388a",
+      "original_pointer_addresses": [
+        "0x8c10d648"
+      ]
+    },
+    {
+      "entry": "0x8c0939ec",
+      "original_pointer_addresses": [
+        "0x8c10d64c"
+      ]
+    },
+    {
+      "entry": "0x8c093b76",
+      "original_pointer_addresses": [
+        "0x8c10d650"
+      ]
+    },
+    {
+      "entry": "0x8c093b86",
+      "original_pointer_addresses": [
+        "0x8c10d65c"
+      ]
+    },
+    {
+      "entry": "0x8c093d80",
+      "original_pointer_addresses": [
+        "0x8c10d660"
+      ]
+    },
+    {
+      "entry": "0x8c093f38",
+      "original_pointer_addresses": [
+        "0x8c10d664"
+      ]
+    },
+    {
+      "entry": "0x8c09417e",
+      "original_pointer_addresses": [
+        "0x8c10d654"
+      ]
+    },
+    {
+      "entry": "0x8c09432e",
+      "original_pointer_addresses": [
+        "0x8c10d658"
+      ]
+    },
+    {
+      "entry": "0x8c094624",
+      "original_pointer_addresses": [
+        "0x8c0e1b48"
+      ]
+    },
+    {
+      "entry": "0x8c094732",
+      "original_pointer_addresses": [
+        "0x8c10ddbc",
+        "0x8c10ddc0",
+        "0x8c10ddc4",
+        "0x8c10ddc8",
+        "0x8c10ddcc",
+        "0x8c10ddd0",
+        "0x8c10ddd4",
+        "0x8c10ddd8"
+      ]
+    },
+    {
+      "entry": "0x8c094790",
+      "original_pointer_addresses": [
+        "0x8c10de2c"
+      ]
+    },
+    {
+      "entry": "0x8c094822",
+      "original_pointer_addresses": [
+        "0x8c10de30"
+      ]
+    },
+    {
+      "entry": "0x8c0949de",
+      "original_pointer_addresses": [
+        "0x8c10dddc"
+      ]
+    },
+    {
+      "entry": "0x8c094a1c",
+      "original_pointer_addresses": [
+        "0x8c10de9c"
+      ]
+    },
+    {
+      "entry": "0x8c094a5a",
+      "original_pointer_addresses": [
+        "0x8c10dea0"
+      ]
+    },
+    {
+      "entry": "0x8c094ddc",
+      "original_pointer_addresses": [
+        "0x8c10dde0"
+      ]
+    },
+    {
+      "entry": "0x8c094e02",
+      "original_pointer_addresses": [
+        "0x8c10dec8"
+      ]
+    },
+    {
+      "entry": "0x8c094ea0",
+      "original_pointer_addresses": [
+        "0x8c10decc"
+      ]
+    },
+    {
+      "entry": "0x8c094f3c",
+      "original_pointer_addresses": [
+        "0x8c10dde4"
+      ]
+    },
+    {
+      "entry": "0x8c094f70",
+      "original_pointer_addresses": [
+        "0x8c10ded8"
+      ]
+    },
+    {
+      "entry": "0x8c094fa6",
+      "original_pointer_addresses": [
+        "0x8c10dedc"
+      ]
+    },
+    {
+      "entry": "0x8c095026",
+      "original_pointer_addresses": [
+        "0x8c10dde8"
+      ]
+    },
+    {
+      "entry": "0x8c095038",
+      "original_pointer_addresses": [
+        "0x8c10df00"
+      ]
+    },
+    {
+      "entry": "0x8c09507e",
+      "original_pointer_addresses": [
+        "0x8c10df04"
+      ]
+    },
+    {
+      "entry": "0x8c09517e",
+      "original_pointer_addresses": [
+        "0x8c10ddec"
+      ]
+    },
+    {
+      "entry": "0x8c095190",
+      "original_pointer_addresses": [
+        "0x8c10df10"
+      ]
+    },
+    {
+      "entry": "0x8c0951d8",
+      "original_pointer_addresses": [
+        "0x8c10df14"
+      ]
+    },
+    {
+      "entry": "0x8c095228",
+      "original_pointer_addresses": [
+        "0x8c10ddf0"
+      ]
+    },
+    {
+      "entry": "0x8c09524e",
+      "original_pointer_addresses": [
+        "0x8c10df20"
+      ]
+    },
+    {
+      "entry": "0x8c0952aa",
+      "original_pointer_addresses": [
+        "0x8c10df24"
+      ]
+    },
+    {
+      "entry": "0x8c0952f8",
+      "original_pointer_addresses": [
+        "0x8c10ddf4"
+      ]
+    },
+    {
+      "entry": "0x8c09530a",
+      "original_pointer_addresses": [
+        "0x8c10df30"
+      ]
+    },
+    {
+      "entry": "0x8c09534c",
+      "original_pointer_addresses": [
+        "0x8c10df34"
+      ]
+    },
+    {
+      "entry": "0x8c095350",
+      "original_pointer_addresses": [
+        "0x8c10ddf8"
+      ]
+    },
+    {
+      "entry": "0x8c095390",
+      "original_pointer_addresses": [
+        "0x8c10df40"
+      ]
+    },
+    {
+      "entry": "0x8c0953d4",
+      "original_pointer_addresses": [
+        "0x8c10df44"
+      ]
+    },
+    {
+      "entry": "0x8c095566",
+      "original_pointer_addresses": [
+        "0x8c10ddfc"
+      ]
+    },
+    {
+      "entry": "0x8c095578",
+      "original_pointer_addresses": [
+        "0x8c10df80"
+      ]
+    },
+    {
+      "entry": "0x8c0955d4",
+      "original_pointer_addresses": [
+        "0x8c10df84"
+      ]
+    },
+    {
+      "entry": "0x8c09565c",
+      "original_pointer_addresses": [
+        "0x8c10de00"
+      ]
+    },
+    {
+      "entry": "0x8c09566e",
+      "original_pointer_addresses": [
+        "0x8c10df90"
+      ]
+    },
+    {
+      "entry": "0x8c0956b4",
+      "original_pointer_addresses": [
+        "0x8c10df94"
+      ]
+    },
+    {
+      "entry": "0x8c09572a",
+      "original_pointer_addresses": [
+        "0x8c10de04"
+      ]
+    },
+    {
+      "entry": "0x8c095750",
+      "original_pointer_addresses": [
+        "0x8c10dfb4"
+      ]
+    },
+    {
+      "entry": "0x8c0957ac",
+      "original_pointer_addresses": [
+        "0x8c10dfb8"
+      ]
+    },
+    {
+      "entry": "0x8c0957d8",
+      "original_pointer_addresses": [
+        "0x8c10de08"
+      ]
+    },
+    {
+      "entry": "0x8c0957f8",
+      "original_pointer_addresses": [
+        "0x8c10dfd8"
+      ]
+    },
+    {
+      "entry": "0x8c095862",
+      "original_pointer_addresses": [
+        "0x8c10dfdc"
+      ]
+    },
+    {
+      "entry": "0x8c095b22",
+      "original_pointer_addresses": [
+        "0x8c10de0c"
+      ]
+    },
+    {
+      "entry": "0x8c095b34",
+      "original_pointer_addresses": [
+        "0x8c10e018"
+      ]
+    },
+    {
+      "entry": "0x8c095bb0",
+      "original_pointer_addresses": [
+        "0x8c10e01c"
+      ]
+    },
+    {
+      "entry": "0x8c095bd2",
+      "original_pointer_addresses": [
+        "0x8c10de10"
+      ]
+    },
+    {
+      "entry": "0x8c095c0c",
+      "original_pointer_addresses": [
+        "0x8c10e028"
+      ]
+    },
+    {
+      "entry": "0x8c095c8c",
+      "original_pointer_addresses": [
+        "0x8c10e02c"
+      ]
+    },
+    {
+      "entry": "0x8c095cc4",
+      "original_pointer_addresses": [
+        "0x8c10de14"
+      ]
+    },
+    {
+      "entry": "0x8c095ce8",
+      "original_pointer_addresses": [
+        "0x8c10e04c"
+      ]
+    },
+    {
+      "entry": "0x8c095d2e",
+      "original_pointer_addresses": [
+        "0x8c10e050"
+      ]
+    },
+    {
+      "entry": "0x8c095d78",
+      "original_pointer_addresses": [
+        "0x8c10de18"
+      ]
+    },
+    {
+      "entry": "0x8c095d8a",
+      "original_pointer_addresses": [
+        "0x8c10e05c"
+      ]
+    },
+    {
+      "entry": "0x8c095dc4",
+      "original_pointer_addresses": [
+        "0x8c10e060"
+      ]
+    },
+    {
+      "entry": "0x8c095de0",
+      "original_pointer_addresses": [
+        "0x8c10de1c"
+      ]
+    },
+    {
+      "entry": "0x8c095df2",
+      "original_pointer_addresses": [
+        "0x8c10e0b8"
+      ]
+    },
+    {
+      "entry": "0x8c095e96",
+      "original_pointer_addresses": [
+        "0x8c10e0bc"
+      ]
+    },
+    {
+      "entry": "0x8c095f38",
+      "original_pointer_addresses": [
+        "0x8c10de20"
+      ]
+    },
+    {
+      "entry": "0x8c095f4a",
+      "original_pointer_addresses": [
+        "0x8c10e0c8"
+      ]
+    },
+    {
+      "entry": "0x8c095fc0",
+      "original_pointer_addresses": [
+        "0x8c10e0cc"
+      ]
+    }
+  ],
+  "unresolved_candidates_excluded": [
+    "0x8c0361a2",
+    "0x8c0361b2",
+    "0x8c0363d2",
+    "0x8c0363e2",
+    "0x8c0364e2",
+    "0x8c038f02",
+    "0x8c038f62",
+    "0x8c0940c2"
+  ],
+  "runtime_decoder": false
+}

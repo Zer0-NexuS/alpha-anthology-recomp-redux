@@ -1,0 +1,15 @@
+{
+  "owner_image_library_file_id": "private backup reference",
+  "owner_error": "Direct3D hardware check 'native HUD frame strips' differed at 0,1: FF000008 / FF000010",
+  "actual_rgb": "ff000008",
+  "expected_rgb": "ff000010",
+  "compiled_failure_reproduced": true,
+  "root_cause": "Legacy offline HLSL compiler emits no signed row-to-float conversion for the mixed unsigned/signed HUD constructor; every row samples texture row zero",
+  "correction": "Construct a homogeneous uint2 texel vector, then convert that vector to float2. Actual bytecode now emits UTOF for both coordinates.",
+  "compiled_sprite_sampling_report": "evidence/saturn_compiled_sprite_sampling.json",
+  "native_gpu_selftest_kept_enabled": true,
+  "windows_retest_pending": true,
+  "later_owner_report": "Update 06 also fails; attached log identifies diagnostic 10. Diagnostic 11 actual execution remains unestablished.",
+  "reconciliation": "evidence/saturn_startup_delivery_reconciliation.json",
+  "latest_test": "GPU Update 07 / Diagnostic 12"
+}

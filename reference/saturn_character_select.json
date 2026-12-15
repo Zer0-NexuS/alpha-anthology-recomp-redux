@@ -1,0 +1,19 @@
+{
+  "status": "arcade_player1_player2_verified_native_windows_compiled_pending_runtime",
+  "scope": "In 16:9, anchor each complete large portrait group to its edge without clipping its original width. Position complete 16-pixel banner rows at y=0 and y=208, adding existing font cells at the wings. Roster, mini-avatar, name ticker and background geometry stay unchanged.",
+  "language_fonts": [
+    "English 3.0b",
+    "Japanese"
+  ],
+  "portraits": "All 101 tiles per captured portrait preserve their original 128-pixel group width. Compute the group edge from its complete submitted bounds; fixed widescreen-margin shifts are superseded.",
+  "banner_method": "Recover horizontal phase from the first visible glyph, including an omitted blank first cell. Retain 16x16 source tiles; full rows at y=0/208. No text stretching.",
+  "normal_format": "384-wide original commands and pixels unchanged.",
+  "story_isolation": "Story phase rejected independently; story output unchanged.",
+  "evidence": [
+    "evidence/saturn_select_layout.json",
+    "evidence/saturn_select_gameplay_regression.json"
+  ],
+  "compact_versus_character_select": "Not yet adapted",
+  "superseded_crop_correction": "The initial 64-pixel shift clipped portraits; the original negative/overflow banner y positions clipped text. Both are replaced by the bounded group/row placement.",
+  "proof": "evidence/saturn_visual_proofs/Saturn_Character_Select_Uncropped_Reference.png"
+}

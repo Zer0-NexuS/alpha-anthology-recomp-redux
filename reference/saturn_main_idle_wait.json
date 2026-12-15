@@ -1,0 +1,21 @@
+{
+  "source": "cache/saturn/zero3/1STREAD.PRG",
+  "source_sha256": "a209e65e40828903c502a082b778b658b4fe1794543c3ade3fe42e8d24e5286f",
+  "pc": 100726034,
+  "words": [
+    54051,
+    24625,
+    8200,
+    35323
+  ],
+  "literal_pc": 100726176,
+  "poll_address": 101080982,
+  "instructions": 4,
+  "cycles": 6,
+  "eligible_core": "master",
+  "scope": "Fold complete zero-valued work-RAM latch waits within one unchanged scheduler slice; original clock, retired count, cache fetch order and pending interrupt boundary retained",
+  "acceptance": "passed: 768 paired complete-machine/cache cases and 4.4-billion-cycle full-flow comparison",
+  "unit_report": "evidence/saturn_main_idle_wait.json",
+  "live_report": "evidence/saturn_main_idle_optimization.json",
+  "default_enabled": true
+}

@@ -1,0 +1,278 @@
+{
+  "label": "final_68000",
+  "cpu": "68000",
+  "platform": "Linux x86_64 SDL dummy devices",
+  "windows_hardware_timing_tested": false,
+  "frames": 5100,
+  "elapsed_seconds": 91.59336773800169,
+  "processing": {
+    "mean_ms": 10.569024162615293,
+    "p95_ms": 25.251886899000002,
+    "p99_ms": 29.424663899,
+    "max_ms": 61.550885889999996,
+    "over_frame_budget": 685
+  },
+  "stages": {
+    "game_us": {
+      "mean_ms": 10.026104684313726,
+      "p95_ms": 24.7442,
+      "p99_ms": 28.6384,
+      "max_ms": 53.6646,
+      "over_frame_budget": 597
+    },
+    "audio_update_us": {
+      "mean_ms": 0.001201589005490196,
+      "p95_ms": 0.0008329990000000001,
+      "p99_ms": 0.00236499,
+      "max_ms": 1.09868,
+      "over_frame_budget": 0
+    },
+    "mix_us": {
+      "mean_ms": 0.019126877060784312,
+      "p95_ms": 0.0374339,
+      "p99_ms": 0.231107,
+      "max_ms": 0.579731,
+      "over_frame_budget": 0
+    },
+    "draw_us": {
+      "mean_ms": 0.5225910122352941,
+      "p95_ms": 0.7902720000000001,
+      "p99_ms": 1.5228199999999998,
+      "max_ms": 51.66,
+      "over_frame_budget": 1
+    }
+  },
+  "slowest_frames": [
+    {
+      "frame": "107",
+      "game_us": "9872.98",
+      "audio_update_us": "2.49799",
+      "mix_us": "15.4079",
+      "draw_us": "51660",
+      "asset_us": "0",
+      "asset_bytes": "0",
+      "assets": "0",
+      "instructions": "30163",
+      "total_us": 61550.88589
+    },
+    {
+      "frame": "3702",
+      "game_us": "53664.6",
+      "audio_update_us": "0.483999",
+      "mix_us": "13.7379",
+      "draw_us": "841.238",
+      "asset_us": "0",
+      "asset_bytes": "0",
+      "assets": "0",
+      "instructions": "627023",
+      "total_us": 54520.059899
+    },
+    {
+      "frame": "108",
+      "game_us": "50478.4",
+      "audio_update_us": "0.762999",
+      "mix_us": "3.50599",
+      "draw_us": "522.647",
+      "asset_us": "0",
+      "asset_bytes": "0",
+      "assets": "0",
+      "instructions": "30159",
+      "total_us": 51005.315989
+    },
+    {
+      "frame": "1403",
+      "game_us": "49623.4",
+      "audio_update_us": "0.449999",
+      "mix_us": "3.28899",
+      "draw_us": "100.911",
+      "asset_us": "0",
+      "asset_bytes": "0",
+      "assets": "0",
+      "instructions": "603166",
+      "total_us": 49728.049989
+    },
+    {
+      "frame": "4976",
+      "game_us": "46544.8",
+      "audio_update_us": "0.604999",
+      "mix_us": "14.5089",
+      "draw_us": "415.681",
+      "asset_us": "0",
+      "asset_bytes": "0",
+      "assets": "0",
+      "instructions": "98067",
+      "total_us": 46975.594899
+    },
+    {
+      "frame": "1461",
+      "game_us": "38684.4",
+      "audio_update_us": "0.446999",
+      "mix_us": "11.2489",
+      "draw_us": "521.322",
+      "asset_us": "0",
+      "asset_bytes": "0",
+      "assets": "0",
+      "instructions": "23821",
+      "total_us": 39217.417899
+    },
+    {
+      "frame": "20",
+      "game_us": "38118.3",
+      "audio_update_us": "0.495999",
+      "mix_us": "3.36499",
+      "draw_us": "294.693",
+      "asset_us": "0",
+      "asset_bytes": "0",
+      "assets": "0",
+      "instructions": "408969",
+      "total_us": 38416.853989
+    },
+    {
+      "frame": "16",
+      "game_us": "37937.5",
+      "audio_update_us": "0.509999",
+      "mix_us": "3.26599",
+      "draw_us": "94.9339",
+      "asset_us": "0",
+      "asset_bytes": "0",
+      "assets": "0",
+      "instructions": "423617",
+      "total_us": 38036.209889
+    },
+    {
+      "frame": "1870",
+      "game_us": "37158.6",
+      "audio_update_us": "0.305999",
+      "mix_us": "11.7269",
+      "draw_us": "75.1759",
+      "asset_us": "0",
+      "asset_bytes": "0",
+      "assets": "0",
+      "instructions": "430264",
+      "total_us": 37245.808799
+    },
+    {
+      "frame": "4632",
+      "game_us": "33110.2",
+      "audio_update_us": "0.428999",
+      "mix_us": "14.2989",
+      "draw_us": "355.943",
+      "asset_us": "0",
+      "asset_bytes": "0",
+      "assets": "0",
+      "instructions": "134657",
+      "total_us": 33480.870898999994
+    },
+    {
+      "frame": "4899",
+      "game_us": "33055.3",
+      "audio_update_us": "0.361999",
+      "mix_us": "14.6079",
+      "draw_us": "361.293",
+      "asset_us": "0",
+      "asset_bytes": "0",
+      "assets": "0",
+      "instructions": "135994",
+      "total_us": 33431.562899000004
+    },
+    {
+      "frame": "4182",
+      "game_us": "32682.3",
+      "audio_update_us": "10.2299",
+      "mix_us": "23.9529",
+      "draw_us": "575.543",
+      "asset_us": "0",
+      "asset_bytes": "0",
+      "assets": "0",
+      "instructions": "138559",
+      "total_us": 33292.025799999996
+    }
+  ],
+  "instructions": 342357150,
+  "captures": {
+    "hyper_sample_0300.rgb565": {
+      "bytes": 172032,
+      "sha256": "f22d8b4c4abd0e26ce0366003ef762590fc04be6628abf9a52ba28ddcaf05971"
+    },
+    "hyper_sample_0600.rgb565": {
+      "bytes": 172032,
+      "sha256": "a4b5067da9183c4733946af5bb7b3f6985c69e62767aaeb95853fd4b6a41fbcf"
+    },
+    "hyper_sample_0900.rgb565": {
+      "bytes": 172032,
+      "sha256": "f22d8b4c4abd0e26ce0366003ef762590fc04be6628abf9a52ba28ddcaf05971"
+    },
+    "hyper_sample_1200.rgb565": {
+      "bytes": 172032,
+      "sha256": "d4dc8f835bd33019babbdbe5be4fffa7db354009504d689ec20378addcbe6df7"
+    },
+    "hyper_sample_1500.rgb565": {
+      "bytes": 172032,
+      "sha256": "d0dcfa75ae1ec89d4d60f9459c8e1d47db6449031b9b8084b95d8f4f927697c9"
+    },
+    "hyper_sample_1800.rgb565": {
+      "bytes": 172032,
+      "sha256": "5a742a5c9644c5030cd7437e584c37152e05a6a7f083bd7f5aafbf5512947b6c"
+    },
+    "hyper_sample_2100.rgb565": {
+      "bytes": 172032,
+      "sha256": "9c7b533058750513cb49d479a8ddd70402866007344a369683870aa9fd14531e"
+    },
+    "hyper_sample_2400.rgb565": {
+      "bytes": 172032,
+      "sha256": "178d15bfc406ca8d29f9ad12775bee957e40ca2628fa88157bad4f9732a0900e"
+    },
+    "hyper_sample_2700.rgb565": {
+      "bytes": 172032,
+      "sha256": "6b1cda706eea28400187e890de8e539c91eafe5fd9aaa561714f7608fa52e24f"
+    },
+    "hyper_sample_3000.rgb565": {
+      "bytes": 172032,
+      "sha256": "b9688e3bdf2e267710f520c569129208f30efe891c167f01109f905b7daa97ad"
+    },
+    "hyper_sample_3300.rgb565": {
+      "bytes": 172032,
+      "sha256": "50f4e2ff9a3ea5e3450c962bef13623505bac6ec0d559230b2e59f61663495cd"
+    },
+    "hyper_sample_3600.rgb565": {
+      "bytes": 172032,
+      "sha256": "5bd4d278a42af2081e12f01625122df63ed098b3389cf1f721b9dbfbbf1dafa2"
+    },
+    "hyper_sample_3900.rgb565": {
+      "bytes": 172032,
+      "sha256": "de89470f3089e25cbec6d84957fe9d9e15cfd89babf192205eff004638415d17"
+    },
+    "hyper_sample_4200.rgb565": {
+      "bytes": 172032,
+      "sha256": "bc8a9edb97bd6a029db022f4fc2af91338bcf9e4850084e1402c071c86f3c4e1"
+    },
+    "hyper_sample_4500.rgb565": {
+      "bytes": 172032,
+      "sha256": "0630603c5be878be7333c1cba814419adfb5efd18d224b7945bae81a4c74f495"
+    },
+    "hyper_sample_4800.rgb565": {
+      "bytes": 172032,
+      "sha256": "009473eceaa208440c488fb73233aa51b8fb0a45508f1c7f433945597cbdad85"
+    },
+    "hyper_sample_5100.rgb565": {
+      "bytes": 172032,
+      "sha256": "33a149e0454336868fb8ebbbf9eeeb70e821089d939933451d57febab15dc3e0"
+    },
+    "hyper_windows_frame.rgb565": {
+      "bytes": 172032,
+      "sha256": "33a149e0454336868fb8ebbbf9eeeb70e821089d939933451d57febab15dc3e0"
+    },
+    "hyper_windows_audio.s16le": {
+      "bytes": 16422000,
+      "sha256": "967ce9c8a0bb8458642bc8f31153be99d87ccdbe73b5b459d651b2acfba1e970"
+    },
+    "hyper_final_cpu.bin": {
+      "bytes": 51124,
+      "sha256": "a3ca3e7a926c6b41f9f51c45ffc15fd754cccc6eb9152408281c4a49e3ed0db9"
+    },
+    "hyper_final_ram.bin": {
+      "bytes": 33554432,
+      "sha256": "01811af11018cbd606d465244a696b4ceee12230b7539369e0e1aef91dc3f636"
+    }
+  }
+}

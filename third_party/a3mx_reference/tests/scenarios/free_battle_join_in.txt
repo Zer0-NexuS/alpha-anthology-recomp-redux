@@ -1,0 +1,8 @@
+# Free Battle (free_battle's way in and rows) with 2P PRIORITY PLAYER and pad 2 plugged in but idle
+# (issue #17): the opponent's box can be joined with Start, so PRIORITY leaves it to the computer, as
+# with PRIORITY on COM. Before 0.82.1 pad 2 played it and there was no computer opponent.
+frames 4200
+args --p2 human
+config [ex setting]
+config p2_priority=PLAYER
+input 1200=start;1206=;1500=start;1506=;1560=down;1566=;1590=down;1596=;1620=down;1626=;1660=cross;1666=;1900=cross;1906=;2100=cross;2106=;2300=cross;2306=;2500=cross;2506=;2700=cross;2706=;2900=cross;2906=;3100=cross;3106=;3300=cross;3306=;3500=cross;3506=;3700=cross;3706=;3900=cross;3906=

@@ -1,0 +1,46 @@
+{
+  "source_checkpoint": 121,
+  "shipping": false,
+  "archives": [
+    {
+      "path": "cache/build/native121_windows.tar.xz",
+      "bytes": 20886692,
+      "sha256": "87080d599e785e4cc1afd839de4bd60e95bf4e62106322f2d7a84ad78493bb31",
+      "files": 24,
+      "all_payloads_verified": true,
+      "anchors": [
+        {
+          "path": "cache/build/collection_windows_aot.tar.xz",
+          "sha256": "e526a9352b4c88315a362ad9e402c7315c7135bad5ead6ca143554b1dc3282c2"
+        },
+        {
+          "path": "cache/build/menu118_windows.tar.xz",
+          "sha256": "3726a3843615ef36fa9168287d32b191ac0f9f33d071dd22ecb78d250cc37440"
+        },
+        {
+          "path": "cache/build/dreamcast_windows_aot.tar.xz",
+          "sha256": "e190f7c56a27a9fcc3f4e24341a922d42a6e4e2e92b1a9f9ced7ff6c3b94f952"
+        },
+        {
+          "path": "cache/build/regression119_windows.tar.xz",
+          "sha256": "2c2d9e53cdd8eac5e95b7b1f09be77598104112074701d64224268808930d9d9"
+        },
+        {
+          "path": "cache/build/native120_windows.tar.xz",
+          "sha256": "667fcda7bf6c6acd60bae5f0f3895aa52c6af66cc77c426cc5f8f0cf822b10a4"
+        }
+      ],
+      "platform": "Windows x64"
+    },
+    {
+      "path": "cache/build/naomi121_private_profile.tar.xz",
+      "bytes": 31872616,
+      "sha256": "20c8123326f77d175df05ced89b9fa7e82c70e92a2443562e91f61f7571c4a8f",
+      "files": 329,
+      "all_payloads_verified": true,
+      "platform": "Private Linux CPU diagnostic only; not a player",
+      "graphics_disabled": true,
+      "windows_performance_evidence": false
+    }
+  ]
+}

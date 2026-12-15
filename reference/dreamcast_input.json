@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "path": "./upload/dreamcast/Street Fighter Zero 3 Saikyo-ryu Dojo for Matching Service (Japan).part1.rar",
+      "name": "Street Fighter Zero 3 Saikyo-ryu Dojo for Matching Service (Japan).part1.rar",
+      "bytes": 314572800,
+      "sha256": "19851b9795dfe7a7d9f974ebdd98d6bc333535b0c32604af236513057c5cbb58"
+    },
+    {
+      "path": "./upload/dreamcast/Street Fighter Zero 3 Saikyo-ryu Dojo for Matching Service (Japan).part2.rar",
+      "name": "Street Fighter Zero 3 Saikyo-ryu Dojo for Matching Service (Japan).part2.rar",
+      "bytes": 245386427,
+      "sha256": "dbffae50c3f24f6c5c2a378a0b1038288fa870628235a9adbf162a042af2b24a"
+    },
+    {
+      "path": "./upload/dreamcast/extracted/Street Fighter Zero 3 Saikyo-ryu Dojo for Matching Service (Japan).chd",
+      "name": "Street Fighter Zero 3 Saikyo-ryu Dojo for Matching Service (Japan).chd",
+      "bytes": 560035798,
+      "sha256": "d60f16f10df8b32da04b7c7bcc2e4a4a7b8e24dea7a1918f892b7c4748fa19ac"
+    }
+  ],
+  "library_ids": [
+    "private backup reference",
+    "private backup reference"
+  ],
+  "source": "Owner uploaded multipart original game",
+  "extracted_crc": "DD6121B0"
+}

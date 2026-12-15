@@ -1,0 +1,25 @@
+{
+  "build": "Hyper Alpha Bison selection palette update 5",
+  "preview_palette": "runtime adaptation to original Bison portrait and standing sprite artwork; a separate official Final Bison select portrait is unverified",
+  "p1_start_preview": {
+    "changed_pixels": 6354,
+    "left": 6354,
+    "right": 0,
+    "top_rows_0_23": 677,
+    "bottom_rows_180_223": 1541,
+    "final_sha256": "1c2299fc348c516b3237674a5edb351d15e15eb21cd5697ea0fe86869aa1057e"
+  },
+  "p2_start_preview": {
+    "changed_pixels": 6221,
+    "left": 0,
+    "right": 6221,
+    "top_rows_0_23": 717,
+    "bottom_rows_180_223": 1368,
+    "final_sha256": "1430eaf7d2685d14717c6fe7d1d1926a4b74218e775ed00f75bc28caa3425aca"
+  },
+  "normal_preview_unchanged": true,
+  "boss_behavior_and_original_alpha3_match_palette_unchanged": true,
+  "game_audio_archives_unchanged": true,
+  "windows_binary_cross_compiled": true,
+  "windows_binary_executed_here": false
+}

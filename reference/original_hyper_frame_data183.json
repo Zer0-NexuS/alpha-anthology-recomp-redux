@@ -1,0 +1,12 @@
+{
+  "source_entry": 547,
+  "encoded_sha256": "76d187d47c0653d9a21ae3059a07ee84bb066b5a4ab1161998c2f11252cfff34",
+  "resident_loader_file_offset": "13CBC",
+  "original_load_address": "C84000",
+  "bytes": 553352,
+  "sha256": "f16fca27e65ab927777807e754fef1abda25294387e90397ce65fea8022ce364",
+  "native_word_swap_exact": true,
+  "native_sha256": "214b29fb3045d0a7ea2561127724d595f63e5f4f168f68bc39f86cc49d4decca",
+  "generator_sha256": "e3fc161efd6c0d129b5b0ab18d1aacb8b4f2fc7936dce3f3f20fa4aafb437882",
+  "scope": "Hyper own immutable sprite coordinates only; no Upper or Alpha3 asset substitution"
+}

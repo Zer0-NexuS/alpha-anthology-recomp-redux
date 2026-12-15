@@ -1,0 +1,29 @@
+{
+  "source_checkpoint": 155,
+  "shipping": false,
+  "archive": {
+    "path": "cache/build/gold155_build.tar.xz",
+    "bytes": 15224496,
+    "sha256": "371842c483f332af2d9ebdd95ff6162dad54de5b8dca1440586fb85e22e1de21",
+    "files": 81,
+    "all_payloads_verified": true,
+    "required_parent_source_sha256": "b5faf88dd1e291fbc83a81981cab5461efe06ce627a5b9f6ab35b7634cc42c45",
+    "parent_warm_cache": "cache/build/gold154_build.tar.xz",
+    "changed_objects": [
+      "build/collection_review_native/gold_native_000.o",
+      "build/collection_review_native/native_game.o",
+      "build/collection_review_native/scene_composition.o",
+      "build/collection_review_native/sound_preview.o",
+      "build/collection_review_native/test_gold_forms155.o",
+      "build/collection_review_native/windows_app.o",
+      "build/collection_windows/gold_native_000.o",
+      "build/collection_windows/native_game.o",
+      "build/collection_windows/scene_composition.o",
+      "build/collection_windows/sound_preview.o",
+      "build/collection_windows/windows_app.o"
+    ],
+    "private_executables_omitted": true,
+    "restore_payload_paths_relative_to_project": true,
+    "windows_runtime": false
+  }
+}

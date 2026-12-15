@@ -1,0 +1,28 @@
+{
+  "adapter_inputs": {
+    "tools/verify_gold_input_bridge155.py": "88b9a2062ed2f49bfbacde305ad5cc0059187e05bacd851077425dc07ee77a97",
+    "tools/gold_input_bridge155.py": "4c28ddc69528963798b394c0c52c960f78b45890e73356f578776346b1287e49",
+    "tools/verify_training_dispatch.py": "7dd26af15bad1442e4c9a6bdc0e3f5d98f595086a5d38d4ad01447c7feccefcd"
+  },
+  "original_module_sha256": "38946309c1a01b3ea0c63465c12e21fdec6a178dcd67e3a12e789f26b59c20c5",
+  "original_program_sha256": "ab464be11a49623ca6862ed1b0dc8023d133f0c4803a42c6b13930f4adc59983",
+  "native_file": "cache/aot/ro6/native_000.cpp",
+  "native_sha256": "b907bd42681c6d16d9c487e62bd822bd18495805ec0072c5a073a20090498e42",
+  "baseline_recovered_native_sha256": "70865dad323d13eaf56154cdd03b3f00a254b080e4c40e9f531d26abf0248e52",
+  "original_PS2_L2_gate": [
+    "2B4208",
+    "2B4238"
+  ],
+  "original_PS2_L2_mask": "0100",
+  "processed_variant_mask": "8000",
+  "PC_original_L2_binding": "Select/Back (pad bit0800): random selection",
+  "PC_variant_binding": "Start (pad bit0400): original form cycle",
+  "original_Start_variant_selection_preserved": true,
+  "original_L2_random_selection_preserved": true,
+  "original_input_gate_vectors": 65536,
+  "whole_native_cache_inverse_transform_exact": true,
+  "runtime_decoder": false,
+  "guest_program_bytes_changed": false,
+  "character_ID_forcing": false,
+  "CPU_clock_schedule_changed": false
+}

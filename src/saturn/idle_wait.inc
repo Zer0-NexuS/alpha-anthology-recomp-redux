@@ -1,0 +1,2 @@
+#define ALPHA_IDLE_PC 0x06010198u
+static const uint16_t alpha_idle_words[5]={0x63c0u,0x633cu,0x23d9u,0x33d0u,0x8bfau};

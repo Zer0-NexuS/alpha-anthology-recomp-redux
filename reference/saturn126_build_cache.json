@@ -1,0 +1,14 @@
+{
+  "source_checkpoint": 126,
+  "shipping": false,
+  "archive": {
+    "path": "cache/build/saturn126_build.tar.xz",
+    "bytes": 4302572,
+    "sha256": "7b4063935518b86e28c27a46e67a3bd504d82607a76fa0b52e6a22039fb19d06",
+    "files": 640,
+    "all_payloads_verified": true,
+    "platform": "Windows x64 Saturn19; private graphics replay diagnostics",
+    "content_bound_objects_and_link": true,
+    "windows_execution_verified": false
+  }
+}

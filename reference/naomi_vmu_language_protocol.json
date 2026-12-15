@@ -1,0 +1,94 @@
+{
+  "source_sha256": "75d81d6d3cbc4e904ff6d6c46b1b68a6abe70d709360f8020b41835cfc7bdb11",
+  "display_language_independent": true,
+  "global_country_RAM_unchanged": true,
+  "native_source_sites": [
+    {
+      "pc": "0x8c0379c6",
+      "original_opcode": "0x6320",
+      "native_adapter_result": 0
+    },
+    {
+      "pc": "0x8c0693a8",
+      "original_opcode": "0x6130",
+      "native_adapter_result": 0
+    },
+    {
+      "pc": "0x8c069b54",
+      "original_opcode": "0x6130",
+      "native_adapter_result": 0
+    },
+    {
+      "pc": "0x8c069ba6",
+      "original_opcode": "0x6120",
+      "native_adapter_result": 0
+    },
+    {
+      "pc": "0x8c069e16",
+      "original_opcode": "0x6120",
+      "native_adapter_result": 0
+    },
+    {
+      "pc": "0x8c07d6e4",
+      "original_opcode": "0x6320",
+      "native_adapter_result": 0
+    },
+    {
+      "pc": "0x8c07dfa2",
+      "original_opcode": "0x6120",
+      "native_adapter_result": 0
+    },
+    {
+      "pc": "0x8c07e06a",
+      "original_opcode": "0x6320",
+      "native_adapter_result": 0
+    },
+    {
+      "pc": "0x8c07e19c",
+      "original_opcode": "0x6210",
+      "native_adapter_result": 0
+    }
+  ],
+  "reason": "The original VMU protocol selects filenames and transfer buffers from country. Both UI languages use portable Matching/legacy storage; UI/text country stays independently selected. Explicit imports create independent copies only in the active language namespace.",
+  "verification": "PASS: English native and full production HLSL6000fields, custom C-ISM Zangief,40VMU reads,0writes,0interpreted CPU,0faults. See evidence/language/verification.json.",
+  "initial_configuration": {
+    "file": "src/naomi/factory_eeprom.h",
+    "source_validation_country_compare": "8C024158..8C024164",
+    "region_byte": 4,
+    "vmu_byte": 12,
+    "effect": "Initialize the per-language country before calculating both independent record CRCs; preserve the VM kit on the first English launch."
+  },
+  "selector_policy_file": "src/naomi/vmu_policy.cpp",
+  "selector_sites": [
+    {
+      "pc": "0x8c0693a8",
+      "source": 3,
+      "destination": 1
+    },
+    {
+      "pc": "0x8c069b54",
+      "source": 3,
+      "destination": 1
+    },
+    {
+      "pc": "0x8c069ba6",
+      "source": 2,
+      "destination": 1
+    },
+    {
+      "pc": "0x8c069e16",
+      "source": 2,
+      "destination": 1
+    },
+    {
+      "pc": "0x8c069fa2",
+      "source": 3,
+      "destination": 0
+    },
+    {
+      "pc": "0x8c069fba",
+      "source": 3,
+      "destination": 0
+    }
+  ]
+}

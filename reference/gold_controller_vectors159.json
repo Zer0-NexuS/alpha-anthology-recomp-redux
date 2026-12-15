@@ -1,0 +1,23 @@
+{
+  "original_module_sha256": "38946309c1a01b3ea0c63465c12e21fdec6a178dcd67e3a12e789f26b59c20c5",
+  "original_source_range": [
+    "4A4168",
+    "4A43BC"
+  ],
+  "original_physical_table": "4F9680",
+  "original_actions_table": "4F9690",
+  "original_profile": 5,
+  "cases": 320,
+  "rows": 5504,
+  "both_players": true,
+  "all_eighteen_assignments": true,
+  "all_eight_physical_slots": true,
+  "rapid_hold_release_and_select": true,
+  "raw_pad_words": true,
+  "original_directions_executed": true,
+  "vector_sha256": "4bf1ce887a8f74364392c7fb15808afd06bf66fcc4699cfad5fadffbda2659b1",
+  "generator_sha256": "6e8837476a15b03d21e516ddf57f09ee76a324e21d24ff5d13d0b7dca676ff6c",
+  "kernel_sha256": "7dd26af15bad1442e4c9a6bdc0e3f5d98f595086a5d38d4ad01447c7feccefcd",
+  "runtime_decoder": false,
+  "scope": "private source oracle; not Windows runtime or hardware input"
+}

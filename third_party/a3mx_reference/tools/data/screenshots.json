@@ -1,0 +1,210 @@
+{
+  "_about": "The screenshots in the documentation. tools/screenshots.py takes them (each program saves its own with --screenshot) and records sources_sha256, a hash of the files each depends on; tools/screenshots.py --check fails when those files have changed since, when an image is missing, or when no document links to it. \"artwork\" lists the other images in docs/images/ (drawn, not taken), so --check knows them. Take one again whenever what it shows changes (CONTRIBUTING.md).",
+  "artwork": [
+    "docs/images/a3mx.png",
+    "docs/images/a3mx_square.png",
+    "docs/images/a3mx_sm.png"
+  ],
+  "screenshots": [
+    {
+      "id": "launcher-dark",
+      "image": "docs/images/launcher-dark.png",
+      "shows": "the launcher, dark theme, default settings",
+      "take": {
+        "program": "launcher",
+        "args": [
+          "--theme",
+          "dark"
+        ]
+      },
+      "sources": [
+        "src/launcher",
+        "res/launcher_logo.png",
+        "src/platform/ext_features.h",
+        "src/platform/controls.h"
+      ],
+      "sources_sha256": "d796cf32a9e3332c2960cd5400863f33178bc87df6dfcba07cc20731b889df00",
+      "size": [
+        2000,
+        1480
+      ]
+    },
+    {
+      "id": "launcher-light",
+      "image": "docs/images/launcher-light.png",
+      "shows": "the launcher, light theme, default settings",
+      "take": {
+        "program": "launcher",
+        "args": [
+          "--theme",
+          "light"
+        ]
+      },
+      "sources": [
+        "src/launcher",
+        "res/launcher_logo.png",
+        "src/platform/ext_features.h",
+        "src/platform/controls.h"
+      ],
+      "sources_sha256": "d796cf32a9e3332c2960cd5400863f33178bc87df6dfcba07cc20731b889df00",
+      "size": [
+        2000,
+        1480
+      ]
+    },
+    {
+      "id": "launcher-paths",
+      "image": "docs/images/launcher-paths.png",
+      "shows": "the launcher's Paths tab",
+      "take": {
+        "program": "launcher",
+        "args": [
+          "--theme",
+          "dark",
+          "--tab",
+          "paths"
+        ]
+      },
+      "sources": [
+        "src/launcher",
+        "res/launcher_logo.png",
+        "src/platform/ext_features.h",
+        "src/platform/controls.h"
+      ],
+      "sources_sha256": "d796cf32a9e3332c2960cd5400863f33178bc87df6dfcba07cc20731b889df00",
+      "size": [
+        2000,
+        1480
+      ]
+    },
+    {
+      "id": "launcher-dependencies",
+      "image": "docs/images/launcher-dependencies.png",
+      "shows": "the launcher's Dependencies tab, before anything is downloaded",
+      "take": {
+        "program": "launcher",
+        "args": [
+          "--theme",
+          "dark",
+          "--tab",
+          "dependencies"
+        ]
+      },
+      "sources": [
+        "src/launcher",
+        "res/launcher_logo.png",
+        "src/platform/ext_features.h",
+        "src/platform/controls.h",
+        "tools/data/pins.json#downloads",
+        "tools/data/pins.json#sources"
+      ],
+      "sources_sha256": "f69f5e4a0904256bf854c6e2ef34067a267a83106c9f0b00cfd28086e3507205",
+      "size": [
+        2000,
+        1480
+      ]
+    },
+    {
+      "id": "launcher-inputs",
+      "image": "docs/images/launcher-inputs.png",
+      "shows": "the launcher's Inputs tab, nothing set up yet",
+      "take": {
+        "program": "launcher",
+        "args": [
+          "--theme",
+          "dark",
+          "--tab",
+          "inputs"
+        ]
+      },
+      "sources": [
+        "src/launcher",
+        "res/launcher_logo.png",
+        "src/platform/ext_features.h",
+        "src/platform/controls.h"
+      ],
+      "sources_sha256": "d796cf32a9e3332c2960cd5400863f33178bc87df6dfcba07cc20731b889df00",
+      "size": [
+        2000,
+        1480
+      ]
+    },
+    {
+      "id": "launcher-extensions",
+      "image": "docs/images/launcher-extensions.png",
+      "shows": "the launcher's Extensions tab, the defaults",
+      "take": {
+        "program": "launcher",
+        "args": [
+          "--theme",
+          "dark",
+          "--tab",
+          "extensions"
+        ]
+      },
+      "sources": [
+        "src/launcher",
+        "res/launcher_logo.png",
+        "src/platform/ext_features.h",
+        "src/platform/controls.h"
+      ],
+      "sources_sha256": "d796cf32a9e3332c2960cd5400863f33178bc87df6dfcba07cc20731b889df00",
+      "size": [
+        2000,
+        1480
+      ]
+    },
+    {
+      "id": "launcher-inputs-configure",
+      "image": "docs/images/launcher-inputs-configure.png",
+      "shows": "the launcher's Inputs tab, Configure open",
+      "take": {
+        "program": "launcher",
+        "args": [
+          "--theme",
+          "dark",
+          "--tab",
+          "inputs",
+          "--show",
+          "configure"
+        ]
+      },
+      "sources": [
+        "src/launcher",
+        "res/launcher_logo.png",
+        "src/platform/ext_features.h",
+        "src/platform/controls.h"
+      ],
+      "sources_sha256": "d796cf32a9e3332c2960cd5400863f33178bc87df6dfcba07cc20731b889df00",
+      "size": [
+        2000,
+        1480
+      ]
+    },
+    {
+      "id": "launcher-about",
+      "image": "docs/images/launcher-about.png",
+      "shows": "the launcher's About tab",
+      "take": {
+        "program": "launcher",
+        "args": [
+          "--theme",
+          "dark",
+          "--tab",
+          "about"
+        ]
+      },
+      "sources": [
+        "src/launcher",
+        "res/launcher_logo.png",
+        "src/platform/ext_features.h",
+        "src/platform/controls.h"
+      ],
+      "sources_sha256": "d796cf32a9e3332c2960cd5400863f33178bc87df6dfcba07cc20731b889df00",
+      "size": [
+        2000,
+        1480
+      ]
+    }
+  ]
+}

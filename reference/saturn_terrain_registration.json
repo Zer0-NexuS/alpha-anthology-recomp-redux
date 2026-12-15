@@ -1,0 +1,4395 @@
+{
+  "scope": "Original fixed-point scroll registers at measured positions, pooled across every original stage alias. A nonzero terrain-motion witness and constant relative phase are required; no runtime coincidence switches the policy.",
+  "stages": [
+    {
+      "stage": 0,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        12800,
+        511488
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/ryu/field-2700.v2",
+          "sha256": "ad296009fd37109be8f80f81bcb0000d1be3c2543cc874a4bcaac3f01e896c67",
+          "scroll_fixed": [
+            118784,
+            118784,
+            20480,
+            24576
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/ryu/field-3600.v2",
+          "sha256": "f5474e3597ce937f3eb643a6658e5a0e8818aa83c7180acaace66b8ea8d04dd0",
+          "scroll_fixed": [
+            151552,
+            138752,
+            27136,
+            37888
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/ryu/field-4900.v2",
+          "sha256": "1d0345df8b308aa626f68ea24d7921feff88737ae040869ff7031d6ab45bd4a3",
+          "scroll_fixed": [
+            86016,
+            98816,
+            13568,
+            11008
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 0,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        399872,
+        425984,
+        451840
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/ryu/field-2700.v2",
+          "sha256": "ad296009fd37109be8f80f81bcb0000d1be3c2543cc874a4bcaac3f01e896c67",
+          "scroll_fixed": [
+            118784,
+            118784,
+            20480,
+            24576
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/ryu/field-3600.v2",
+          "sha256": "f5474e3597ce937f3eb643a6658e5a0e8818aa83c7180acaace66b8ea8d04dd0",
+          "scroll_fixed": [
+            151552,
+            138752,
+            27136,
+            37888
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/ryu/field-4900.v2",
+          "sha256": "1d0345df8b308aa626f68ea24d7921feff88737ae040869ff7031d6ab45bd4a3",
+          "scroll_fixed": [
+            86016,
+            98816,
+            13568,
+            11008
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 0,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        410624,
+        430080,
+        449280
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/ryu/field-2700.v2",
+          "sha256": "ad296009fd37109be8f80f81bcb0000d1be3c2543cc874a4bcaac3f01e896c67",
+          "scroll_fixed": [
+            118784,
+            118784,
+            20480,
+            24576
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/ryu/field-3600.v2",
+          "sha256": "f5474e3597ce937f3eb643a6658e5a0e8818aa83c7180acaace66b8ea8d04dd0",
+          "scroll_fixed": [
+            151552,
+            138752,
+            27136,
+            37888
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/ryu/field-4900.v2",
+          "sha256": "1d0345df8b308aa626f68ea24d7921feff88737ae040869ff7031d6ab45bd4a3",
+          "scroll_fixed": [
+            86016,
+            98816,
+            13568,
+            11008
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        5632,
+        518400
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/ken/field-2700.v2",
+          "sha256": "381075907bb3cf58e8a442f9946678ffbaca8a1caa8d6f277dbc2a08ed390151",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            229376
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/ken/field-3600.v2",
+          "sha256": "a5e01b0cc9c96d1265b090c178fad21da5dfc2da705d09dcb33a28c06cbd13d6",
+          "scroll_fixed": [
+            151552,
+            145664,
+            142336,
+            254720
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/ken/field-4900.v2",
+          "sha256": "58991e8d007e6f293b0602164804a6c762b7f0579b32fd7166098437676ab006",
+          "scroll_fixed": [
+            86016,
+            91648,
+            95232,
+            203776
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        9216,
+        515072
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/ken/field-2700.v2",
+          "sha256": "381075907bb3cf58e8a442f9946678ffbaca8a1caa8d6f277dbc2a08ed390151",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            229376
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/ken/field-3600.v2",
+          "sha256": "a5e01b0cc9c96d1265b090c178fad21da5dfc2da705d09dcb33a28c06cbd13d6",
+          "scroll_fixed": [
+            151552,
+            145664,
+            142336,
+            254720
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/ken/field-4900.v2",
+          "sha256": "58991e8d007e6f293b0602164804a6c762b7f0579b32fd7166098437676ab006",
+          "scroll_fixed": [
+            86016,
+            91648,
+            95232,
+            203776
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        103168,
+        110592,
+        117760
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/ken/field-2700.v2",
+          "sha256": "381075907bb3cf58e8a442f9946678ffbaca8a1caa8d6f277dbc2a08ed390151",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            229376
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/ken/field-3600.v2",
+          "sha256": "a5e01b0cc9c96d1265b090c178fad21da5dfc2da705d09dcb33a28c06cbd13d6",
+          "scroll_fixed": [
+            151552,
+            145664,
+            142336,
+            254720
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/ken/field-4900.v2",
+          "sha256": "58991e8d007e6f293b0602164804a6c762b7f0579b32fd7166098437676ab006",
+          "scroll_fixed": [
+            86016,
+            91648,
+            95232,
+            203776
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        19456,
+        504576
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/gouki/field-2700.v2",
+          "sha256": "9c6482f5deb099f1bebb6817e06cf134f20e7e653dae7fb1896fe9f3d21fe9ac",
+          "scroll_fixed": [
+            118784,
+            118784,
+            20480,
+            493824
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/gouki/field-3600.v2",
+          "sha256": "75a7a4a2e65a51958e93fa5f70c1e5dde236ffad8a6e43cf6088de52adb61fb1",
+          "scroll_fixed": [
+            151552,
+            131840,
+            26880,
+            493824
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/gouki/field-4900.v2",
+          "sha256": "1e9dea9a6dfe5f45129607ba8539e476ebbda00ab9a1535a25fee2d1b3d092e9",
+          "scroll_fixed": [
+            86016,
+            105472,
+            13824,
+            493824
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dark_ryu/field-2700.v2",
+          "sha256": "177e0cac4bd46fb977ec9d55b3943d6cb0cbee829f958dc1ea289fe6fe9d5f28",
+          "scroll_fixed": [
+            118784,
+            118784,
+            20480,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dark_ryu/field-3600.v2",
+          "sha256": "069407ba870f0e91332d59ad167fedc8f233b49f52894468693906e5bcad0909",
+          "scroll_fixed": [
+            151552,
+            131840,
+            26880,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dark_ryu/field-4900.v2",
+          "sha256": "a004862580b23042da529b7d55df688a7caec904c5653c90e54086e6830b873c",
+          "scroll_fixed": [
+            86016,
+            105472,
+            13824,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        399616,
+        425984,
+        452096
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/gouki/field-2700.v2",
+          "sha256": "9c6482f5deb099f1bebb6817e06cf134f20e7e653dae7fb1896fe9f3d21fe9ac",
+          "scroll_fixed": [
+            118784,
+            118784,
+            20480,
+            493824
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/gouki/field-3600.v2",
+          "sha256": "75a7a4a2e65a51958e93fa5f70c1e5dde236ffad8a6e43cf6088de52adb61fb1",
+          "scroll_fixed": [
+            151552,
+            131840,
+            26880,
+            493824
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/gouki/field-4900.v2",
+          "sha256": "1e9dea9a6dfe5f45129607ba8539e476ebbda00ab9a1535a25fee2d1b3d092e9",
+          "scroll_fixed": [
+            86016,
+            105472,
+            13824,
+            493824
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dark_ryu/field-2700.v2",
+          "sha256": "177e0cac4bd46fb977ec9d55b3943d6cb0cbee829f958dc1ea289fe6fe9d5f28",
+          "scroll_fixed": [
+            118784,
+            118784,
+            20480,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dark_ryu/field-3600.v2",
+          "sha256": "069407ba870f0e91332d59ad167fedc8f233b49f52894468693906e5bcad0909",
+          "scroll_fixed": [
+            151552,
+            131840,
+            26880,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dark_ryu/field-4900.v2",
+          "sha256": "a004862580b23042da529b7d55df688a7caec904c5653c90e54086e6830b873c",
+          "scroll_fixed": [
+            86016,
+            105472,
+            13824,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        342272,
+        375040,
+        376832,
+        407808,
+        409600,
+        442368
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/gouki/field-2700.v2",
+          "sha256": "9c6482f5deb099f1bebb6817e06cf134f20e7e653dae7fb1896fe9f3d21fe9ac",
+          "scroll_fixed": [
+            118784,
+            118784,
+            20480,
+            493824
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/gouki/field-3600.v2",
+          "sha256": "75a7a4a2e65a51958e93fa5f70c1e5dde236ffad8a6e43cf6088de52adb61fb1",
+          "scroll_fixed": [
+            151552,
+            131840,
+            26880,
+            493824
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/gouki/field-4900.v2",
+          "sha256": "1e9dea9a6dfe5f45129607ba8539e476ebbda00ab9a1535a25fee2d1b3d092e9",
+          "scroll_fixed": [
+            86016,
+            105472,
+            13824,
+            493824
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dark_ryu/field-2700.v2",
+          "sha256": "177e0cac4bd46fb977ec9d55b3943d6cb0cbee829f958dc1ea289fe6fe9d5f28",
+          "scroll_fixed": [
+            118784,
+            118784,
+            20480,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dark_ryu/field-3600.v2",
+          "sha256": "069407ba870f0e91332d59ad167fedc8f233b49f52894468693906e5bcad0909",
+          "scroll_fixed": [
+            151552,
+            131840,
+            26880,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dark_ryu/field-4900.v2",
+          "sha256": "a004862580b23042da529b7d55df688a7caec904c5653c90e54086e6830b873c",
+          "scroll_fixed": [
+            86016,
+            105472,
+            13824,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        256,
+        10496,
+        513536
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/nash/field-2700.v2",
+          "sha256": "9408b8f4ede612399829001c67251e69f337ba1bbc1d21c3fdf4a53b3902d6de",
+          "scroll_fixed": [
+            117760,
+            118016,
+            118272,
+            230400
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/nash/field-3600.v2",
+          "sha256": "26fcfa1f7daaae251d2b3a1a7cb8302e3f3cc587392b614fb264084d9db340a5",
+          "scroll_fixed": [
+            151552,
+            140800,
+            138240,
+            262400
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/nash/field-4900.v2",
+          "sha256": "765b126e5a91c2524306f05aa3b3eefb2736d03e647e36140b81fb8c7c807077",
+          "scroll_fixed": [
+            86016,
+            96512,
+            99328,
+            200192
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        512,
+        13312,
+        510976
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/nash/field-2700.v2",
+          "sha256": "9408b8f4ede612399829001c67251e69f337ba1bbc1d21c3fdf4a53b3902d6de",
+          "scroll_fixed": [
+            117760,
+            118016,
+            118272,
+            230400
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/nash/field-3600.v2",
+          "sha256": "26fcfa1f7daaae251d2b3a1a7cb8302e3f3cc587392b614fb264084d9db340a5",
+          "scroll_fixed": [
+            151552,
+            140800,
+            138240,
+            262400
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/nash/field-4900.v2",
+          "sha256": "765b126e5a91c2524306f05aa3b3eefb2736d03e647e36140b81fb8c7c807077",
+          "scroll_fixed": [
+            86016,
+            96512,
+            99328,
+            200192
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        110848,
+        112640,
+        114176
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/nash/field-2700.v2",
+          "sha256": "9408b8f4ede612399829001c67251e69f337ba1bbc1d21c3fdf4a53b3902d6de",
+          "scroll_fixed": [
+            117760,
+            118016,
+            118272,
+            230400
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/nash/field-3600.v2",
+          "sha256": "26fcfa1f7daaae251d2b3a1a7cb8302e3f3cc587392b614fb264084d9db340a5",
+          "scroll_fixed": [
+            151552,
+            140800,
+            138240,
+            262400
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/nash/field-4900.v2",
+          "sha256": "765b126e5a91c2524306f05aa3b3eefb2736d03e647e36140b81fb8c7c807077",
+          "scroll_fixed": [
+            86016,
+            96512,
+            99328,
+            200192
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 4,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        7168,
+        516864
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/chun_li/field-2700.v2",
+          "sha256": "74569c99ebff655278e8258f27472fad8cd191af83218bbe2d40bb93b705ad3b",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            500736
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/chun_li/field-3600.v2",
+          "sha256": "239304d32c54ceb1b4b1a7a17dcd47f3b4bef43e74b6cb029a29ccf688ee55ba",
+          "scroll_fixed": [
+            151552,
+            144128,
+            132864,
+            500736
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/chun_li/field-4900.v2",
+          "sha256": "9f706d88f111ee8899e8847b36a94924940edab0f6c1528af6464c1c5b1f56b3",
+          "scroll_fixed": [
+            86016,
+            93184,
+            104192,
+            500736
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 4,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        18176,
+        505600
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/chun_li/field-2700.v2",
+          "sha256": "74569c99ebff655278e8258f27472fad8cd191af83218bbe2d40bb93b705ad3b",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            500736
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/chun_li/field-3600.v2",
+          "sha256": "239304d32c54ceb1b4b1a7a17dcd47f3b4bef43e74b6cb029a29ccf688ee55ba",
+          "scroll_fixed": [
+            151552,
+            144128,
+            132864,
+            500736
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/chun_li/field-4900.v2",
+          "sha256": "9f706d88f111ee8899e8847b36a94924940edab0f6c1528af6464c1c5b1f56b3",
+          "scroll_fixed": [
+            86016,
+            93184,
+            104192,
+            500736
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 4,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        349184,
+        381952,
+        414720
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/chun_li/field-2700.v2",
+          "sha256": "74569c99ebff655278e8258f27472fad8cd191af83218bbe2d40bb93b705ad3b",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            500736
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/chun_li/field-3600.v2",
+          "sha256": "239304d32c54ceb1b4b1a7a17dcd47f3b4bef43e74b6cb029a29ccf688ee55ba",
+          "scroll_fixed": [
+            151552,
+            144128,
+            132864,
+            500736
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/chun_li/field-4900.v2",
+          "sha256": "9f706d88f111ee8899e8847b36a94924940edab0f6c1528af6464c1c5b1f56b3",
+          "scroll_fixed": [
+            86016,
+            93184,
+            104192,
+            500736
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 5,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        256,
+        4096,
+        520192
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/adon/field-2700.v2",
+          "sha256": "59f212ebb3c982efe99ff45c6f73cb24d6bcdd23731da9d1062adb90e3f9ab3d",
+          "scroll_fixed": [
+            117760,
+            118016,
+            117760,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/adon/field-3600.v2",
+          "sha256": "f460246d3c9316b90f9882898e835ccb5b50a37ae788c60e3ea44bc185a370b0",
+          "scroll_fixed": [
+            151552,
+            147456,
+            151552,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/adon/field-4900.v2",
+          "sha256": "66da52ba7d7f4abe9dc0543f9e63ec45229eb1cdae46f9791ac0d9b972f0c5a8",
+          "scroll_fixed": [
+            86016,
+            90112,
+            86016,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 5,
+      "layer": 2,
+      "registered_with_terrain": true,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/adon/field-2700.v2",
+          "sha256": "59f212ebb3c982efe99ff45c6f73cb24d6bcdd23731da9d1062adb90e3f9ab3d",
+          "scroll_fixed": [
+            117760,
+            118016,
+            117760,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/adon/field-3600.v2",
+          "sha256": "f460246d3c9316b90f9882898e835ccb5b50a37ae788c60e3ea44bc185a370b0",
+          "scroll_fixed": [
+            151552,
+            147456,
+            151552,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/adon/field-4900.v2",
+          "sha256": "66da52ba7d7f4abe9dc0543f9e63ec45229eb1cdae46f9791ac0d9b972f0c5a8",
+          "scroll_fixed": [
+            86016,
+            90112,
+            86016,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 5,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        376832,
+        410624,
+        442368
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/adon/field-2700.v2",
+          "sha256": "59f212ebb3c982efe99ff45c6f73cb24d6bcdd23731da9d1062adb90e3f9ab3d",
+          "scroll_fixed": [
+            117760,
+            118016,
+            117760,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/adon/field-3600.v2",
+          "sha256": "f460246d3c9316b90f9882898e835ccb5b50a37ae788c60e3ea44bc185a370b0",
+          "scroll_fixed": [
+            151552,
+            147456,
+            151552,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/adon/field-4900.v2",
+          "sha256": "66da52ba7d7f4abe9dc0543f9e63ec45229eb1cdae46f9791ac0d9b972f0c5a8",
+          "scroll_fixed": [
+            86016,
+            90112,
+            86016,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 6,
+      "layer": 1,
+      "registered_with_terrain": true,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/sodom/field-2700.v2",
+          "sha256": "3b372552890e08ba5dc8d6f4a14c57a8e71a561bf89c5557167937f60a0612c7",
+          "scroll_fixed": [
+            117760,
+            117760,
+            117760,
+            228352
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/sodom/field-3600.v2",
+          "sha256": "592779f04ef9e4e1b21e477cf28da6f1ef30fc8bd0331663cac37d3ec0f06c77",
+          "scroll_fixed": [
+            151552,
+            151552,
+            151552,
+            260096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/sodom/field-4900.v2",
+          "sha256": "3219bbe5c111555b59df7450f76eaccd076e32bd11888b5c3a6ad5e696495b75",
+          "scroll_fixed": [
+            86016,
+            86016,
+            86016,
+            198656
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 6,
+      "layer": 2,
+      "registered_with_terrain": true,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/sodom/field-2700.v2",
+          "sha256": "3b372552890e08ba5dc8d6f4a14c57a8e71a561bf89c5557167937f60a0612c7",
+          "scroll_fixed": [
+            117760,
+            117760,
+            117760,
+            228352
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/sodom/field-3600.v2",
+          "sha256": "592779f04ef9e4e1b21e477cf28da6f1ef30fc8bd0331663cac37d3ec0f06c77",
+          "scroll_fixed": [
+            151552,
+            151552,
+            151552,
+            260096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/sodom/field-4900.v2",
+          "sha256": "3219bbe5c111555b59df7450f76eaccd076e32bd11888b5c3a6ad5e696495b75",
+          "scroll_fixed": [
+            86016,
+            86016,
+            86016,
+            198656
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 6,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        108544,
+        110592,
+        112640
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/sodom/field-2700.v2",
+          "sha256": "3b372552890e08ba5dc8d6f4a14c57a8e71a561bf89c5557167937f60a0612c7",
+          "scroll_fixed": [
+            117760,
+            117760,
+            117760,
+            228352
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/sodom/field-3600.v2",
+          "sha256": "592779f04ef9e4e1b21e477cf28da6f1ef30fc8bd0331663cac37d3ec0f06c77",
+          "scroll_fixed": [
+            151552,
+            151552,
+            151552,
+            260096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/sodom/field-4900.v2",
+          "sha256": "3219bbe5c111555b59df7450f76eaccd076e32bd11888b5c3a6ad5e696495b75",
+          "scroll_fixed": [
+            86016,
+            86016,
+            86016,
+            198656
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 7,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        8192,
+        516096
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/guy/field-2700.v2",
+          "sha256": "d4e700659b759e303713eeeb7ec679795a10e968918a9e981643f4d973cbe2fd",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/guy/field-3600.v2",
+          "sha256": "58b252e93c9a3d923b9ced591dc419c9ab95b2c209c6535a045ffea02301fdc8",
+          "scroll_fixed": [
+            151552,
+            143360,
+            147456,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/guy/field-4900.v2",
+          "sha256": "51e1097123f7ba17a6e0da24a24481d7685b459be4273d6a63c9d34e8104facf",
+          "scroll_fixed": [
+            86016,
+            94208,
+            90112,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 7,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        4096,
+        520192
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/guy/field-2700.v2",
+          "sha256": "d4e700659b759e303713eeeb7ec679795a10e968918a9e981643f4d973cbe2fd",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/guy/field-3600.v2",
+          "sha256": "58b252e93c9a3d923b9ced591dc419c9ab95b2c209c6535a045ffea02301fdc8",
+          "scroll_fixed": [
+            151552,
+            143360,
+            147456,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/guy/field-4900.v2",
+          "sha256": "51e1097123f7ba17a6e0da24a24481d7685b459be4273d6a63c9d34e8104facf",
+          "scroll_fixed": [
+            86016,
+            94208,
+            90112,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 7,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        376832,
+        409600,
+        442368
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/guy/field-2700.v2",
+          "sha256": "d4e700659b759e303713eeeb7ec679795a10e968918a9e981643f4d973cbe2fd",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/guy/field-3600.v2",
+          "sha256": "58b252e93c9a3d923b9ced591dc419c9ab95b2c209c6535a045ffea02301fdc8",
+          "scroll_fixed": [
+            151552,
+            143360,
+            147456,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/guy/field-4900.v2",
+          "sha256": "51e1097123f7ba17a6e0da24a24481d7685b459be4273d6a63c9d34e8104facf",
+          "scroll_fixed": [
+            86016,
+            94208,
+            90112,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 8,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        512,
+        21504,
+        502528
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/birdie/field-2700.v2",
+          "sha256": "0c126831930f5aa88dba3d37bc5b46a0c4d425690d2081ff63f59a89414462ea",
+          "scroll_fixed": [
+            117760,
+            118272,
+            118016,
+            493824
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/birdie/field-3600.v2",
+          "sha256": "7572833c153103f0dec7b7ea054dd649afaa1663cd663a7f9cf4efddf3010ee8",
+          "scroll_fixed": [
+            151552,
+            129792,
+            144640,
+            493824
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/birdie/field-4900.v2",
+          "sha256": "9a0f70a4ca0e7971667f79a811fd5e70b250a1198c6ef577dfb81e1cfd0a3563",
+          "scroll_fixed": [
+            86016,
+            107520,
+            92928,
+            493824
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 8,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        256,
+        6912,
+        517376
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/birdie/field-2700.v2",
+          "sha256": "0c126831930f5aa88dba3d37bc5b46a0c4d425690d2081ff63f59a89414462ea",
+          "scroll_fixed": [
+            117760,
+            118272,
+            118016,
+            493824
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/birdie/field-3600.v2",
+          "sha256": "7572833c153103f0dec7b7ea054dd649afaa1663cd663a7f9cf4efddf3010ee8",
+          "scroll_fixed": [
+            151552,
+            129792,
+            144640,
+            493824
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/birdie/field-4900.v2",
+          "sha256": "9a0f70a4ca0e7971667f79a811fd5e70b250a1198c6ef577dfb81e1cfd0a3563",
+          "scroll_fixed": [
+            86016,
+            107520,
+            92928,
+            493824
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 8,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        342272,
+        376064,
+        407808
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/birdie/field-2700.v2",
+          "sha256": "0c126831930f5aa88dba3d37bc5b46a0c4d425690d2081ff63f59a89414462ea",
+          "scroll_fixed": [
+            117760,
+            118272,
+            118016,
+            493824
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/birdie/field-3600.v2",
+          "sha256": "7572833c153103f0dec7b7ea054dd649afaa1663cd663a7f9cf4efddf3010ee8",
+          "scroll_fixed": [
+            151552,
+            129792,
+            144640,
+            493824
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/birdie/field-4900.v2",
+          "sha256": "9a0f70a4ca0e7971667f79a811fd5e70b250a1198c6ef577dfb81e1cfd0a3563",
+          "scroll_fixed": [
+            86016,
+            107520,
+            92928,
+            493824
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 9,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        465408,
+        483328,
+        500992
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/rose/field-2700.v2",
+          "sha256": "003f1a6e417cf561833b922533782f77f72ac5c09ccd3af4669b65756a4dabf0",
+          "scroll_fixed": [
+            118784,
+            77824,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/rose/field-3600.v2",
+          "sha256": "dae2d2b332caf141a55f13f87f8d307e751f1b737d2960ab443e6d2d15cdc673",
+          "scroll_fixed": [
+            151552,
+            92672,
+            148480,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/rose/field-4900.v2",
+          "sha256": "9ea999d285562662675b381bdeedeb9eeec8c153da90c83d076d18db1eb5ec1e",
+          "scroll_fixed": [
+            86016,
+            62720,
+            88832,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 9,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        2816,
+        521216
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/rose/field-2700.v2",
+          "sha256": "003f1a6e417cf561833b922533782f77f72ac5c09ccd3af4669b65756a4dabf0",
+          "scroll_fixed": [
+            118784,
+            77824,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/rose/field-3600.v2",
+          "sha256": "dae2d2b332caf141a55f13f87f8d307e751f1b737d2960ab443e6d2d15cdc673",
+          "scroll_fixed": [
+            151552,
+            92672,
+            148480,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/rose/field-4900.v2",
+          "sha256": "9ea999d285562662675b381bdeedeb9eeec8c153da90c83d076d18db1eb5ec1e",
+          "scroll_fixed": [
+            86016,
+            62720,
+            88832,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 9,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        376832,
+        409600,
+        442368
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/rose/field-2700.v2",
+          "sha256": "003f1a6e417cf561833b922533782f77f72ac5c09ccd3af4669b65756a4dabf0",
+          "scroll_fixed": [
+            118784,
+            77824,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/rose/field-3600.v2",
+          "sha256": "dae2d2b332caf141a55f13f87f8d307e751f1b737d2960ab443e6d2d15cdc673",
+          "scroll_fixed": [
+            151552,
+            92672,
+            148480,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/rose/field-4900.v2",
+          "sha256": "9ea999d285562662675b381bdeedeb9eeec8c153da90c83d076d18db1eb5ec1e",
+          "scroll_fixed": [
+            86016,
+            62720,
+            88832,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 10,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        1536,
+        522496
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/vega/field-2700.v2",
+          "sha256": "6eeb332b1a9e9f97f62c4f0958ddce856a35587a9dcf6f18902c288cefcb291c",
+          "scroll_fixed": [
+            117760,
+            117760,
+            117760,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/vega/field-3600.v2",
+          "sha256": "cfcf0205d45606351584eceb83a80d40e76a9a522c365fb7b54da408575dfde3",
+          "scroll_fixed": [
+            151552,
+            149760,
+            149760,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/vega/field-4900.v2",
+          "sha256": "4c29f6b2c8585b888aacaf612bbdd7f958148e7c9f134fab87193e058ce228f1",
+          "scroll_fixed": [
+            86016,
+            87552,
+            87552,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/juni/field-2700.v2",
+          "sha256": "616d06ffefcde490d59250fcd120b97b5c085474edde1497f9fe2c18924e6f29",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/juni/field-3600.v2",
+          "sha256": "0039b0cce6abc797611b54b068b56cc04af96ed99ae1656a24f63f764b50b969",
+          "scroll_fixed": [
+            151552,
+            149760,
+            149760,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/juni/field-4900.v2",
+          "sha256": "8c9e3cdbf4813c617371b1a3bfc6e75ddbcff3b239e2885bc5f50f973dbe160e",
+          "scroll_fixed": [
+            86016,
+            87552,
+            87552,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/juli/field-2700.v2",
+          "sha256": "616d06ffefcde490d59250fcd120b97b5c085474edde1497f9fe2c18924e6f29",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/juli/field-3600.v2",
+          "sha256": "0039b0cce6abc797611b54b068b56cc04af96ed99ae1656a24f63f764b50b969",
+          "scroll_fixed": [
+            151552,
+            149760,
+            149760,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/juli/field-4900.v2",
+          "sha256": "8c9e3cdbf4813c617371b1a3bfc6e75ddbcff3b239e2885bc5f50f973dbe160e",
+          "scroll_fixed": [
+            86016,
+            87552,
+            87552,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 10,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        1536,
+        522496
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/vega/field-2700.v2",
+          "sha256": "6eeb332b1a9e9f97f62c4f0958ddce856a35587a9dcf6f18902c288cefcb291c",
+          "scroll_fixed": [
+            117760,
+            117760,
+            117760,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/vega/field-3600.v2",
+          "sha256": "cfcf0205d45606351584eceb83a80d40e76a9a522c365fb7b54da408575dfde3",
+          "scroll_fixed": [
+            151552,
+            149760,
+            149760,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/vega/field-4900.v2",
+          "sha256": "4c29f6b2c8585b888aacaf612bbdd7f958148e7c9f134fab87193e058ce228f1",
+          "scroll_fixed": [
+            86016,
+            87552,
+            87552,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/juni/field-2700.v2",
+          "sha256": "616d06ffefcde490d59250fcd120b97b5c085474edde1497f9fe2c18924e6f29",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/juni/field-3600.v2",
+          "sha256": "0039b0cce6abc797611b54b068b56cc04af96ed99ae1656a24f63f764b50b969",
+          "scroll_fixed": [
+            151552,
+            149760,
+            149760,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/juni/field-4900.v2",
+          "sha256": "8c9e3cdbf4813c617371b1a3bfc6e75ddbcff3b239e2885bc5f50f973dbe160e",
+          "scroll_fixed": [
+            86016,
+            87552,
+            87552,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/juli/field-2700.v2",
+          "sha256": "616d06ffefcde490d59250fcd120b97b5c085474edde1497f9fe2c18924e6f29",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/juli/field-3600.v2",
+          "sha256": "0039b0cce6abc797611b54b068b56cc04af96ed99ae1656a24f63f764b50b969",
+          "scroll_fixed": [
+            151552,
+            149760,
+            149760,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/juli/field-4900.v2",
+          "sha256": "8c9e3cdbf4813c617371b1a3bfc6e75ddbcff3b239e2885bc5f50f973dbe160e",
+          "scroll_fixed": [
+            86016,
+            87552,
+            87552,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 10,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        376832,
+        409600,
+        410624,
+        442368
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/vega/field-2700.v2",
+          "sha256": "6eeb332b1a9e9f97f62c4f0958ddce856a35587a9dcf6f18902c288cefcb291c",
+          "scroll_fixed": [
+            117760,
+            117760,
+            117760,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/vega/field-3600.v2",
+          "sha256": "cfcf0205d45606351584eceb83a80d40e76a9a522c365fb7b54da408575dfde3",
+          "scroll_fixed": [
+            151552,
+            149760,
+            149760,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/vega/field-4900.v2",
+          "sha256": "4c29f6b2c8585b888aacaf612bbdd7f958148e7c9f134fab87193e058ce228f1",
+          "scroll_fixed": [
+            86016,
+            87552,
+            87552,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/juni/field-2700.v2",
+          "sha256": "616d06ffefcde490d59250fcd120b97b5c085474edde1497f9fe2c18924e6f29",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/juni/field-3600.v2",
+          "sha256": "0039b0cce6abc797611b54b068b56cc04af96ed99ae1656a24f63f764b50b969",
+          "scroll_fixed": [
+            151552,
+            149760,
+            149760,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/juni/field-4900.v2",
+          "sha256": "8c9e3cdbf4813c617371b1a3bfc6e75ddbcff3b239e2885bc5f50f973dbe160e",
+          "scroll_fixed": [
+            86016,
+            87552,
+            87552,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/juli/field-2700.v2",
+          "sha256": "616d06ffefcde490d59250fcd120b97b5c085474edde1497f9fe2c18924e6f29",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/juli/field-3600.v2",
+          "sha256": "0039b0cce6abc797611b54b068b56cc04af96ed99ae1656a24f63f764b50b969",
+          "scroll_fixed": [
+            151552,
+            149760,
+            149760,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/juli/field-4900.v2",
+          "sha256": "8c9e3cdbf4813c617371b1a3bfc6e75ddbcff3b239e2885bc5f50f973dbe160e",
+          "scroll_fixed": [
+            86016,
+            87552,
+            87552,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 11,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        256,
+        14336,
+        509696
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/sagat/field-2700.v2",
+          "sha256": "03774a8b0450da4481551f821ca290114de8492de0c9ad4e6206776bd0ba3a3a",
+          "scroll_fixed": [
+            117760,
+            118016,
+            20224,
+            203776
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/sagat/field-3600.v2",
+          "sha256": "1cf759ccd8a5696443e07836e44584a980dc69abaa61c60ce3d472d6fdf8c654",
+          "scroll_fixed": [
+            151552,
+            136960,
+            24832,
+            230144
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/sagat/field-4900.v2",
+          "sha256": "779a89d2ca2d9b33822b1e82ec06c842356db0dbdd818877222712e8191b56ff",
+          "scroll_fixed": [
+            86016,
+            100352,
+            15872,
+            179200
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 11,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        397568,
+        426752,
+        454144
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/sagat/field-2700.v2",
+          "sha256": "03774a8b0450da4481551f821ca290114de8492de0c9ad4e6206776bd0ba3a3a",
+          "scroll_fixed": [
+            117760,
+            118016,
+            20224,
+            203776
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/sagat/field-3600.v2",
+          "sha256": "1cf759ccd8a5696443e07836e44584a980dc69abaa61c60ce3d472d6fdf8c654",
+          "scroll_fixed": [
+            151552,
+            136960,
+            24832,
+            230144
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/sagat/field-4900.v2",
+          "sha256": "779a89d2ca2d9b33822b1e82ec06c842356db0dbdd818877222712e8191b56ff",
+          "scroll_fixed": [
+            86016,
+            100352,
+            15872,
+            179200
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 11,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        78592,
+        86016,
+        93184
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/sagat/field-2700.v2",
+          "sha256": "03774a8b0450da4481551f821ca290114de8492de0c9ad4e6206776bd0ba3a3a",
+          "scroll_fixed": [
+            117760,
+            118016,
+            20224,
+            203776
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/sagat/field-3600.v2",
+          "sha256": "1cf759ccd8a5696443e07836e44584a980dc69abaa61c60ce3d472d6fdf8c654",
+          "scroll_fixed": [
+            151552,
+            136960,
+            24832,
+            230144
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/sagat/field-4900.v2",
+          "sha256": "779a89d2ca2d9b33822b1e82ec06c842356db0dbdd818877222712e8191b56ff",
+          "scroll_fixed": [
+            86016,
+            100352,
+            15872,
+            179200
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 12,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        21504,
+        502528
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/dan/field-2700.v2",
+          "sha256": "35e0dc83f9666ad41c934209841f02c48fd491bfc1d68624a9a622d251fae064",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            262144
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dan/field-3600.v2",
+          "sha256": "25aa44566db77914b273e0798996215671813d33d3b8e0180f23bb12412455fc",
+          "scroll_fixed": [
+            151552,
+            129792,
+            144896,
+            284416
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dan/field-4900.v2",
+          "sha256": "b7cd17337032490d859117915006391a7002e56ccbc11092bc67f21794d711e2",
+          "scroll_fixed": [
+            86016,
+            107520,
+            92672,
+            239616
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 12,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        6656,
+        517632
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/dan/field-2700.v2",
+          "sha256": "35e0dc83f9666ad41c934209841f02c48fd491bfc1d68624a9a622d251fae064",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            262144
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dan/field-3600.v2",
+          "sha256": "25aa44566db77914b273e0798996215671813d33d3b8e0180f23bb12412455fc",
+          "scroll_fixed": [
+            151552,
+            129792,
+            144896,
+            284416
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dan/field-4900.v2",
+          "sha256": "b7cd17337032490d859117915006391a7002e56ccbc11092bc67f21794d711e2",
+          "scroll_fixed": [
+            86016,
+            107520,
+            92672,
+            239616
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 12,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        132864,
+        143360,
+        153600
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/dan/field-2700.v2",
+          "sha256": "35e0dc83f9666ad41c934209841f02c48fd491bfc1d68624a9a622d251fae064",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            262144
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dan/field-3600.v2",
+          "sha256": "25aa44566db77914b273e0798996215671813d33d3b8e0180f23bb12412455fc",
+          "scroll_fixed": [
+            151552,
+            129792,
+            144896,
+            284416
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dan/field-4900.v2",
+          "sha256": "b7cd17337032490d859117915006391a7002e56ccbc11092bc67f21794d711e2",
+          "scroll_fixed": [
+            86016,
+            107520,
+            92672,
+            239616
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 13,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        9728,
+        514560
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/sakura/field-2700.v2",
+          "sha256": "7749da2dab0a0cbc2584d7421101828940f7f009370f5fe51439a32689553344",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/sakura/field-3600.v2",
+          "sha256": "55464839fe760f4dbbdd2e5f88ec9a774a8f4b92042ee8be28c78352000f4e55",
+          "scroll_fixed": [
+            151552,
+            141824,
+            149504,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/sakura/field-4900.v2",
+          "sha256": "73d009308898ba994b90d7da12de22d8d67657b3e70df4fb5c8603efa3adf3b5",
+          "scroll_fixed": [
+            86016,
+            95744,
+            87808,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 13,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        1792,
+        522240
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/sakura/field-2700.v2",
+          "sha256": "7749da2dab0a0cbc2584d7421101828940f7f009370f5fe51439a32689553344",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/sakura/field-3600.v2",
+          "sha256": "55464839fe760f4dbbdd2e5f88ec9a774a8f4b92042ee8be28c78352000f4e55",
+          "scroll_fixed": [
+            151552,
+            141824,
+            149504,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/sakura/field-4900.v2",
+          "sha256": "73d009308898ba994b90d7da12de22d8d67657b3e70df4fb5c8603efa3adf3b5",
+          "scroll_fixed": [
+            86016,
+            95744,
+            87808,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 13,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        376832,
+        409600,
+        442368
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/sakura/field-2700.v2",
+          "sha256": "7749da2dab0a0cbc2584d7421101828940f7f009370f5fe51439a32689553344",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/sakura/field-3600.v2",
+          "sha256": "55464839fe760f4dbbdd2e5f88ec9a774a8f4b92042ee8be28c78352000f4e55",
+          "scroll_fixed": [
+            151552,
+            141824,
+            149504,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/sakura/field-4900.v2",
+          "sha256": "73d009308898ba994b90d7da12de22d8d67657b3e70df4fb5c8603efa3adf3b5",
+          "scroll_fixed": [
+            86016,
+            95744,
+            87808,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 14,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        4096,
+        520192
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/rolento/field-2700.v2",
+          "sha256": "22c159bd83790a7789fea57f0c7e49bd12a875d24f5439a11be2add69eb94df0",
+          "scroll_fixed": [
+            118784,
+            118784,
+            170496,
+            493824
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/rolento/field-3600.v2",
+          "sha256": "d337ea3414b628b4e40243001a126813a3d1f16cbce61a395d53299f3cadaf2e",
+          "scroll_fixed": [
+            151552,
+            147456,
+            135680,
+            493824
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/rolento/field-4900.v2",
+          "sha256": "593fac6d1878827aa8d7a75be7c0e22453398c407661df565cad1ff6623776f6",
+          "scroll_fixed": [
+            86016,
+            90112,
+            59904,
+            493824
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 14,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        51712,
+        498176,
+        508416
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/rolento/field-2700.v2",
+          "sha256": "22c159bd83790a7789fea57f0c7e49bd12a875d24f5439a11be2add69eb94df0",
+          "scroll_fixed": [
+            118784,
+            118784,
+            170496,
+            493824
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/rolento/field-3600.v2",
+          "sha256": "d337ea3414b628b4e40243001a126813a3d1f16cbce61a395d53299f3cadaf2e",
+          "scroll_fixed": [
+            151552,
+            147456,
+            135680,
+            493824
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/rolento/field-4900.v2",
+          "sha256": "593fac6d1878827aa8d7a75be7c0e22453398c407661df565cad1ff6623776f6",
+          "scroll_fixed": [
+            86016,
+            90112,
+            59904,
+            493824
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 14,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        342272,
+        375040,
+        407808
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/rolento/field-2700.v2",
+          "sha256": "22c159bd83790a7789fea57f0c7e49bd12a875d24f5439a11be2add69eb94df0",
+          "scroll_fixed": [
+            118784,
+            118784,
+            170496,
+            493824
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/rolento/field-3600.v2",
+          "sha256": "d337ea3414b628b4e40243001a126813a3d1f16cbce61a395d53299f3cadaf2e",
+          "scroll_fixed": [
+            151552,
+            147456,
+            135680,
+            493824
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/rolento/field-4900.v2",
+          "sha256": "593fac6d1878827aa8d7a75be7c0e22453398c407661df565cad1ff6623776f6",
+          "scroll_fixed": [
+            86016,
+            90112,
+            59904,
+            493824
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 15,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        14336,
+        509952
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/dhalsim/field-2700.v2",
+          "sha256": "96788a57dc787430acfb06c0062325f78b0c5f5d4852f1986b78c85031a12e22",
+          "scroll_fixed": [
+            118784,
+            118784,
+            22528,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dhalsim/field-3600.v2",
+          "sha256": "cf08822d58f82124e38eb5e2fe568584888e23df111f79d46790ef71e66ee1bb",
+          "scroll_fixed": [
+            151552,
+            137216,
+            25600,
+            17920
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dhalsim/field-4900.v2",
+          "sha256": "a4ef7331d055d50323ee4eb5c16b41663a968736f4b395058b396a92281dc5f5",
+          "scroll_fixed": [
+            86016,
+            100352,
+            19200,
+            514304
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 15,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        398336,
+        428032,
+        457472
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/dhalsim/field-2700.v2",
+          "sha256": "96788a57dc787430acfb06c0062325f78b0c5f5d4852f1986b78c85031a12e22",
+          "scroll_fixed": [
+            118784,
+            118784,
+            22528,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dhalsim/field-3600.v2",
+          "sha256": "cf08822d58f82124e38eb5e2fe568584888e23df111f79d46790ef71e66ee1bb",
+          "scroll_fixed": [
+            151552,
+            137216,
+            25600,
+            17920
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dhalsim/field-4900.v2",
+          "sha256": "a4ef7331d055d50323ee4eb5c16b41663a968736f4b395058b396a92281dc5f5",
+          "scroll_fixed": [
+            86016,
+            100352,
+            19200,
+            514304
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 15,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        390656,
+        409600,
+        428288
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/dhalsim/field-2700.v2",
+          "sha256": "96788a57dc787430acfb06c0062325f78b0c5f5d4852f1986b78c85031a12e22",
+          "scroll_fixed": [
+            118784,
+            118784,
+            22528,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dhalsim/field-3600.v2",
+          "sha256": "cf08822d58f82124e38eb5e2fe568584888e23df111f79d46790ef71e66ee1bb",
+          "scroll_fixed": [
+            151552,
+            137216,
+            25600,
+            17920
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dhalsim/field-4900.v2",
+          "sha256": "a4ef7331d055d50323ee4eb5c16b41663a968736f4b395058b396a92281dc5f5",
+          "scroll_fixed": [
+            86016,
+            100352,
+            19200,
+            514304
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 16,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        5632,
+        518400
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/zangief/field-2700.v2",
+          "sha256": "5dc5b2837ad87ab5a6aa6020884bd2a863d42b63d6c6fc28e2bff3a9831e3b35",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            208384
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/zangief/field-3600.v2",
+          "sha256": "d306626f88a9458d985b0aea54d3dcd5b2ed31028a6d449669020651dbe43e14",
+          "scroll_fixed": [
+            151552,
+            145664,
+            145664,
+            242944
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/zangief/field-4900.v2",
+          "sha256": "04ef3d5ae0e73913e975c2e2fb08996997b9148e4f09666cd2c443b728be0802",
+          "scroll_fixed": [
+            86016,
+            91648,
+            91648,
+            173568
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 16,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        5632,
+        518400
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/zangief/field-2700.v2",
+          "sha256": "5dc5b2837ad87ab5a6aa6020884bd2a863d42b63d6c6fc28e2bff3a9831e3b35",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            208384
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/zangief/field-3600.v2",
+          "sha256": "d306626f88a9458d985b0aea54d3dcd5b2ed31028a6d449669020651dbe43e14",
+          "scroll_fixed": [
+            151552,
+            145664,
+            145664,
+            242944
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/zangief/field-4900.v2",
+          "sha256": "04ef3d5ae0e73913e975c2e2fb08996997b9148e4f09666cd2c443b728be0802",
+          "scroll_fixed": [
+            86016,
+            91648,
+            91648,
+            173568
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 16,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        87552,
+        89600,
+        91392
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/zangief/field-2700.v2",
+          "sha256": "5dc5b2837ad87ab5a6aa6020884bd2a863d42b63d6c6fc28e2bff3a9831e3b35",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            208384
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/zangief/field-3600.v2",
+          "sha256": "d306626f88a9458d985b0aea54d3dcd5b2ed31028a6d449669020651dbe43e14",
+          "scroll_fixed": [
+            151552,
+            145664,
+            145664,
+            242944
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/zangief/field-4900.v2",
+          "sha256": "04ef3d5ae0e73913e975c2e2fb08996997b9148e4f09666cd2c443b728be0802",
+          "scroll_fixed": [
+            86016,
+            91648,
+            91648,
+            173568
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 17,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        9984,
+        514304
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/gen/field-2700.v2",
+          "sha256": "3ca1d9d89f00fc99fd77250ca41401cc51b36b3950f24ac8173a49b0da4c26bf",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            500736
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/gen/field-3600.v2",
+          "sha256": "b4d3a4c6a0c546489be1f252c35464ef8c0520869f8e55ff6f86dae701426a32",
+          "scroll_fixed": [
+            151552,
+            141568,
+            148992,
+            500736
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/gen/field-4900.v2",
+          "sha256": "8165d42954b1af5a5d97faa23ef069ae7430e925e86d228653b5b22153cc79ed",
+          "scroll_fixed": [
+            86016,
+            96000,
+            88320,
+            500736
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 17,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        2304,
+        521728
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/gen/field-2700.v2",
+          "sha256": "3ca1d9d89f00fc99fd77250ca41401cc51b36b3950f24ac8173a49b0da4c26bf",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            500736
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/gen/field-3600.v2",
+          "sha256": "b4d3a4c6a0c546489be1f252c35464ef8c0520869f8e55ff6f86dae701426a32",
+          "scroll_fixed": [
+            151552,
+            141568,
+            148992,
+            500736
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/gen/field-4900.v2",
+          "sha256": "8165d42954b1af5a5d97faa23ef069ae7430e925e86d228653b5b22153cc79ed",
+          "scroll_fixed": [
+            86016,
+            96000,
+            88320,
+            500736
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 17,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        349184,
+        381952,
+        414720
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/gen/field-2700.v2",
+          "sha256": "3ca1d9d89f00fc99fd77250ca41401cc51b36b3950f24ac8173a49b0da4c26bf",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            500736
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/gen/field-3600.v2",
+          "sha256": "b4d3a4c6a0c546489be1f252c35464ef8c0520869f8e55ff6f86dae701426a32",
+          "scroll_fixed": [
+            151552,
+            141568,
+            148992,
+            500736
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/gen/field-4900.v2",
+          "sha256": "8165d42954b1af5a5d97faa23ef069ae7430e925e86d228653b5b22153cc79ed",
+          "scroll_fixed": [
+            86016,
+            96000,
+            88320,
+            500736
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 19,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        8192,
+        516096
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/karin/field-2700.v2",
+          "sha256": "69a26ac984257b566287a5459dc54b0742de0803bbf26923797375f3c1151075",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/karin/field-3600.v2",
+          "sha256": "d65aea80485c48c42f997249660e0596c6fe142483a82a7d41c8cce9853bfba9",
+          "scroll_fixed": [
+            151552,
+            143360,
+            151552,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/karin/field-4900.v2",
+          "sha256": "3cdf8dd0cbc5dc0a9390ef20510b5a51032f500aa416ba7831408a893a5819bb",
+          "scroll_fixed": [
+            86016,
+            94208,
+            86016,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 19,
+      "layer": 2,
+      "registered_with_terrain": true,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/karin/field-2700.v2",
+          "sha256": "69a26ac984257b566287a5459dc54b0742de0803bbf26923797375f3c1151075",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/karin/field-3600.v2",
+          "sha256": "d65aea80485c48c42f997249660e0596c6fe142483a82a7d41c8cce9853bfba9",
+          "scroll_fixed": [
+            151552,
+            143360,
+            151552,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/karin/field-4900.v2",
+          "sha256": "3cdf8dd0cbc5dc0a9390ef20510b5a51032f500aa416ba7831408a893a5819bb",
+          "scroll_fixed": [
+            86016,
+            94208,
+            86016,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 19,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        376832,
+        409600,
+        442368
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/karin/field-2700.v2",
+          "sha256": "69a26ac984257b566287a5459dc54b0742de0803bbf26923797375f3c1151075",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/karin/field-3600.v2",
+          "sha256": "d65aea80485c48c42f997249660e0596c6fe142483a82a7d41c8cce9853bfba9",
+          "scroll_fixed": [
+            151552,
+            143360,
+            151552,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/karin/field-4900.v2",
+          "sha256": "3cdf8dd0cbc5dc0a9390ef20510b5a51032f500aa416ba7831408a893a5819bb",
+          "scroll_fixed": [
+            86016,
+            94208,
+            86016,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 21,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        5888,
+        518144
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/m_bison/field-2700.v2",
+          "sha256": "f9fa5371383f11139785504fdfeb14b9c9dfaf6d0db8b451d7960d63fc83bed5",
+          "scroll_fixed": [
+            118784,
+            118784,
+            53248,
+            53248
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/m_bison/field-3600.v2",
+          "sha256": "6f33cb5ce1f128fe315ceb07b98a25b40c11cd976abf4c63ed0425c6f0c840d2",
+          "scroll_fixed": [
+            151552,
+            145408,
+            79872,
+            79872
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/m_bison/field-4900.v2",
+          "sha256": "d072aa381ff799a91203d1bdfbf949122d2a90cd3c70c63a6aad6db1655cc46a",
+          "scroll_fixed": [
+            86016,
+            91904,
+            26368,
+            26368
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 21,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        452608,
+        458752,
+        464640
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/m_bison/field-2700.v2",
+          "sha256": "f9fa5371383f11139785504fdfeb14b9c9dfaf6d0db8b451d7960d63fc83bed5",
+          "scroll_fixed": [
+            118784,
+            118784,
+            53248,
+            53248
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/m_bison/field-3600.v2",
+          "sha256": "6f33cb5ce1f128fe315ceb07b98a25b40c11cd976abf4c63ed0425c6f0c840d2",
+          "scroll_fixed": [
+            151552,
+            145408,
+            79872,
+            79872
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/m_bison/field-4900.v2",
+          "sha256": "d072aa381ff799a91203d1bdfbf949122d2a90cd3c70c63a6aad6db1655cc46a",
+          "scroll_fixed": [
+            86016,
+            91904,
+            26368,
+            26368
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 21,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        452608,
+        458752,
+        464640
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/m_bison/field-2700.v2",
+          "sha256": "f9fa5371383f11139785504fdfeb14b9c9dfaf6d0db8b451d7960d63fc83bed5",
+          "scroll_fixed": [
+            118784,
+            118784,
+            53248,
+            53248
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/m_bison/field-3600.v2",
+          "sha256": "6f33cb5ce1f128fe315ceb07b98a25b40c11cd976abf4c63ed0425c6f0c840d2",
+          "scroll_fixed": [
+            151552,
+            145408,
+            79872,
+            79872
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/m_bison/field-4900.v2",
+          "sha256": "d072aa381ff799a91203d1bdfbf949122d2a90cd3c70c63a6aad6db1655cc46a",
+          "scroll_fixed": [
+            86016,
+            91904,
+            26368,
+            26368
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 22,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        16384,
+        507904
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/cammy/field-2700.v2",
+          "sha256": "346a381284f3e92cd43ae12e5fc87a66b00066b8c9abf7477cced183e53db29f",
+          "scroll_fixed": [
+            118784,
+            118784,
+            20480,
+            500736
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/cammy/field-3600.v2",
+          "sha256": "141a060157e9749a80fe414607a7b81a7d16260412490ef7fcbde01400016594",
+          "scroll_fixed": [
+            151552,
+            135168,
+            28672,
+            500736
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/cammy/field-4900.v2",
+          "sha256": "0d32f32079e6a30f4bf70625d2808e0c0ca1afdab8274ea478116c06b172fa72",
+          "scroll_fixed": [
+            86016,
+            102400,
+            12288,
+            500736
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 22,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        401408,
+        425984,
+        450560
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/cammy/field-2700.v2",
+          "sha256": "346a381284f3e92cd43ae12e5fc87a66b00066b8c9abf7477cced183e53db29f",
+          "scroll_fixed": [
+            118784,
+            118784,
+            20480,
+            500736
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/cammy/field-3600.v2",
+          "sha256": "141a060157e9749a80fe414607a7b81a7d16260412490ef7fcbde01400016594",
+          "scroll_fixed": [
+            151552,
+            135168,
+            28672,
+            500736
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/cammy/field-4900.v2",
+          "sha256": "0d32f32079e6a30f4bf70625d2808e0c0ca1afdab8274ea478116c06b172fa72",
+          "scroll_fixed": [
+            86016,
+            102400,
+            12288,
+            500736
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 22,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        349184,
+        381952,
+        414720
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/cammy/field-2700.v2",
+          "sha256": "346a381284f3e92cd43ae12e5fc87a66b00066b8c9abf7477cced183e53db29f",
+          "scroll_fixed": [
+            118784,
+            118784,
+            20480,
+            500736
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/cammy/field-3600.v2",
+          "sha256": "141a060157e9749a80fe414607a7b81a7d16260412490ef7fcbde01400016594",
+          "scroll_fixed": [
+            151552,
+            135168,
+            28672,
+            500736
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/cammy/field-4900.v2",
+          "sha256": "0d32f32079e6a30f4bf70625d2808e0c0ca1afdab8274ea478116c06b172fa72",
+          "scroll_fixed": [
+            86016,
+            102400,
+            12288,
+            500736
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 24,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        512,
+        5632,
+        519680
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/e_honda/field-2700.v2",
+          "sha256": "7475a140ac1cfd3316dec0f3e499d2025d2e2ef2360c7c30d120b633d01b6ccd",
+          "scroll_fixed": [
+            118784,
+            119296,
+            118784,
+            184320
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/e_honda/field-3600.v2",
+          "sha256": "228a4e733f7c4157c0642ba37ed97626223029849d1c8774cae243aee3b0f61c",
+          "scroll_fixed": [
+            151552,
+            146944,
+            150272,
+            215808
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/e_honda/field-4900.v2",
+          "sha256": "04aa9dc5f66c2fd16524427cf1a525c52cd4a1ff8fe2d9a6f5962493b470b349",
+          "scroll_fixed": [
+            86016,
+            91648,
+            87040,
+            152576
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 24,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        1024,
+        523008
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/e_honda/field-2700.v2",
+          "sha256": "7475a140ac1cfd3316dec0f3e499d2025d2e2ef2360c7c30d120b633d01b6ccd",
+          "scroll_fixed": [
+            118784,
+            119296,
+            118784,
+            184320
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/e_honda/field-3600.v2",
+          "sha256": "228a4e733f7c4157c0642ba37ed97626223029849d1c8774cae243aee3b0f61c",
+          "scroll_fixed": [
+            151552,
+            146944,
+            150272,
+            215808
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/e_honda/field-4900.v2",
+          "sha256": "04aa9dc5f66c2fd16524427cf1a525c52cd4a1ff8fe2d9a6f5962493b470b349",
+          "scroll_fixed": [
+            86016,
+            91648,
+            87040,
+            152576
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 24,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        64256,
+        65536,
+        66560
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/e_honda/field-2700.v2",
+          "sha256": "7475a140ac1cfd3316dec0f3e499d2025d2e2ef2360c7c30d120b633d01b6ccd",
+          "scroll_fixed": [
+            118784,
+            119296,
+            118784,
+            184320
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/e_honda/field-3600.v2",
+          "sha256": "228a4e733f7c4157c0642ba37ed97626223029849d1c8774cae243aee3b0f61c",
+          "scroll_fixed": [
+            151552,
+            146944,
+            150272,
+            215808
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/e_honda/field-4900.v2",
+          "sha256": "04aa9dc5f66c2fd16524427cf1a525c52cd4a1ff8fe2d9a6f5962493b470b349",
+          "scroll_fixed": [
+            86016,
+            91648,
+            87040,
+            152576
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 25,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        16896,
+        507136
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/blanka/field-2700.v2",
+          "sha256": "5eb58644770e068f734a55ff1aa9478a708fbab018cedf3753b9c5716c8f8f96",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            249856
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/blanka/field-3600.v2",
+          "sha256": "3dde5f0b0076448ac1035bc294ced207636e260ab5b4d30e35e3d29b812af889",
+          "scroll_fixed": [
+            151552,
+            134400,
+            126464,
+            269312
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/blanka/field-4900.v2",
+          "sha256": "3a6620912575e95117a76cca0deb2a63cafc186d5fd252d2e47ffd75d4b92dbb",
+          "scroll_fixed": [
+            86016,
+            102912,
+            110848,
+            230144
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 25,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        24832,
+        499200
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/blanka/field-2700.v2",
+          "sha256": "5eb58644770e068f734a55ff1aa9478a708fbab018cedf3753b9c5716c8f8f96",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            249856
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/blanka/field-3600.v2",
+          "sha256": "3dde5f0b0076448ac1035bc294ced207636e260ab5b4d30e35e3d29b812af889",
+          "scroll_fixed": [
+            151552,
+            134400,
+            126464,
+            269312
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/blanka/field-4900.v2",
+          "sha256": "3a6620912575e95117a76cca0deb2a63cafc186d5fd252d2e47ffd75d4b92dbb",
+          "scroll_fixed": [
+            86016,
+            102912,
+            110848,
+            230144
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 25,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        117760,
+        131072,
+        144128
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/blanka/field-2700.v2",
+          "sha256": "5eb58644770e068f734a55ff1aa9478a708fbab018cedf3753b9c5716c8f8f96",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            249856
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/blanka/field-3600.v2",
+          "sha256": "3dde5f0b0076448ac1035bc294ced207636e260ab5b4d30e35e3d29b812af889",
+          "scroll_fixed": [
+            151552,
+            134400,
+            126464,
+            269312
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/blanka/field-4900.v2",
+          "sha256": "3a6620912575e95117a76cca0deb2a63cafc186d5fd252d2e47ffd75d4b92dbb",
+          "scroll_fixed": [
+            86016,
+            102912,
+            110848,
+            230144
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 26,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        13056,
+        511232
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/r_mika/field-2700.v2",
+          "sha256": "e7c63b626d26ba87f97c0adff26ffecc99ebb5d783d5e878418d995ca2593fa5",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            45056
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/r_mika/field-3600.v2",
+          "sha256": "a3691d7fee8b14b6f2e5613dbd7b711b7d424b4b077b825979130ed8c1623855",
+          "scroll_fixed": [
+            151552,
+            138496,
+            141824,
+            71168
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/r_mika/field-4900.v2",
+          "sha256": "68f4bb75e3fc61e9c9aa76c88da7d652b95396afed210bc9bf288d3ee3d894a2",
+          "scroll_fixed": [
+            86016,
+            99072,
+            95744,
+            18688
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 26,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        9728,
+        514560
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/r_mika/field-2700.v2",
+          "sha256": "e7c63b626d26ba87f97c0adff26ffecc99ebb5d783d5e878418d995ca2593fa5",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            45056
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/r_mika/field-3600.v2",
+          "sha256": "a3691d7fee8b14b6f2e5613dbd7b711b7d424b4b077b825979130ed8c1623855",
+          "scroll_fixed": [
+            151552,
+            138496,
+            141824,
+            71168
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/r_mika/field-4900.v2",
+          "sha256": "68f4bb75e3fc61e9c9aa76c88da7d652b95396afed210bc9bf288d3ee3d894a2",
+          "scroll_fixed": [
+            86016,
+            99072,
+            95744,
+            18688
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 26,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        443904,
+        450560,
+        456960
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/r_mika/field-2700.v2",
+          "sha256": "e7c63b626d26ba87f97c0adff26ffecc99ebb5d783d5e878418d995ca2593fa5",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            45056
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/r_mika/field-3600.v2",
+          "sha256": "a3691d7fee8b14b6f2e5613dbd7b711b7d424b4b077b825979130ed8c1623855",
+          "scroll_fixed": [
+            151552,
+            138496,
+            141824,
+            71168
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/r_mika/field-4900.v2",
+          "sha256": "68f4bb75e3fc61e9c9aa76c88da7d652b95396afed210bc9bf288d3ee3d894a2",
+          "scroll_fixed": [
+            86016,
+            99072,
+            95744,
+            18688
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 27,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        5376,
+        518912
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/cody/field-2700.v2",
+          "sha256": "1385b59d635c25377b41c76c518d1745357d073741fc288c96bfe612d5db56fc",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            235520
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/cody/field-3600.v2",
+          "sha256": "1ba9f2a92a1ada5591fab2fe83ddec08d6a3ccba043c3a0f1cdd7d9ae9db02a8",
+          "scroll_fixed": [
+            151552,
+            146176,
+            150016,
+            274432
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/cody/field-4900.v2",
+          "sha256": "b17914361d0e268e3b0d7f41111370a14409c0603e7398a4245731d3496de899",
+          "scroll_fixed": [
+            86016,
+            91392,
+            87296,
+            196352
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 27,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        1280,
+        522752
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/cody/field-2700.v2",
+          "sha256": "1385b59d635c25377b41c76c518d1745357d073741fc288c96bfe612d5db56fc",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            235520
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/cody/field-3600.v2",
+          "sha256": "1ba9f2a92a1ada5591fab2fe83ddec08d6a3ccba043c3a0f1cdd7d9ae9db02a8",
+          "scroll_fixed": [
+            151552,
+            146176,
+            150016,
+            274432
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/cody/field-4900.v2",
+          "sha256": "b17914361d0e268e3b0d7f41111370a14409c0603e7398a4245731d3496de899",
+          "scroll_fixed": [
+            86016,
+            91392,
+            87296,
+            196352
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 27,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        110336,
+        116736,
+        122880
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/cody/field-2700.v2",
+          "sha256": "1385b59d635c25377b41c76c518d1745357d073741fc288c96bfe612d5db56fc",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            235520
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/cody/field-3600.v2",
+          "sha256": "1ba9f2a92a1ada5591fab2fe83ddec08d6a3ccba043c3a0f1cdd7d9ae9db02a8",
+          "scroll_fixed": [
+            151552,
+            146176,
+            150016,
+            274432
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/cody/field-4900.v2",
+          "sha256": "b17914361d0e268e3b0d7f41111370a14409c0603e7398a4245731d3496de899",
+          "scroll_fixed": [
+            86016,
+            91392,
+            87296,
+            196352
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 28,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        469504,
+        491520,
+        513280
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/balrog/field-2700.v2",
+          "sha256": "74d3e48f814db5f3996475595621854ae23591b004bae57f7ed2233f2f03f04f",
+          "scroll_fixed": [
+            118784,
+            86016,
+            118784,
+            258048
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/balrog/field-3600.v2",
+          "sha256": "e3ead5ecf6c3df09f8c5429e2f2a770b92923e0a018cd722f53a4bbfc14a6109",
+          "scroll_fixed": [
+            151552,
+            96768,
+            145920,
+            279808
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/balrog/field-4900.v2",
+          "sha256": "5ddc6c4e389301c69467ab931e19e586e6943d37c332bc34b9ea7d9b50e16490",
+          "scroll_fixed": [
+            86016,
+            75008,
+            91392,
+            236032
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 28,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        5376,
+        518656
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/balrog/field-2700.v2",
+          "sha256": "74d3e48f814db5f3996475595621854ae23591b004bae57f7ed2233f2f03f04f",
+          "scroll_fixed": [
+            118784,
+            86016,
+            118784,
+            258048
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/balrog/field-3600.v2",
+          "sha256": "e3ead5ecf6c3df09f8c5429e2f2a770b92923e0a018cd722f53a4bbfc14a6109",
+          "scroll_fixed": [
+            151552,
+            96768,
+            145920,
+            279808
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/balrog/field-4900.v2",
+          "sha256": "5ddc6c4e389301c69467ab931e19e586e6943d37c332bc34b9ea7d9b50e16490",
+          "scroll_fixed": [
+            86016,
+            75008,
+            91392,
+            236032
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 28,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        128256,
+        139264,
+        150016
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/balrog/field-2700.v2",
+          "sha256": "74d3e48f814db5f3996475595621854ae23591b004bae57f7ed2233f2f03f04f",
+          "scroll_fixed": [
+            118784,
+            86016,
+            118784,
+            258048
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/balrog/field-3600.v2",
+          "sha256": "e3ead5ecf6c3df09f8c5429e2f2a770b92923e0a018cd722f53a4bbfc14a6109",
+          "scroll_fixed": [
+            151552,
+            96768,
+            145920,
+            279808
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/balrog/field-4900.v2",
+          "sha256": "5ddc6c4e389301c69467ab931e19e586e6943d37c332bc34b9ea7d9b50e16490",
+          "scroll_fixed": [
+            86016,
+            75008,
+            91392,
+            236032
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 29,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        481280,
+        495616,
+        509952
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/variant_1d/field-2700.v2",
+          "sha256": "0913bde324bdfe532c81f7834125007e03c0572c9081aa73d74c00262c917798",
+          "scroll_fixed": [
+            118784,
+            90112,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/variant_1d/field-3600.v2",
+          "sha256": "f62b2750f2ebd11e31488ef5e4ec2a429e9bfe2bfa03e73df9c5e370cad8abbe",
+          "scroll_fixed": [
+            147456,
+            104448,
+            147456,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/variant_1d/field-4900.v2",
+          "sha256": "c5eb6c260e7f43246d5297cae4f98a2ca03aa432c3c3b648920b27d0a0d9c9de",
+          "scroll_fixed": [
+            90112,
+            75776,
+            90112,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 29,
+      "layer": 2,
+      "registered_with_terrain": true,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/variant_1d/field-2700.v2",
+          "sha256": "0913bde324bdfe532c81f7834125007e03c0572c9081aa73d74c00262c917798",
+          "scroll_fixed": [
+            118784,
+            90112,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/variant_1d/field-3600.v2",
+          "sha256": "f62b2750f2ebd11e31488ef5e4ec2a429e9bfe2bfa03e73df9c5e370cad8abbe",
+          "scroll_fixed": [
+            147456,
+            104448,
+            147456,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/variant_1d/field-4900.v2",
+          "sha256": "c5eb6c260e7f43246d5297cae4f98a2ca03aa432c3c3b648920b27d0a0d9c9de",
+          "scroll_fixed": [
+            90112,
+            75776,
+            90112,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 29,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        380928,
+        409600,
+        438272
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/variant_1d/field-2700.v2",
+          "sha256": "0913bde324bdfe532c81f7834125007e03c0572c9081aa73d74c00262c917798",
+          "scroll_fixed": [
+            118784,
+            90112,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/variant_1d/field-3600.v2",
+          "sha256": "f62b2750f2ebd11e31488ef5e4ec2a429e9bfe2bfa03e73df9c5e370cad8abbe",
+          "scroll_fixed": [
+            147456,
+            104448,
+            147456,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/variant_1d/field-4900.v2",
+          "sha256": "c5eb6c260e7f43246d5297cae4f98a2ca03aa432c3c3b648920b27d0a0d9c9de",
+          "scroll_fixed": [
+            90112,
+            75776,
+            90112,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 32,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        49152,
+        432128,
+        443392
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/guile/field-2700.v2",
+          "sha256": "2bca56f692de335a388b1d0fc2499d61b833fbfdbe978370ff3490eb00f02526",
+          "scroll_fixed": [
+            118784,
+            26624,
+            145664,
+            200704
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/guile/field-3600.v2",
+          "sha256": "c8db0e59be078adeb8fd9a06a521343d5dc5bc5db5f05c3693435c8209be5685",
+          "scroll_fixed": [
+            151552,
+            70656,
+            392448,
+            516864
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/guile/field-4900.v2",
+          "sha256": "2d46af75a178f0e58962f985ac2ad0607eb1d6eb818c36712de8c240f1bafaa5",
+          "scroll_fixed": [
+            86016,
+            135168,
+            168192,
+            327680
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 32,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        26880,
+        82176,
+        240896
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/guile/field-2700.v2",
+          "sha256": "2bca56f692de335a388b1d0fc2499d61b833fbfdbe978370ff3490eb00f02526",
+          "scroll_fixed": [
+            118784,
+            26624,
+            145664,
+            200704
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/guile/field-3600.v2",
+          "sha256": "c8db0e59be078adeb8fd9a06a521343d5dc5bc5db5f05c3693435c8209be5685",
+          "scroll_fixed": [
+            151552,
+            70656,
+            392448,
+            516864
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/guile/field-4900.v2",
+          "sha256": "2d46af75a178f0e58962f985ac2ad0607eb1d6eb818c36712de8c240f1bafaa5",
+          "scroll_fixed": [
+            86016,
+            135168,
+            168192,
+            327680
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 32,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        81920,
+        241664,
+        365312
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/guile/field-2700.v2",
+          "sha256": "2bca56f692de335a388b1d0fc2499d61b833fbfdbe978370ff3490eb00f02526",
+          "scroll_fixed": [
+            118784,
+            26624,
+            145664,
+            200704
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/guile/field-3600.v2",
+          "sha256": "c8db0e59be078adeb8fd9a06a521343d5dc5bc5db5f05c3693435c8209be5685",
+          "scroll_fixed": [
+            151552,
+            70656,
+            392448,
+            516864
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/guile/field-4900.v2",
+          "sha256": "2d46af75a178f0e58962f985ac2ad0607eb1d6eb818c36712de8c240f1bafaa5",
+          "scroll_fixed": [
+            86016,
+            135168,
+            168192,
+            327680
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 33,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        16384,
+        507904
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/fei_long/field-2700.v2",
+          "sha256": "dd16cfda55f89c4373f414513a425fc77d4adcf54d57125801477a028f748227",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/fei_long/field-3600.v2",
+          "sha256": "66c10f975c3d9b3aec1ceea1b9cd2ed920ab375090e18c60ddabf5d05fc28727",
+          "scroll_fixed": [
+            151552,
+            135168,
+            151552,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/fei_long/field-4900.v2",
+          "sha256": "856ff1d3017b9a5cbf30b3a75bc72fad03cd881012f84fd5062ad872195bd246",
+          "scroll_fixed": [
+            86016,
+            102400,
+            86016,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 33,
+      "layer": 2,
+      "registered_with_terrain": true,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/fei_long/field-2700.v2",
+          "sha256": "dd16cfda55f89c4373f414513a425fc77d4adcf54d57125801477a028f748227",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/fei_long/field-3600.v2",
+          "sha256": "66c10f975c3d9b3aec1ceea1b9cd2ed920ab375090e18c60ddabf5d05fc28727",
+          "scroll_fixed": [
+            151552,
+            135168,
+            151552,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/fei_long/field-4900.v2",
+          "sha256": "856ff1d3017b9a5cbf30b3a75bc72fad03cd881012f84fd5062ad872195bd246",
+          "scroll_fixed": [
+            86016,
+            102400,
+            86016,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 33,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        376832,
+        409600,
+        442368
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/fei_long/field-2700.v2",
+          "sha256": "dd16cfda55f89c4373f414513a425fc77d4adcf54d57125801477a028f748227",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/fei_long/field-3600.v2",
+          "sha256": "66c10f975c3d9b3aec1ceea1b9cd2ed920ab375090e18c60ddabf5d05fc28727",
+          "scroll_fixed": [
+            151552,
+            135168,
+            151552,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/fei_long/field-4900.v2",
+          "sha256": "856ff1d3017b9a5cbf30b3a75bc72fad03cd881012f84fd5062ad872195bd246",
+          "scroll_fixed": [
+            86016,
+            102400,
+            86016,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 34,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        8192,
+        516096
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/dee_jay/field-2700.v2",
+          "sha256": "bc9a403c72cef5772ea95edd9374abbef8ea47f953e7a47b986ef5671e6e04ff",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dee_jay/field-3600.v2",
+          "sha256": "daeff337d31acb3de7c91b9fe6acea7eaefdac7da4be54a2c49795947908103d",
+          "scroll_fixed": [
+            151552,
+            143360,
+            135168,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dee_jay/field-4900.v2",
+          "sha256": "0e1497b43afc793b2a3422db17d16449ee83288dde8334292d5a561296eae498",
+          "scroll_fixed": [
+            86016,
+            94208,
+            102400,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 34,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        0,
+        16384,
+        507904
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/dee_jay/field-2700.v2",
+          "sha256": "bc9a403c72cef5772ea95edd9374abbef8ea47f953e7a47b986ef5671e6e04ff",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dee_jay/field-3600.v2",
+          "sha256": "daeff337d31acb3de7c91b9fe6acea7eaefdac7da4be54a2c49795947908103d",
+          "scroll_fixed": [
+            151552,
+            143360,
+            135168,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dee_jay/field-4900.v2",
+          "sha256": "0e1497b43afc793b2a3422db17d16449ee83288dde8334292d5a561296eae498",
+          "scroll_fixed": [
+            86016,
+            94208,
+            102400,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 34,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        376832,
+        409600,
+        442368
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/dee_jay/field-2700.v2",
+          "sha256": "bc9a403c72cef5772ea95edd9374abbef8ea47f953e7a47b986ef5671e6e04ff",
+          "scroll_fixed": [
+            118784,
+            118784,
+            118784,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dee_jay/field-3600.v2",
+          "sha256": "daeff337d31acb3de7c91b9fe6acea7eaefdac7da4be54a2c49795947908103d",
+          "scroll_fixed": [
+            151552,
+            143360,
+            135168,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/dee_jay/field-4900.v2",
+          "sha256": "0e1497b43afc793b2a3422db17d16449ee83288dde8334292d5a561296eae498",
+          "scroll_fixed": [
+            86016,
+            94208,
+            102400,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 35,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        468480,
+        491520,
+        514304
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/t_hawk/field-2700.v2",
+          "sha256": "452cfaf72bf08f3e25230859cc3ca60aecc0f720141bd9a6c07665507ffc5145",
+          "scroll_fixed": [
+            118784,
+            86016,
+            151552,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/t_hawk/field-3600.v2",
+          "sha256": "668c7f2b31b4f21f5c3061e4f0135aa7f1ec2cefa73f0da02b63d5088fb509a3",
+          "scroll_fixed": [
+            151552,
+            95744,
+            171008,
+            25344
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/t_hawk/field-4900.v2",
+          "sha256": "f6792ca4c550c270bfaa768e683d09e4e6b35c9a0b0a5bcdf567167f86ec3979",
+          "scroll_fixed": [
+            86016,
+            76032,
+            131840,
+            506880
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 35,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        19456,
+        32768,
+        45824
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/t_hawk/field-2700.v2",
+          "sha256": "452cfaf72bf08f3e25230859cc3ca60aecc0f720141bd9a6c07665507ffc5145",
+          "scroll_fixed": [
+            118784,
+            86016,
+            151552,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/t_hawk/field-3600.v2",
+          "sha256": "668c7f2b31b4f21f5c3061e4f0135aa7f1ec2cefa73f0da02b63d5088fb509a3",
+          "scroll_fixed": [
+            151552,
+            95744,
+            171008,
+            25344
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/t_hawk/field-4900.v2",
+          "sha256": "f6792ca4c550c270bfaa768e683d09e4e6b35c9a0b0a5bcdf567167f86ec3979",
+          "scroll_fixed": [
+            86016,
+            76032,
+            131840,
+            506880
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 35,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        398080,
+        409600,
+        420864
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/t_hawk/field-2700.v2",
+          "sha256": "452cfaf72bf08f3e25230859cc3ca60aecc0f720141bd9a6c07665507ffc5145",
+          "scroll_fixed": [
+            118784,
+            86016,
+            151552,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/t_hawk/field-3600.v2",
+          "sha256": "668c7f2b31b4f21f5c3061e4f0135aa7f1ec2cefa73f0da02b63d5088fb509a3",
+          "scroll_fixed": [
+            151552,
+            95744,
+            171008,
+            25344
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/t_hawk/field-4900.v2",
+          "sha256": "f6792ca4c550c270bfaa768e683d09e4e6b35c9a0b0a5bcdf567167f86ec3979",
+          "scroll_fixed": [
+            86016,
+            76032,
+            131840,
+            506880
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 37,
+      "layer": 1,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        473600,
+        491520,
+        509440
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/variant_25/field-2700.v2",
+          "sha256": "1791bddce6cbaec6411e70a784b4638d62964f4d32fdcd103086d39147d14cd7",
+          "scroll_fixed": [
+            118784,
+            86016,
+            96768,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/variant_25/field-3600.v2",
+          "sha256": "3728b3e3d20d5fcea0ca6f85f9ba9fd9e87743c3666ba854dff9ac2207c1419b",
+          "scroll_fixed": [
+            147456,
+            96768,
+            516608,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/variant_25/field-4900.v2",
+          "sha256": "c0225f4569c07ce5a30f106fb796fc13affeebac6a86d6795cb4ccdffc391978",
+          "scroll_fixed": [
+            90112,
+            75264,
+            328704,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 37,
+      "layer": 2,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        238592,
+        369152,
+        502272
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/variant_25/field-2700.v2",
+          "sha256": "1791bddce6cbaec6411e70a784b4638d62964f4d32fdcd103086d39147d14cd7",
+          "scroll_fixed": [
+            118784,
+            86016,
+            96768,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/variant_25/field-3600.v2",
+          "sha256": "3728b3e3d20d5fcea0ca6f85f9ba9fd9e87743c3666ba854dff9ac2207c1419b",
+          "scroll_fixed": [
+            147456,
+            96768,
+            516608,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/variant_25/field-4900.v2",
+          "sha256": "c0225f4569c07ce5a30f106fb796fc13affeebac6a86d6795cb4ccdffc391978",
+          "scroll_fixed": [
+            90112,
+            75264,
+            328704,
+            4096
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 37,
+      "layer": 3,
+      "registered_with_terrain": false,
+      "terrain_motion_witness": true,
+      "relative_phases_fixed": [
+        380928,
+        409600,
+        438272
+      ],
+      "samples": [
+        {
+          "source": "build/saturn_stage_matrix/variant_25/field-2700.v2",
+          "sha256": "1791bddce6cbaec6411e70a784b4638d62964f4d32fdcd103086d39147d14cd7",
+          "scroll_fixed": [
+            118784,
+            86016,
+            96768,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/variant_25/field-3600.v2",
+          "sha256": "3728b3e3d20d5fcea0ca6f85f9ba9fd9e87743c3666ba854dff9ac2207c1419b",
+          "scroll_fixed": [
+            147456,
+            96768,
+            516608,
+            4096
+          ]
+        },
+        {
+          "source": "build/saturn_stage_matrix/variant_25/field-4900.v2",
+          "sha256": "c0225f4569c07ce5a30f106fb796fc13affeebac6a86d6795cb4ccdffc391978",
+          "scroll_fixed": [
+            90112,
+            75264,
+            328704,
+            4096
+          ]
+        }
+      ]
+    }
+  ]
+}

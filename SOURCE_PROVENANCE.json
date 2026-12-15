@@ -1,0 +1,12 @@
+{
+  "statement": {
+    "format": "alpha-anthology-source-checkout-v2",
+    "project": "Street Fighter Alpha Anthology",
+    "release": "RC1.1 Disc Edition, public source checkout",
+    "credit": "Jayde SheLion (Alpha Anthology Dev)",
+    "sha256": "d5534daaa978fffb8886008c0aec61a118feb5901fbe4fbb13500d23856f31fa",
+    "file_count": 5874
+  },
+  "ed25519_public_key": "d4e5fb10ccbb17441f19967f68f3592313182c26df20fa2e99c4ca11fe1037a4",
+  "ed25519_signature": "186ea011ae0a65a0b8da77ba94c97bc237b409843e66f6d703d512e976c207486de1249e516a5726f3d1959d30b8232ac3eabf7efc308361ee241c6b3d996a0e"
+}

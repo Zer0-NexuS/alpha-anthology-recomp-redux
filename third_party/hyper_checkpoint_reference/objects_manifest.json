@@ -1,0 +1,366 @@
+{
+  "status": "HYPER_GAME_MODULE_M68K_OBJECTS_UNLINKED",
+  "module": "X_0544.dec",
+  "units": [
+    {
+      "name": "upper_000.cpp",
+      "bytes": 430096,
+      "sha256": "bff601064b09548ebbb3af2b9b143d2b340100d15e8cb42c4e19dd9b04741195",
+      "seconds": 12.2
+    },
+    {
+      "name": "upper_001.cpp",
+      "bytes": 583632,
+      "sha256": "8e96ae73b20a18751454a436f87a2dfc751ce910065fb3313ebd88a97eb58cef",
+      "seconds": 8.07
+    },
+    {
+      "name": "upper_002.cpp",
+      "bytes": 755132,
+      "sha256": "419ac99b396f6de4a87858fb24d2d691991bcb69f75c4f9fe3eea87d94729684",
+      "seconds": 10.5
+    },
+    {
+      "name": "upper_003.cpp",
+      "bytes": 490932,
+      "sha256": "bcf279da1f80a20500beaeab2b80fa87be5063010fe3df4c925e6d42e32b7021",
+      "seconds": 11.17
+    },
+    {
+      "name": "upper_004.cpp",
+      "bytes": 577080,
+      "sha256": "080efb17b1f8907942df1ae7c7575c41646a57943644cc48e6d1648c4148afbb",
+      "seconds": 10.78
+    },
+    {
+      "name": "upper_005.cpp",
+      "bytes": 508196,
+      "sha256": "2737c3cf434bd2ad59e01b3d7db78149f666ff258c59c2e155a16a2f10c3e6a2",
+      "seconds": 7.68
+    },
+    {
+      "name": "upper_006.cpp",
+      "bytes": 580204,
+      "sha256": "f4ab0bac8b14975db11935bb26467308e2fbf48c89ae8ecdd7c5b152566834f2",
+      "seconds": 8.1
+    },
+    {
+      "name": "upper_007.cpp",
+      "bytes": 614256,
+      "sha256": "f66ae479517c55453288122fc5313a32acc61467eb1f18032be4af5bd1ff1424",
+      "seconds": 9.09
+    },
+    {
+      "name": "upper_008.cpp",
+      "bytes": 665980,
+      "sha256": "7142ef5b585d08a30e91dc9349df7ea97503dcfd6f41fdbeb4fdb61d10ad5b57",
+      "seconds": 9.67
+    },
+    {
+      "name": "upper_009.cpp",
+      "bytes": 544656,
+      "sha256": "d57e405bad5ba9e2b0585c4faf0bd5a73ec3357c500d59f364ae11cbdf13d62d",
+      "seconds": 8.31
+    },
+    {
+      "name": "upper_010.cpp",
+      "bytes": 533404,
+      "sha256": "633b6c063f4c3209e92e53238e7eac0816ed9b3a4d469697aa0a9ea14103952f",
+      "seconds": 7.64
+    },
+    {
+      "name": "upper_011.cpp",
+      "bytes": 599612,
+      "sha256": "f6245bb39e277fef6c160b51b195285edd3b4dba118b170cc68b1622666073b5",
+      "seconds": 8.54
+    },
+    {
+      "name": "upper_012.cpp",
+      "bytes": 594212,
+      "sha256": "3c4875ef3cce6a449230d2d7f892940484dd28d6414939ca816b7819848f46ee",
+      "seconds": 8.85
+    },
+    {
+      "name": "upper_013.cpp",
+      "bytes": 580280,
+      "sha256": "ca4d3ac7c87ab040cf3f90e1a38273cbb81284b4e4d2db6e0cb0a18a254df1a6",
+      "seconds": 12.23
+    },
+    {
+      "name": "upper_014.cpp",
+      "bytes": 585112,
+      "sha256": "34f74ca55b09bdb7a69e02553e6e614ee84d762cd10c07fb78987d248237ea91",
+      "seconds": 11.99
+    },
+    {
+      "name": "upper_015.cpp",
+      "bytes": 616676,
+      "sha256": "43f7c23c4c0ce0af4c62b9f5e3344656f170d4d5bd9fd9ba4d902e126a7067a0",
+      "seconds": 7.95
+    },
+    {
+      "name": "upper_016.cpp",
+      "bytes": 613320,
+      "sha256": "191f2000c109e8cba7558b2d80956af59a9270335b78a30c1c9999db7956c9d4",
+      "seconds": 8.35
+    },
+    {
+      "name": "upper_017.cpp",
+      "bytes": 637040,
+      "sha256": "62f888062a150d24c1bf384c6d071a6bd0adde40fc506c1e5d7b3f8d3a2ab4d2",
+      "seconds": 12.23
+    },
+    {
+      "name": "upper_018.cpp",
+      "bytes": 631072,
+      "sha256": "e64fc9ecbe0f487627f7a2db0f1dca3139a7eab784a1d3d11ee4c30170e360fc",
+      "seconds": 12.5
+    },
+    {
+      "name": "upper_019.cpp",
+      "bytes": 580692,
+      "sha256": "feea4d39a11c30bf2ace991e492ba2e9360086a0db53f915fc2d42f33c798dd5",
+      "seconds": 7.63
+    },
+    {
+      "name": "upper_020.cpp",
+      "bytes": 611124,
+      "sha256": "3d4c0b82e83c6cf5913289054c111a7e144b16a9cd5a5ab053c36586ddf8e008",
+      "seconds": 12.11
+    },
+    {
+      "name": "upper_021.cpp",
+      "bytes": 599092,
+      "sha256": "a278a2d78a3845dea038a6f7f97ff33ca78e4c3160475dd97ab085f29a09baed",
+      "seconds": 13.23
+    },
+    {
+      "name": "upper_022.cpp",
+      "bytes": 603196,
+      "sha256": "ba384d79cb05efd34d910523acbd301edc522cd1d60e9027fac1fcd523f77c73",
+      "seconds": 7.88
+    },
+    {
+      "name": "upper_023.cpp",
+      "bytes": 611924,
+      "sha256": "c17221186a8d4eaa9a2a5868f5d9b64cd5951e3f9684170c8d56974d6a49272b",
+      "seconds": 8.21
+    },
+    {
+      "name": "upper_024.cpp",
+      "bytes": 582656,
+      "sha256": "05220cf58e5f3b4b3f75c245e9dad1864fd60a0f749a7df72ca8f7f256459132",
+      "seconds": 12.3
+    },
+    {
+      "name": "upper_025.cpp",
+      "bytes": 591888,
+      "sha256": "bfcea5229f8c386dfa1b4b19084df2f0624a9014d11036b33c1cbc44eb22f49a",
+      "seconds": 8.14
+    },
+    {
+      "name": "upper_026.cpp",
+      "bytes": 586004,
+      "sha256": "e250dd3f351e79251dc7ae84f0388f6df75b653a5fcee87412c7b44cd89ec5c9",
+      "seconds": 8.2
+    },
+    {
+      "name": "upper_027.cpp",
+      "bytes": 603528,
+      "sha256": "c13cd6fd3c0ae4ec1c8f448fda030f878db611327e739f2cdbec1332ed106bba",
+      "seconds": 12.59
+    },
+    {
+      "name": "upper_028.cpp",
+      "bytes": 627112,
+      "sha256": "905bc5a0c69054cfc24efbf646d753f8f9a240f1423aecd4d54abf0452bfec11",
+      "seconds": 8.17
+    },
+    {
+      "name": "upper_029.cpp",
+      "bytes": 584180,
+      "sha256": "87a6bab8fdb072edf8819126a9888184b295ae36960347e977f21c5be2609299",
+      "seconds": 11.18
+    },
+    {
+      "name": "upper_030.cpp",
+      "bytes": 604036,
+      "sha256": "733683867a68522381546398f1cc04df5338f0028d13ea02b37aabbd6e2b5b1e",
+      "seconds": 9.81
+    },
+    {
+      "name": "upper_031.cpp",
+      "bytes": 599356,
+      "sha256": "85eaf773850cfdc143d8ad5c9044027bd61a5a98bf1e84187f8f623ea07b0298",
+      "seconds": 8.2
+    },
+    {
+      "name": "upper_032.cpp",
+      "bytes": 591124,
+      "sha256": "f5958c10e183a558acb1c122d428aea061db04badbf7bea73c6f58c145545bab",
+      "seconds": 12.99
+    },
+    {
+      "name": "upper_033.cpp",
+      "bytes": 706636,
+      "sha256": "f3e620398d06dfd3d3a1cde0ff6bbfcd38c9d24bd184b390d8f8c68d2fec5620",
+      "seconds": 11.9
+    },
+    {
+      "name": "upper_034.cpp",
+      "bytes": 652248,
+      "sha256": "b53486cd81999d37a26334f22ee89f604b75da16d24ac3a74f6910867ab54e43",
+      "seconds": 13.83
+    },
+    {
+      "name": "upper_035.cpp",
+      "bytes": 629520,
+      "sha256": "a8a23172f6d2229f5981b6ae7fe920865dab0415ecb12c8dfbcbf4ef4f4dc598",
+      "seconds": 11.45
+    },
+    {
+      "name": "upper_036.cpp",
+      "bytes": 632948,
+      "sha256": "08a088709244037c42e6be8915cc19f2ade6ffd0ae4409ac68d3e222f19e976c",
+      "seconds": 11.23
+    },
+    {
+      "name": "upper_037.cpp",
+      "bytes": 604260,
+      "sha256": "7c4eaef2ca54e7d0a67d06a9d11f7edcea4bb0f383f63b98921cbbd6594c6732",
+      "seconds": 8.39
+    },
+    {
+      "name": "upper_038.cpp",
+      "bytes": 594708,
+      "sha256": "1820508ad641c3c2c4edfc2d271c50976641ceeff325ad89d3f35e7424698bbc",
+      "seconds": 8.23
+    },
+    {
+      "name": "upper_039.cpp",
+      "bytes": 613640,
+      "sha256": "c1e2c369b55d5a17c65aec741beae18055297d06f430b76b9634282937ec6b97",
+      "seconds": 12.25
+    },
+    {
+      "name": "upper_040.cpp",
+      "bytes": 621580,
+      "sha256": "b16b53e341a9c1c3e107c931d5221de6297a4e32280431149d0fd9b279668471",
+      "seconds": 8.59
+    },
+    {
+      "name": "upper_041.cpp",
+      "bytes": 601252,
+      "sha256": "a530665024d06e8c3057f0e79e03a4615db6a492be51dc71e433cb531716cf60",
+      "seconds": 9.2
+    },
+    {
+      "name": "upper_042.cpp",
+      "bytes": 646612,
+      "sha256": "fe232971141908202b3a35fa332000af7d97efe9a6edbe963df0dc8e7c861430",
+      "seconds": 10.48
+    },
+    {
+      "name": "upper_043.cpp",
+      "bytes": 552940,
+      "sha256": "28861e9ed6214fd542768e07a32c8dd96d10ad596bc59c6cfb3ccdc43175ba47",
+      "seconds": 7.96
+    },
+    {
+      "name": "upper_044.cpp",
+      "bytes": 597640,
+      "sha256": "4cebb052c3f3258a58ce87a3eefeaad84e0eb30e3bc362dc9c3ed2b80ea9081f",
+      "seconds": 8.66
+    },
+    {
+      "name": "upper_045.cpp",
+      "bytes": 584608,
+      "sha256": "b22386c66d7659ab728f19759f01984e19ac3e8f6398b6f934e1c9cf7025c6ce",
+      "seconds": 10.34
+    },
+    {
+      "name": "upper_046.cpp",
+      "bytes": 557552,
+      "sha256": "d5aca8913da57aaaeb66c25bb8668b03ca2f248febced4d9792e33fcabff2344",
+      "seconds": 12.37
+    },
+    {
+      "name": "upper_047.cpp",
+      "bytes": 534280,
+      "sha256": "d4cfb0d60fd203189648821c6e192c12df3884d247d99f126e29f8d8e86767ad",
+      "seconds": 13.37
+    },
+    {
+      "name": "upper_048.cpp",
+      "bytes": 536336,
+      "sha256": "d6c6846b06835a0db2939cbca261ac7e8e7680b4fce8bcb7a9f391b6dae26644",
+      "seconds": 11.16
+    },
+    {
+      "name": "upper_049.cpp",
+      "bytes": 489840,
+      "sha256": "41d5737cef19b86d4feae694658af702408992ab338172efdceb92f79457ecf3",
+      "seconds": 10.38
+    },
+    {
+      "name": "upper_050.cpp",
+      "bytes": 537100,
+      "sha256": "772c132b85dce2a44678b4cfb47482fc124acb20da6f17c11e1106734f7fbe08",
+      "seconds": 11.86
+    },
+    {
+      "name": "upper_051.cpp",
+      "bytes": 534032,
+      "sha256": "0767929e4904750d8d10099c3c45c1ec15c0ea9ae53fa24a258a13a68a887bd8",
+      "seconds": 10.32
+    },
+    {
+      "name": "upper_052.cpp",
+      "bytes": 523968,
+      "sha256": "dd5fc6ffa41f54140d408b532623fd32fdabb4b9df00f6a0ff07890d94812d7b",
+      "seconds": 10.54
+    },
+    {
+      "name": "upper_053.cpp",
+      "bytes": 581972,
+      "sha256": "8a0430878eaff05cf7ff7f9b738a0cefe49cd9d96a22e6ecb4990b68f28fc457",
+      "seconds": 11.28
+    },
+    {
+      "name": "upper_054.cpp",
+      "bytes": 552976,
+      "sha256": "aac6855180498d2441be3a96481c97a50345f522b2585620b983d98f9a6ec42b",
+      "seconds": 7.11
+    },
+    {
+      "name": "upper_055.cpp",
+      "bytes": 571336,
+      "sha256": "52239bc2772a694c8a4943e113f7ebdea41c7d9fb7c5f468687bb8ce35a7655e",
+      "seconds": 7.48
+    },
+    {
+      "name": "upper_056.cpp",
+      "bytes": 552444,
+      "sha256": "e72bd790ffac0fcd8060535f12813e8895e0559337678a744692c41f5f9ec9a6",
+      "seconds": 8.18
+    },
+    {
+      "name": "upper_057.cpp",
+      "bytes": 425352,
+      "sha256": "7afeb039ea7b585c4f54fff45c0e2abe74eb4ce269e69f96226a1415875d0cd0",
+      "seconds": 6.64
+    },
+    {
+      "name": "upper_058.cpp",
+      "bytes": 456452,
+      "sha256": "c4dc69147c035bd5b1f3a5b528de899e71b1a86d7627ca412d7ec630b3cf9bad",
+      "seconds": 8.6
+    },
+    {
+      "name": "upper_059.cpp",
+      "bytes": 554976,
+      "sha256": "8397c171579f42ba5b3b8686e28bb8723a321fc0a24abaeb03771dfe19aa045c",
+      "seconds": 9.58
+    }
+  ]
+}

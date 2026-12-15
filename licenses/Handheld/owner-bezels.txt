@@ -1,0 +1,3 @@
+GBA and GBC bezel artwork supplied by the project owner.
+Original author and license attribution embedded in each PNG is preserved.
+The PNG image bytes are unchanged; companion .info files are retained.

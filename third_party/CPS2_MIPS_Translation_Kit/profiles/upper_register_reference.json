@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": "Alpha 3 Upper Anthology",
+  "status": "SOURCE_REFERENCE_ONLY_NOT_A_COMPLETE_GAME_PROFILE",
+  "source": {
+    "module": "game_specific/X_0350.dec",
+    "load_address": "0x001F0000",
+    "sha256": "da459df4a2fe73b4ad12253938ba10b0b1c4e8710a167566cb78423833491c8d"
+  },
+  "register_state": {
+    "endian": "little",
+    "groups": [
+      {
+        "prefix": "A",
+        "base": "0x70001100",
+        "count": 8,
+        "stride_bytes": 4,
+        "width_bits": 32,
+        "meaning": "Virtual 68000 address-register value recognized by the Upper symbolic lifter"
+      },
+      {
+        "prefix": "D",
+        "base": "0x70001124",
+        "count": 8,
+        "stride_bytes": 4,
+        "width_bits": 32,
+        "meaning": "Virtual 68000 data-register value recognized by the Upper symbolic lifter"
+      }
+    ],
+    "scalars": [
+      {"name": "result", "address": "0x70001150", "width_bits": 32, "meaning": "Stored arithmetic result; recover flags for the specific operation"},
+      {"name": "overflow", "address": "0x70001154", "width_bits": 32, "meaning": "Lifter's overflow state; not a literal 68000 CCR word"},
+      {"name": "carry", "address": "0x70001158", "width_bits": 32, "meaning": "Lifter's carry state; verify carry/borrow and branch lowering"}
+    ],
+    "obligations": [
+      "Track MIPS temporaries as values, including cached pointer lifetimes across stored A-register updates.",
+      "Preserve partial D-register writes, signed extension, and upper words as required by the source routine.",
+      "Recover condition flags per operation. A result variable alone is not a complete CCR mapping; X is not specified here.",
+      "Validate delay slots, indirect entries, call-clobbered values, and control-flow joins.",
+      "Convert typed scalar byte order and relocate pointers; do not blanket-swap raw graphics, byte arrays, or packed state fields.",
+      "Do not reuse these addresses for another game without independent evidence."
+    ]
+  },
+  "evidence": [
+    "SFA3_Upper_CPS2_Source_Checkpoint_09.zip: upper_port/tools/lift_upper_mips.py, G table.",
+    "SFA3_Upper_QSound_Source_09_Checkpoint.zip: native_upper_rebuild/aot/compile_upper.py, source module hash and load address.",
+    "This profile transcribes existing source. It is not an independent binary analysis or a certification of every lifted routine."
+  ]
+}

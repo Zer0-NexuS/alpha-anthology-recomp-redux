@@ -1,0 +1,49 @@
+{
+  "scope": "Actual missing entry observed at the fixed production cadence; source prefix is compiled under a strict runtime identity guard. The next native replay must prove the guard passes.",
+  "image_sha256": "75d81d6d3cbc4e904ff6d6c46b1b68a6abe70d709360f8020b41835cfc7bdb11",
+  "entries": [
+    {
+      "address": "8c03469c",
+      "from_pc": "8c032824",
+      "prefix_sha256": "635d15ccf0640a49ffbd11c0b181f8a5783bf87e8e5d2d4ed109ecb6f30f370b",
+      "observed_log_sha256": "8cb65c741f102475066f27d9ddfc63f957bbb5aaeebf94627e9fae54bbca90c3",
+      "runtime_prefix_previously_captured": false,
+      "native_identity_verified_log_sha256": "3ca9d1be42f73a43f4a6471bc038ce5c7e7f3c71885d8bad77fcac740e43558c"
+    },
+    {
+      "address": "8c0403c0",
+      "from_pc": "8c03e4ba",
+      "prefix_sha256": "8c0c241e443d8cb19e05960f97ce392cd981290923f7478f15ae254a2f433472",
+      "observed_log_sha256": "3ca9d1be42f73a43f4a6471bc038ce5c7e7f3c71885d8bad77fcac740e43558c",
+      "runtime_prefix_previously_captured": false
+    },
+    {
+      "address": "8c03482c",
+      "from_pc": "8c032824",
+      "prefix_sha256": "ad2cfe8bfb284d8e309fc909b801e6f5fd46dec553f0ffa9a5ecb2012366b334",
+      "observed_log_sha256": "70a63a7586e306b151d8fc14b0ba6dc902541708703215502772046c55dc111e",
+      "runtime_prefix_previously_captured": false
+    },
+    {
+      "address": "8c040b98",
+      "from_pc": "8c03e4ba",
+      "prefix_sha256": "82c26c7d707391b64959d36e1d6ab81bd04a650c4495329f17f4b8898ff9f206",
+      "observed_log_sha256": "8c397fc9812d34689e6312cb8364e21843ed22cba570943c90fdc862471a9a61",
+      "runtime_prefix_previously_captured": false
+    },
+    {
+      "address": "8c099a48",
+      "from_pc": "8c0490c6",
+      "prefix_sha256": "61fdaa84c1da5c435cec0f2ce304780b9e1ffaecaf80331dcc6845717a1e0acd",
+      "observed_log_sha256": "23b3054f129926954b6e19b31250cb07c6f925e11a6ee66a821ef10397553e6e",
+      "runtime_prefix_previously_captured": true
+    },
+    {
+      "address": "8c099abe",
+      "from_pc": "8c04d918",
+      "prefix_sha256": "f08f53243b2dd4fc496138d12b059b48cff0fdf50360ec8b9ebccad6636fbc00",
+      "observed_log_sha256": "70bd740327cee083333e4710975a72b446eda29c83d4eda31ff1e12ca25ecd1c",
+      "runtime_prefix_previously_captured": true
+    }
+  ]
+}

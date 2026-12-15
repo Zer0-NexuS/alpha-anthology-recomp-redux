@@ -1,0 +1,22 @@
+{
+  "status": "title_local_reference_and_command_path_passed_windows_pixels_pending",
+  "native_width": 512,
+  "authored_width": 352,
+  "backing_layer": 1,
+  "foreground_policy": "Preserve authored centre, clip unused source side data",
+  "map_bytes": [
+    106496,
+    139264
+  ],
+  "map_sha256": "ffb30412d2f24921529a670c03daaa3a7709cd969017df5adf2f614969598215",
+  "map_fnv64": 8545005874962211521,
+  "cases": [
+    2100,
+    2200,
+    2300
+  ],
+  "scene_parameter": 789,
+  "pixel_evidence": "evidence/saturn_title_layout_shader.json",
+  "command_evidence": "evidence/saturn_mednafen_gpu_neutral_title_after_stream.json",
+  "other_scenes_complete": false
+}

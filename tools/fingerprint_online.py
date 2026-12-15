@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""Bind lobbies to the actual native CPU, state, rule and network sources."""
+from pathlib import Path
+import hashlib
+import json
+ROOT=Path(__file__).resolve().parents[1]
+
+def main():
+    sources=set()
+    for directory in ['src','third_party/cps2recomp','third_party/RecompHostKit/src','third_party/RecompHostKit/include']:
+        sources.update(p for p in (ROOT/directory).rglob('*') if p.suffix in {'.h','.hpp','.cpp','.c'} and p.name!='online_build_id.h')
+    for directory in (ROOT/'cache/aot').iterdir():
+        if directory.name in {'max','naomi','saturn'} or directory.name.endswith('_linked'):continue
+        sources.update(p for p in directory.rglob('*') if p.suffix in {'.cpp','.c','.h'})
+    digest=hashlib.sha256();records=[]
+    for p in sorted(sources):
+        name=p.relative_to(ROOT).as_posix();data=p.read_bytes();sha=hashlib.sha256(data).digest()
+        digest.update(name.encode()+b'\0'+sha);records.append({'path':name,'sha256':sha.hex()})
+    raw=digest.digest();target=ROOT/'src/online_build_id.h'
+    text='#pragma once\n#include <array>\n#include <cstdint>\nnamespace alpha { inline constexpr std::array<std::uint8_t,32> onlineBuildId={'+','.join('0x%02x'%b for b in raw)+'}; }\n'
+    if not target.exists() or target.read_text()!=text:target.write_text(text)
+    (ROOT/'evidence/online_build_identity.json').write_text(json.dumps({'sha256':raw.hex(),'files':records},indent=2)+'\n')
+    print('Online native build fingerprint: '+raw.hex())
+
+if __name__=='__main__':main()

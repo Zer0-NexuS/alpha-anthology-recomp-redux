@@ -1,0 +1,32 @@
+{
+  "module_sha256": "4948432b449ebc01244a59a5ff3f443577426577a5f4baacd4cc86ba8f90b984",
+  "source_loader_offset": "13AC8",
+  "original_records_sha256": "b9b2c61db97ae27bf17c3fadcff645e9e8671b8694889199de54e27a61a2dbdc",
+  "records": 1536,
+  "characters": 12,
+  "samples": 4,
+  "original_poses_are_static": true,
+  "source_banks": {
+    "0": {
+      "entry": 537,
+      "sha256": "09867fdcce55246180e6ee3a969215c9dc691287f8d49c0fed2c8bd27a448fe4"
+    },
+    "2": {
+      "entry": 539,
+      "sha256": "419f5588be3b774b92c6f89a8980987028d5daecc0a8a11ac86e4de2211b5648"
+    }
+  },
+  "outputs": [
+    {
+      "name": "color-preview-gemfighter/masks-000.rgba",
+      "bytes": 3932176,
+      "sha256": "74067062941ba75637e4f65f7a105bc67f33a10a61d7e8b3f54ea580a1668242",
+      "width": 512,
+      "height": 1920
+    }
+  ],
+  "generator_sha256": "e116e0ca8ad4b8c5e1fc1f19c529f013698f013fec22d37fc30717124a9ad745",
+  "runtime_pixel_decoding": false,
+  "runtime_palette_tint": "GPU",
+  "mask_transparency_index": 15
+}

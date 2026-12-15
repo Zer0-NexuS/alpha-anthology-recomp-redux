@@ -1,0 +1,38 @@
+{
+  "scope": "Guarded native player screen-edge arithmetic; camera and artwork coordinates remain unchanged",
+  "source": "Resident retail overlay captured from the supplied T-1246G V1.002 game",
+  "source_runtime_fixture_sha256": "49290cc140f0c53c7f6072287bef0639e1517f83f92e65ec664a4cab3c3d1dd9",
+  "context_address": 101246400,
+  "context_bytes": "8548655d640334588568340844158b2592194500345c3428441189034f266df6a05d6ef663e2e20285383048813863e290060324a01a0009011b009800d4014e",
+  "context_sha256": "4082cf6963ce1fa2dcab7b7f1329fbf77bcaed52a6a9231ff1ea87f68bb99755",
+  "context_fnv64": 11616434738955005648,
+  "original_logical_width": 384,
+  "supported_widths": [
+    384,
+    512
+  ],
+  "current_entity_pointer": 101375172,
+  "player_bases": [
+    101047268,
+    101048300
+  ],
+  "position_offset": 16,
+  "margin_offset": 184,
+  "camera_selector_table": 100997196,
+  "sites": [
+    {
+      "pc": 101246410,
+      "word": 13320,
+      "operation": "left_delta",
+      "op_name": "SH2_OP_SUB"
+    },
+    {
+      "pc": 101246416,
+      "word": 37401,
+      "operation": "right_width",
+      "op_name": "SH2_OP_MOVW_PC"
+    }
+  ],
+  "runtime_feature_default": false,
+  "retail_width_acceptance_verified": false
+}

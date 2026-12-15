@@ -1,0 +1,44 @@
+{
+  "raster_intro_source": "cache/saturn/zero3/OPENING.Z",
+  "source_sha256": "0f2e068bdbe7b6a63d7bad4f21a9122bbd23c9de524879b0e1fbc1725f68f7e4",
+  "base": "060B7000",
+  "bytes": 258940,
+  "excluded_mutable_word_offsets": [
+    114390,
+    114538
+  ],
+  "fnv64": 15564392291171284831,
+  "classification": "Cold opener retains 4:3 through resource handoffs. Execution of matching OPENING.Z with animation-active byte 0607B2EB=1 starts the animation latch; clearing that byte completes the opener and returns wide. Later title callbacks with byte 0 do not start a new animation.",
+  "output_aspect": {
+    "normal": [
+      4,
+      3
+    ],
+    "wide": [
+      4,
+      3
+    ]
+  },
+  "other_scenes": [
+    16,
+    9
+  ],
+  "animation_active_byte": "0607B2EB",
+  "animation_active_value": 1,
+  "title_callbacks_original_aspect": false,
+  "dispatch_entry": "060EA67C",
+  "evidence": "Original dispatch at 060EA884 loads 0607B2EB; neutral trace retains 1 through animation and clears to 0 before later periodic callbacks",
+  "presentation": "Complete authored raster intro centred in 4:3 for both selected formats; retain signed hardware overscan intersection. Other scenes follow selected game format.",
+  "earlier_4_3_wide_exemption_superseded": false,
+  "intro_cover_zoom_superseded_by_owner": true,
+  "english_standard_3_0b": {
+    "source_sha256": "63898156cdf00d74e5ca582b2ec247ffcaa56ce0523129ff0d567c6e0ed4844c",
+    "fnv64": 7336690051980774885,
+    "source_bytes": 258940,
+    "excluded_mutable_word_offsets": [
+      114390,
+      114538
+    ],
+    "same_original_aspect_policy": true
+  }
+}

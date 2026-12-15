@@ -1,0 +1,31 @@
+{
+  "scope": "Original SH-2 camera limit loads observed by instrumented Mednafen reads and disassembled with SaturnRecomp; widen the viewport inside the authored stage world.",
+  "camera_selector": 2,
+  "table": 100997196,
+  "sites": [
+    {
+      "pc": 100870580,
+      "word": 1613,
+      "offset": 70,
+      "label": "maximum",
+      "context": 100870560,
+      "context_bytes": "e605635f33638f01e0206563034d335c0435e046064de020034d626f33238901e020064dd70e655f25588d036563e3ffa0022731e1002711e050034d353ce020",
+      "context_fnv64": 5769330890639823045
+    },
+    {
+      "pc": 100870682,
+      "word": 1613,
+      "offset": 68,
+      "label": "minimum",
+      "context": 100870660,
+      "context_bytes": "655be605635f33638f01e0206563034d33580435e044064de020626f034d33278b01e020064d655fd73b25588d036563e301a0022731e1002711e050034de020",
+      "context_fnv64": 7799241480269054077
+    }
+  ],
+  "trace": "build/saturn_camera_trace/blanka.log",
+  "normal_format_unchanged": true,
+  "windows_gpu_execution": false,
+  "additional_margin_formula": "(512 - actual VDP2 hardware display width) / 2",
+  "additional_margin_at_352_source": 80,
+  "regression": "Dan left camera stop formerly exposed six native black columns; validate both ends across all 33 stage paths"
+}

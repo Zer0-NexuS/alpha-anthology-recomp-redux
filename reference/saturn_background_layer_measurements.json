@@ -1,0 +1,3003 @@
+{
+  "original_gpu_resources": true,
+  "graphics_never_cpu_state": true,
+  "case_count": 35,
+  "cases": [
+    {
+      "name": "RYU",
+      "id": 0,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/ryu/field-2700.v2": "ad296009fd37109be8f80f81bcb0000d1be3c2543cc874a4bcaac3f01e896c67",
+        "build/saturn_stage_matrix/ryu/field-3600.v2": "f5474e3597ce937f3eb643a6658e5a0e8818aa83c7180acaace66b8ea8d04dd0",
+        "build/saturn_stage_matrix/ryu/field-4900.v2": "1d0345df8b308aa626f68ea24d7921feff88737ae040869ff7031d6ab45bd4a3"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              304,
+              701
+            ],
+            [
+              725,
+              959
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            542,
+            386
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 512,
+          "occupied_runs": [
+            [
+              8,
+              511
+            ]
+          ],
+          "scroll_pixels": [
+            80,
+            106,
+            53
+          ]
+        },
+        {
+          "layer": 3,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              0,
+              248
+            ]
+          ],
+          "scroll_pixels": [
+            96,
+            148,
+            43
+          ]
+        }
+      ],
+      "observed_stage_module": 0,
+      "observed_stage_log_sha256": "d008e86019e3845aa0a0518912e6e64b800650a980bb8b9431ce052c4f2adf3a"
+    },
+    {
+      "name": "E_HONDA",
+      "id": 24,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/e_honda/field-2700.v2": "7475a140ac1cfd3316dec0f3e499d2025d2e2ef2360c7c30d120b633d01b6ccd",
+        "build/saturn_stage_matrix/e_honda/field-3600.v2": "228a4e733f7c4157c0642ba37ed97626223029849d1c8774cae243aee3b0f61c",
+        "build/saturn_stage_matrix/e_honda/field-4900.v2": "04aa9dc5f66c2fd16524427cf1a525c52cd4a1ff8fe2d9a6f5962493b470b349"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              256,
+              1023
+            ]
+          ],
+          "scroll_pixels": [
+            466,
+            574,
+            358
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              263,
+              318
+            ],
+            [
+              327,
+              1023
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            587,
+            340
+          ]
+        },
+        {
+          "layer": 3,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              0,
+              52
+            ]
+          ],
+          "scroll_pixels": [
+            720,
+            843,
+            596
+          ]
+        }
+      ],
+      "observed_stage_module": 24,
+      "observed_stage_log_sha256": "86e9513ae4dab4d698f5ae06365364e718cfa2f57096b2a1f9351bd9596cac0d"
+    },
+    {
+      "name": "BLANKA",
+      "id": 25,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/blanka/field-2700.v2": "5eb58644770e068f734a55ff1aa9478a708fbab018cedf3753b9c5716c8f8f96",
+        "build/saturn_stage_matrix/blanka/field-3600.v2": "3dde5f0b0076448ac1035bc294ced207636e260ab5b4d30e35e3d29b812af889",
+        "build/saturn_stage_matrix/blanka/field-4900.v2": "3a6620912575e95117a76cca0deb2a63cafc186d5fd252d2e47ffd75d4b92dbb"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              352,
+              702
+            ],
+            [
+              709,
+              733
+            ],
+            [
+              736,
+              927
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            525,
+            402
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              400,
+              879
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            494,
+            433
+          ]
+        },
+        {
+          "layer": 3,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              2,
+              52
+            ],
+            [
+              55,
+              191
+            ]
+          ],
+          "scroll_pixels": [
+            976,
+            1052,
+            899
+          ]
+        }
+      ],
+      "observed_stage_module": 25,
+      "observed_stage_log_sha256": "29a365d60c14fd19dcf9dc06b3fe1eb2aa288ee7f9467d42571e46a7238f1e7e"
+    },
+    {
+      "name": "CHUN_LI",
+      "id": 4,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/chun_li/field-2700.v2": "74569c99ebff655278e8258f27472fad8cd191af83218bbe2d40bb93b705ad3b",
+        "build/saturn_stage_matrix/chun_li/field-3600.v2": "239304d32c54ceb1b4b1a7a17dcd47f3b4bef43e74b6cb029a29ccf688ee55ba",
+        "build/saturn_stage_matrix/chun_li/field-4900.v2": "9f706d88f111ee8899e8847b36a94924940edab0f6c1528af6464c1c5b1f56b3"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              256,
+              1023
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            563,
+            364
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              352,
+              927
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            519,
+            407
+          ]
+        }
+      ],
+      "observed_stage_module": 4,
+      "observed_stage_log_sha256": "8b9bd6e011b1c112ddd83571dd4de828dfb1784939c8959645f010d2348003d7"
+    },
+    {
+      "name": "ZANGIEF",
+      "id": 16,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/zangief/field-2700.v2": "5dc5b2837ad87ab5a6aa6020884bd2a863d42b63d6c6fc28e2bff3a9831e3b35",
+        "build/saturn_stage_matrix/zangief/field-3600.v2": "d306626f88a9458d985b0aea54d3dcd5b2ed31028a6d449669020651dbe43e14",
+        "build/saturn_stage_matrix/zangief/field-4900.v2": "04ef3d5ae0e73913e975c2e2fb08996997b9148e4f09666cd2c443b728be0802"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              288,
+              308
+            ],
+            [
+              333,
+              959
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            569,
+            358
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              256,
+              1023
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            569,
+            358
+          ]
+        },
+        {
+          "layer": 3,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              12,
+              237
+            ]
+          ],
+          "scroll_pixels": [
+            814,
+            949,
+            678
+          ]
+        }
+      ],
+      "observed_stage_module": 16,
+      "observed_stage_log_sha256": "320b0959f27ffb0d30a2a1bb3bea3296470b8b7dd4244a4fe3994b1a1cbc1930"
+    },
+    {
+      "name": "DHALSIM",
+      "id": 15,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/dhalsim/field-2700.v2": "96788a57dc787430acfb06c0062325f78b0c5f5d4852f1986b78c85031a12e22",
+        "build/saturn_stage_matrix/dhalsim/field-3600.v2": "cf08822d58f82124e38eb5e2fe568584888e23df111f79d46790ef71e66ee1bb",
+        "build/saturn_stage_matrix/dhalsim/field-4900.v2": "a4ef7331d055d50323ee4eb5c16b41663a968736f4b395058b396a92281dc5f5"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              325,
+              415
+            ],
+            [
+              448,
+              490
+            ],
+            [
+              492,
+              857
+            ],
+            [
+              859,
+              954
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            536,
+            392
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 512,
+          "occupied_runs": [
+            [
+              48,
+              479
+            ]
+          ],
+          "scroll_pixels": [
+            88,
+            100,
+            75
+          ]
+        },
+        {
+          "layer": 3,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              0,
+              383
+            ]
+          ],
+          "scroll_pixels": [
+            16,
+            70,
+            2009
+          ]
+        }
+      ],
+      "observed_stage_module": 15,
+      "observed_stage_log_sha256": "40ab4d65f62d47db499e60d5e41548ede12296ff3b24e8a61d92728948630e13"
+    },
+    {
+      "name": "KEN",
+      "id": 1,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/ken/field-2700.v2": "381075907bb3cf58e8a442f9946678ffbaca8a1caa8d6f277dbc2a08ed390151",
+        "build/saturn_stage_matrix/ken/field-3600.v2": "a5e01b0cc9c96d1265b090c178fad21da5dfc2da705d09dcb33a28c06cbd13d6",
+        "build/saturn_stage_matrix/ken/field-4900.v2": "58991e8d007e6f293b0602164804a6c762b7f0579b32fd7166098437676ab006"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              314,
+              999
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            569,
+            358
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              0,
+              1023
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            556,
+            372
+          ]
+        },
+        {
+          "layer": 3,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              4,
+              32
+            ],
+            [
+              105,
+              151
+            ]
+          ],
+          "scroll_pixels": [
+            896,
+            995,
+            796
+          ]
+        }
+      ],
+      "observed_stage_module": 1,
+      "observed_stage_log_sha256": "1518eed39c600f573fa5222c0a8ec44f125b2ee7d6ebd6269bf5b057aa005030"
+    },
+    {
+      "name": "VEGA",
+      "id": 10,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/vega/field-2700.v2": "6eeb332b1a9e9f97f62c4f0958ddce856a35587a9dcf6f18902c288cefcb291c",
+        "build/saturn_stage_matrix/vega/field-3600.v2": "cfcf0205d45606351584eceb83a80d40e76a9a522c365fb7b54da408575dfde3",
+        "build/saturn_stage_matrix/vega/field-4900.v2": "4c29f6b2c8585b888aacaf612bbdd7f958148e7c9f134fab87193e058ce228f1"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              256,
+              591
+            ],
+            [
+              597,
+              620
+            ],
+            [
+              622,
+              635
+            ],
+            [
+              637,
+              655
+            ],
+            [
+              661,
+              684
+            ],
+            [
+              686,
+              1023
+            ]
+          ],
+          "scroll_pixels": [
+            460,
+            585,
+            342
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 512,
+          "occupied_runs": [
+            [
+              0,
+              255
+            ]
+          ],
+          "scroll_pixels": [
+            460,
+            585,
+            342
+          ]
+        }
+      ],
+      "observed_stage_module": 10,
+      "observed_stage_log_sha256": "2dff28c55b514c0ec5825ca844bed2eb3c90151573d28586fde5302cad051c36"
+    },
+    {
+      "name": "SAGAT",
+      "joined_terrain_layers": [1],
+      "id": 11,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/sagat/field-2700.v2": "03774a8b0450da4481551f821ca290114de8492de0c9ad4e6206776bd0ba3a3a",
+        "build/saturn_stage_matrix/sagat/field-3600.v2": "1cf759ccd8a5696443e07836e44584a980dc69abaa61c60ce3d472d6fdf8c654",
+        "build/saturn_stage_matrix/sagat/field-4900.v2": "779a89d2ca2d9b33822b1e82ec06c842356db0dbdd818877222712e8191b56ff"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              445,
+              843
+            ],
+            [
+              895,
+              923
+            ],
+            [
+              925,
+              943
+            ]
+          ],
+          "scroll_pixels": [
+            461,
+            535,
+            392
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 512,
+          "occupied_runs": [
+            [
+              32,
+              479
+            ]
+          ],
+          "scroll_pixels": [
+            79,
+            97,
+            62
+          ]
+        },
+        {
+          "layer": 3,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              3,
+              39
+            ],
+            [
+              57,
+              77
+            ],
+            [
+              80,
+              251
+            ],
+            [
+              254,
+              287
+            ]
+          ],
+          "scroll_pixels": [
+            796,
+            899,
+            700
+          ]
+        }
+      ],
+      "observed_stage_module": 11,
+      "observed_stage_log_sha256": "f1488027777fc5b8610ef90caa400a83fc48aa4189480886185878806c591963"
+    },
+    {
+      "name": "BALROG",
+      "id": 28,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/balrog/field-2700.v2": "74d3e48f814db5f3996475595621854ae23591b004bae57f7ed2233f2f03f04f",
+        "build/saturn_stage_matrix/balrog/field-3600.v2": "e3ead5ecf6c3df09f8c5429e2f2a770b92923e0a018cd722f53a4bbfc14a6109",
+        "build/saturn_stage_matrix/balrog/field-4900.v2": "5ddc6c4e389301c69467ab931e19e586e6943d37c332bc34b9ea7d9b50e16490"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              256,
+              767
+            ]
+          ],
+          "scroll_pixels": [
+            336,
+            378,
+            293
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              256,
+              1023
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            570,
+            357
+          ]
+        },
+        {
+          "layer": 3,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              0,
+              137
+            ]
+          ],
+          "scroll_pixels": [
+            1008,
+            1093,
+            922
+          ]
+        }
+      ],
+      "observed_stage_module": 28,
+      "observed_stage_log_sha256": "c1ed271543cc69d5dc0565afc82c91c1aed2ee30f4e47d792db88708ec39d41c"
+    },
+    {
+      "name": "M_BISON",
+      "id": 37,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/m_bison/field-2700.v2": "f9fa5371383f11139785504fdfeb14b9c9dfaf6d0db8b451d7960d63fc83bed5",
+        "build/saturn_stage_matrix/m_bison/field-3600.v2": "6f33cb5ce1f128fe315ceb07b98a25b40c11cd976abf4c63ed0425c6f0c840d2",
+        "build/saturn_stage_matrix/m_bison/field-4900.v2": "d072aa381ff799a91203d1bdfbf949122d2a90cd3c70c63a6aad6db1655cc46a"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              0,
+              1023
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            568,
+            359
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              144,
+              631
+            ]
+          ],
+          "scroll_pixels": [
+            208,
+            312,
+            103
+          ]
+        },
+        {
+          "layer": 3,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              0,
+              767
+            ]
+          ],
+          "scroll_pixels": [
+            208,
+            312,
+            103
+          ]
+        }
+      ],
+      "observed_stage_module": 21,
+      "observed_stage_log_sha256": "21caeb1d4960c78e4d1396635266433502fc774b54bd978a82ce5bd4fd492267"
+    },
+    {
+      "name": "CAMMY",
+      "id": 22,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/cammy/field-2700.v2": "346a381284f3e92cd43ae12e5fc87a66b00066b8c9abf7477cced183e53db29f",
+        "build/saturn_stage_matrix/cammy/field-3600.v2": "141a060157e9749a80fe414607a7b81a7d16260412490ef7fcbde01400016594",
+        "build/saturn_stage_matrix/cammy/field-4900.v2": "0d32f32079e6a30f4bf70625d2808e0c0ca1afdab8274ea478116c06b172fa72"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              352,
+              927
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            528,
+            400
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 512,
+          "occupied_runs": [
+            [
+              16,
+              495
+            ]
+          ],
+          "scroll_pixels": [
+            80,
+            112,
+            48
+          ]
+        }
+      ],
+      "observed_stage_module": 22,
+      "observed_stage_log_sha256": "53c34ac075fa013c4425dac1653a65111c5810e0eea5f928c0d328e78da0f87e"
+    },
+    {
+      "name": "NASH",
+      "id": 3,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/nash/field-2700.v2": "9408b8f4ede612399829001c67251e69f337ba1bbc1d21c3fdf4a53b3902d6de",
+        "build/saturn_stage_matrix/nash/field-3600.v2": "26fcfa1f7daaae251d2b3a1a7cb8302e3f3cc587392b614fb264084d9db340a5",
+        "build/saturn_stage_matrix/nash/field-4900.v2": "765b126e5a91c2524306f05aa3b3eefb2736d03e647e36140b81fb8c7c807077"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              461,
+              974
+            ]
+          ],
+          "scroll_pixels": [
+            461,
+            550,
+            377
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              332,
+              947
+            ]
+          ],
+          "scroll_pixels": [
+            462,
+            540,
+            388
+          ]
+        },
+        {
+          "layer": 3,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              4,
+              238
+            ]
+          ],
+          "scroll_pixels": [
+            900,
+            1025,
+            782
+          ]
+        }
+      ],
+      "observed_stage_module": 3,
+      "observed_stage_log_sha256": "d600e1c29556ff8b306b2abcb82ac19a473641586f4b080200b2e23984ffa222"
+    },
+    {
+      "name": "GOUKI",
+      "id": 2,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/gouki/field-2700.v2": "9c6482f5deb099f1bebb6817e06cf134f20e7e653dae7fb1896fe9f3d21fe9ac",
+        "build/saturn_stage_matrix/gouki/field-3600.v2": "75a7a4a2e65a51958e93fa5f70c1e5dde236ffad8a6e43cf6088de52adb61fb1",
+        "build/saturn_stage_matrix/gouki/field-4900.v2": "1e9dea9a6dfe5f45129607ba8539e476ebbda00ab9a1535a25fee2d1b3d092e9"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              550,
+              863
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            515,
+            412
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 512,
+          "occupied_runs": [
+            [
+              32,
+              511
+            ]
+          ],
+          "scroll_pixels": [
+            80,
+            105,
+            54
+          ]
+        }
+      ],
+      "observed_stage_module": 2,
+      "observed_stage_log_sha256": "6eee83f6293b4544459be33c4f19e078b26f79bab11c406cf090963eae77a648"
+    },
+    {
+      "name": "ADON",
+      "id": 5,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/adon/field-2700.v2": "59f212ebb3c982efe99ff45c6f73cb24d6bcdd23731da9d1062adb90e3f9ab3d",
+        "build/saturn_stage_matrix/adon/field-3600.v2": "f460246d3c9316b90f9882898e835ccb5b50a37ae788c60e3ea44bc185a370b0",
+        "build/saturn_stage_matrix/adon/field-4900.v2": "66da52ba7d7f4abe9dc0543f9e63ec45229eb1cdae46f9791ac0d9b972f0c5a8"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              352,
+              1023
+            ]
+          ],
+          "scroll_pixels": [
+            461,
+            576,
+            352
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              256,
+              1023
+            ]
+          ],
+          "scroll_pixels": [
+            460,
+            592,
+            336
+          ]
+        }
+      ],
+      "observed_stage_module": 5,
+      "observed_stage_log_sha256": "72949135b31b835ffd402f5ae88e39dd1f05ab025dfcc9b3c0eb27cc4f336689"
+    },
+    {
+      "name": "GEN",
+      "id": 17,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/gen/field-2700.v2": "3ca1d9d89f00fc99fd77250ca41401cc51b36b3950f24ac8173a49b0da4c26bf",
+        "build/saturn_stage_matrix/gen/field-3600.v2": "b4d3a4c6a0c546489be1f252c35464ef8c0520869f8e55ff6f86dae701426a32",
+        "build/saturn_stage_matrix/gen/field-4900.v2": "8165d42954b1af5a5d97faa23ef069ae7430e925e86d228653b5b22153cc79ed"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              256,
+              863
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            553,
+            375
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              256,
+              601
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            582,
+            345
+          ]
+        }
+      ],
+      "observed_stage_module": 17,
+      "observed_stage_log_sha256": "f8d58229d0416840f5217514d26b10ad1e3b6a652b15056dc68bf5b79fd7f980"
+    },
+    {
+      "name": "BIRDIE",
+      "id": 8,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/birdie/field-2700.v2": "0c126831930f5aa88dba3d37bc5b46a0c4d425690d2081ff63f59a89414462ea",
+        "build/saturn_stage_matrix/birdie/field-3600.v2": "7572833c153103f0dec7b7ea054dd649afaa1663cd663a7f9cf4efddf3010ee8",
+        "build/saturn_stage_matrix/birdie/field-4900.v2": "9a0f70a4ca0e7971667f79a811fd5e70b250a1198c6ef577dfb81e1cfd0a3563"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              375,
+              903
+            ]
+          ],
+          "scroll_pixels": [
+            462,
+            507,
+            420
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              280,
+              843
+            ]
+          ],
+          "scroll_pixels": [
+            461,
+            565,
+            363
+          ]
+        }
+      ],
+      "observed_stage_module": 8,
+      "observed_stage_log_sha256": "f69ab9df79bf0526811fd1ea0d47d9372eb0ee638e873fbd8800074273c2c7c2"
+    },
+    {
+      "name": "CODY",
+      "id": 27,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/cody/field-2700.v2": "1385b59d635c25377b41c76c518d1745357d073741fc288c96bfe612d5db56fc",
+        "build/saturn_stage_matrix/cody/field-3600.v2": "1ba9f2a92a1ada5591fab2fe83ddec08d6a3ccba043c3a0f1cdd7d9ae9db02a8",
+        "build/saturn_stage_matrix/cody/field-4900.v2": "b17914361d0e268e3b0d7f41111370a14409c0603e7398a4245731d3496de899"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              512,
+              735
+            ],
+            [
+              832,
+              1023
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            571,
+            357
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              256,
+              1023
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            586,
+            341
+          ]
+        },
+        {
+          "layer": 3,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              5,
+              121
+            ]
+          ],
+          "scroll_pixels": [
+            920,
+            1072,
+            767
+          ]
+        }
+      ],
+      "observed_stage_module": 27,
+      "observed_stage_log_sha256": "7645150cdd9da4fd76ee8b911d3e8fa13da2c1036143db790745315609a615a0"
+    },
+    {
+      "name": "GUY",
+      "id": 7,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/guy/field-2700.v2": "d4e700659b759e303713eeeb7ec679795a10e968918a9e981643f4d973cbe2fd",
+        "build/saturn_stage_matrix/guy/field-3600.v2": "58b252e93c9a3d923b9ced591dc419c9ab95b2c209c6535a045ffea02301fdc8",
+        "build/saturn_stage_matrix/guy/field-4900.v2": "51e1097123f7ba17a6e0da24a24481d7685b459be4273d6a63c9d34e8104facf"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              288,
+              991
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            560,
+            368
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              256,
+              799
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            576,
+            352
+          ]
+        }
+      ],
+      "observed_stage_module": 7,
+      "observed_stage_log_sha256": "f19a733069ad7575f9bdf057b43ded89b5b4bd8804fa0f558478c03e3ae2707d"
+    },
+    {
+      "name": "ROLENTO",
+      "id": 14,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/rolento/field-2700.v2": "22c159bd83790a7789fea57f0c7e49bd12a875d24f5439a11be2add69eb94df0",
+        "build/saturn_stage_matrix/rolento/field-3600.v2": "d337ea3414b628b4e40243001a126813a3d1f16cbce61a395d53299f3cadaf2e",
+        "build/saturn_stage_matrix/rolento/field-4900.v2": "593fac6d1878827aa8d7a75be7c0e22453398c407661df565cad1ff6623776f6"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              320,
+              959
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            576,
+            352
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 512,
+          "occupied_runs": [
+            [
+              0,
+              511
+            ]
+          ],
+          "scroll_pixels": [
+            666,
+            530,
+            234
+          ]
+        }
+      ],
+      "observed_stage_module": 14,
+      "observed_stage_log_sha256": "910dfdae7d7b9ca15c6f229b74508e9f628cac28c472ce1930d615c1d37f828c"
+    },
+    {
+      "name": "SODOM",
+      "id": 6,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/sodom/field-2700.v2": "3b372552890e08ba5dc8d6f4a14c57a8e71a561bf89c5557167937f60a0612c7",
+        "build/saturn_stage_matrix/sodom/field-3600.v2": "592779f04ef9e4e1b21e477cf28da6f1ef30fc8bd0331663cac37d3ec0f06c77",
+        "build/saturn_stage_matrix/sodom/field-4900.v2": "3219bbe5c111555b59df7450f76eaccd076e32bd11888b5c3a6ad5e696495b75"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              256,
+              937
+            ],
+            [
+              940,
+              981
+            ]
+          ],
+          "scroll_pixels": [
+            460,
+            592,
+            336
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              256,
+              1023
+            ]
+          ],
+          "scroll_pixels": [
+            460,
+            592,
+            336
+          ]
+        },
+        {
+          "layer": 3,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              0,
+              175
+            ]
+          ],
+          "scroll_pixels": [
+            892,
+            1016,
+            776
+          ]
+        }
+      ],
+      "observed_stage_module": 6,
+      "observed_stage_log_sha256": "5466c9fc4110d34fc0537e4b365b576a00d6266baac599830cfedf6d9ab8805a"
+    },
+    {
+      "name": "JUNI",
+      "id": 31,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/juni/field-2700.v2": "616d06ffefcde490d59250fcd120b97b5c085474edde1497f9fe2c18924e6f29",
+        "build/saturn_stage_matrix/juni/field-3600.v2": "0039b0cce6abc797611b54b068b56cc04af96ed99ae1656a24f63f764b50b969",
+        "build/saturn_stage_matrix/juni/field-4900.v2": "8c9e3cdbf4813c617371b1a3bfc6e75ddbcff3b239e2885bc5f50f973dbe160e"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              256,
+              591
+            ],
+            [
+              597,
+              620
+            ],
+            [
+              622,
+              635
+            ],
+            [
+              637,
+              655
+            ],
+            [
+              661,
+              684
+            ],
+            [
+              686,
+              1023
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            585,
+            342
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 512,
+          "occupied_runs": [
+            [
+              0,
+              255
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            585,
+            342
+          ]
+        }
+      ],
+      "observed_stage_module": 10,
+      "observed_stage_log_sha256": "1ef84113b83e00972514a1544521aa251a4684d3f86b820eccc777ced80b26bd"
+    },
+    {
+      "name": "JULI",
+      "id": 30,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/juli/field-2700.v2": "616d06ffefcde490d59250fcd120b97b5c085474edde1497f9fe2c18924e6f29",
+        "build/saturn_stage_matrix/juli/field-3600.v2": "0039b0cce6abc797611b54b068b56cc04af96ed99ae1656a24f63f764b50b969",
+        "build/saturn_stage_matrix/juli/field-4900.v2": "8c9e3cdbf4813c617371b1a3bfc6e75ddbcff3b239e2885bc5f50f973dbe160e"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              256,
+              591
+            ],
+            [
+              597,
+              620
+            ],
+            [
+              622,
+              635
+            ],
+            [
+              637,
+              655
+            ],
+            [
+              661,
+              684
+            ],
+            [
+              686,
+              1023
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            585,
+            342
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 512,
+          "occupied_runs": [
+            [
+              0,
+              255
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            585,
+            342
+          ]
+        }
+      ],
+      "observed_stage_module": 10,
+      "observed_stage_log_sha256": "9822ab79cc77c4b1ac6bc4af727079b83f39023871f28c6858bfea892b14c098"
+    },
+    {
+      "name": "R_MIKA",
+      "id": 26,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/r_mika/field-2700.v2": "e7c63b626d26ba87f97c0adff26ffecc99ebb5d783d5e878418d995ca2593fa5",
+        "build/saturn_stage_matrix/r_mika/field-3600.v2": "a3691d7fee8b14b6f2e5613dbd7b711b7d424b4b077b825979130ed8c1623855",
+        "build/saturn_stage_matrix/r_mika/field-4900.v2": "68f4bb75e3fc61e9c9aa76c88da7d652b95396afed210bc9bf288d3ee3d894a2"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              256,
+              1023
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            541,
+            387
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              373,
+              975
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            554,
+            374
+          ]
+        },
+        {
+          "layer": 3,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              0,
+              287
+            ]
+          ],
+          "scroll_pixels": [
+            176,
+            278,
+            73
+          ]
+        }
+      ],
+      "observed_stage_module": 26,
+      "observed_stage_log_sha256": "0c308cc5e9d2c0868cfc34b19c6c6a273956e4eca6b9ad4ab82d9c68622e3f0c"
+    },
+    {
+      "name": "DAN",
+      "id": 12,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/dan/field-2700.v2": "35e0dc83f9666ad41c934209841f02c48fd491bfc1d68624a9a622d251fae064",
+        "build/saturn_stage_matrix/dan/field-3600.v2": "25aa44566db77914b273e0798996215671813d33d3b8e0180f23bb12412455fc",
+        "build/saturn_stage_matrix/dan/field-4900.v2": "b7cd17337032490d859117915006391a7002e56ccbc11092bc67f21794d711e2"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              397,
+              911
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            507,
+            420
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              288,
+              991
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            566,
+            362
+          ]
+        },
+        {
+          "layer": 3,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              6,
+              223
+            ]
+          ],
+          "scroll_pixels": [
+            1024,
+            1111,
+            936
+          ]
+        }
+      ],
+      "observed_stage_module": 12,
+      "observed_stage_log_sha256": "b937b783e8fca66d9c4c9427c8a2ea872e74827da2489087f8308725c9aafab1"
+    },
+    {
+      "name": "KARIN",
+      "id": 29,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/karin/field-2700.v2": "69a26ac984257b566287a5459dc54b0742de0803bbf26923797375f3c1151075",
+        "build/saturn_stage_matrix/karin/field-3600.v2": "d65aea80485c48c42f997249660e0596c6fe142483a82a7d41c8cce9853bfba9",
+        "build/saturn_stage_matrix/karin/field-4900.v2": "3cdf8dd0cbc5dc0a9390ef20510b5a51032f500aa416ba7831408a893a5819bb"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              304,
+              511
+            ],
+            [
+              608,
+              895
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            560,
+            368
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              260,
+              359
+            ],
+            [
+              375,
+              939
+            ],
+            [
+              954,
+              1023
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            592,
+            336
+          ]
+        }
+      ],
+      "observed_stage_module": 19,
+      "observed_stage_log_sha256": "1b9027057ebb5cd447b32646e8d23a76acd7e94d40976484dd259ad19b810891"
+    },
+    {
+      "name": "SAKURA",
+      "id": 13,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/sakura/field-2700.v2": "7749da2dab0a0cbc2584d7421101828940f7f009370f5fe51439a32689553344",
+        "build/saturn_stage_matrix/sakura/field-3600.v2": "55464839fe760f4dbbdd2e5f88ec9a774a8f4b92042ee8be28c78352000f4e55",
+        "build/saturn_stage_matrix/sakura/field-4900.v2": "73d009308898ba994b90d7da12de22d8d67657b3e70df4fb5c8603efa3adf3b5"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              304,
+              511
+            ],
+            [
+              608,
+              895
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            554,
+            374
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              260,
+              359
+            ],
+            [
+              375,
+              939
+            ],
+            [
+              954,
+              1023
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            584,
+            343
+          ]
+        }
+      ],
+      "observed_stage_module": 13,
+      "observed_stage_log_sha256": "c87cc429862061f74d300781d6ef3893666699873c99baea54854161267ae0f6"
+    },
+    {
+      "name": "ROSE",
+      "id": 9,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/rose/field-2700.v2": "003f1a6e417cf561833b922533782f77f72ac5c09ccd3af4669b65756a4dabf0",
+        "build/saturn_stage_matrix/rose/field-3600.v2": "dae2d2b332caf141a55f13f87f8d307e751f1b737d2960ab443e6d2d15cdc673",
+        "build/saturn_stage_matrix/rose/field-4900.v2": "9ea999d285562662675b381bdeedeb9eeec8c153da90c83d076d18db1eb5ec1e"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              256,
+              767
+            ]
+          ],
+          "scroll_pixels": [
+            304,
+            362,
+            245
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              272,
+              325
+            ],
+            [
+              330,
+              966
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            580,
+            347
+          ]
+        }
+      ],
+      "observed_stage_module": 9,
+      "observed_stage_log_sha256": "40f1f67cbd406e9d942bca7c5ce4c2f1b05ea9237bdf033c32eeead1021864ab"
+    },
+    {
+      "name": "DARK_RYU",
+      "id": 23,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/dark_ryu/field-2700.v2": "177e0cac4bd46fb977ec9d55b3943d6cb0cbee829f958dc1ea289fe6fe9d5f28",
+        "build/saturn_stage_matrix/dark_ryu/field-3600.v2": "069407ba870f0e91332d59ad167fedc8f233b49f52894468693906e5bcad0909",
+        "build/saturn_stage_matrix/dark_ryu/field-4900.v2": "a004862580b23042da529b7d55df688a7caec904c5653c90e54086e6830b873c"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              550,
+              863
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            515,
+            412
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 512,
+          "occupied_runs": [
+            [
+              32,
+              511
+            ]
+          ],
+          "scroll_pixels": [
+            80,
+            105,
+            54
+          ]
+        }
+      ],
+      "observed_stage_module": 2,
+      "observed_stage_log_sha256": "99d18f33f00e1d7d35fe34a0500bb652f6567b22efee604a54e0675445624660"
+    },
+    {
+      "name": "FEI_LONG",
+      "id": 33,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/fei_long/field-2700.v2": "dd16cfda55f89c4373f414513a425fc77d4adcf54d57125801477a028f748227",
+        "build/saturn_stage_matrix/fei_long/field-3600.v2": "66c10f975c3d9b3aec1ceea1b9cd2ed920ab375090e18c60ddabf5d05fc28727",
+        "build/saturn_stage_matrix/fei_long/field-4900.v2": "856ff1d3017b9a5cbf30b3a75bc72fad03cd881012f84fd5062ad872195bd246"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              384,
+              1023
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            528,
+            400
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              276,
+              489
+            ],
+            [
+              697,
+              785
+            ],
+            [
+              810,
+              884
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            592,
+            336
+          ]
+        }
+      ],
+      "observed_stage_module": 33,
+      "observed_stage_log_sha256": "a06b707628dca325c5f8a83290a82356eff4abf4c6f4d8dc45fe20fb1e91a942"
+    },
+    {
+      "name": "DEE_JAY",
+      "id": 34,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/dee_jay/field-2700.v2": "bc9a403c72cef5772ea95edd9374abbef8ea47f953e7a47b986ef5671e6e04ff",
+        "build/saturn_stage_matrix/dee_jay/field-3600.v2": "daeff337d31acb3de7c91b9fe6acea7eaefdac7da4be54a2c49795947908103d",
+        "build/saturn_stage_matrix/dee_jay/field-4900.v2": "0e1497b43afc793b2a3422db17d16449ee83288dde8334292d5a561296eae498"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              288,
+              516
+            ],
+            [
+              586,
+              604
+            ],
+            [
+              646,
+              767
+            ],
+            [
+              773,
+              991
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            560,
+            368
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              352,
+              927
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            528,
+            400
+          ]
+        }
+      ],
+      "observed_stage_module": 34,
+      "observed_stage_log_sha256": "032df42b3f6535729f08ebfa20693361f5ee4f548e38c6c6f370c87c18b16067"
+    },
+    {
+      "name": "T_HAWK",
+      "id": 35,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/t_hawk/field-2700.v2": "452cfaf72bf08f3e25230859cc3ca60aecc0f720141bd9a6c07665507ffc5145",
+        "build/saturn_stage_matrix/t_hawk/field-3600.v2": "668c7f2b31b4f21f5c3061e4f0135aa7f1ec2cefa73f0da02b63d5088fb509a3",
+        "build/saturn_stage_matrix/t_hawk/field-4900.v2": "f6792ca4c550c270bfaa768e683d09e4e6b35c9a0b0a5bcdf567167f86ec3979"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              256,
+              751
+            ]
+          ],
+          "scroll_pixels": [
+            336,
+            374,
+            297
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              536,
+              959
+            ]
+          ],
+          "scroll_pixels": [
+            592,
+            668,
+            515
+          ]
+        },
+        {
+          "layer": 3,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              0,
+              320
+            ],
+            [
+              322,
+              328
+            ],
+            [
+              330,
+              335
+            ]
+          ],
+          "scroll_pixels": [
+            16,
+            99,
+            1980
+          ]
+        }
+      ],
+      "observed_stage_module": 35,
+      "observed_stage_log_sha256": "a5856a67fa67a746eb6c1fd9fd43d5bf1b46e67b3ddc3938787cd467ea3bae67"
+    },
+    {
+      "name": "GUILE",
+      "id": 32,
+      "source_width": 352,
+      "captures": {
+        "build/saturn_stage_matrix/guile/field-2700.v2": "2bca56f692de335a388b1d0fc2499d61b833fbfdbe978370ff3490eb00f02526",
+        "build/saturn_stage_matrix/guile/field-3600.v2": "c8db0e59be078adeb8fd9a06a521343d5dc5bc5db5f05c3693435c8209be5685",
+        "build/saturn_stage_matrix/guile/field-4900.v2": "2d46af75a178f0e58962f985ac2ad0607eb1d6eb818c36712de8c240f1bafaa5"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              0,
+              1023
+            ]
+          ],
+          "scroll_pixels": [
+            104,
+            276,
+            528
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              16,
+              239
+            ],
+            [
+              272,
+              756
+            ],
+            [
+              784,
+              1007
+            ]
+          ],
+          "scroll_pixels": [
+            569,
+            1533,
+            657
+          ]
+        }
+      ],
+      "observed_stage_module": 32,
+      "observed_stage_log_sha256": "b9023526e03862ab0742836824ae77bbd452c8dd30d8e5f045ad638cb62c52f0"
+    },
+    {
+      "name": "VARIANT_1D",
+      "camera_inset": 80,
+      "id": 0,
+      "captures": {
+        "build/saturn_stage_matrix/variant_1d/field-2700.v2": "0913bde324bdfe532c81f7834125007e03c0572c9081aa73d74c00262c917798",
+        "build/saturn_stage_matrix/variant_1d/field-3600.v2": "f62b2750f2ebd11e31488ef5e4ec2a429e9bfe2bfa03e73df9c5e370cad8abbe",
+        "build/saturn_stage_matrix/variant_1d/field-4900.v2": "c5eb6c260e7f43246d5297cae4f98a2ca03aa432c3c3b648920b27d0a0d9c9de"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              256,
+              767
+            ],
+            [
+              1028,
+              1031
+            ],
+            [
+              1036,
+              1039
+            ],
+            [
+              1044,
+              1047
+            ],
+            [
+              1052,
+              1055
+            ],
+            [
+              1060,
+              1063
+            ],
+            [
+              1068,
+              1071
+            ],
+            [
+              1076,
+              1079
+            ],
+            [
+              1084,
+              1087
+            ],
+            [
+              1092,
+              1095
+            ],
+            [
+              1100,
+              1103
+            ],
+            [
+              1108,
+              1111
+            ],
+            [
+              1116,
+              1119
+            ],
+            [
+              1124,
+              1127
+            ],
+            [
+              1132,
+              1135
+            ],
+            [
+              1140,
+              1143
+            ],
+            [
+              1148,
+              1151
+            ],
+            [
+              1156,
+              1159
+            ],
+            [
+              1164,
+              1167
+            ],
+            [
+              1172,
+              1175
+            ],
+            [
+              1180,
+              1183
+            ],
+            [
+              1188,
+              1191
+            ],
+            [
+              1196,
+              1199
+            ],
+            [
+              1204,
+              1207
+            ],
+            [
+              1212,
+              1215
+            ],
+            [
+              1220,
+              1223
+            ],
+            [
+              1228,
+              1231
+            ],
+            [
+              1236,
+              1239
+            ],
+            [
+              1244,
+              1247
+            ],
+            [
+              1252,
+              1255
+            ],
+            [
+              1260,
+              1263
+            ],
+            [
+              1268,
+              1271
+            ],
+            [
+              1276,
+              1279
+            ],
+            [
+              1284,
+              1287
+            ],
+            [
+              1292,
+              1295
+            ],
+            [
+              1300,
+              1303
+            ],
+            [
+              1308,
+              1311
+            ],
+            [
+              1316,
+              1319
+            ],
+            [
+              1324,
+              1327
+            ],
+            [
+              1332,
+              1335
+            ],
+            [
+              1340,
+              1343
+            ],
+            [
+              1348,
+              1351
+            ],
+            [
+              1356,
+              1359
+            ],
+            [
+              1364,
+              1367
+            ],
+            [
+              1372,
+              1375
+            ],
+            [
+              1380,
+              1383
+            ],
+            [
+              1388,
+              1391
+            ],
+            [
+              1396,
+              1399
+            ],
+            [
+              1404,
+              1407
+            ],
+            [
+              1412,
+              1415
+            ],
+            [
+              1420,
+              1423
+            ],
+            [
+              1428,
+              1431
+            ],
+            [
+              1436,
+              1439
+            ],
+            [
+              1444,
+              1447
+            ],
+            [
+              1452,
+              1455
+            ],
+            [
+              1460,
+              1463
+            ],
+            [
+              1468,
+              1471
+            ],
+            [
+              1476,
+              1479
+            ],
+            [
+              1484,
+              1487
+            ],
+            [
+              1492,
+              1495
+            ],
+            [
+              1500,
+              1503
+            ],
+            [
+              1508,
+              1511
+            ],
+            [
+              1516,
+              1519
+            ],
+            [
+              1524,
+              1527
+            ],
+            [
+              1532,
+              1535
+            ],
+            [
+              1540,
+              1543
+            ],
+            [
+              1548,
+              1551
+            ],
+            [
+              1556,
+              1559
+            ],
+            [
+              1564,
+              1567
+            ],
+            [
+              1572,
+              1575
+            ],
+            [
+              1580,
+              1583
+            ],
+            [
+              1588,
+              1591
+            ],
+            [
+              1596,
+              1599
+            ],
+            [
+              1604,
+              1607
+            ],
+            [
+              1612,
+              1615
+            ],
+            [
+              1620,
+              1623
+            ],
+            [
+              1628,
+              1631
+            ],
+            [
+              1636,
+              1639
+            ],
+            [
+              1644,
+              1647
+            ],
+            [
+              1652,
+              1655
+            ],
+            [
+              1660,
+              1663
+            ],
+            [
+              1668,
+              1671
+            ],
+            [
+              1676,
+              1679
+            ],
+            [
+              1684,
+              1687
+            ],
+            [
+              1692,
+              1695
+            ],
+            [
+              1700,
+              1703
+            ],
+            [
+              1708,
+              1711
+            ],
+            [
+              1716,
+              1719
+            ],
+            [
+              1724,
+              1727
+            ],
+            [
+              1732,
+              1735
+            ],
+            [
+              1740,
+              1743
+            ],
+            [
+              1748,
+              1751
+            ],
+            [
+              1756,
+              1759
+            ],
+            [
+              1764,
+              1767
+            ],
+            [
+              1772,
+              1775
+            ],
+            [
+              1780,
+              1783
+            ],
+            [
+              1788,
+              1791
+            ],
+            [
+              1796,
+              1799
+            ],
+            [
+              1804,
+              1807
+            ],
+            [
+              1812,
+              1815
+            ],
+            [
+              1820,
+              1823
+            ],
+            [
+              1828,
+              1831
+            ],
+            [
+              1836,
+              1839
+            ],
+            [
+              1844,
+              1847
+            ],
+            [
+              1852,
+              1855
+            ],
+            [
+              1860,
+              1863
+            ],
+            [
+              1868,
+              1871
+            ],
+            [
+              1876,
+              1879
+            ],
+            [
+              1884,
+              1887
+            ],
+            [
+              1892,
+              1895
+            ],
+            [
+              1900,
+              1903
+            ],
+            [
+              1908,
+              1911
+            ],
+            [
+              1916,
+              1919
+            ],
+            [
+              1924,
+              1927
+            ],
+            [
+              1932,
+              1935
+            ],
+            [
+              1940,
+              1943
+            ],
+            [
+              1948,
+              1951
+            ],
+            [
+              1956,
+              1959
+            ],
+            [
+              1964,
+              1967
+            ],
+            [
+              1972,
+              1975
+            ],
+            [
+              1980,
+              1983
+            ],
+            [
+              1988,
+              1991
+            ],
+            [
+              1996,
+              1999
+            ],
+            [
+              2004,
+              2007
+            ],
+            [
+              2012,
+              2015
+            ],
+            [
+              2020,
+              2023
+            ],
+            [
+              2028,
+              2031
+            ],
+            [
+              2036,
+              2039
+            ],
+            [
+              2044,
+              2047
+            ]
+          ],
+          "scroll_pixels": [
+            352,
+            408,
+            296
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 1024,
+          "occupied_runs": [
+            [
+              374,
+              410
+            ],
+            [
+              465,
+              716
+            ],
+            [
+              720,
+              1023
+            ]
+          ],
+          "scroll_pixels": [
+            464,
+            576,
+            352
+          ]
+        }
+      ],
+      "observed_stage_module": 29,
+      "observed_stage_log_sha256": "84cc964d3e69ddb3208969566eff2876abb6295930ea43af7a413f13465c1c8c",
+      "diagnostic_original_stage_selection": true,
+      "original_module_prefix_verified_at_all_captures": true,
+      "source_width": 352
+    },
+    {
+      "name": "VARIANT_25",
+      "camera_inset": 80,
+      "id": 0,
+      "captures": {
+        "build/saturn_stage_matrix/variant_25/field-2700.v2": "1791bddce6cbaec6411e70a784b4638d62964f4d32fdcd103086d39147d14cd7",
+        "build/saturn_stage_matrix/variant_25/field-3600.v2": "3728b3e3d20d5fcea0ca6f85f9ba9fd9e87743c3666ba854dff9ac2207c1419b",
+        "build/saturn_stage_matrix/variant_25/field-4900.v2": "c0225f4569c07ce5a30f106fb796fc13affeebac6a86d6795cb4ccdffc391978"
+      },
+      "layers": [
+        {
+          "layer": 1,
+          "period": 2048,
+          "occupied_runs": [
+            [
+              256,
+              767
+            ],
+            [
+              1029,
+              1030
+            ],
+            [
+              1037,
+              1038
+            ],
+            [
+              1045,
+              1046
+            ],
+            [
+              1053,
+              1054
+            ],
+            [
+              1061,
+              1062
+            ],
+            [
+              1069,
+              1070
+            ],
+            [
+              1077,
+              1078
+            ],
+            [
+              1085,
+              1086
+            ],
+            [
+              1093,
+              1094
+            ],
+            [
+              1101,
+              1102
+            ],
+            [
+              1109,
+              1110
+            ],
+            [
+              1117,
+              1118
+            ],
+            [
+              1125,
+              1126
+            ],
+            [
+              1133,
+              1134
+            ],
+            [
+              1141,
+              1142
+            ],
+            [
+              1149,
+              1150
+            ],
+            [
+              1157,
+              1158
+            ],
+            [
+              1165,
+              1166
+            ],
+            [
+              1173,
+              1174
+            ],
+            [
+              1181,
+              1182
+            ],
+            [
+              1189,
+              1190
+            ],
+            [
+              1197,
+              1198
+            ],
+            [
+              1205,
+              1206
+            ],
+            [
+              1213,
+              1214
+            ],
+            [
+              1221,
+              1222
+            ],
+            [
+              1229,
+              1230
+            ],
+            [
+              1237,
+              1238
+            ],
+            [
+              1245,
+              1246
+            ],
+            [
+              1253,
+              1254
+            ],
+            [
+              1261,
+              1262
+            ],
+            [
+              1269,
+              1270
+            ],
+            [
+              1277,
+              1278
+            ],
+            [
+              1285,
+              1286
+            ],
+            [
+              1293,
+              1294
+            ],
+            [
+              1301,
+              1302
+            ],
+            [
+              1309,
+              1310
+            ],
+            [
+              1317,
+              1318
+            ],
+            [
+              1325,
+              1326
+            ],
+            [
+              1333,
+              1334
+            ],
+            [
+              1341,
+              1342
+            ],
+            [
+              1349,
+              1350
+            ],
+            [
+              1357,
+              1358
+            ],
+            [
+              1365,
+              1366
+            ],
+            [
+              1373,
+              1374
+            ],
+            [
+              1381,
+              1382
+            ],
+            [
+              1389,
+              1390
+            ],
+            [
+              1397,
+              1398
+            ],
+            [
+              1405,
+              1406
+            ],
+            [
+              1413,
+              1414
+            ],
+            [
+              1421,
+              1422
+            ],
+            [
+              1429,
+              1430
+            ],
+            [
+              1437,
+              1438
+            ],
+            [
+              1445,
+              1446
+            ],
+            [
+              1453,
+              1454
+            ],
+            [
+              1461,
+              1462
+            ],
+            [
+              1469,
+              1470
+            ],
+            [
+              1477,
+              1478
+            ],
+            [
+              1485,
+              1486
+            ],
+            [
+              1493,
+              1494
+            ],
+            [
+              1501,
+              1502
+            ],
+            [
+              1509,
+              1510
+            ],
+            [
+              1517,
+              1518
+            ],
+            [
+              1525,
+              1526
+            ],
+            [
+              1533,
+              1534
+            ],
+            [
+              1541,
+              1542
+            ],
+            [
+              1549,
+              1550
+            ],
+            [
+              1557,
+              1558
+            ],
+            [
+              1565,
+              1566
+            ],
+            [
+              1573,
+              1574
+            ],
+            [
+              1581,
+              1582
+            ],
+            [
+              1589,
+              1590
+            ],
+            [
+              1597,
+              1598
+            ],
+            [
+              1605,
+              1606
+            ],
+            [
+              1613,
+              1614
+            ],
+            [
+              1621,
+              1622
+            ],
+            [
+              1629,
+              1630
+            ],
+            [
+              1637,
+              1638
+            ],
+            [
+              1645,
+              1646
+            ],
+            [
+              1653,
+              1654
+            ],
+            [
+              1661,
+              1662
+            ],
+            [
+              1669,
+              1670
+            ],
+            [
+              1677,
+              1678
+            ],
+            [
+              1685,
+              1686
+            ],
+            [
+              1693,
+              1694
+            ],
+            [
+              1701,
+              1702
+            ],
+            [
+              1709,
+              1710
+            ],
+            [
+              1717,
+              1718
+            ],
+            [
+              1725,
+              1726
+            ],
+            [
+              1733,
+              1734
+            ],
+            [
+              1741,
+              1742
+            ],
+            [
+              1749,
+              1750
+            ],
+            [
+              1757,
+              1758
+            ],
+            [
+              1765,
+              1766
+            ],
+            [
+              1773,
+              1774
+            ],
+            [
+              1781,
+              1782
+            ],
+            [
+              1789,
+              1790
+            ],
+            [
+              1797,
+              1798
+            ],
+            [
+              1805,
+              1806
+            ],
+            [
+              1813,
+              1814
+            ],
+            [
+              1821,
+              1822
+            ],
+            [
+              1829,
+              1830
+            ],
+            [
+              1837,
+              1838
+            ],
+            [
+              1845,
+              1846
+            ],
+            [
+              1853,
+              1854
+            ],
+            [
+              1861,
+              1862
+            ],
+            [
+              1869,
+              1870
+            ],
+            [
+              1877,
+              1878
+            ],
+            [
+              1885,
+              1886
+            ],
+            [
+              1893,
+              1894
+            ],
+            [
+              1901,
+              1902
+            ],
+            [
+              1909,
+              1910
+            ],
+            [
+              1917,
+              1918
+            ],
+            [
+              1925,
+              1926
+            ],
+            [
+              1933,
+              1934
+            ],
+            [
+              1941,
+              1942
+            ],
+            [
+              1949,
+              1950
+            ],
+            [
+              1957,
+              1958
+            ],
+            [
+              1965,
+              1966
+            ],
+            [
+              1973,
+              1974
+            ],
+            [
+              1981,
+              1982
+            ],
+            [
+              1989,
+              1990
+            ],
+            [
+              1997,
+              1998
+            ],
+            [
+              2005,
+              2006
+            ],
+            [
+              2013,
+              2014
+            ],
+            [
+              2021,
+              2022
+            ],
+            [
+              2029,
+              2030
+            ],
+            [
+              2037,
+              2038
+            ],
+            [
+              2045,
+              2046
+            ]
+          ],
+          "scroll_pixels": [
+            336,
+            378,
+            294
+          ]
+        },
+        {
+          "layer": 2,
+          "period": 512,
+          "occupied_runs": [
+            [
+              0,
+              511
+            ]
+          ],
+          "scroll_pixels": [
+            378,
+            65506,
+            64772
+          ]
+        }
+      ],
+      "observed_stage_module": 37,
+      "observed_stage_log_sha256": "94a87cc6d7baa428c9917f86f4533c68079ddc6f264fcb06c264a37f94f910c2",
+      "diagnostic_original_stage_selection": true,
+      "original_module_prefix_verified_at_all_captures": true,
+      "source_width": 352
+    }
+  ]
+}

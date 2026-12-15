@@ -1,0 +1,10 @@
+{
+  "path": "cache/oracle/saturn/quote_update16.tar.xz",
+  "bytes": 922416,
+  "sha256": "4a881dda135bf6431cd68e10b2984fc965a31488f128dd768cca97492eca8f63",
+  "files": 65,
+  "payloads_verified": true,
+  "graphics_only": true,
+  "execution_save_states": false,
+  "shipping": false
+}

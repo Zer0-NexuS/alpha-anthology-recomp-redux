@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "source_file": "cache/saturn/zero3/1STREAD.PRG",
+  "source_image_sha256": "a209e65e40828903c502a082b778b658b4fe1794543c3ade3fe42e8d24e5286f",
+  "load_base": 100696064,
+  "roots": [
+    {
+      "pc": 100945830,
+      "word": 12262,
+      "execution_observed": false,
+      "reason": "Diagnostic 04 native dispatch stopped before this instruction; exact original source and independent 64-byte native residency window match",
+      "residency_file": "cache/oracle/saturn/arcade_native_residency.high.xz",
+      "residency_sha256": "37f72fe64a9b4053b33001019c3311f1ab39779ac6c30c56757dabd6e2da5200"
+    },
+    {
+      "pc": 100825206,
+      "word": 58115,
+      "execution_observed": false,
+      "reason": "Fresh native no-input attract return dispatch stop; exact source and 64-byte resident window match",
+      "residency_file": "cache/oracle/saturn/attract_return_native_residency.high.xz",
+      "residency_sha256": "a34fc47d7d6faf57066596e70fd09b05dae8949b6a352662977278f6c7f32bab"
+    }
+  ]
+}

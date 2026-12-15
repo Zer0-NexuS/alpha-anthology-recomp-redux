@@ -1,0 +1,15 @@
+{
+  "module": 253,
+  "source_entry": 289,
+  "source_encoded_sha256": "3769372dae33fba602910fef1cbaa1428b79a96e978e15ec68856c8fc1f04145",
+  "original_resident_loader_file_offset": "137F8",
+  "loader_bank": 10,
+  "loader_kind": 2,
+  "original_load_address": "A04000",
+  "bytes": 458036,
+  "sha256": "848c87cce37e2b682f0eec2838ae3fc12c81c3659691e033fa4650d67dd10a61",
+  "native_word_swapped_extension_sha256": "831cc70c83798837d2a7dc465882f72bd56942faf45fc6e06083c473f1c1211c",
+  "native_extension_byte_swap_exact": true,
+  "scope": "Original fixed sprite-frame coordinates; immutable source data, not replacement placement rules",
+  "generator_sha256": "5822c07efd007075c5f0f1915137cb79b2f40f6dc6caeaf1edf326ff330b2e22"
+}

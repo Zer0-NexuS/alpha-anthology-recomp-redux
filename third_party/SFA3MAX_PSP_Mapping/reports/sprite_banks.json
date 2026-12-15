@@ -1,0 +1,1860 @@
+{
+  "iso_sha256": "e962cca46c958535aab9cd5126070cab92bee1b79c83ed9eab98bc86bbcd919f",
+  "bank_count": 42,
+  "decoded_tile_references": 664488,
+  "tile_order_in_ryu_cells": [
+    "top-left",
+    "bottom-left",
+    "top-right",
+    "bottom-right"
+  ],
+  "banks": [
+    {
+      "bank_id": "0x00",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl00_u.pac",
+      "lba": 59472,
+      "size": 966656,
+      "sha256": "3c9f73b848f21adf36cd79e30926d8063b6e5ae9814c53ce8acb86b83d3e84e6",
+      "tile_references": 12684,
+      "unique_tiles": 7019,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 18905,
+          "sha256": "70cf1f02ceb8b20d55a47be6d7e22fb6fcd8fca2679704fa8859c49db213e9e2",
+          "iso_byte_offset": 121800704
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 22528,
+          "size": 611681,
+          "sha256": "15d704dac600438d938574e36ea7d92561a26cb9a1908c738d6338476b833c85",
+          "iso_byte_offset": 121821184
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 634880,
+          "size": 960,
+          "sha256": "cbc759c448c4a52c1b270239cc6ab3a403ff487e720ebe5e7644bdf0182bd8df",
+          "iso_byte_offset": 122433536
+        }
+      },
+      "ryu_idle_frames": [
+        {
+          "frame_index": 0,
+          "header_offset": 0,
+          "cell_data_offset": 5652,
+          "cell_data_end_exclusive": 5682,
+          "width_in_cells": 3,
+          "height_in_cells": 4,
+          "pivot_x": 63,
+          "pivot_y": 110,
+          "occupied_cells": [
+            {
+              "row": 0,
+              "column": 1,
+              "cell_code": "0x2000",
+              "tile_indices": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "row": 0,
+              "column": 2,
+              "cell_code": "0x2001",
+              "tile_indices": [
+                4,
+                5,
+                6,
+                7
+              ]
+            },
+            {
+              "row": 1,
+              "column": 1,
+              "cell_code": "0x2002",
+              "tile_indices": [
+                8,
+                9,
+                10,
+                11
+              ]
+            },
+            {
+              "row": 1,
+              "column": 2,
+              "cell_code": "0x2003",
+              "tile_indices": [
+                12,
+                13,
+                14,
+                15
+              ]
+            },
+            {
+              "row": 2,
+              "column": 1,
+              "cell_code": "0x2004",
+              "tile_indices": [
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            {
+              "row": 2,
+              "column": 2,
+              "cell_code": "0x2005",
+              "tile_indices": [
+                20,
+                21,
+                22,
+                23
+              ]
+            },
+            {
+              "row": 3,
+              "column": 0,
+              "cell_code": "0x2006",
+              "tile_indices": [
+                24,
+                25,
+                26,
+                27
+              ]
+            },
+            {
+              "row": 3,
+              "column": 1,
+              "cell_code": "0x2007",
+              "tile_indices": [
+                28,
+                29,
+                30,
+                31
+              ]
+            },
+            {
+              "row": 3,
+              "column": 2,
+              "cell_code": "0x2008",
+              "tile_indices": [
+                32,
+                33,
+                34,
+                35
+              ]
+            }
+          ]
+        },
+        {
+          "frame_index": 1,
+          "header_offset": 12,
+          "cell_data_offset": 5682,
+          "cell_data_end_exclusive": 5712,
+          "width_in_cells": 3,
+          "height_in_cells": 4,
+          "pivot_x": 63,
+          "pivot_y": 110,
+          "occupied_cells": [
+            {
+              "row": 0,
+              "column": 1,
+              "cell_code": "0x2009",
+              "tile_indices": [
+                36,
+                37,
+                38,
+                39
+              ]
+            },
+            {
+              "row": 0,
+              "column": 2,
+              "cell_code": "0x200a",
+              "tile_indices": [
+                40,
+                41,
+                42,
+                43
+              ]
+            },
+            {
+              "row": 1,
+              "column": 1,
+              "cell_code": "0x200b",
+              "tile_indices": [
+                44,
+                45,
+                46,
+                47
+              ]
+            },
+            {
+              "row": 1,
+              "column": 2,
+              "cell_code": "0x200c",
+              "tile_indices": [
+                48,
+                49,
+                50,
+                51
+              ]
+            },
+            {
+              "row": 2,
+              "column": 1,
+              "cell_code": "0x200d",
+              "tile_indices": [
+                52,
+                53,
+                54,
+                55
+              ]
+            },
+            {
+              "row": 2,
+              "column": 2,
+              "cell_code": "0x200e",
+              "tile_indices": [
+                56,
+                57,
+                58,
+                59
+              ]
+            },
+            {
+              "row": 3,
+              "column": 0,
+              "cell_code": "0x200f",
+              "tile_indices": [
+                60,
+                61,
+                62,
+                63
+              ]
+            },
+            {
+              "row": 3,
+              "column": 1,
+              "cell_code": "0x2010",
+              "tile_indices": [
+                64,
+                65,
+                66,
+                67
+              ]
+            },
+            {
+              "row": 3,
+              "column": 2,
+              "cell_code": "0x2011",
+              "tile_indices": [
+                68,
+                69,
+                70,
+                71
+              ]
+            }
+          ]
+        },
+        {
+          "frame_index": 2,
+          "header_offset": 24,
+          "cell_data_offset": 5712,
+          "cell_data_end_exclusive": 5742,
+          "width_in_cells": 3,
+          "height_in_cells": 4,
+          "pivot_x": 63,
+          "pivot_y": 110,
+          "occupied_cells": [
+            {
+              "row": 0,
+              "column": 1,
+              "cell_code": "0x2012",
+              "tile_indices": [
+                72,
+                73,
+                74,
+                75
+              ]
+            },
+            {
+              "row": 0,
+              "column": 2,
+              "cell_code": "0x2013",
+              "tile_indices": [
+                76,
+                77,
+                78,
+                79
+              ]
+            },
+            {
+              "row": 1,
+              "column": 1,
+              "cell_code": "0x2014",
+              "tile_indices": [
+                80,
+                81,
+                82,
+                83
+              ]
+            },
+            {
+              "row": 1,
+              "column": 2,
+              "cell_code": "0x2015",
+              "tile_indices": [
+                84,
+                85,
+                86,
+                87
+              ]
+            },
+            {
+              "row": 2,
+              "column": 1,
+              "cell_code": "0x2016",
+              "tile_indices": [
+                88,
+                89,
+                90,
+                91
+              ]
+            },
+            {
+              "row": 2,
+              "column": 2,
+              "cell_code": "0x2017",
+              "tile_indices": [
+                92,
+                93,
+                94,
+                95
+              ]
+            },
+            {
+              "row": 3,
+              "column": 0,
+              "cell_code": "0x2018",
+              "tile_indices": [
+                96,
+                97,
+                98,
+                99
+              ]
+            },
+            {
+              "row": 3,
+              "column": 1,
+              "cell_code": "0x2019",
+              "tile_indices": [
+                100,
+                101,
+                102,
+                103
+              ]
+            },
+            {
+              "row": 3,
+              "column": 2,
+              "cell_code": "0x201a",
+              "tile_indices": [
+                104,
+                105,
+                106,
+                107
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "bank_id": "0x01",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl01_u.pac",
+      "lba": 59952,
+      "size": 944128,
+      "sha256": "c947e7aaef417b04a707c84d0a6a0f37a3bf93e5637ac75c8e9ce5d235bea935",
+      "tile_references": 10428,
+      "unique_tiles": 6093,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 14816,
+          "sha256": "1893bdd050e46a8d05d7cc813669b59830065b8e778777a3578382371f78b1d0",
+          "iso_byte_offset": 122783744
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 18432,
+          "size": 512929,
+          "sha256": "5ad422a28664188de7e0382781ada4bb9751b1c3fee350f2b9b44964af0ab597",
+          "iso_byte_offset": 122800128
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 532480,
+          "size": 960,
+          "sha256": "604e2a88f1b904623aa8da9ec6175d544a130b913d19394b85e0ada027a78b4c",
+          "iso_byte_offset": 123314176
+        }
+      }
+    },
+    {
+      "bank_id": "0x02",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl02_u.pac",
+      "lba": 60416,
+      "size": 960512,
+      "sha256": "91ef010eb1da69e7f7ce38c1ea06a6d81d7a15d1d602da604c5d043fe3d875d3",
+      "tile_references": 12540,
+      "unique_tiles": 7390,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 17908,
+          "sha256": "7f6b1af203cbbff6fe050f571ecb35b3e0b422dd5aaa26194d04a389247da3f5",
+          "iso_byte_offset": 123734016
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 20480,
+          "size": 610522,
+          "sha256": "868750e7da8f014ebee492a5fcee60e4e34f2ef5de822e492aba03549ebc4bbf",
+          "iso_byte_offset": 123752448
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 632832,
+          "size": 960,
+          "sha256": "4e5228d7a7121fb0e18524d0b70e326aca1bb4c1df214ef62f4d18cfa599fcd1",
+          "iso_byte_offset": 124364800
+        }
+      }
+    },
+    {
+      "bank_id": "0x03",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl03_u.pac",
+      "lba": 60896,
+      "size": 894976,
+      "sha256": "7a67243f7147a9dd9c4a9a1a5d430af375d00de84edcc3b105d0185892369d51",
+      "tile_references": 10756,
+      "unique_tiles": 6007,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 17009,
+          "sha256": "4a67549c962732b5a45dfe980a27a220c73ed644e07a6d097e351abb0d909358",
+          "iso_byte_offset": 124717056
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 20480,
+          "size": 520839,
+          "sha256": "6ff64161cbeae72368a604cae6dd70b7db156b0f0f51b2002769d1f0bbad9a94",
+          "iso_byte_offset": 124735488
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 542720,
+          "size": 960,
+          "sha256": "4ed43a65d0477deac4850fd54d2fdaebc519399764a9845853bf841c51f6a3ea",
+          "iso_byte_offset": 125257728
+        }
+      }
+    },
+    {
+      "bank_id": "0x04",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl04_u.pac",
+      "lba": 61344,
+      "size": 948224,
+      "sha256": "5436db79c6083e6f1ae5ed947a49776d5801ea3a4e4fcc4de4babc22358127b4",
+      "tile_references": 11744,
+      "unique_tiles": 6852,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 19068,
+          "sha256": "6789906e29f73881a54f78153392aa015e994da4227b6a73436449873ef8efdb",
+          "iso_byte_offset": 125634560
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 22528,
+          "size": 524967,
+          "sha256": "c6d859953da592a6fecde0519ca71a9d7f175f694351bbee24fcbcb37e8f196c",
+          "iso_byte_offset": 125655040
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 548864,
+          "size": 960,
+          "sha256": "50fd36982263bf7b33245d2501e7878f9448c538c8427d50b790cba31ac3a577",
+          "iso_byte_offset": 126181376
+        }
+      }
+    },
+    {
+      "bank_id": "0x05",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl05_u.pac",
+      "lba": 61808,
+      "size": 1007616,
+      "sha256": "38f98f426f603a8eab73f0c0ed54084ef7cdfd72b53ea77c5b24a0c337714c42",
+      "tile_references": 10696,
+      "unique_tiles": 5991,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 17759,
+          "sha256": "c3b660cacd71dc759d02d6024d0f355ba029087c36718cdda620d5cc490a66f4",
+          "iso_byte_offset": 126584832
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 20480,
+          "size": 577807,
+          "sha256": "9e31d95384c934a497f44f40045dac85a6348dfefea586fa5ab271f5d771f197",
+          "iso_byte_offset": 126603264
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 600064,
+          "size": 960,
+          "sha256": "5fd401ff501d0d74f52b519f61fd9333eaa734824c547756043945da0c0959f1",
+          "iso_byte_offset": 127182848
+        }
+      }
+    },
+    {
+      "bank_id": "0x06",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl06_u.pac",
+      "lba": 62304,
+      "size": 1056768,
+      "sha256": "41f7c64ceea39ee573010fc59fc31365862e3544c65e1c7b5e80a292d8149589",
+      "tile_references": 12256,
+      "unique_tiles": 6776,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 18986,
+          "sha256": "f5b53b49578432f4b67105afea68132f71f42544f94093afa81e48dfef70d651",
+          "iso_byte_offset": 127600640
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 22528,
+          "size": 640921,
+          "sha256": "dbdd8b8f2a48ebd26aa9256653e0680cc982f25a27344a2fc43586e1637f423c",
+          "iso_byte_offset": 127621120
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 663552,
+          "size": 960,
+          "sha256": "e77fdd897b0a1f313efa104bf57c7cd54e818b24ab22e7c0894fcdaf2c601738",
+          "iso_byte_offset": 128262144
+        }
+      }
+    },
+    {
+      "bank_id": "0x07",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl07_u.pac",
+      "lba": 62832,
+      "size": 854016,
+      "sha256": "2057f723bc6b15b9f817106dd8bdc8cec0c367397391d4fb388b8a1d746f103f",
+      "tile_references": 9932,
+      "unique_tiles": 5210,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 15380,
+          "sha256": "2c5774e4bd5212f1e4879648bb1896ce9d981ea953cb2883b50caa52d7978755",
+          "iso_byte_offset": 128681984
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 18432,
+          "size": 474972,
+          "sha256": "893a56e43363f110f61727002f70de99e7c1338da5647a751f86099c275cff57",
+          "iso_byte_offset": 128698368
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 493568,
+          "size": 960,
+          "sha256": "1a8370e6d835ab2188245edf8e3b2f2e798b00dd03c00cbaa0b169a0eddd7227",
+          "iso_byte_offset": 129173504
+        }
+      }
+    },
+    {
+      "bank_id": "0x08",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl08_u.pac",
+      "lba": 63264,
+      "size": 1196032,
+      "sha256": "69eafc66db36ee0361b45ac66e6c3b73cf6d67932ee70eafb7880ab4054abd9d",
+      "tile_references": 13872,
+      "unique_tiles": 7970,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 28645,
+          "sha256": "b2c15ae363e7cd31c4715f87053b4d6c20eee1aa8f9d39cda5268ab7c508092b",
+          "iso_byte_offset": 129566720
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 30720,
+          "size": 720188,
+          "sha256": "415b6bd43ddda93e5593b56fbf4d31f7f7f71dfb142bbe829a33c93073450c76",
+          "iso_byte_offset": 129595392
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 751616,
+          "size": 960,
+          "sha256": "4c292fdd7253e069010acdcb02c28ab1312cd3ccbda4af1718a55de77acae1a3",
+          "iso_byte_offset": 130316288
+        }
+      }
+    },
+    {
+      "bank_id": "0x09",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl09_u.pac",
+      "lba": 63856,
+      "size": 1183744,
+      "sha256": "4fd964beae676437b2d27ee31b65ea1e66b8d787776304c16410fb6d176d39ea",
+      "tile_references": 16604,
+      "unique_tiles": 9051,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 28247,
+          "sha256": "c31392b5f454ce6d3609e1429310a8f7256e1d3225454f5ac0f056d664e8f610",
+          "iso_byte_offset": 130779136
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 30720,
+          "size": 729063,
+          "sha256": "6033d753d0a7419898a8dc4fe4787de5e53ee9b592911cc679e2ef77f95513a3",
+          "iso_byte_offset": 130807808
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 759808,
+          "size": 960,
+          "sha256": "45dc99b1fe8612e29546235eee0ef6a53a13a66d6bdb4f93ed64de98b3b9131a",
+          "iso_byte_offset": 131536896
+        }
+      }
+    },
+    {
+      "bank_id": "0x0a",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl0a_u.pac",
+      "lba": 64448,
+      "size": 1310720,
+      "sha256": "90039dc478d970282b71fb605a4ed89687f10281e681c36e1f6ac7cc0e211c0c",
+      "tile_references": 18548,
+      "unique_tiles": 11079,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 38705,
+          "sha256": "8c0d4d21a38d12bbb3dcb6b52fecca8dcf9759bbcf157cd651a728d9cec84d1a",
+          "iso_byte_offset": 131991552
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 40960,
+          "size": 800366,
+          "sha256": "1a90e24d0ccc88647a954d44af659fddb6e157c99dc38e6dd8b30bc40b01b0e4",
+          "iso_byte_offset": 132030464
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 841728,
+          "size": 960,
+          "sha256": "075cf19ea69a7569ad39514eab06bf2370c9aced01bac93615746a289955caf4",
+          "iso_byte_offset": 132831232
+        }
+      }
+    },
+    {
+      "bank_id": "0x0b",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl0b_u.pac",
+      "lba": 65088,
+      "size": 1032192,
+      "sha256": "52e3cc32a11fb438c5bf08d6fe893f0f348d4d2b167987dfd9acd497067a2ce2",
+      "tile_references": 11436,
+      "unique_tiles": 6811,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 19977,
+          "sha256": "c3dda37faeac4c05171771c7eeef5f2dd80af1abcb537da541c313839aa4301a",
+          "iso_byte_offset": 133302272
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 22528,
+          "size": 592552,
+          "sha256": "e354bffd91c42f24c9c7fae989a94934f3a2d878602fe04c5ed55fea609d190a",
+          "iso_byte_offset": 133322752
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 616448,
+          "size": 960,
+          "sha256": "5e04ef2b2dc7aa13a3f01c669c1963ed993dfea2da1661f12b5ff42aadb6e22b",
+          "iso_byte_offset": 133916672
+        }
+      }
+    },
+    {
+      "bank_id": "0x0c",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl0c_u.pac",
+      "lba": 65600,
+      "size": 890880,
+      "sha256": "3e5cf65648e257d2a82e4dbde33913c8a1b2aa22c00958153ff15239a6ed304b",
+      "tile_references": 7924,
+      "unique_tiles": 4551,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 12064,
+          "sha256": "7001b03a60342559308eff7b555313512491837b2dc684cd1f925276b309d7fa",
+          "iso_byte_offset": 134350848
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 14336,
+          "size": 386056,
+          "sha256": "c5afd6c0994e277d0235b12d2410b718fcdaeaf57b67aae01553875b268d591f",
+          "iso_byte_offset": 134363136
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 401408,
+          "size": 960,
+          "sha256": "d3fa9725b8d328a93ee765da39de9dcf739bbb088439d2ab147cb1798809a3e8",
+          "iso_byte_offset": 134750208
+        }
+      }
+    },
+    {
+      "bank_id": "0x0d",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl0d_u.pac",
+      "lba": 66048,
+      "size": 1265664,
+      "sha256": "8e189b3fae33223633b55fd5dc2ac692cfa9e36ae89bc0e4db922783dd508cc6",
+      "tile_references": 16832,
+      "unique_tiles": 9829,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 25172,
+          "sha256": "64e89ae33b228f62973962408f5887ba18733852f2620c7820febecf0aa5d1f3",
+          "iso_byte_offset": 135268352
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 28672,
+          "size": 809666,
+          "sha256": "bd3b65b225e09d5378af12dafc186e7c55b069286d95780d28615740a8945efd",
+          "iso_byte_offset": 135294976
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 839680,
+          "size": 960,
+          "sha256": "1fef0ad00de63dde30d03da2d9f9e00649ae6eb4066d03f02b8c8108fe0d8cfb",
+          "iso_byte_offset": 136105984
+        }
+      }
+    },
+    {
+      "bank_id": "0x0e",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl0e_u.pac",
+      "lba": 66672,
+      "size": 1204224,
+      "sha256": "4dd103e20f9024ddc8499448d2bf1d21f8a147aa2d617b1c2af30b79ae811b8e",
+      "tile_references": 16628,
+      "unique_tiles": 8395,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 39351,
+          "sha256": "850111e2fe727a8ea0fc6aecd5b86aaf1a6e053ff13db40c112a0ac7d8653815",
+          "iso_byte_offset": 136546304
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 43008,
+          "size": 691363,
+          "sha256": "0caa51d6f5b440b94160a1b647195fc31ab09d54f90d9d39b2bc7207bc9ed678",
+          "iso_byte_offset": 136587264
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 735232,
+          "size": 960,
+          "sha256": "69181ad2f05753d015650bc740feca77a0a912fa51822a43118e35ed405ae380",
+          "iso_byte_offset": 137279488
+        }
+      }
+    },
+    {
+      "bank_id": "0x0f",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl0f_u.pac",
+      "lba": 67264,
+      "size": 1243136,
+      "sha256": "68e76c29f669a501fe247eb95222a47f9f50de1dded0138226c0f6f0ba94dd10",
+      "tile_references": 14172,
+      "unique_tiles": 7744,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 23300,
+          "sha256": "53b2d5b0ca1dcbf92f1f70c8e4fc787c2c55416e66ab5141d08262e7a29687a7",
+          "iso_byte_offset": 137758720
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 26624,
+          "size": 716508,
+          "sha256": "9db1df14b17e2bdc860204ea93ea6cfe71efb899948b86cb4a8e24a77e4d9118",
+          "iso_byte_offset": 137783296
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 743424,
+          "size": 960,
+          "sha256": "a01585c22dac8e931b8ba4a0c7c569a4e32eaea23fb984b3c5a6e42cdec41039",
+          "iso_byte_offset": 138500096
+        }
+      }
+    },
+    {
+      "bank_id": "0x10",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl10_u.pac",
+      "lba": 67872,
+      "size": 1572864,
+      "sha256": "05d4dde8c4cfbbac2661c3f48b2eb509c2f54b55745063d4eb09727708b81f07",
+      "tile_references": 22288,
+      "unique_tiles": 13934,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 34867,
+          "sha256": "e81ef96168c6949c2f32e978354d91cb8faa737861c95549179c8a09e8bc3920",
+          "iso_byte_offset": 139003904
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 38912,
+          "size": 1107892,
+          "sha256": "15aa24e5757da3b0fbd8285ef93218f7374a990a265862f26b5d60d2c9ea9392",
+          "iso_byte_offset": 139040768
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 1146880,
+          "size": 960,
+          "sha256": "5c445135e3b9c4aa3974f3841b5df13227f017fea88fa8a4fd2287adcef5a936",
+          "iso_byte_offset": 140148736
+        }
+      }
+    },
+    {
+      "bank_id": "0x11",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl11_u.pac",
+      "lba": 68640,
+      "size": 1128448,
+      "sha256": "682379af221b019ced9526534af7531f5d7ad86c05a7e11b2fb1276a7164876c",
+      "tile_references": 16508,
+      "unique_tiles": 9552,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 29999,
+          "sha256": "0fb81acc880183201e5258f4ee48e5da417c3a1f0865f76be3ab4e265e1ecf6b",
+          "iso_byte_offset": 140576768
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 32768,
+          "size": 740159,
+          "sha256": "04597760517ce94596e0ac2f4798445d65cddf953929062e81eeaab1c6ee5e31",
+          "iso_byte_offset": 140607488
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 774144,
+          "size": 960,
+          "sha256": "1e18dabd0227d224574c6afe464adbc4ef599c64a5d65b81900e0c4cc5e85475",
+          "iso_byte_offset": 141348864
+        }
+      }
+    },
+    {
+      "bank_id": "0x12",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl12_u.pac",
+      "lba": 69200,
+      "size": 956416,
+      "sha256": "425fe2a944bc98e20d85108de515d8740c31dce7c20c4f6032c8cedc0794a040",
+      "tile_references": 11804,
+      "unique_tiles": 6802,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 19197,
+          "sha256": "c25e13417c5e9a65596425e3464b0af56c7752ec3c69446a2b612aa6022199b0",
+          "iso_byte_offset": 141723648
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 22528,
+          "size": 535979,
+          "sha256": "ec76c09aedbfaa43441723950d8ad3713b48e60d563754ba5e6f2f0e3edf3c53",
+          "iso_byte_offset": 141744128
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 559104,
+          "size": 960,
+          "sha256": "8d60c3e3fa2af0359cab2d5fd1ad5ba7273bca657f0816f1b7b39d18f99a0673",
+          "iso_byte_offset": 142280704
+        }
+      }
+    },
+    {
+      "bank_id": "0x13",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl13_u.pac",
+      "lba": 69680,
+      "size": 1128448,
+      "sha256": "6b02e6748939cb92d6d5981a2d8519cbeaf1337d57e96013bf76c66dae65b4f8",
+      "tile_references": 16508,
+      "unique_tiles": 9552,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 29999,
+          "sha256": "0fb81acc880183201e5258f4ee48e5da417c3a1f0865f76be3ab4e265e1ecf6b",
+          "iso_byte_offset": 142706688
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 32768,
+          "size": 740159,
+          "sha256": "04597760517ce94596e0ac2f4798445d65cddf953929062e81eeaab1c6ee5e31",
+          "iso_byte_offset": 142737408
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 774144,
+          "size": 960,
+          "sha256": "1e18dabd0227d224574c6afe464adbc4ef599c64a5d65b81900e0c4cc5e85475",
+          "iso_byte_offset": 143478784
+        }
+      }
+    },
+    {
+      "bank_id": "0x14",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl14_u.pac",
+      "lba": 70240,
+      "size": 1239040,
+      "sha256": "f0ce4e39b41b6fc4fd523cb01ba0304cd987d868265e8d5ac06a6f2544e1a4a1",
+      "tile_references": 17476,
+      "unique_tiles": 8957,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 56160,
+          "sha256": "5c04730b15a39b4670418ac4eb68cb3608d7b1d6b6aebb8fe1101b76b3a826f6",
+          "iso_byte_offset": 143853568
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 59392,
+          "size": 785363,
+          "sha256": "0ebd5b238c2b8f85de1333c5db5a82ddf05b2234c5649308e0393043f022ef46",
+          "iso_byte_offset": 143910912
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 845824,
+          "size": 960,
+          "sha256": "b66e5ad675da8ad4edb056f48585c85c771a8fb78bfb305dae848d741ecbed1b",
+          "iso_byte_offset": 144697344
+        }
+      }
+    },
+    {
+      "bank_id": "0x15",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl15_u.pac",
+      "lba": 70848,
+      "size": 806912,
+      "sha256": "13ad12a443fec1e570ae605f2add50949d37c1993831dfc743584e7d98663812",
+      "tile_references": 7940,
+      "unique_tiles": 4497,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 11664,
+          "sha256": "2cf2e0787773f64052a1c666f70874227dd75d738aefb9f0e772274c4ef03f19",
+          "iso_byte_offset": 145098752
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 14336,
+          "size": 405940,
+          "sha256": "76dd59c33ddf6d082793abb8888b11ae525f7a6ec2895840043bf1d736afaef7",
+          "iso_byte_offset": 145111040
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 421888,
+          "size": 960,
+          "sha256": "fc048068d8114de3253324d8ce3bb44017931375548e8f342827a5bb30f8dd55",
+          "iso_byte_offset": 145518592
+        }
+      }
+    },
+    {
+      "bank_id": "0x16",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl16_u.pac",
+      "lba": 71248,
+      "size": 1138688,
+      "sha256": "903243ac147ea91267eec38b7e4671a8410721d1958203acbe757ddc7ea89e24",
+      "tile_references": 13724,
+      "unique_tiles": 7865,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 23565,
+          "sha256": "ef4e8bb004ed45284963cbbe84d7aa131bcac2d5f62a69d9538a8686d291e1cf",
+          "iso_byte_offset": 145917952
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 26624,
+          "size": 639761,
+          "sha256": "e8777b87a079cf89a1a5720668c2fc8828807dc64aaf94bad29df9d6c19c34c0",
+          "iso_byte_offset": 145942528
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 667648,
+          "size": 960,
+          "sha256": "29bfe8a3ba03ba0fcc5c9d56c27ca3078f4f1a66eee2924eb75456932801b9be",
+          "iso_byte_offset": 146583552
+        }
+      }
+    },
+    {
+      "bank_id": "0x17",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl17_u.pac",
+      "lba": 71808,
+      "size": 1189888,
+      "sha256": "aa4f4a310f11794d90d580e3855db2967dc466e80d1ff20f447639adf7ee651e",
+      "tile_references": 16940,
+      "unique_tiles": 9432,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 28673,
+          "sha256": "0981cac36c34628498a6f779e8dd0ab9714f5960e1b7b67391872bd26925e5db",
+          "iso_byte_offset": 147064832
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 32768,
+          "size": 819961,
+          "sha256": "99eb683b32695c23b54a0c94c0662278eeeb70a798ef0b855869279e7a392891",
+          "iso_byte_offset": 147095552
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 854016,
+          "size": 960,
+          "sha256": "bce5cea475230e63a7cea7f165c8d6875c4dbb9f10b2d2cc94a1c31e9fac7d54",
+          "iso_byte_offset": 147916800
+        }
+      }
+    },
+    {
+      "bank_id": "0x18",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl18_u.pac",
+      "lba": 72400,
+      "size": 1128448,
+      "sha256": "111aa599b6b9beea1c4278f9c127cf4a809ca37cf7abb90ddf035fabd8fb3068",
+      "tile_references": 12760,
+      "unique_tiles": 8115,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 21360,
+          "sha256": "1932902ce06b87dffa53a411eeac6408c0671bd61375a944c3f963d20f06c7cd",
+          "iso_byte_offset": 148277248
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 24576,
+          "size": 612324,
+          "sha256": "1511e65f2abecf19a527545d0b29629d9a7adc1b0c9ed277efad9e2a4641ffb3",
+          "iso_byte_offset": 148299776
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 636928,
+          "size": 960,
+          "sha256": "d6a862d0d81fc725a4e80819cdcc9cfeeace7ff22bee000c0f1cfe9622818907",
+          "iso_byte_offset": 148912128
+        }
+      }
+    },
+    {
+      "bank_id": "0x19",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl19_u.pac",
+      "lba": 72960,
+      "size": 1472512,
+      "sha256": "c9b4d1d2b4467d70250c178b4fe1a42ba11190da296c4d63f89a406cf7d537cc",
+      "tile_references": 19252,
+      "unique_tiles": 11667,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 29945,
+          "sha256": "18770f30625c45bb8888bfdfaf9f36d552dbc7d6c2e20b266cad5b23b79bfdde",
+          "iso_byte_offset": 149424128
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 32768,
+          "size": 979385,
+          "sha256": "8a6abd979814765d64bcdc547f27c3b0b160e1f0ec166f31e4aae1b057a15f3b",
+          "iso_byte_offset": 149454848
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 1013760,
+          "size": 960,
+          "sha256": "c48de68ee320b15a57546db6ea8de77cf063ae7d711337c416b54ad6b4fa3314",
+          "iso_byte_offset": 150435840
+        }
+      }
+    },
+    {
+      "bank_id": "0x1a",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl1a_u.pac",
+      "lba": 73680,
+      "size": 1525760,
+      "sha256": "dc4121a0bbf59969be0daf1f81813fbd4f06aa374546ca02f74c8da4881cfb4c",
+      "tile_references": 20268,
+      "unique_tiles": 12471,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 30889,
+          "sha256": "4e773d886d5a4042fd6ea69fe10da654b5b9c3a8d39c74fc192895558fd76a7a",
+          "iso_byte_offset": 150898688
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 34816,
+          "size": 1012098,
+          "sha256": "77f1833d1b6a2712025e7300566e351fdb8246e3bc821a9d0c3b15106045f280",
+          "iso_byte_offset": 150931456
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 1048576,
+          "size": 960,
+          "sha256": "9d8545003ced7873a151e7aa754a187404e65e95325e69f7e383031eee58dd86",
+          "iso_byte_offset": 151945216
+        }
+      }
+    },
+    {
+      "bank_id": "0x1b",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl1b_u.pac",
+      "lba": 74432,
+      "size": 1406976,
+      "sha256": "c29751f0db1f1630e82333fd3a47188885e2ccb5a9dcb9c20398c0de3b809e44",
+      "tile_references": 18980,
+      "unique_tiles": 11361,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 29959,
+          "sha256": "678b847ac17cf5a65a1ca1d5c35f79043feee73e8acadf65e9d1e492bcbb6521",
+          "iso_byte_offset": 152438784
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 32768,
+          "size": 957026,
+          "sha256": "c3a2c9fa972b756889deec69cd173ce0da9471fa868cc8354db5ae9e9a68c3a5",
+          "iso_byte_offset": 152469504
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 991232,
+          "size": 960,
+          "sha256": "2f8ea9d4ae5f8b6e47c9b8d67e824a1bcb7c174920eca3e287225394c0e6fe6a",
+          "iso_byte_offset": 153427968
+        }
+      }
+    },
+    {
+      "bank_id": "0x1c",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl1c_u.pac",
+      "lba": 75120,
+      "size": 1361920,
+      "sha256": "5c6cccbdfa3e0d7327c8463f21d3436f139407cea021c17e9446dc2f0bbfd5da",
+      "tile_references": 19200,
+      "unique_tiles": 9590,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 43435,
+          "sha256": "67d7ecd6fc34dd3297acc7e27e148bd47ed56383a770045a314003cc283c4a41",
+          "iso_byte_offset": 153847808
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 47104,
+          "size": 858628,
+          "sha256": "14f650069984e61da918f03f2f6237c8084ceefa2d86e5ea7ea81872e5679d9c",
+          "iso_byte_offset": 153892864
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 907264,
+          "size": 960,
+          "sha256": "4c4ba72ce7c8c484721a1fde0590485f9fc658ad4902e0a2b6d942d7c598ac87",
+          "iso_byte_offset": 154753024
+        }
+      }
+    },
+    {
+      "bank_id": "0x1d",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl1d_u.pac",
+      "lba": 75792,
+      "size": 1335296,
+      "sha256": "8ddf474db22c9723de72cfe10c8ab55aceedbd2835a1128332f4bc36c1a10355",
+      "tile_references": 16036,
+      "unique_tiles": 9169,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 29110,
+          "sha256": "e32802ab431907a1100f09778c2db03a3314f2cfafc0ac66f750fcc9bcab9aba",
+          "iso_byte_offset": 155224064
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 32768,
+          "size": 784961,
+          "sha256": "81554ae8a4916410592850221777a7609d8ae05eef8a99e7bbe9600460ade993",
+          "iso_byte_offset": 155254784
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 819200,
+          "size": 960,
+          "sha256": "af60a9f600b841948288a3757690a4f25a41db8f667d8769566294956c051540",
+          "iso_byte_offset": 156041216
+        }
+      }
+    },
+    {
+      "bank_id": "0x1e",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl1e_u.pac",
+      "lba": 76448,
+      "size": 1171456,
+      "sha256": "64f224bdd796385939d0b8e01692294fbe67e1cb003da09a8df20c7d73c71bde",
+      "tile_references": 16128,
+      "unique_tiles": 8622,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 27273,
+          "sha256": "5f0e61c54d569f10222b1dc04362e8f03c01ab546c0c12fb7dfc95d2a17fae7e",
+          "iso_byte_offset": 156567552
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 30720,
+          "size": 670212,
+          "sha256": "10e64a5f48f0deee77077600bdc8f65a41a3d1a2f9f51c7d4704b4c57b748e5b",
+          "iso_byte_offset": 156596224
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 702464,
+          "size": 960,
+          "sha256": "535d9f186f86028499c1b653941720d44f369c408c398dfa79cf3528a298d0fc",
+          "iso_byte_offset": 157267968
+        }
+      }
+    },
+    {
+      "bank_id": "0x1f",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl1f_u.pac",
+      "lba": 77024,
+      "size": 1198080,
+      "sha256": "8bec919b03b153025916a86057956f3c5048a1f92e13fe1f217ca86ba34b8841",
+      "tile_references": 16424,
+      "unique_tiles": 8733,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 27951,
+          "sha256": "345d6f5ee5bdabfb2ddc14f27824dc2f5777259e93b4a839c23d0ee495e5f182",
+          "iso_byte_offset": 157747200
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 30720,
+          "size": 696524,
+          "sha256": "e09ee210f031fdd89a7703e98ada8aa59c1c94e008f0c546474a16a6bac0c337",
+          "iso_byte_offset": 157775872
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 729088,
+          "size": 960,
+          "sha256": "e6d7763eb53cb6d46c4acf5b819f0fe1b0523be97363f4778378eff812b9467d",
+          "iso_byte_offset": 158474240
+        }
+      }
+    },
+    {
+      "bank_id": "0x20",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl20_u.pac",
+      "lba": 77616,
+      "size": 1273856,
+      "sha256": "cae9c4b0233270008e7889ca845c4082d91d42ed169ed790eb108b09b180e91f",
+      "tile_references": 15820,
+      "unique_tiles": 8845,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 24641,
+          "sha256": "1ee082456a564db753aa6fbb51d7f17b84b2bce3db7b5ffb6862ef3630e93a02",
+          "iso_byte_offset": 158959616
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 28672,
+          "size": 774529,
+          "sha256": "97f99d6e66d4e79cbe76fd2af895dcf846498883abd459af3261140547db862e",
+          "iso_byte_offset": 158986240
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 804864,
+          "size": 960,
+          "sha256": "a579a2c9804a2c3e4267c15f68ff3936ba2854ff11ac75aabf591bb316ebf957",
+          "iso_byte_offset": 159762432
+        }
+      }
+    },
+    {
+      "bank_id": "0x21",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl21_u.pac",
+      "lba": 78240,
+      "size": 1030144,
+      "sha256": "00ef66c2a50de887139888211b48dc6ad95e370ac0584bf9becd383ba6df5b24",
+      "tile_references": 14424,
+      "unique_tiles": 8454,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 20200,
+          "sha256": "af1df9a3d8c354e1440fd94e76fd2966d8495fe557564fd2e08bb63f69109e2d",
+          "iso_byte_offset": 160237568
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 22528,
+          "size": 663399,
+          "sha256": "21a84a47fc3a48ae725dc19136f1aa65f4db6eb848f077fdbcc34091539af9a9",
+          "iso_byte_offset": 160258048
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 686080,
+          "size": 960,
+          "sha256": "913f27feb51979d95a2970fcb06d7d94f52c8b963fd9daadf393a364d8b19efa",
+          "iso_byte_offset": 160921600
+        }
+      }
+    },
+    {
+      "bank_id": "0x22",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl22_u.pac",
+      "lba": 78752,
+      "size": 1175552,
+      "sha256": "1dcd3af32950ca8e1f89d3d0bfe3247de33e71f4bd8eee54eb3a0e15b1f984bc",
+      "tile_references": 13044,
+      "unique_tiles": 7870,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 19147,
+          "sha256": "95de6757cc27e81abca362bf349fa233e7a65d1feffc6f6ba846042fc2c73d1e",
+          "iso_byte_offset": 161286144
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 22528,
+          "size": 649337,
+          "sha256": "9abf54ac3fa999b5c584cd3ada98b767e37c578b973e7c27e0e1cede2a13d7c2",
+          "iso_byte_offset": 161306624
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 673792,
+          "size": 960,
+          "sha256": "896eacd30f974bc2f7d2ff68511e0d450b493a45c3e3f2ea6332fbb9592102a8",
+          "iso_byte_offset": 161957888
+        }
+      }
+    },
+    {
+      "bank_id": "0x23",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl23_u.pac",
+      "lba": 79328,
+      "size": 1269760,
+      "sha256": "d52cd3db9dcce66ce10ae1f85cae21e249072629def1de8d5cea7a92f28e42cd",
+      "tile_references": 16624,
+      "unique_tiles": 9748,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 25568,
+          "sha256": "d593716b1c72d6d1c0b2b78d7822f023bf8158b71f2f24e3bb28cdd2c09df416",
+          "iso_byte_offset": 162465792
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 28672,
+          "size": 839005,
+          "sha256": "1ae0afdcf1d9529119b213ff83c796fd6a70d7a68074d09dee48cbe9cb2a8119",
+          "iso_byte_offset": 162492416
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 868352,
+          "size": 960,
+          "sha256": "99225a44c42387e2a73b20cf737f5b6c2364cd35d31985d7a0ec576a60706711",
+          "iso_byte_offset": 163332096
+        }
+      }
+    },
+    {
+      "bank_id": "0x24",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl24_u.pac",
+      "lba": 79952,
+      "size": 960512,
+      "sha256": "cd94ccb3b0d3b66a435156cf5b11c671e9f3cea4211f1e72059da6fa5d2f9d3c",
+      "tile_references": 12540,
+      "unique_tiles": 7390,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 17908,
+          "sha256": "7f6b1af203cbbff6fe050f571ecb35b3e0b422dd5aaa26194d04a389247da3f5",
+          "iso_byte_offset": 163743744
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 20480,
+          "size": 610522,
+          "sha256": "868750e7da8f014ebee492a5fcee60e4e34f2ef5de822e492aba03549ebc4bbf",
+          "iso_byte_offset": 163762176
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 632832,
+          "size": 960,
+          "sha256": "2a1b3cc6e29e215666f21dcd53e28b9dda128e974e640ff145146f90a93c87a7",
+          "iso_byte_offset": 164374528
+        }
+      }
+    },
+    {
+      "bank_id": "0x25",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl25_u.pac",
+      "lba": 80432,
+      "size": 1101824,
+      "sha256": "a42f012f3c215a620b6c19fd1fe88273d1690b7662c413c35896aaae81c9759f",
+      "tile_references": 13844,
+      "unique_tiles": 7987,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 21751,
+          "sha256": "8d58412520571c19e5ae1063fea9085848467b3e4656b06065b51d35c7b8def6",
+          "iso_byte_offset": 164726784
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 24576,
+          "size": 688656,
+          "sha256": "0b026927219666f3170a0d9112173daa74249938f2c0ca7bfc42a6c38df8d612",
+          "iso_byte_offset": 164749312
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 714752,
+          "size": 960,
+          "sha256": "fc048068d8114de3253324d8ce3bb44017931375548e8f342827a5bb30f8dd55",
+          "iso_byte_offset": 165439488
+        }
+      }
+    },
+    {
+      "bank_id": "0x26",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl26_u.pac",
+      "lba": 80976,
+      "size": 1705984,
+      "sha256": "b5a35e5dfba8a8f637b649e35b35a9e763cd24270b142d7fa0d01a8ccb377a57",
+      "tile_references": 24544,
+      "unique_tiles": 14905,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 34593,
+          "sha256": "3627c16f2aaab7aefa71db5b782c5e3b4785d4447e43c7e80f3110f289d06adb",
+          "iso_byte_offset": 165840896
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 36864,
+          "size": 1193889,
+          "sha256": "41594880cdb6bf77f92cc031eae621fd5ec86fcffce148b671904ee286b138e9",
+          "iso_byte_offset": 165875712
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 1230848,
+          "size": 960,
+          "sha256": "7ccd82760d5465f0f8413e3a09b3ffe23aa6d99afa9638bc6ebd9875a4f535d1",
+          "iso_byte_offset": 167069696
+        }
+      }
+    },
+    {
+      "bank_id": "0x27",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl27_u.pac",
+      "lba": 81824,
+      "size": 1746944,
+      "sha256": "2783164c703c2e1ca38b26fe611e03683c393e7e9dfcc0f45ff8d6c62709d3ee",
+      "tile_references": 23332,
+      "unique_tiles": 13635,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 31933,
+          "sha256": "a9e99e029ebc7bd6b7cef63296ce23d42f43ac12b109dd7a982b597b891dc0fb",
+          "iso_byte_offset": 167577600
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 34816,
+          "size": 1118755,
+          "sha256": "02a7c9a9a8db12b2236b623799e1610f98ce36b4a1409dbb19a1b5ae027466cd",
+          "iso_byte_offset": 167610368
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 1155072,
+          "size": 960,
+          "sha256": "d0357c59d6efec9214b42c8dc487ae0b8bd3886b746c335af34b1cb89ba5257f",
+          "iso_byte_offset": 168730624
+        }
+      }
+    },
+    {
+      "bank_id": "0x28",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl28_u.pac",
+      "lba": 82688,
+      "size": 1886208,
+      "sha256": "35c09e671db4513d63cf5610a315f7dba3639c5e401c86b28fb5105d7c1d94b4",
+      "tile_references": 27336,
+      "unique_tiles": 16391,
+      "palettes_of_16_colors": 30,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 36531,
+          "sha256": "8bfe128a49740f7fcfea70f649a784d339a24280e7dd1dbd2581893d24afe1bf",
+          "iso_byte_offset": 169347072
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 38912,
+          "size": 1293836,
+          "sha256": "e7f04cd02a4a754a52766161cdf316c2fe25fbdc6761f0add09d620b20226fd1",
+          "iso_byte_offset": 169383936
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 1333248,
+          "size": 960,
+          "sha256": "d4c6917a3213bb82b7ea7cbbba247dc9738d21be2d7a57e0b60920ffda07d04b",
+          "iso_byte_offset": 170678272
+        }
+      }
+    },
+    {
+      "bank_id": "0x29",
+      "path": "/PSP_GAME/USRDIR/usa/data/pl29_u.pac",
+      "lba": 84608,
+      "size": 2078720,
+      "sha256": "c3f2373837447239023cfc86e69da2086a63c6593cf52707f7fac1a2db664304",
+      "tile_references": 33692,
+      "unique_tiles": 18403,
+      "palettes_of_16_colors": 48,
+      "resources": {
+        "frame_layout": {
+          "index": 0,
+          "tag": "0x00100000",
+          "offset": 2048,
+          "size": 82951,
+          "sha256": "22d3ca518f90fc44b75f322a044adc0cc42488a43e7ddafb7ecf57d50decf0b7",
+          "iso_byte_offset": 173279232
+        },
+        "sprite_tile_bank": {
+          "index": 1,
+          "tag": "0x00200000",
+          "offset": 86016,
+          "size": 1425669,
+          "sha256": "6695f6676319ee8c9e1e5d1b1346be663f07e673ccb4da60dc8bbdb7b79168ae",
+          "iso_byte_offset": 173363200
+        },
+        "palettes": {
+          "index": 2,
+          "tag": "0x00400000",
+          "offset": 1513472,
+          "size": 1536,
+          "sha256": "3f471d27d218b6e0b1b6b8c4a9d458cd0336dd33177317faf9f77babf797c5ef",
+          "iso_byte_offset": 174790656
+        }
+      }
+    }
+  ]
+}

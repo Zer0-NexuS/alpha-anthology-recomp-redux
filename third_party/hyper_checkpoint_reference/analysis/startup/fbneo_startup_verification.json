@@ -1,0 +1,23 @@
+{
+  "platform": "Linux x86_64, SDL dummy video/audio",
+  "tested_path": "FBNeo SDL frontend, six ZIP archives, custom driver, Sek 68000, native Anthology audio",
+  "windows_hardware_tested": false,
+  "exit_code": 0,
+  "summary": "HYPER_FBNEO_VERIFIED frames=5100 commands=37 music=2 effects=22 announcers=3 unmapped=0 fight=3 samples_per_frame=805",
+  "captures": [
+    {
+      "capture": "build/fbneo-startup-qk7ooa0s/hyper_windows_audio.s16le",
+      "reference": "hyper_m68k_gameplay_audio.s16le",
+      "bytes": 16422000,
+      "sha256": "967ce9c8a0bb8458642bc8f31153be99d87ccdbe73b5b459d651b2acfba1e970",
+      "identical": true
+    },
+    {
+      "capture": "build/fbneo-startup-qk7ooa0s/hyper_windows_frame.rgb565",
+      "reference": "hyper_audio_m68k_frame_5100.rgb565",
+      "bytes": 172032,
+      "sha256": "33a149e0454336868fb8ebbbf9eeeb70e821089d939933451d57febab15dc3e0",
+      "identical": true
+    }
+  ]
+}

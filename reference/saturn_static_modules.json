@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "modules": [
+    {
+      "source_file": "cache/saturn/zero3/ARCADE.Z",
+      "source_image_sha256": "b0ed8c2f9efd5d8f9e20fb8c22d36726a884f73b8f2d5b5559b10d2f4357166a",
+      "load_base": 101177088,
+      "verified_code_prefix_bytes": 40500,
+      "residency_file": "cache/oracle/saturn/arcade_native_residency.high.xz",
+      "residency_sha256": "37f72fe64a9b4053b33001019c3311f1ab39779ac6c30c56757dabd6e2da5200",
+      "boundary_roots": [
+        {
+          "pc": 101186804,
+          "word": 53808,
+          "execution_observed": false,
+          "reason": "Fresh BIOS-free native dispatch stopped before this source-matching instruction"
+        },
+        {
+          "pc": 101186580,
+          "word": 58114,
+          "execution_observed": false,
+          "reason": "Windows Core 06 native dispatch stop; exact source word and independently retained resident code prefix match"
+        }
+      ]
+    },
+    {
+      "source_file": "cache/saturn/zero3/OPENING.Z",
+      "source_image_sha256": "0f2e068bdbe7b6a63d7bad4f21a9122bbd23c9de524879b0e1fbc1725f68f7e4",
+      "load_base": 101412864,
+      "verified_code_prefix_bytes": 258940,
+      "verified_code_ranges": [
+        [
+          0,
+          114390
+        ],
+        [
+          114392,
+          114538
+        ],
+        [
+          114540,
+          258940
+        ]
+      ],
+      "residency_file": "cache/oracle/saturn/attract_native_residency.high.xz",
+      "residency_sha256": "1fa63e41a0ec89e13b6fccbd15f324115474783427de41e62543b49e261e19e6",
+      "boundary_roots": [
+        {
+          "pc": 101631808,
+          "word": 24675,
+          "execution_observed": false,
+          "reason": "Fresh no-input native attract replay stops before this instruction; source ranges match native residency excluding two mutable data words"
+        },
+        {
+          "pc": 101669944,
+          "word": 53321,
+          "execution_observed": false,
+          "reason": "Fresh native attract return dispatch boundary; exact source and retained resident code range match"
+        }
+      ]
+    }
+  ]
+}

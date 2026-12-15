@@ -1,0 +1,134 @@
+{
+  "foreground_delta": [
+    -20,
+    18
+  ],
+  "native_symbol_bounds_before": [
+    145,
+    10,
+    407,
+    178
+  ],
+  "native_symbol_bounds_after": [
+    125,
+    28,
+    387,
+    196
+  ],
+  "native_centre": [
+    256,
+    112
+  ],
+  "wide_presentation_window": [
+    36,
+    7,
+    440,
+    210
+  ],
+  "background_source_window": [
+    0,
+    28,
+    352,
+    168
+  ],
+  "physical_pixel_aspect_unchanged": true,
+  "only_wide_blue_burst_shot_changed": true,
+  "normal_4_3_unchanged": true,
+  "atlas_prefix": {
+    "base": "00073A00",
+    "bytes": 512,
+    "fnv64": 3722032431732775728,
+    "sha256": "a7ab1213f915756507f6e98c95cc2c13e9d66e87d773c2af3b3dd8e8c0e79acc"
+  },
+  "evidence": [
+    "evidence/saturn_intro_alignment.json",
+    "evidence/saturn_intro_alignment_cold.json",
+    "evidence/saturn_presentation_sm5.json"
+  ],
+  "fixture_archives": [
+    "cache/oracle/saturn/intro_zoom_layout.tar.xz",
+    "cache/oracle/saturn/intro_alignment.tar.xz"
+  ],
+  "archive_sha256": "60b451ab31a31386b1ef9d4425fdd7f5e32404054a01f7a3ee8013ab07988708",
+  "members": [
+    {
+      "member": "field-1500.v2",
+      "bytes": 531592,
+      "sha256": "526608cb2076b2d14fcacd57ce80f73faa9ebd5157aef8f7611f13c67dc30b6f"
+    },
+    {
+      "member": "field-1500.render",
+      "bytes": 10314816,
+      "sha256": "d82f48b165f82e6d562560e58c265c4dc333b35b6f9ddb1ee02eb8cbb596a8d0"
+    },
+    {
+      "member": "field-2000.v2",
+      "bytes": 531592,
+      "sha256": "3f74ca7b1c9ef4885bf2dcfe62df67a2a86a057b9704f2721c5861dde6c17c75"
+    },
+    {
+      "member": "field-2000.render",
+      "bytes": 10314816,
+      "sha256": "d5743defb3d8d1def1617b48be45e7f470b4cc2dd36864d937322b8db39c0d89"
+    },
+    {
+      "member": "kanji-cycle/field-1760.v2",
+      "bytes": 531592,
+      "sha256": "1f6ec5dea227bed78cf846ed3598841d5c44d0a94dd8da2c105d19ef00672b90"
+    },
+    {
+      "member": "kanji-cycle/field-1760.render",
+      "bytes": 10314816,
+      "sha256": "4b38382e79ad624f0eb43da72e34a9a8904aa0ab1453c5617c79864486a761f4"
+    },
+    {
+      "member": "kanji-cycle/field-1780.v2",
+      "bytes": 531592,
+      "sha256": "1f6ec5dea227bed78cf846ed3598841d5c44d0a94dd8da2c105d19ef00672b90"
+    },
+    {
+      "member": "kanji-cycle/field-1780.render",
+      "bytes": 10314816,
+      "sha256": "476308852fa11b4c893061642dec112ca526af4e77f8a16634444e2dc1406f09"
+    },
+    {
+      "member": "kanji-cycle/field-1820.v2",
+      "bytes": 531592,
+      "sha256": "46934950be483ff2ea33bed7cc08c5ca6528a53a279891fc2db460077e9447ca"
+    },
+    {
+      "member": "kanji-cycle/field-1820.render",
+      "bytes": 10314816,
+      "sha256": "a0797588713a6d6fe00b8edc7959627aad863d39b825af3ed1e4eceb20ee2e21"
+    },
+    {
+      "member": "kanji-cycle/field-1840.v2",
+      "bytes": 531592,
+      "sha256": "e26b0d90f18af03c80a4e8ec6b5feb14777b3df5e2c3db846b34603dc57900c8"
+    },
+    {
+      "member": "kanji-cycle/field-1840.render",
+      "bytes": 10314816,
+      "sha256": "4c131ba4910e2097682b03a415a8fe4d008cab43265b683bb25942c4695a2812"
+    },
+    {
+      "member": "kanji-cycle/field-1880.v2",
+      "bytes": 531592,
+      "sha256": "4668f6da2d39b3173b73110f4356d1e70d4815c15b38e46753211a2c687036b6"
+    },
+    {
+      "member": "kanji-cycle/field-1880.render",
+      "bytes": 10314816,
+      "sha256": "8984d7a0e10fcc97abcd0874ac02bb6a9cf67039435e04d548457e6ce16b4e72"
+    },
+    {
+      "member": "field-1800.kanji-shader-input",
+      "bytes": 3087512,
+      "sha256": "76f16c746cbfab7d1fb281d838dcf3e82c29282f506663ab0cc1cfb72dab54c3"
+    }
+  ],
+  "windows_image_confirmation_pending": true,
+  "language_note": "Revalidate asset identities for supplied English translation after remaining scene tasking.",
+  "status": "Historical zoom experiment, superseded by owner-selected original 4:3 intro",
+  "active_policy": "reference/saturn_scene_policy.json"
+}

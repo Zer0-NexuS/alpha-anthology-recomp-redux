@@ -1,0 +1,46 @@
+{
+  "module": 536,
+  "module_sha256": "4948432b449ebc01244a59a5ff3f443577426577a5f4baacd4cc86ba8f90b984",
+  "original_records_sha256": "b9b2c61db97ae27bf17c3fadcff645e9e8671b8694889199de54e27a61a2dbdc",
+  "original_records_bytes": 447496,
+  "records": 1536,
+  "characters": 12,
+  "samples": 4,
+  "fields_per_sample": 32,
+  "original_input_only": true,
+  "all_32_fields_same_pose_per_character": true,
+  "record_banks": {
+    "0": 12544,
+    "2": 4224
+  },
+  "record_palettes": {
+    "2": 16768
+  },
+  "record_X_tags": {
+    "7": 16768
+  },
+  "source_collection_receipt": {
+    "passed": true,
+    "builder_exit_observed": 0,
+    "current_link_verified": true,
+    "artifact_sha256": "3cc772a744f20c43915f05dbcd33bddbaa46f96e30391fd76d934a0ea0ad76c1",
+    "artifact_bytes": 1697720,
+    "objects": 59,
+    "returncode": 0,
+    "original_input_only": true,
+    "actual_SDL_pixels": false,
+    "frontend": false,
+    "Windows_runtime": false,
+    "collection": {
+      "bytes": 447496,
+      "sha256": "b9b2c61db97ae27bf17c3fadcff645e9e8671b8694889199de54e27a61a2dbdc"
+    }
+  },
+  "source_banks": {
+    "0": 537,
+    "2": 539
+  },
+  "actual_SDL_pixels_verified": false,
+  "playable_roster_unlock_verified": false,
+  "generator_sha256": "62f997838e58f7dc4379351b0d954f1326180edd38e035ce221a9d31fb0c79f1"
+}

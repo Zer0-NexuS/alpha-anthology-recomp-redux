@@ -1,0 +1,110 @@
+{
+  "source_checkpoint": 145,
+  "shipping": false,
+  "upper_reference_complete": true,
+  "archive": {
+    "path": "cache/build/upper_reference145_build.tar.xz",
+    "bytes": 52953624,
+    "sha256": "e638b7b1c926e9505efbaeee842d28419c5512399ce1661bd99a3ed359155c9b",
+    "files": 473,
+    "all_payloads_verified": true,
+    "anchors": [
+      {
+        "path": "cache/build/collection_windows_aot.tar.xz",
+        "sha256": "e526a9352b4c88315a362ad9e402c7315c7135bad5ead6ca143554b1dc3282c2"
+      },
+      {
+        "path": "cache/build/menu118_windows.tar.xz",
+        "sha256": "3726a3843615ef36fa9168287d32b191ac0f9f33d071dd22ecb78d250cc37440"
+      },
+      {
+        "path": "cache/build/dreamcast_windows_aot.tar.xz",
+        "sha256": "e190f7c56a27a9fcc3f4e24341a922d42a6e4e2e92b1a9f9ced7ff6c3b94f952"
+      },
+      {
+        "path": "cache/build/regression119_windows.tar.xz",
+        "sha256": "2c2d9e53cdd8eac5e95b7b1f09be77598104112074701d64224268808930d9d9"
+      },
+      {
+        "path": "cache/build/native120_windows.tar.xz",
+        "sha256": "667fcda7bf6c6acd60bae5f0f3895aa52c6af66cc77c426cc5f8f0cf822b10a4"
+      },
+      {
+        "path": "cache/build/native121_windows.tar.xz",
+        "sha256": "87080d599e785e4cc1afd839de4bd60e95bf4e62106322f2d7a84ad78493bb31"
+      },
+      {
+        "path": "cache/build/native122_windows.tar.xz",
+        "sha256": "0c00b7159603f36ba449401a6c7e5c3f440c19e8687435c91a5dd445b95f9938"
+      },
+      {
+        "path": "cache/build/publicity123_build.tar.xz",
+        "sha256": "361f8a4ed63e3ba979e468b7f95a81e48bb5f7fa4f7e475ecfb5622f8fce40e6"
+      },
+      {
+        "path": "cache/build/max124_build.tar.xz",
+        "sha256": "c923e8f1d8b75a62ccd6cfc13d827325e24e5f05e829814a67f0cc57e5cf6543"
+      },
+      {
+        "path": "cache/build/max125_build.tar.xz",
+        "sha256": "d4fc199b3b284e3a78370d08683630efe49e79d2ee53e487f1d7ee53d1c84a1b"
+      },
+      {
+        "path": "cache/build/publicity132_build.tar.xz",
+        "sha256": "eee2443694d1e4227189bd98811b9a301149f0c53a3dfd3aed7cbe9817ab9296"
+      },
+      {
+        "path": "cache/build/publicity133_build.tar.xz",
+        "sha256": "a9c3d3cbba4aa956a9f15e566ae07b1923b6293f0c1f67c4905a2b209a7041bc"
+      },
+      {
+        "path": "cache/build/beta134_build.tar.xz",
+        "sha256": "48491178ec04d65d49d3d5a696a22914546cc7e98769798d7b6b1d409604eee7"
+      },
+      {
+        "path": "cache/build/gold_rules135_build.tar.xz",
+        "sha256": "e5dec1c3bce23d403d44cbe4b2159f5b644bdb56214219a9feab0baa99c8d366"
+      },
+      {
+        "path": "cache/build/cp_gold136_build.tar.xz",
+        "sha256": "f3470836b2c10e909797323932867e196123e400e884182a8e0b4c6f6eb9dc9e"
+      },
+      {
+        "path": "cache/build/alpha_gold137_build.tar.xz",
+        "sha256": "af27f7b2605e00b2ce394c6ca0f08db0d059f3329612a71f5a5d4d899faafc92"
+      },
+      {
+        "path": "cache/build/alpha_gold138_build.tar.xz",
+        "sha256": "6eeacb3361ee31b2fe4af469e0aff54707b1e0833547019d7a954ad36a443b87"
+      },
+      {
+        "path": "cache/build/zero2alpha139_build.tar.xz",
+        "sha256": "6e1741a2228c75355b649a7cfc04de6fbf28932beaabab393254c02057bd4c5b"
+      },
+      {
+        "path": "cache/build/zero2alpha140_build.tar.xz",
+        "sha256": "179fa252d716b4b48894f16b693e7848571f0454ace70ebf7322e0f31ecf6755"
+      },
+      {
+        "path": "cache/build/zero2alpha141_build.tar.xz",
+        "sha256": "bdd08cf717fabdb75a5f22a5e6543252e8fa12863e4d191018879cb1100f6abf"
+      },
+      {
+        "path": "cache/build/gold142_build.tar.xz",
+        "sha256": "548895979753a87d979d771e97c7f037a61289f675935a82674fb0645efbab60"
+      },
+      {
+        "path": "cache/build/alpha2_reference143_build.tar.xz",
+        "sha256": "dcde59437540333743267a9f797c1855e91c6073171e919c3291bbae94545800"
+      },
+      {
+        "path": "cache/build/alpha3_reference144_build.tar.xz",
+        "sha256": "ab463673d1250a7a93357b35225890f970963592d951453f286dc49bf20efad5"
+      }
+    ],
+    "platform": "Private Upper native diagnostics; Windows candidate is unchanged Source144",
+    "upper_reference_complete": true,
+    "content_bound_objects_and_link": true,
+    "windows_runtime_fps_claim": false
+  }
+}

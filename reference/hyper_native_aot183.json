@@ -1,0 +1,565 @@
+{
+  "inputs": {
+    "cache/anthology/modules/X_0544.dec": "4ae0a7353287d5bdc3cbf915b6ef50765a66dcdeb18dce4ef0582dbc58ef9f43",
+    "cache/anthology/recovered_ro9/entries_complete.txt": "f99ba8a5dff5761a666d54bb5e8d0ead57886a4922d99d1fdb24347a1685765d",
+    "cache/anthology/recovered_ro9/entries_with_stage_dispatch.txt": "5a1ad6b1231c107db73543e337f615134aafcf9f734c95fcef6406ee2f3b433a",
+    "cache/anthology/recovered_ro9/ext_940000.bin": "be48fbf77d79895026a0a5bc55236b38b0987394f130dee9ad67788aed9c75a4",
+    "cache/anthology/recovered_ro9/ext_c84000.bin": "214b29fb3045d0a7ea2561127724d595f63e5f4f168f68bc39f86cc49d4decca",
+    "cache/anthology/recovered_ro9/program.bin": "e1a91fadc8214068c938e92673e1c74966fe0fc51bf6d1324535baeeb6bf22d9",
+    "src/hyper_native_hooks183.txt": "e88d52e079e2eb29dda783eb669f90bdd3f6117af8984888f2cd04df8a53d64d",
+    "src/hyper_palette_contract183.h": "b7ea33ea2c16c82590de9d31036e8d936933a7e8f7df11a9ed5354b47d7447cf",
+    "src/wide_ro9_hooks.txt": "ed9875bd03f5edf02226b48ed7251de0c89d9c57015b9ba6774817d26ad469d2",
+    "third_party/cps2recomp/tools/aiscripts.py": "63fa5a7645b8fa597c5718fb3f9f8bdb6de6337e3b8aaf4fae6f4625ae4ee314",
+    "third_party/cps2recomp/tools/check_config_features.py": "e35d745c3761adc6cf1db4b3faa619ba9d61df2c459341b20c4821362c2a9236",
+    "third_party/cps2recomp/tools/check_host_delay.py": "8fc803c10e3e6a82063597a0dee1adf97638adf9fe8d7f1ff44a653880f39b94",
+    "third_party/cps2recomp/tools/check_mmio.py": "95fded11bd6e4357e3610f63923ee5eb162f83692437fb77a04a82f91598725a",
+    "third_party/cps2recomp/tools/check_mvc_bench_ownership.py": "3fbad78eba9cede2b71196cb568061d91e2d4af313c698942bd3a94f17e585d7",
+    "third_party/cps2recomp/tools/check_mvc_gauges.py": "f036d0c878993cb92d6b7383f281e1fd2652faf0db81e187b17774c3665c374a",
+    "third_party/cps2recomp/tools/check_mvc_hidden.py": "e43723546413275c7185e9a3b57ea148af4d4a6ef96ec60a02521362582875d8",
+    "third_party/cps2recomp/tools/check_mvc_rematch.py": "6f1b7d622f0dc370704ea243db63151bf2a9d9a48d207e22b40c0d9008a54993",
+    "third_party/cps2recomp/tools/check_mvc_tag_motion.py": "3d569477d2940eff82dba23bcabe70d924e8173982ffaa7a6dbe7355f75a19f3",
+    "third_party/cps2recomp/tools/check_mvc_tag_requests.py": "6c75230945f1210e0c3316a3d380b6230e0aaf176b47b7875a7183949eabf792",
+    "third_party/cps2recomp/tools/check_mvc_team_order.py": "2b44842b690b1532b383dd4c773e3c9b511c460a1fe93cc413eba1f1e47c76d8",
+    "third_party/cps2recomp/tools/check_mvc_three_players.py": "e413c35279ca18b74ca5665e3ba48ed601f831550c8754b15c92a9abecc96200",
+    "third_party/cps2recomp/tools/check_protocol_pair.py": "04bdc4d1b95d0ea4cacde75c5bc94a84dd521f5cc3419b31d44d0ab4e0ce7bd8",
+    "third_party/cps2recomp/tools/check_spectators.py": "c53070db2e5269dbbe66db482fce53e72fc8405d132513eb4b547e105c1c15bd",
+    "third_party/cps2recomp/tools/gamecfg.py": "8b4698203ba3da3b76c6aaecc9258d4b06abb23d727ed3804a40e165775ec435",
+    "third_party/cps2recomp/tools/gen_shaders.py": "dcf86fbf1c6378de7b99dbce857b7f59090a6d59d1a340e280dfeac73de1189d",
+    "third_party/cps2recomp/tools/graft.py": "08f5b42be520a7cdbb06b16b55e0855606e35c06ca5277716821cb1f49e29bcf",
+    "third_party/cps2recomp/tools/guess.py": "b6debcb220343c79524e7dc5c1c835d7b7089bb37a2ffd39b9fac3c70e71b97e",
+    "third_party/cps2recomp/tools/hsfa_index.py": "6d3de6ffd5901db93965421dff5f75a686b772f2d16264255cb2c7707a0a60da",
+    "third_party/cps2recomp/tools/lst.py": "0daa745f712ed408abb7b5e9411671bfea3b51c546efe0f5d30ba0fa4de7a526",
+    "third_party/cps2recomp/tools/m68k.py": "1fc0fd0aa8178c8e0f1b89230fc1205998f901865b2ed584b7535f0e77f52c0d",
+    "third_party/cps2recomp/tools/online_windows.py": "d354504c93051cb7b7fd1e53296b9b6b13354f8a22d7f4236bfb995e26b53fb8",
+    "third_party/cps2recomp/tools/places.py": "a29b36feb87ba00bc3e336a3e39d37b5992a7f3971f4444f7bf5f6aedb3ec8be",
+    "third_party/cps2recomp/tools/portmap.py": "0ea2ded91d5c5cf2d17c9e2f59bbeee8890f569004f6fea8cbc819cf4ac039d4",
+    "third_party/cps2recomp/tools/ramfind.py": "559cc244daccc3932f6e83f5d6c6eafab17457f6d136ee4c08b73a84754b7701",
+    "third_party/cps2recomp/tools/recomp.py": "90dff171a8e82feebe657d104fd9ab8c81544412e9fad4f61db92f8570960f19",
+    "third_party/cps2recomp/tools/recompz80.py": "167292aa54d1ce35a4a3a4984e05426e3c612d1abb63d930225e85d3a225ab96",
+    "third_party/cps2recomp/tools/shaders.py": "53556768b1c025c900f464b3cd4554a1865c6dc3616477e24b658d935b34b5ed",
+    "third_party/cps2recomp/tools/songs.py": "ae09a0654bb22ef90042af8e7df9a9176392d7c54587f42fa032600c1e62f474",
+    "third_party/cps2recomp/tools/stage_ends.py": "39eae4f7132b50fec0acd12aaf7d55f1431d82539b957148c7d54ff02df5e5d8",
+    "third_party/cps2recomp/tools/stage_look.py": "d3e98a204fc53b89f741525e26cc420219ac4ed42cd4a36128d726f5fb5f5a3a",
+    "third_party/cps2recomp/tools/tracechanges.py": "bdb42e085e8d2204087c255c55223f163f84f7ffd69f70e5b3915c7ca54bbcba",
+    "third_party/cps2recomp/tools/z80.py": "915894d6f6100e529f2c039f510b09541a24759fbe2d4f73942a925bbb85cff8",
+    "tools/audit_hyper_native_hooks183.py": "104181efa90ff875fcdbb2e8b5894cd6c382b93f835dbf03edfffcca4d038f6c",
+    "tools/generate_hyper_native183.py": "fa47687d5e855f992aca000dc91dffa81e889106fdf534c45a15085ed4c563c3"
+  },
+  "outputs": {
+    "cache/aot/ro9/native_000.cpp": "e89b77e619f48c6d24693e2616472d2958c204675e302bb2ff599039adedf057",
+    "cache/aot/ro9/native_001.cpp": "7549972a9c99ee3bb0f07eb7548095e84e2148423adadc943858e77a97babf19",
+    "cache/aot/ro9/native_002.cpp": "7294e645cd89ba413128f0e0fc75369c370a716496f3861f604685fd7fdcc841",
+    "cache/aot/ro9/native_003.cpp": "7c3e4159e6f4fa61f83841c2024c481c908cfe1ce1da1868f230175efa33d5f5",
+    "cache/aot/ro9/native_004.cpp": "f15337936428115bc8bcffd9aa081332883cdc7149dd553611011723f19156a0",
+    "cache/aot/ro9/native_005.cpp": "f5ce7c507dec01f5266d4113b74ed49b9063f3bf960e803327fba1156c443956",
+    "cache/aot/ro9/native_006.cpp": "5605fb223ed095fd388d8cae4633975bd470cc933ad9ba1efa15f2dc338f43a8",
+    "cache/aot/ro9/native_007.cpp": "5292ba58e943bf43eb78837010c4537f821b55d3a670421381716cf036ee7304",
+    "cache/aot/ro9/native_008.cpp": "d84af4fb1af01106e9cdc250e9f7bae7579f0c920fb42e92c02c0ede1798cca6",
+    "cache/aot/ro9/native_009.cpp": "a95dd0200458d712a622d66c5b9fe8d7b033560356f7bff277a8d2988249857d",
+    "cache/aot/ro9/native_010.cpp": "7676ddd897ea6f7b540e64bd9cb716f46fd23ca69dc7b55cd186be61f73ac6bf",
+    "cache/aot/ro9/native_011.cpp": "c3cffd517e1655762df6cfa2c0129b13c4a8f99be7900ebf4e38b022b690884f",
+    "cache/aot/ro9/native_012.cpp": "8016ddd923addb855445b380280d08eba5f8896ebc550543aa8bccccf13ab6b9",
+    "cache/aot/ro9/native_013.cpp": "dd166f1aa804a42ac6159b0b9eb54f4a2fc234a492f2b1b414068c9b1bd540e4",
+    "cache/aot/ro9/native_014.cpp": "4fc62fbc0ece900b82c77c7a31ea0badbfc9506fe9f8202a627f5d1fbee2bf80",
+    "cache/aot/ro9/native_015.cpp": "b043806226f9fb2bcb4f5b14ebed01d8e87893dfe38525e48d071a193e2b3ba1",
+    "cache/aot/ro9/native_016.cpp": "5089d5f6f8cbf99662ba0da5bf6034858a9918ad70d75970e5ddfec168306964",
+    "cache/aot/ro9/native_017.cpp": "6ff32519c0241cffbcf580872a8657c693a0bc2887019bf3719171eff5398c7d",
+    "cache/aot/ro9/native_018.cpp": "a8e0f20447df43cbde28bab21455f78530452c5ebc5087bd9e391961fe6e2ee3",
+    "cache/aot/ro9/native_019.cpp": "fd77492dc17cd3b6b8ae00d4db8a59600c262bd34a43f3d28ea5e7a95fc16096",
+    "cache/aot/ro9/native_020.cpp": "1c7d69432655415a2f7d7d09eaedd3c0148dd3834203251adb4a8ee8abbba354",
+    "cache/aot/ro9/native_021.cpp": "a3b88230f19acf533809e8c4790dc3e85985aec59bb9e80d2be17dd6741abf92",
+    "cache/aot/ro9/native_022.cpp": "381a95efdcd56bc67b54ba495766bc4386f2f481e3cdc63def13947b5805d298",
+    "cache/aot/ro9/native_023.cpp": "d6b6244e82946d8f97fead12915243100bd9495b07ac22b1842caed2fce20363",
+    "cache/aot/ro9/native_024.cpp": "e463cc65f0c23754ed135c1f7c92a29892419e4173d70370c285bbe33b6eab58",
+    "cache/aot/ro9/native_025.cpp": "facc5e3bdc92667fe860a31c0aee7d0ce55756c782aa0d6b520582e5e71827fe",
+    "cache/aot/ro9/native_026.cpp": "a3852f3421edb0db734ead8877dcdcd0c20404470996d3bae2da87d853328426",
+    "cache/aot/ro9/native_027.cpp": "56c3f98163b9c9402e41cb074595c4e1734b1d389b67b211996d3772f2be3a7e",
+    "cache/aot/ro9/native_028.cpp": "48bb6da0726c8fd239a9b5103671d99338fb2f261d08a059e9714be8b3b2852d",
+    "cache/aot/ro9/native_029.cpp": "531546cc5058f9c7a3cf56a707f13ed7582794f1f0f16f15eb96dc7f259f479e",
+    "cache/aot/ro9/native_030.cpp": "3cd28e18182008f443f410cbaee439899b1187bdcdcd739404923d0b9be4de0e",
+    "cache/aot/ro9/native_031.cpp": "8f6ba88a8ff3cd7f2001413c88f63be0a07070174f87f74f1b0c32b7d6e34695",
+    "cache/aot/ro9/native_032.cpp": "4a077d39fd24a2f36f18f0e9cc2c9ea2d9e21d3f7b5f6be78eb64656f420f02a",
+    "cache/aot/ro9/native_033.cpp": "beb800c641b3763fa19b91e1eef62c0066c1a4e747db5370c8e89accc5ddbd8f",
+    "cache/aot/ro9/native_034.cpp": "327b6d7af7e6ea4bb2d0bf7524475d6b2ea2f48e0e8338671d07506e52727a07",
+    "cache/aot/ro9/native_035.cpp": "7e8550685d5e1a681a0f1f70cb215dbcc7c06d9ab1d7c676784aaa2f6d3b438a",
+    "cache/aot/ro9/native_036.cpp": "f7dab245ce21dd2d814296dc6dafe047a81e1aa742adb16b1d3cc32850b7d136",
+    "cache/aot/ro9/native_037.cpp": "4e528842d4ac47d9a699167f258a83529477d6209ce019090c018ed41979550f",
+    "cache/aot/ro9/native_038.cpp": "99342f26943bcca382414ecc97b0df75406657c7d79bf417f0799348b7489f76",
+    "cache/aot/ro9/native_039.cpp": "9fd0ce03d65c41802186cd1c02b96b7b6a3445938938ad9f2f266257a1f38594",
+    "cache/aot/ro9/native_040.cpp": "5b0faa09f0a44740cdf928bab25760f0ff08c141271a3601c7673e64d708791e",
+    "cache/aot/ro9/native_041.cpp": "4cc5f5bf49b434200f0546884f0e7061eeac2105ab75a150b1b361cea921fe9c",
+    "cache/aot/ro9/native_042.cpp": "3625b836c501af6585df84fa62db8f907a08d2748100d12bad705f935302b4f0",
+    "cache/aot/ro9/native_043.cpp": "f78eb7264f944c6cc9e3e4394668bcd59cdc48a799528f48aaf494de1743ba39",
+    "cache/aot/ro9/native_044.cpp": "b7245ede5c1698f75c591342ce0af83b1cf9f612eb36dd19f4bb5cd04181918b",
+    "cache/aot/ro9/native_045.cpp": "5cae266674a870f0f0a005cca27b071c36c842de5586b7b94b3229e208a887fd",
+    "cache/aot/ro9/native_046.cpp": "9d3c2795f06f657842a3a3cc81807a441227d8097b6627b7cb655cab1b8075d4",
+    "cache/aot/ro9/native_047.cpp": "086cb239e3f4a0e072b0ba1170129423303ab23b8ccb27cb0fa5fe6ccbc24fc8",
+    "cache/aot/ro9/native_048.cpp": "453a0f9f7c7b7f1161b338336bc81b089241398389603cc6f51395644c439cc1",
+    "cache/aot/ro9/native_049.cpp": "5453e4a3727785ad09157630ee5295982322cb604ffcae5d4c54f600d9f5dadc",
+    "cache/aot/ro9/native_050.cpp": "b4841d5ad683a0a8d29e20a3482624bc557a16549c0240807b13f5705d230f3b",
+    "cache/aot/ro9/native_051.cpp": "cfd881e4dccee09da4c3ab79dd6c7131bd21a933477d71670445f1d51d75ece3",
+    "cache/aot/ro9/native_052.cpp": "84e3a02975ca1bad4fdd25ecfd99a6a2f5c47332808b08c552fa459f1f7109ff",
+    "cache/aot/ro9/native_053.cpp": "871fbe1ecf485f437622adc75d2cb4da898428420502e7207c419d1a1da63c5b",
+    "cache/aot/ro9/native_054.cpp": "aad03669f74a31a70af684ea04dd9daa9d1ff7bda1ca33288eb6264348b0f849",
+    "cache/aot/ro9/native_055.cpp": "ce67d12f051e71f2576fed02b668f550dc27cfa3403efe7425446c16964ff6e0",
+    "cache/aot/ro9/native_056.cpp": "3dd0f3d6f4212833d5bfa1376801496642a82528e4191bb38ce25e2186e34b93",
+    "cache/aot/ro9/native_057.cpp": "929ad4ed22d4a404c1f059d21caee8e19e4222d9e5bc53f5c0ace02e7551ae32",
+    "cache/aot/ro9/native_058.cpp": "88ab9bca2a4d3fe07ceae4cb5a57ba1e609a63eb8dc86fafc3a1b86cd8b62146",
+    "cache/aot/ro9/native_059.cpp": "b12611fa506b1ed6976d162b56a35c2aef878a9ce87516afd01696ef79004234",
+    "cache/aot/ro9/native_060.cpp": "58e759ddaf261826b6e87ecdc34e0de1113411beea29123762e53909ddfc2fc2",
+    "cache/aot/ro9/native_061.cpp": "c6e90f1dda0ebfb075abe8c3f88bb385a2c597badc5f755fcac7b0908de65c47",
+    "cache/aot/ro9/native_062.cpp": "ca6a28e78648428d3bdfa6c2c92b375a9e16692c394b8f0cb2b7adf48411872c",
+    "cache/aot/ro9/native_063.cpp": "9ba0bc623d1f5dce5a4f4725c8f1945d066f007aaf53cce878a44a433e16e23a",
+    "cache/aot/ro9/native_064.cpp": "2dfe698f7ae43a922090d63236b37bfdc6fb794e00e8212281159a480455b960",
+    "cache/aot/ro9/native_065.cpp": "0532730147bf50479e35e82f451e10e05c73ec4185db518fc3aeac4896dc57db",
+    "cache/aot/ro9/native_066.cpp": "56d4c5208bd8a4bc6085d81850223ff4004a6ab51ce2dec6ebf5475ec71ba02b",
+    "cache/aot/ro9/native_067.cpp": "d70ebb3ed589b5741ae1b53107398fc7e6d819461cc46bddf7702f57bf1bf4c5",
+    "cache/aot/ro9/native_068.cpp": "54e92bad6be275e433563727f95fd85523e63168ac7c126ca6e596acd1fc463e",
+    "cache/aot/ro9/native_069.cpp": "a90f24bbdb877e84616154b1601cb0a043f240cf1e6684e91d9e317038130555",
+    "cache/aot/ro9/native_070.cpp": "976871839914e3247705e61312fa66b9a7b30ad0e6fe9853e32f0422c2e34aa1",
+    "cache/aot/ro9/native_071.cpp": "ec86c6bb2816de4a11a63f63706ef1f16602a630023a70828d74da63866a1537",
+    "cache/aot/ro9/native_072.cpp": "21d031436ca265840e80a1a7522cfcce58d66d22854d2796ab5daccff45fd856",
+    "cache/aot/ro9/native_073.cpp": "edfceed339c55c963e374a0b6394a794ce8e9b1ab4d690ec9520580b6ff02171",
+    "cache/aot/ro9/native_074.cpp": "05fe2c99f7e2861e258072b6d4ee65a38a7ce85421bbd95a5e02bf1ee462a622",
+    "cache/aot/ro9/native_075.cpp": "f32ea13ad1111310a4b825c693ac6d9850d944a1f5555e56985c5b46db0ed1b0",
+    "cache/aot/ro9/native_076.cpp": "f0abf7c1a0875a3dbc57d4b83fe72cfbaee2fd285fa79d8c041c95bdaf764e5d",
+    "cache/aot/ro9/native_077.cpp": "d732b382306dd1ab97937d74315ceab5d7369107f33b4790f8e1d67586f298cb",
+    "cache/aot/ro9/native_078.cpp": "9be2cd9e213757bd5a4dd7a3a0a2bbd4a1d107a5eff8912bab52bfce197d28ac",
+    "cache/aot/ro9/native_079.cpp": "15c9e56360ae9774816dba72e30ed85f0eb12e5532b86794cfe02bd358d4d0c0",
+    "cache/aot/ro9/native_080.cpp": "290fd6bb227793b5b364074fe6e648e66833adfe153799d2fec6bc8e01601d06",
+    "cache/aot/ro9/native_081.cpp": "c7482a6f03871595f4b5c1e758c08cfa36c80d3f42b9b328a39fb7f460012da4",
+    "cache/aot/ro9/native_082.cpp": "bba4d6774922e3363aac9c1f294503c6d518605db3961229ec2566ff8722190e",
+    "cache/aot/ro9/native_083.cpp": "add68a67697d81d5699f87383f56654069d739fe4069aa2f428666317b0f6796",
+    "cache/aot/ro9/native_084.cpp": "55ae215a9d200bf3a644b13f13145c5ffdd67ab863b4eee9479dbb5ba1ae2271",
+    "cache/aot/ro9/native_085.cpp": "60f5a264a3cb57dd9c13e4f9896d9922498479a23ea59a49510eb9141b2f0492",
+    "cache/aot/ro9/native_086.cpp": "8252c9f8c5564bddf12d73f84310193005d1a76890b983aad9db6d91db9d129a",
+    "cache/aot/ro9/native_087.cpp": "c27109d195301da2d45a68c39eec8f90f0d54275bcd303882d37ab5af275a2f0",
+    "cache/aot/ro9/native_088.cpp": "c827e4e9d930074f0e5c88fb9c36a17cca8dcc7b93ec1e278628d946eb7d0586",
+    "cache/aot/ro9/native_089.cpp": "3f51eda83491deaac4460b7969b82386ba673f556aeeecfbf3c8b038e3c6614c",
+    "cache/aot/ro9/native_090.cpp": "6f7cb4d0d948bfa3083d31e9f1eab27627e5c7f7b2f86552f490a45eb5562bd5",
+    "cache/aot/ro9/native_091.cpp": "142c69521bb71a5d153ea124874667b674f3c1a3b1c6f13c5551804031a4f345",
+    "cache/aot/ro9/native_092.cpp": "8f42bb8650de1d1864c839593168a9aae903aeb3624f2a0cbd5eb99b957186fc",
+    "cache/aot/ro9/native_093.cpp": "80d45308866a98f5fa75b3d08cb1c35211d00f121648611c690a50dd94b291af",
+    "cache/aot/ro9/native_094.cpp": "3e754e4a223b3fd141b8645f141d648b762bc0201546b79d13dae59b5300d5d0",
+    "cache/aot/ro9/native_095.cpp": "c3612d5b0e07cf0325b31b193c987a2e3ec0e43a50b98a6d8dde8df88320b8c0",
+    "cache/aot/ro9/native_096.cpp": "9971f134b7c35a1e169b7d1459b550fe15019c3604435830ef807d9ef6b5e8ad",
+    "cache/aot/ro9/native_097.cpp": "240d85d97fb91001526becc2af6f9eb393e738ad918316cb9a73517e17737870",
+    "cache/aot/ro9/native_098.cpp": "09953232729a1f4974fbe108cf51e26566c11d45289b937e6f226d158aba7a25",
+    "cache/aot/ro9/native_099.cpp": "af02bbf17d7d4d46abadaf3c3fb2aa33d145c9792314d7f66b6fbe02a9624581",
+    "cache/aot/ro9/native_100.cpp": "84308197db3d94bf5f305508a72bbd2039d9f4b6d9f0a6a718b9e793a7cd5d6d",
+    "cache/aot/ro9/native_101.cpp": "c3aa75520d382beca8baa75b190ada97e36e0d365a30fe6fc5aafc1935e6936e",
+    "cache/aot/ro9/native_102.cpp": "765c0693d9182502f317ae5436ea088b06e8aed7e69d1c2268b0eba6ac47b8b7",
+    "cache/aot/ro9/native_103.cpp": "51f570f80ab87def8e587dd3711fb63f7c69c819ce80e9f737eb73362575196c",
+    "cache/aot/ro9/native_104.cpp": "db0ac11aba12210d78f1693afe3bf07f586436afc989cee4b09003b69af24712",
+    "cache/aot/ro9/native_105.cpp": "0a45bb9bdff85bebd8f6ca16e046290f96a95d3e08a6a40b4538c7b484f2dc80",
+    "cache/aot/ro9/native_106.cpp": "a44917b56122e2a76291001c337ebe0393c84a4e517f64606372d89731e66ed9",
+    "cache/aot/ro9/native_decl.h": "4206dc787570e7c92251ea44b057a33362038dc71b5c316c2f2d9262b09fefdd",
+    "cache/aot/ro9/native_table.cpp": "05943ea603911ebcd2bc145d757900b6dc000e8bf65b0bcb38f92260f41f28e9"
+  },
+  "required_hooks": [
+    2470,
+    2498,
+    6678,
+    6774,
+    6950,
+    10286,
+    39892,
+    39908,
+    244316,
+    244320,
+    244324,
+    328978,
+    328982,
+    328986,
+    328990,
+    342776,
+    342780,
+    342784,
+    342788,
+    378166,
+    378170,
+    378184,
+    378188,
+    391974,
+    391978,
+    391992,
+    391996,
+    446316,
+    446320,
+    446340,
+    446344,
+    446418,
+    446422,
+    446504,
+    446508,
+    446534,
+    446538,
+    446540,
+    446544,
+    493270,
+    493274,
+    493354,
+    493358,
+    493396,
+    493400,
+    530246,
+    530250,
+    530254,
+    537054,
+    537058,
+    537062,
+    537066,
+    537394,
+    537398,
+    537402,
+    537406,
+    540838,
+    540842,
+    540846,
+    540850,
+    542212,
+    542216,
+    542220,
+    542224,
+    544358,
+    544362,
+    544366,
+    544370,
+    557840,
+    557844,
+    557848,
+    557852,
+    559578,
+    559582,
+    559586,
+    559590,
+    577170,
+    577174,
+    577178,
+    577182,
+    577214,
+    577218,
+    577222,
+    577226
+  ],
+  "source_program_aot_sha256": "02ebf4bed17d12f134f1dfc44f552d99b536fb393cb9da5fd490d410d6074d09",
+  "interpreter_fallbacks": 0,
+  "palette_mutable_spans": [
+    [
+      34560,
+      30
+    ],
+    [
+      35200,
+      30
+    ],
+    [
+      35840,
+      30
+    ],
+    [
+      36480,
+      30
+    ],
+    [
+      37120,
+      30
+    ],
+    [
+      37760,
+      30
+    ],
+    [
+      38400,
+      30
+    ],
+    [
+      39040,
+      30
+    ],
+    [
+      39680,
+      30
+    ],
+    [
+      40320,
+      30
+    ],
+    [
+      40960,
+      30
+    ],
+    [
+      41600,
+      30
+    ],
+    [
+      42240,
+      30
+    ],
+    [
+      42880,
+      30
+    ],
+    [
+      43840,
+      30
+    ],
+    [
+      44800,
+      30
+    ],
+    [
+      45760,
+      30
+    ],
+    [
+      46720,
+      30
+    ],
+    [
+      47680,
+      30
+    ],
+    [
+      48640,
+      30
+    ],
+    [
+      49600,
+      30
+    ],
+    [
+      50560,
+      30
+    ],
+    [
+      51520,
+      30
+    ],
+    [
+      52480,
+      30
+    ],
+    [
+      53440,
+      30
+    ],
+    [
+      54400,
+      30
+    ],
+    [
+      55360,
+      30
+    ],
+    [
+      56320,
+      30
+    ],
+    [
+      57280,
+      30
+    ],
+    [
+      58240,
+      30
+    ],
+    [
+      59200,
+      30
+    ],
+    [
+      60160,
+      30
+    ],
+    [
+      61120,
+      30
+    ],
+    [
+      62080,
+      30
+    ],
+    [
+      63040,
+      30
+    ],
+    [
+      64000,
+      30
+    ],
+    [
+      64960,
+      30
+    ],
+    [
+      65920,
+      30
+    ],
+    [
+      66880,
+      30
+    ],
+    [
+      67840,
+      30
+    ],
+    [
+      68800,
+      30
+    ],
+    [
+      69760,
+      30
+    ],
+    [
+      70720,
+      30
+    ],
+    [
+      320,
+      30
+    ],
+    [
+      1280,
+      30
+    ],
+    [
+      2240,
+      30
+    ],
+    [
+      3200,
+      30
+    ],
+    [
+      4160,
+      30
+    ],
+    [
+      5120,
+      30
+    ],
+    [
+      6080,
+      30
+    ],
+    [
+      7040,
+      30
+    ],
+    [
+      8000,
+      30
+    ],
+    [
+      8960,
+      30
+    ],
+    [
+      9920,
+      30
+    ],
+    [
+      10880,
+      30
+    ],
+    [
+      11840,
+      30
+    ],
+    [
+      12800,
+      30
+    ],
+    [
+      13760,
+      30
+    ],
+    [
+      14720,
+      30
+    ],
+    [
+      15680,
+      30
+    ],
+    [
+      16640,
+      30
+    ],
+    [
+      17600,
+      30
+    ],
+    [
+      18560,
+      30
+    ],
+    [
+      19520,
+      30
+    ],
+    [
+      20480,
+      30
+    ],
+    [
+      21440,
+      30
+    ],
+    [
+      22400,
+      30
+    ],
+    [
+      23360,
+      30
+    ],
+    [
+      24320,
+      30
+    ],
+    [
+      25280,
+      30
+    ],
+    [
+      26240,
+      30
+    ],
+    [
+      27200,
+      30
+    ],
+    [
+      28160,
+      30
+    ],
+    [
+      29120,
+      30
+    ],
+    [
+      30080,
+      30
+    ],
+    [
+      31040,
+      30
+    ],
+    [
+      32000,
+      30
+    ],
+    [
+      32960,
+      30
+    ],
+    [
+      33920,
+      30
+    ]
+  ]
+}

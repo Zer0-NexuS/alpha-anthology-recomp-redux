@@ -1,0 +1,19 @@
+# Original native random-cell choice: P1 Ryu, P2 30; no RAM writes. Cold replay required.
+360 400 0
+363 0 0
+430 10 0
+433 0 0
+500 0 400
+503 0 0
+560 0 1
+562 0 0
+600 0 1
+602 0 0
+640 0 8
+642 0 0
+680 0 8
+682 0 0
+780 10 10
+783 0 0
+810 10 10
+813 0 0

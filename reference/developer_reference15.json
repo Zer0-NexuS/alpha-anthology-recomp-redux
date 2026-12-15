@@ -1,0 +1,115 @@
+{
+  "scope": "Private Flycast trace, reference X11 and production-shader review SDK; no release backend",
+  "files": [
+    {
+      "path": "cache/devtools/reference15/flycast-x86_64-2.7.AppImage",
+      "bytes": 20396536,
+      "sha256": "5b9f8a636a6acb8446bc78fe96650d8cb8233ac9f8ce69665dab3f39a1cbaae1"
+    },
+    {
+      "path": "cache/devtools/reference15/graphics/glslc.deb",
+      "bytes": 89488,
+      "sha256": "e05374965709159303041b104d4a26022d6ac5eb8296450364d66ae864a20367"
+    },
+    {
+      "path": "cache/devtools/reference15/graphics/libshaderc1.deb",
+      "bytes": 2380744,
+      "sha256": "2a67c8f784c65e1aa0d251819c020917405b490fbb543c6a73a52a631e476463"
+    },
+    {
+      "path": "cache/devtools/reference15/graphics/libvulkan-dev.deb",
+      "bytes": 1556388,
+      "sha256": "8d329d465e16168afff58b1bd0dd6db46aac2cc3f56054a481b25a04e90b345a"
+    },
+    {
+      "path": "cache/devtools/reference15/graphics/mesa-vulkan-drivers.deb",
+      "bytes": 14185752,
+      "sha256": "caf2f7d296b7522efe74e40a74bce762a3ce84c33b53b5e54e1248ac2e0a13a5"
+    },
+    {
+      "path": "cache/devtools/reference15/x11/libdrm2_2.4.124-2_amd64.deb",
+      "bytes": 39032,
+      "sha256": "fe2276901c7cd7b8079de63072d37fe1cbeb4eb001a3bc1f1d662ad89aa0890e"
+    },
+    {
+      "path": "cache/devtools/reference15/x11/libegl1_1.7.0-1+b2_amd64.deb",
+      "bytes": 34588,
+      "sha256": "62e7bc8ccd47a60e55aad17f83d8d474310d782eb8589bbce2ab714c31712406"
+    },
+    {
+      "path": "cache/devtools/reference15/x11/libgl1_1.7.0-1+b2_amd64.deb",
+      "bytes": 89504,
+      "sha256": "87fa2f6e5abaed4ed385fac879c8dd735af719ee2300222d901793c66e041678"
+    },
+    {
+      "path": "cache/devtools/reference15/x11/libglvnd0_1.7.0-1+b2_amd64.deb",
+      "bytes": 51960,
+      "sha256": "887f74008166549ce9e100c906aa937e95d6e5ce1c8d86efe8c95fd953359b9c"
+    },
+    {
+      "path": "cache/devtools/reference15/x11/libglx0_1.7.0-1+b2_amd64.deb",
+      "bytes": 34892,
+      "sha256": "2721fdca0fe3bd963cb39482eabc253af52b88f4a7f6dbb69e475549daf5af3b"
+    },
+    {
+      "path": "cache/devtools/reference15/x11/libpixman-1-0_0.44.0-3_amd64.deb",
+      "bytes": 247888,
+      "sha256": "3862c87596f6b4b60fc916395fd69aa10af28a875a8e5c081a8cf30ddd120bd6"
+    },
+    {
+      "path": "cache/devtools/reference15/x11/libunwind8_1.8.1-0.1_amd64.deb",
+      "bytes": 56252,
+      "sha256": "db21a86dd05c93413f0ef36282a9c64d32410d240f332273a53be1408bec1f62"
+    },
+    {
+      "path": "cache/devtools/reference15/x11/libxcvt0_0.1.3-1_amd64.deb",
+      "bytes": 5432,
+      "sha256": "0faccb95f5d306fc30c8b128572b92ff97bf59c547f1f8a46b57e0b4c6dd045b"
+    },
+    {
+      "path": "cache/devtools/reference15/x11/libxdo3_3.20160805.1-5.1_amd64.deb",
+      "bytes": 30996,
+      "sha256": "d634e25d2b50af140ee9f44bab507fcfb665f3556fd483faefdb56e85598cc12"
+    },
+    {
+      "path": "cache/devtools/reference15/x11/libxfont2_2.0.6-1+deb13u1_amd64.deb",
+      "bytes": 132904,
+      "sha256": "79a7f56e4a0c7b1defa706c7b1f3076f7d80aaeea9de253b2a87406253319681"
+    },
+    {
+      "path": "cache/devtools/reference15/x11/libxkbfile1_1.1.0-1+b4_amd64.deb",
+      "bytes": 76516,
+      "sha256": "989b61e0eb7f1f99d0e969a5957e9a857a95941d5c0e86d5e2b502008b4ac28e"
+    },
+    {
+      "path": "cache/devtools/reference15/x11/libxshmfence1_1.3.3-1_amd64.deb",
+      "bytes": 10884,
+      "sha256": "7b339e9e5b2349723d35af4df89bcc7aa456bbdf8ba1754358f9b44c3fe1f964"
+    },
+    {
+      "path": "cache/devtools/reference15/x11/x11-xkb-utils_7.7+9_amd64.deb",
+      "bytes": 158552,
+      "sha256": "745e29c79bb435d057cdbf8bb59a35fa33e818e566cb754674f44d381ccd4317"
+    },
+    {
+      "path": "cache/devtools/reference15/x11/xdotool_3.20160805.1-5.1_amd64.deb",
+      "bytes": 51488,
+      "sha256": "98ac8681533b01020c7288fb2e9de403d586747dab48cfd58e04cb00d0c44fb1"
+    },
+    {
+      "path": "cache/devtools/reference15/x11/xkb-data_2.42-1_all.deb",
+      "bytes": 789736,
+      "sha256": "196ff18533382f64e057ea49df2bb486bd4275a4cc0917361edb560b8756dada"
+    },
+    {
+      "path": "cache/devtools/reference15/x11/xserver-common_21.1.16-1.3+deb13u4_all.deb",
+      "bytes": 2410256,
+      "sha256": "94bc0dcceeefabd4f706af19b3424de7f827758d0ebad5c18c52e73365d7f3ab"
+    },
+    {
+      "path": "cache/devtools/reference15/x11/xvfb_21.1.16-1.3+deb13u4_amd64.deb",
+      "bytes": 3198660,
+      "sha256": "893d87bf159b6de077a929fc796a73c39f837d45310b2076e3eeebebb80552b6"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "scope": "Only outer top/bottom gradient frame tiles gain width. Portraits, captions, central artwork, name label and their pixel aspect stay unchanged.",
+  "native_widths": [
+    384,
+    512
+  ],
+  "old_authored_container_x": [
+    64,
+    447
+  ],
+  "new_container_x": [
+    0,
+    511
+  ],
+  "palette_policy": "Copy the original indexed tiles and their unchanged colour/priority word, with no palette-specific geometry.",
+  "original_template_sha256": "7127aa065a65a68a9f29745e39ee692007bda73af3f5e5b04409118f01847fd1",
+  "english_template_sha256": "d2696d674ecd98ffe730d7cb61da08bee936b6c442f59654592add8e3f598442",
+  "evidence": "evidence/saturn_story_containers.json",
+  "windows_gpu_execution": false,
+  "reference_export": {
+    "logical_size": [
+      512,
+      224
+    ],
+    "integer_pixel_scale": [
+      7,
+      9
+    ],
+    "game_picture_size": [
+      3584,
+      2016
+    ],
+    "aspect": [
+      16,
+      9
+    ],
+    "fractional_preview_superseded": true,
+    "windows_capture": false
+  }
+}

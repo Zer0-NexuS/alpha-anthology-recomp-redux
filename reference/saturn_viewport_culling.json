@@ -1,0 +1,106 @@
+{
+  "game": "Saturn Zero 3 T-1246G V1.002",
+  "source_first_read_sha256": "a209e65e40828903c502a082b778b658b4fe1794543c3ade3fe42e8d24e5286f",
+  "purpose": "Horizontal sprite-tile culling only; no change to vertical checks or tile steps",
+  "native_policy_enabled": false,
+  "sites": [
+    {
+      "pc": 100742506,
+      "word": 16051,
+      "n": 14,
+      "m": 11,
+      "side": "left",
+      "expected_bound": -16,
+      "context_address": 100742464,
+      "context_bytes": 64,
+      "context_sha256": "7fe968fa7b2d756444bcc65fb33fd50f96702fdbdc1cacb648e7c4dc3b89abd7",
+      "context_fnv64": 11198813649603493761
+    },
+    {
+      "pc": 100742512,
+      "word": 15907,
+      "n": 14,
+      "m": 2,
+      "side": "right",
+      "expected_bound": 352,
+      "context_address": 100742464,
+      "context_bytes": 64,
+      "context_sha256": "7fe968fa7b2d756444bcc65fb33fd50f96702fdbdc1cacb648e7c4dc3b89abd7",
+      "context_fnv64": 11198813649603493761
+    },
+    {
+      "pc": 100743052,
+      "word": 16083,
+      "n": 14,
+      "m": 13,
+      "side": "left",
+      "expected_bound": -16,
+      "context_address": 100743040,
+      "context_bytes": 64,
+      "context_sha256": "8ef11b5248909ea8dd8aeb406e06a3713be318695599f178cd0648a69e9cc69d",
+      "context_fnv64": 9100599878706036724
+    },
+    {
+      "pc": 100743058,
+      "word": 15907,
+      "n": 14,
+      "m": 2,
+      "side": "right",
+      "expected_bound": 352,
+      "context_address": 100743040,
+      "context_bytes": 64,
+      "context_sha256": "8ef11b5248909ea8dd8aeb406e06a3713be318695599f178cd0648a69e9cc69d",
+      "context_fnv64": 9100599878706036724
+    },
+    {
+      "pc": 100747342,
+      "word": 16019,
+      "n": 14,
+      "m": 9,
+      "side": "left",
+      "expected_bound": -16,
+      "context_address": 100747328,
+      "context_bytes": 64,
+      "context_sha256": "364c201049dc661027b45ed400438493202854be3f7c100b171c94105c899d16",
+      "context_fnv64": 8441019687573644742
+    },
+    {
+      "pc": 100747348,
+      "word": 15907,
+      "n": 14,
+      "m": 2,
+      "side": "right",
+      "expected_bound": 352,
+      "context_address": 100747328,
+      "context_bytes": 64,
+      "context_sha256": "364c201049dc661027b45ed400438493202854be3f7c100b171c94105c899d16",
+      "context_fnv64": 8441019687573644742
+    },
+    {
+      "pc": 100739402,
+      "word": 15811,
+      "n": 13,
+      "m": 12,
+      "side": "left",
+      "expected_bound": -16,
+      "context_address": 100739392,
+      "context_bytes": 64,
+      "context_sha256": "f8c639e26013e94e72b2a092588f9eb9a1dde16d39a05901707b1f1b6f24db57",
+      "context_fnv64": 4428771817732237449,
+      "boundary_initialization_pc": 100739120
+    },
+    {
+      "pc": 100739408,
+      "word": 15651,
+      "n": 13,
+      "m": 2,
+      "side": "right",
+      "expected_bound": 352,
+      "context_address": 100739392,
+      "context_bytes": 64,
+      "context_sha256": "f8c639e26013e94e72b2a092588f9eb9a1dde16d39a05901707b1f1b6f24db57",
+      "context_fnv64": 4428771817732237449,
+      "boundary_initialization_pc": 100739120
+    }
+  ]
+}

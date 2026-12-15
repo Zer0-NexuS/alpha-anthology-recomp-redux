@@ -1,0 +1,171 @@
+{
+  "field": 1400,
+  "player_character_offset": 284,
+  "cases": [
+    {
+      "name": "VEGA",
+      "id": 10,
+      "source_sha256": "843ae9305aa4c1322018daf5e0b8f8b2cae9306d0947aefe39bf0fed994a07a4"
+    },
+    {
+      "name": "M_BISON",
+      "id": 37,
+      "source_sha256": "6f8c224e8847ed03c227567932b7721d6404a467a02ae7d627ea6bdd7575e7e0"
+    },
+    {
+      "name": "NASH",
+      "id": 3,
+      "source_sha256": "32d8d4120ae71e73038b42469d3dc9fc75f921cb3adb609194cfa5508411bc77"
+    },
+    {
+      "name": "CHUN_LI",
+      "id": 4,
+      "source_sha256": "0ad9760c7abd8dd19497fec18c57a9cf49fbdc8648f2af50da2fb731eb8eca06"
+    },
+    {
+      "name": "SAGAT",
+      "id": 11,
+      "source_sha256": "07c69d74c36ed61544e847aef952251430b73a183b8b596664a079fbafa6a04c"
+    },
+    {
+      "name": "FEI_LONG",
+      "id": 33,
+      "source_sha256": "257edf9ab5096e7f2c94544a88889c97925e6d4bad6c320dffbfebce667c42a3"
+    },
+    {
+      "name": "DEE_JAY",
+      "id": 34,
+      "source_sha256": "2fbd7e1cda0ebad0da62ef9b63e303647434a4467a630b2f4e70cf46c7a4076b"
+    },
+    {
+      "name": "DAN",
+      "id": 12,
+      "source_sha256": "6d1288ac6d00b5338220918265a9ba3cb2b18d3e8f406d2ebcec8252c1f35e16"
+    },
+    {
+      "name": "GUY",
+      "id": 7,
+      "source_sha256": "ec1b5371a592295db4d56b00ad353db0a0ffb5a6f8d399f814bded95fd6877a8"
+    },
+    {
+      "name": "R_MIKA",
+      "id": 26,
+      "source_sha256": "1a61e1cb9cc9afb4c8ce092d520f95262e32562b5ddcb789a2222a026104ec7d"
+    },
+    {
+      "name": "BIRDIE",
+      "id": 8,
+      "source_sha256": "37fadea5f95c0633855581d045779daaa92b1550e70e01e9dcac4200c823f610"
+    },
+    {
+      "name": "GOUKI",
+      "id": 2,
+      "source_sha256": "f7d1ff7564c10eed6e54728791b89df9ef31a66e23a8adfd11b83efc48313d1c"
+    },
+    {
+      "name": "T_HAWK",
+      "id": 35,
+      "source_sha256": "32644f05a9ae15a3459afa14640b7802b269c102c4c429f1a9b1af709b1abdfa"
+    },
+    {
+      "name": "RYU",
+      "id": 0,
+      "source_sha256": "55231ffc854f63108fee055ccc6c15a33ff743f8dc039077db100dee338c57b3"
+    },
+    {
+      "name": "E_HONDA",
+      "id": 24,
+      "source_sha256": "e1d3bf8dc419d9b6536829ec94a16697fb16ac6200070b1c312d3729827f9aff"
+    },
+    {
+      "name": "CODY",
+      "id": 27,
+      "source_sha256": "2f39aab9c1a30cc356bd96167a006d36d5e8b809f6da8d9c00c21ae150c1da60"
+    },
+    {
+      "name": "KARIN",
+      "id": 29,
+      "source_sha256": "3ecc5ce8790b92352a51fe042b9572e2fbbc56c2c90ce668e9d3640857d50498"
+    },
+    {
+      "name": "BALROG",
+      "id": 28,
+      "source_sha256": "a0a18528223da509dafeef7a8665da92452f0b82ff7b5148813a675a5431c6fd"
+    },
+    {
+      "name": "BLANKA",
+      "id": 25,
+      "source_sha256": "7125a338dadef0ec5cfb5294d21cdf2bff61034ff36faf256cf4dd4074b68372"
+    },
+    {
+      "name": "KEN",
+      "id": 1,
+      "source_sha256": "f2a295c4dae5c0e3f8afb5462480382d9cdce322d8e726d19d8891bd29496932"
+    },
+    {
+      "name": "JULI",
+      "id": 30,
+      "source_sha256": "917f4f27c476a95db2eb01c2a225a38e716c54776b4e82a1334122677da77706"
+    },
+    {
+      "name": "DHALSIM",
+      "id": 15,
+      "source_sha256": "32c0e74bd040f35334a3f70c62636fcf2f42f00ea3ce7356a542154ed20ccfe0"
+    },
+    {
+      "name": "SODOM",
+      "id": 6,
+      "source_sha256": "4b106e68129c49b50343cac783d58ae5abeca9fea8602c7eaad119fe7a293be2"
+    },
+    {
+      "name": "CAMMY",
+      "id": 22,
+      "source_sha256": "d7c684d0cd7663936ec28e84d834f9c124b50c680382dbe42c829866a334aab1"
+    },
+    {
+      "name": "ADON",
+      "id": 5,
+      "source_sha256": "65f057286bf41f85a6f59b5274b24991f7871c0a4f4d41f02b06ba2c88cf095b"
+    },
+    {
+      "name": "ZANGIEF",
+      "id": 16,
+      "source_sha256": "d6faaccffe0a7d037f93057d62fc4effebe9e93f9b86f7579b436c25b97ad2ed"
+    },
+    {
+      "name": "JUNI",
+      "id": 31,
+      "source_sha256": "e54bf5ea86668fe128329b4606d0484a09905a117fdfde835ca1c13dd69a05b6"
+    },
+    {
+      "name": "DARK_RYU",
+      "id": 23,
+      "source_sha256": "f82a4fd72bbc051e0003fcdbbe14df1eb43e9ae89b216df98cadee7c33e21919"
+    },
+    {
+      "name": "ROLENTO",
+      "id": 14,
+      "source_sha256": "4e01689b957040ebe8e753f42f4aef0120ed265ec3edc888e7c0773831c854f3"
+    },
+    {
+      "name": "SAKURA",
+      "id": 13,
+      "source_sha256": "a8c17d5777e524acafc242766fb9d65bb94c40bf3046fe00c6820338057e6f08"
+    },
+    {
+      "name": "GEN",
+      "id": 17,
+      "source_sha256": "4804f7c6711536148c41f3b388c4861ba52c169cd600e05788a1b91ce3a33f16"
+    },
+    {
+      "name": "GUILE",
+      "id": 32,
+      "source_sha256": "86951d2d61914113f08e781d29cabdbcd7fa8891fad063d1ab0b8f9ea8463c3b"
+    },
+    {
+      "name": "ROSE",
+      "id": 9,
+      "source_sha256": "38dc2e26ab787573c9c4a3b81a92203f494513c97ef27cfa91d4c2a0df793538"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "path": "cache/oracle/saturn/update15_flow.tar.xz",
+  "bytes": 13922908,
+  "sha256": "17a409d3b828896baa688d692d67547f304ff61782c23649f764352ce82966cb",
+  "files": 1117,
+  "all_payloads_verified": true,
+  "graphics_only": true,
+  "execution_save_states": false,
+  "shipping": false
+}

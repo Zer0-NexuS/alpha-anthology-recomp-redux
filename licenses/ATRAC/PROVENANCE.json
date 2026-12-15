@@ -1,0 +1,101 @@
+{
+  "repository": "https://github.com/hrydgard/ppsspp",
+  "commit": "a21c3f379f22b94b5e6e5d500607fdc05635604f",
+  "directory": "ext/at3_standalone",
+  "original_files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "c24fdb7e0ce98ca169ad92cc3845eef708ee279a38d49ae186cd48070f0075b9"
+    },
+    {
+      "path": "README.txt",
+      "sha256": "0c6efca877832e25b03b4c22bf67519c3f421fa4f724747d807550895fb5e3da"
+    },
+    {
+      "path": "aac_defines.h",
+      "sha256": "bed26cf5fedd3bbeabe16ee7e33e437b7b27f29ee7cfd96b26e843ec861ae407"
+    },
+    {
+      "path": "at3_decoders.h",
+      "sha256": "39da1348abceb793c926322f7a1436af5ed3b4c2f96dfe39de55a38c9d095113"
+    },
+    {
+      "path": "atrac.cpp",
+      "sha256": "909bae48dcf366f1fc5f17e6cf49e996076f780e2c1fe147de5fb2b06ea59dd0"
+    },
+    {
+      "path": "atrac.h",
+      "sha256": "d3af304148aac3c638ca66414f15288ae74719a5e931da8ba927e1814766df19"
+    },
+    {
+      "path": "atrac3.cpp",
+      "sha256": "82aeba8830f1a3f9b4394b2efb6cf9ab9fe08055721525f60f4ad3f26fc9bffc"
+    },
+    {
+      "path": "atrac3data.h",
+      "sha256": "7f333b5652e24d6234469745b2b2ac7cb6df50343d9c7c9af009b5c6eb3fb8c9"
+    },
+    {
+      "path": "atrac3plus.cpp",
+      "sha256": "af7e13436d996b0ea947ab801aad07ace6355b5582fa89182c1185d7a4909dae"
+    },
+    {
+      "path": "atrac3plus.h",
+      "sha256": "555b9a0b5c176a9364b29bfc7761476ef1189c5a7bbba9907d7ae8e71b46325b"
+    },
+    {
+      "path": "atrac3plus_data.h",
+      "sha256": "d6aaff5c1bb5351f5294fbc288ad1b199534c99621c68c587b1254566631a018"
+    },
+    {
+      "path": "atrac3plusdec.cpp",
+      "sha256": "fb38cb1b2f0b67aa79e536fcf26371f83529b30622496889fd9bf1846a94a7e9"
+    },
+    {
+      "path": "atrac3plusdsp.cpp",
+      "sha256": "dbff1acf28a0426ebdddc71a69662537ef4566f01805f4490766ba4dfe800bb2"
+    },
+    {
+      "path": "compat.cpp",
+      "sha256": "8d379eb3a64f6148761cd18331ab27ba337ddc4531e82e440b9fe402ff39237d"
+    },
+    {
+      "path": "compat.h",
+      "sha256": "790717da221d524a1f1490b500703b26b399b10173696787bc88545fd126d1e0"
+    },
+    {
+      "path": "fft.cpp",
+      "sha256": "75a46bb984e608cb091af7772c4602942ccf3930bd17f5402a0ed269b584a054"
+    },
+    {
+      "path": "fft.h",
+      "sha256": "261e06b21bce15c4ace6b5b915ab0205f541fff5987c6d7e1706653cbf298850"
+    },
+    {
+      "path": "float_dsp.h",
+      "sha256": "a422fd31275acaaca2f5dec122a8d9aa1f8ece507e45f6b1433463a668598903"
+    },
+    {
+      "path": "get_bits.cpp",
+      "sha256": "52d330db740ceb3f409f0624e5f4f3f7b1dc2bec614a696da315fbdff3fd1e5b"
+    },
+    {
+      "path": "get_bits.h",
+      "sha256": "a7b7607394aad6af221c01c2b37ad1d12b64d15bf6554cdcbaf8510dcb4dc747"
+    },
+    {
+      "path": "intreadwrite.h",
+      "sha256": "554b87abca170dcf3bf0d56d12112aefd7be61f1218dc6190f59bf5dfef00a72"
+    },
+    {
+      "path": "mem.cpp",
+      "sha256": "5899087c84397db946fa91d737a70ba6589449ea74115b0e438f48bebd030cad"
+    },
+    {
+      "path": "mem.h",
+      "sha256": "3b4c78a4ba926548300f67d2a860417d5c2ef6a4d8d13c92c320205f07223602"
+    }
+  ],
+  "integration_changes": "Common/MemoryUtil.h and Common/Log.h provide owned standalone platform shims; codec sources unchanged",
+  "psp_instruction_execution": false
+}

@@ -1,0 +1,19 @@
+{
+  "module_sha256": {
+    "base": "73eb766c1107d2d830829cda2c2464cd767d3df25ccd5c9d219872a986c9cb7c",
+    "upper": "da459df4a2fe73b4ad12253938ba10b0b1c4e8710a167566cb78423833491c8d"
+  },
+  "file_offset": "0x4710",
+  "bytes": 36,
+  "same_bytes_in_base_and_upper": true,
+  "recovered_memory_effect": "mem8[mem32_le[0x70001018] + 0x20] &= 0xFE",
+  "tested_input_values": 256,
+  "passed": 256,
+  "limitations": [
+    "Helper role and character association are unidentified.",
+    "This does not prove that an intact Upper 68000 ROM is present.",
+    "No matching original CPS2 routine was established in this probe.",
+    "The interpreter supports only the instruction subset exercised by this routine.",
+    "Recovery of complete character state machines and a 68000 backend remain unimplemented."
+  ]
+}

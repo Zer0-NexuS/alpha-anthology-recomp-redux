@@ -1,0 +1,246 @@
+{
+  "cases": [
+    {
+      "field": 1100,
+      "row": 0,
+      "col": 0,
+      "id": 0,
+      "name": "RYU"
+    },
+    {
+      "field": 1135,
+      "row": 0,
+      "col": 1,
+      "id": 24,
+      "name": "E_HONDA"
+    },
+    {
+      "field": 1155,
+      "row": 0,
+      "col": 2,
+      "id": 25,
+      "name": "BLANKA"
+    },
+    {
+      "field": 1175,
+      "row": 0,
+      "col": 3,
+      "id": 4,
+      "name": "CHUN_LI"
+    },
+    {
+      "field": 1195,
+      "row": 0,
+      "col": 4,
+      "id": 16,
+      "name": "ZANGIEF"
+    },
+    {
+      "field": 1215,
+      "row": 0,
+      "col": 5,
+      "id": 15,
+      "name": "DHALSIM"
+    },
+    {
+      "field": 1235,
+      "row": 0,
+      "col": 6,
+      "id": 1,
+      "name": "KEN"
+    },
+    {
+      "field": 1255,
+      "row": 1,
+      "col": 6,
+      "id": 10,
+      "name": "VEGA"
+    },
+    {
+      "field": 1275,
+      "row": 1,
+      "col": 5,
+      "id": 11,
+      "name": "SAGAT"
+    },
+    {
+      "field": 1295,
+      "row": 1,
+      "col": 4,
+      "id": 28,
+      "name": "BALROG"
+    },
+    {
+      "field": 1315,
+      "row": 1,
+      "col": 3,
+      "id": 37,
+      "name": "M_BISON"
+    },
+    {
+      "field": 1335,
+      "row": 1,
+      "col": 2,
+      "id": 22,
+      "name": "CAMMY"
+    },
+    {
+      "field": 1355,
+      "row": 1,
+      "col": 1,
+      "id": 3,
+      "name": "NASH"
+    },
+    {
+      "field": 1375,
+      "row": 1,
+      "col": 0,
+      "id": 2,
+      "name": "GOUKI"
+    },
+    {
+      "field": 1395,
+      "row": 2,
+      "col": 0,
+      "id": 5,
+      "name": "ADON"
+    },
+    {
+      "field": 1415,
+      "row": 2,
+      "col": 1,
+      "id": 17,
+      "name": "GEN"
+    },
+    {
+      "field": 1435,
+      "row": 2,
+      "col": 2,
+      "id": 8,
+      "name": "BIRDIE"
+    },
+    {
+      "field": 1455,
+      "row": 2,
+      "col": 3,
+      "id": 27,
+      "name": "CODY"
+    },
+    {
+      "field": 1475,
+      "row": 2,
+      "col": 4,
+      "id": 7,
+      "name": "GUY"
+    },
+    {
+      "field": 1495,
+      "row": 2,
+      "col": 5,
+      "id": 14,
+      "name": "ROLENTO"
+    },
+    {
+      "field": 1515,
+      "row": 2,
+      "col": 6,
+      "id": 6,
+      "name": "SODOM"
+    },
+    {
+      "field": 1535,
+      "row": 3,
+      "col": 6,
+      "id": 31,
+      "name": "JUNI"
+    },
+    {
+      "field": 1555,
+      "row": 3,
+      "col": 5,
+      "id": 30,
+      "name": "JULI"
+    },
+    {
+      "field": 1575,
+      "row": 3,
+      "col": 4,
+      "id": 26,
+      "name": "R_MIKA"
+    },
+    {
+      "field": 1595,
+      "row": 3,
+      "col": 3,
+      "id": 12,
+      "name": "DAN"
+    },
+    {
+      "field": 1615,
+      "row": 3,
+      "col": 2,
+      "id": 29,
+      "name": "KARIN"
+    },
+    {
+      "field": 1635,
+      "row": 3,
+      "col": 1,
+      "id": 13,
+      "name": "SAKURA"
+    },
+    {
+      "field": 1655,
+      "row": 3,
+      "col": 0,
+      "id": 9,
+      "name": "ROSE"
+    },
+    {
+      "field": 1695,
+      "row": 4,
+      "col": 1,
+      "id": 23,
+      "name": "DARK_RYU"
+    },
+    {
+      "field": 1715,
+      "row": 4,
+      "col": 2,
+      "id": 33,
+      "name": "FEI_LONG"
+    },
+    {
+      "field": 1735,
+      "row": 4,
+      "col": 3,
+      "id": 34,
+      "name": "DEE_JAY"
+    },
+    {
+      "field": 1755,
+      "row": 4,
+      "col": 4,
+      "id": 35,
+      "name": "T_HAWK"
+    },
+    {
+      "field": 1775,
+      "row": 4,
+      "col": 5,
+      "id": 32,
+      "name": "GUILE"
+    }
+  ],
+  "source": "Controller-driven cold compact VS grid scan; names matched against 33 independent Arcade selection identifiers.",
+  "random_cells_excluded": [
+    [
+      4,
+      0
+    ],
+    [
+      4,
+      6
+    ]
+  ]
+}

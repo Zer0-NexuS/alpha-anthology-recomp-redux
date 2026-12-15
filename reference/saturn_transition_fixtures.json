@@ -1,0 +1,13 @@
+{
+  "graphics_only": true,
+  "shipping": false,
+  "graphics_sanitized": true,
+  "execution_save_states": false,
+  "captures": 69,
+  "replay_comparisons": 276,
+  "player_source_sha256": "56f324ac3ec567e5b30837f681d4c07b844bc82c65df888f4b4d009c9a093eb9",
+  "path": "cache/oracle/saturn/versus_round_transitions.tar.xz",
+  "bytes": 13146176,
+  "sha256": "2a8bf2ad69e2a42d2f2738101a5a93c472b9bcc1132f65cbe767df57b9930595",
+  "all_payloads_verified": true
+}

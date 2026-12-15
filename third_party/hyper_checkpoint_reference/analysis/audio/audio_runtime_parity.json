@@ -1,0 +1,16 @@
+[
+  {
+    "direct": "hyper_gameplay_audio.s16le",
+    "m68k": "hyper_m68k_gameplay_audio.s16le",
+    "identical": true,
+    "bytes": 16422000,
+    "sha256": "967ce9c8a0bb8458642bc8f31153be99d87ccdbe73b5b459d651b2acfba1e970"
+  },
+  {
+    "direct": "hyper_frame_5100.rgb565",
+    "m68k": "hyper_audio_m68k_frame_5100.rgb565",
+    "identical": true,
+    "bytes": 172032,
+    "sha256": "33a149e0454336868fb8ebbbf9eeeb70e821089d939933451d57febab15dc3e0"
+  }
+]

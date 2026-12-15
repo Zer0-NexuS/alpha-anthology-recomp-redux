@@ -1,0 +1,33 @@
+{
+  "scope": "CONSTANT_CONVERSION_ONLY",
+  "values": [
+    {
+      "input": "1.5",
+      "width_bits": 32,
+      "fractional_bits": 16,
+      "signed": true,
+      "rounding": "nearest-even",
+      "overflow_policy": "error",
+      "raw_integer": 98304,
+      "hex": "0x00018000",
+      "big_endian_hex": "00018000",
+      "represented_value": "1.5",
+      "error": "0",
+      "saturated": false
+    },
+    {
+      "input": "-2.25",
+      "width_bits": 32,
+      "fractional_bits": 16,
+      "signed": true,
+      "rounding": "nearest-even",
+      "overflow_policy": "error",
+      "raw_integer": -147456,
+      "hex": "0xFFFDC000",
+      "big_endian_hex": "FFFDC000",
+      "represented_value": "-2.25",
+      "error": "0",
+      "saturated": false
+    }
+  ]
+}

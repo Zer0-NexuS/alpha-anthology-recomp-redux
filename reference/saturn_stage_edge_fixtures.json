@@ -1,0 +1,11 @@
+{
+  "path": "cache/oracle/saturn/stage_edges.tar.xz",
+  "bytes": 27971720,
+  "sha256": "c68618159f002b4e8fa8bc737305d5e4e750ac5947b1b044c442a965e34a35f3",
+  "roster_paths": 33,
+  "graphics_captures": 132,
+  "all_payloads_verified": true,
+  "graphics_only": true,
+  "execution_save_states": false,
+  "shipping": false
+}

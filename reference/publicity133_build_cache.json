@@ -1,0 +1,20 @@
+{
+  "source_checkpoint": 133,
+  "shipping": false,
+  "archive": {
+    "path": "cache/build/publicity133_build.tar.xz",
+    "bytes": 3388472,
+    "sha256": "a9c3d3cbba4aa956a9f15e566ae07b1923b6293f0c1f67c4905a2b209a7041bc",
+    "files": 51,
+    "all_payloads_verified": true,
+    "anchors": [
+      {
+        "path": "cache/build/publicity132_build.tar.xz",
+        "sha256": "eee2443694d1e4227189bd98811b9a301149f0c53a3dfd3aed7cbe9817ab9296"
+      }
+    ],
+    "platform": "Windows x64 CP Changer19 corrected far composition; staged meters disabled",
+    "content_bound_objects_and_link": true,
+    "windows_execution_verified": false
+  }
+}

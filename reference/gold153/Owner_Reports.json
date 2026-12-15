@@ -1,0 +1,29 @@
+{
+  "rejected_image": {
+    "path": "reference/gold153/Owner_Rejected_Intro.png",
+    "library_file_id": "private backup reference",
+    "sha256": "a4b8aa40ec3e743687f1cf2adb36c33991f4f2c478291c3debccbb8db5d6aa80"
+  },
+  "owner_rejected_previous_Gold_intro": true,
+  "additional_release_blockers": [
+    "Native title-screen OPTIONS goes black in every Anthology game",
+    "All saving fails"
+  ],
+  "requested_screen_scope": [
+    "attract",
+    "title",
+    "selection",
+    "versus",
+    "scoring",
+    "win/lose",
+    "continue",
+    "game over",
+    "native options"
+  ],
+  "NAOMI_and_Dreamcast_widescreen_deferred": true,
+  "Gold_unlocks_requested": [
+    "Shin Akuma",
+    "Final M. Bison",
+    "Cammy"
+  ]
+}

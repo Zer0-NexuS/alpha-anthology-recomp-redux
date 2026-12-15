@@ -1,0 +1,19 @@
+{
+  "source_checkpoint": 151,
+  "shipping": false,
+  "archive": {
+    "path": "cache/build/publicity151_build.tar.xz",
+    "bytes": 4715428,
+    "sha256": "947b3a78624382a8440f1483892da715fa1969e3932c963bd33fe64b18687cb9",
+    "files": 91,
+    "all_payloads_verified": true,
+    "anchors": [
+      {
+        "path": "cache/build/test149_build.tar.xz",
+        "sha256": "b8b621a64454b7ec750808cab90e81b45c895382b8d10760e0148f95aae3d3fb"
+      }
+    ],
+    "platform": "Windows x64 CP Changer title/ranking candidate, matched native controls and graphics-only evidence",
+    "windows_runtime_execution": false
+  }
+}

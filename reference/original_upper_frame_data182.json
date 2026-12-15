@@ -1,0 +1,13 @@
+{
+  "module": 350,
+  "source_entry": 390,
+  "source_encoded_sha256": "58c5541a8a324eb18c0ed28e08abfab7f33f86d9d5559aae1c3fa5d5ef6a0970",
+  "resident_loader_file_offset": "139EC",
+  "original_load_address": "B04000",
+  "bytes": 499532,
+  "sha256": "3c603c777aad16de2fc8a65c5c7382864c1650d21d8891c8126cb8d789e2ce74",
+  "native_word_swapped_extension_sha256": "5a9c0147dc2011a44be0e1c0b430edcbbca4962161db7690045cb9b6b9933ef4",
+  "native_extension_byte_swap_exact": true,
+  "scope": "Original Upper fixed sprite coordinates; no Alpha3 asset substitution",
+  "generator_sha256": "53a01945971842f91b6c0c4747f3dbb68e3d1a01f33a12e9b2c998d90b949d8b"
+}

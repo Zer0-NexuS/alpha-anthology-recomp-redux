@@ -1,0 +1,11 @@
+{
+  "archive_name": "a3mx-v0.102.5.zip",
+  "archive_sha256": "13e90511942ff8f3302f7fdefd63d578fcd9600d64a3f4fa28fe694d5f38c91f",
+  "supplied_library_file_id": "private backup reference",
+  "version": "0.102.5",
+  "license": "GPL-3.0-or-later; original LICENSE and credits retained",
+  "use": "Source reference for MAX widescreen, HUD, menu options and native platform services. No replacement of the integrated runtime or claims of upstream validation as project results.",
+  "local_changes": [
+    "this provenance record only"
+  ]
+}

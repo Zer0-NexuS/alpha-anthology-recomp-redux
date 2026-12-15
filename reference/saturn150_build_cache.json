@@ -1,0 +1,20 @@
+{
+  "source_checkpoint": 150,
+  "shipping": false,
+  "archive": {
+    "path": "cache/build/saturn150_build.tar.xz",
+    "bytes": 2261224,
+    "sha256": "5816448b388c2464a2ac74cf573aa6b57110ae48e9373adfc84aa56c0793792b",
+    "files": 66,
+    "all_payloads_verified": true,
+    "anchors": [
+      {
+        "path": "cache/build/saturn131_build.tar.xz",
+        "sha256": "304a84f3e6860768a41210dc0dfa620486c10f0465af4db2c8388a79897735f5"
+      }
+    ],
+    "platform": "Windows x64 Saturn20 candidate; private ordered graphics evidence",
+    "content_bound_objects_and_link": true,
+    "windows_runtime_execution": false
+  }
+}

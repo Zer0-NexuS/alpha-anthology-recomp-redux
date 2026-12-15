@@ -1,0 +1,26 @@
+{
+  "build": "Hyper Alpha Windows boss selection update 3",
+  "direct_host_cases": {
+    "shin_alpha3_p1": "FRAME 5200 menu=0 select=0 fight=3 variant=0,0 state=2,2 hover=36,49 grid=32,40 boss=00,00 chars=02,01",
+    "bison_alpha3_p1": "FRAME 5200 menu=0 select=0 fight=3 variant=1,0 state=2,2 hover=10,49 grid=32,40 boss=01,00 chars=0a,01",
+    "bison_alpha_p1_no_boss": "FRAME 4300 menu=0 select=0 fight=3 variant=1,0 state=2,2 hover=58,49 grid=32,40 boss=00,00 chars=0a,01",
+    "bison_grid_p2": "FRAME 2320 menu=0 select=3 fight=0 variant=0,1 state=0,0 hover=0,10 grid=0,3 boss=00,01 chars=ff,ff",
+    "bison_boss_attack_alpha3": "FRAME 4775 menu=0 select=0 fight=3 variant=1,0 state=2,2 hover=10,49 grid=224,40 boss=01,00 chars=0a,01"
+  },
+  "observations": {
+    "shin_internal_character_id": 36,
+    "bison_roster_character_id": 10,
+    "bison_alpha3_boss_flag": 1,
+    "bison_alpha_boss_flag": 0,
+    "p2_start_variant": true,
+    "bison_blue_costume_from_original_alpha3_medium_kick_palette": true,
+    "boss_attack_probe_hit_count": 9,
+    "extra_final_text_drawn": false,
+    "windows_executed_locally": false
+  },
+  "image_sha256": {
+    "boss_attack": "58bda6fdb557dcc0e6acf0e30afe0199e6bd58b9e2da63af06af5d2c94f292aa",
+    "alpha3_bison_match_png": "7278a0258aeb376fdc98c1bbd7ec187d8c290e5491bd316369b3324b578ab7d7"
+  },
+  "archive_bytes_modified": false
+}

@@ -1,0 +1,36 @@
+{
+  "source": "cache/saturn/zero3/1STREAD.PRG",
+  "source_sha256": "a209e65e40828903c502a082b778b658b4fe1794543c3ade3fe42e8d24e5286f",
+  "command_return_pc": 100943032,
+  "context_address": 100942976,
+  "context_bytes": 128,
+  "context_sha256": "b901d2f18b709655a102741fdd02406a677e10110b2de36e72fe71a80eea4b81",
+  "context_fnv1a64": 732967916349712416,
+  "maximum_sectors_per_tick": 512,
+  "scope": "Native game SDK data requests only; preserve firmware pacing, deferred command completion and CD-DA pacing",
+  "enabled_by_default": true,
+  "excluded_iso_suffixes": [
+    ".MUS"
+  ],
+  "unknown_extents_accelerated": false,
+  "resource_request_must_fit_one_file": true,
+  "screen_sites": [
+    {
+      "pc": 100885022,
+      "word": 25676,
+      "op_name": "SH2_OP_EXTUB"
+    },
+    {
+      "pc": 100885892,
+      "word": 11,
+      "op_name": "SH2_OP_RTS"
+    }
+  ],
+  "screen_context": {
+    "start": 100885022,
+    "bytes": 922,
+    "fnv1a64": 16758320836984474262
+  },
+  "resource_report_period_cycles": 4096,
+  "screen_hidden_by_default": true
+}

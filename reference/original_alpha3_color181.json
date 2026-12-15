@@ -1,0 +1,147 @@
+{
+  "module_sha256": "73eb766c1107d2d830829cda2c2464cd767d3df25ccd5c9d219872a986c9cb7c",
+  "original_records_sha256": "7d801d7aef1f5e84c426c25523438b4cf47730ebc666aa72879a305227371364",
+  "original_records_bytes": 1477640,
+  "records": 5376,
+  "selectable_character_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "sample_counts": {
+    "0": 6,
+    "1": 6,
+    "2": 6,
+    "3": 6,
+    "4": 4,
+    "5": 6,
+    "6": 4,
+    "7": 6,
+    "8": 6,
+    "9": 6,
+    "10": 6,
+    "11": 6,
+    "12": 6,
+    "13": 6,
+    "14": 6,
+    "15": 6,
+    "16": 6,
+    "17": 6,
+    "18": 2,
+    "19": 2,
+    "20": 6,
+    "21": 6,
+    "23": 6,
+    "24": 6,
+    "25": 6,
+    "26": 6,
+    "27": 6,
+    "28": 6,
+    "29": 6,
+    "30": 6
+  },
+  "sample_total": 168,
+  "fields_per_sample": 32,
+  "record_banks": {
+    "0": 47616
+  },
+  "record_palettes": {
+    "2": 47616
+  },
+  "record_X_tags": {
+    "7": 47616
+  },
+  "all_32_fields_same_pose_per_character": true,
+  "original_input_only": true,
+  "skipped_original_character_id": 23,
+  "skipped_selector": 22,
+  "original_skip_source": [
+    "577CFC",
+    "577D00"
+  ],
+  "original_frame_coordinates_sha256": "848c87cce37e2b682f0eec2838ae3fc12c81c3659691e033fa4650d67dd10a61",
+  "fixed_data_address": "A04000",
+  "Ryu_all11_positions_match_original_fixed_data": true,
+  "retained_absent_frame_negative_control_rejected": true,
+  "note": "Thirty selectable Color entries;31 descriptors include the skipped Evil Ryu entry. Character-specific sample periods. The earlier missing-frame collection and its pixel comparisons are rejected as visual acceptance. This is Color Edit coverage, not EX-character selection acceptance.",
+  "source_collection_receipt": {
+    "executable": "./build/original_alpha3181_services/original_alpha3_services181",
+    "sha256": "7bc4ec5b1756f0fa4e89115945309e545de6ac81e1f01780b06cd60810e343c0",
+    "link_verified_before_run": true,
+    "returncode": 0,
+    "original_controller_menu_inputs_only": true
+  },
+  "generator_sha256": "ff42117bcf3fec2df12237782eab59330f3c7c02d6dc7c0ad6a03034e7a3defc",
+  "source_banks": {
+    "0": {
+      "entry": 254,
+      "sha256": "77477e036afbf678039e67c4d0b3cad005b4263384a755b0c52d60f3d196d3a4"
+    }
+  },
+  "outputs": [
+    {
+      "name": "color-preview-alpha3/masks-000.rgba",
+      "bytes": 3932176,
+      "sha256": "c698f404c41d2c7eccab17f4b332f707e97410d082641b08c202ed73e67f3749",
+      "width": 512,
+      "height": 1920
+    },
+    {
+      "name": "color-preview-alpha3/masks-001.rgba",
+      "bytes": 3932176,
+      "sha256": "baa080f70711cd9cc5c3db28a6e4aeef7f551d66e043f22ea33c292a7553696d",
+      "width": 512,
+      "height": 1920
+    },
+    {
+      "name": "color-preview-alpha3/masks-002.rgba",
+      "bytes": 3932176,
+      "sha256": "2efac080a619534d89e91502ec404720b8cd471f0237e0cefba2835c5c289a18",
+      "width": 512,
+      "height": 1920
+    },
+    {
+      "name": "color-preview-alpha3/masks-003.rgba",
+      "bytes": 983056,
+      "sha256": "a33cc4ebcff71f8292f6db7f7adaf6b04f6e83ca0895f5edbbb5dfc6bee3dd2c",
+      "width": 512,
+      "height": 480
+    }
+  ],
+  "runtime_pixel_decoding": false,
+  "runtime_palette_tint": "GPU",
+  "private_board_reference_graphics": {
+    "path": "cache/tests/alpha3_color_graphics181.bin",
+    "bytes": 472448,
+    "sha256": "f98ffd599956c3107c598774beceabc877e1ea1ce5d7ccc168139c36e7150663",
+    "bank0_table_sha256": "cbfbd12cff76767adf672487c6deba7da643314023224357f53caf37489114f2",
+    "full_runtime_game_graphics": false
+  }
+}

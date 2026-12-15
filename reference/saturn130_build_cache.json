@@ -1,0 +1,14 @@
+{
+  "source_checkpoint": 130,
+  "shipping": false,
+  "archive": {
+    "path": "cache/build/saturn130_build.tar.xz",
+    "bytes": 4587040,
+    "sha256": "70ec7ce8fb23754dfe172a0ea410f978339e7eb5346b6fe5154e9a24db599ab1",
+    "files": 640,
+    "all_payloads_verified": true,
+    "platform": "Windows x64 Saturn19 map timing candidate; private graphics replay diagnostics",
+    "content_bound_objects_and_link": true,
+    "windows_execution_verified": false
+  }
+}

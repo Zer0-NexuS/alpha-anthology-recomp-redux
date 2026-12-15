@@ -1,0 +1,2 @@
+Corresponding source and local changes: third_party/publicity-cps2recomp/ in this checkout.
+Upstream: https://github.com/tmcleroy/cps2recomp/tree/63e9217db4ead83c9458a03bb273c098f71fed81

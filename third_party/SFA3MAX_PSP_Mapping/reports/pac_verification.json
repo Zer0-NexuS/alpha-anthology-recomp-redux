@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "archives": 313,
+  "members": 2513,
+  "payload_bytes": 153559957,
+  "invalid_read_checks": 5026,
+  "malformed_archive_checks": 4,
+  "checks": [
+    "ISO extent versus extracted archive bytes",
+    "C reader versus member manifests",
+    "C reader versus extracted member files",
+    "out-of-bounds reads rejected"
+  ],
+  "establishes_gameplay": false,
+  "establishes_dreamcast_performance": false
+}

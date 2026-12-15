@@ -1,0 +1,13 @@
+{
+  "path": "cache/oracle/saturn/select_story_layout.tar.xz",
+  "bytes": 925436,
+  "sha256": "c738a17b776667396ab81c3e44fde3da06692f9273646a7dc7d494ee61d06707",
+  "files": 19,
+  "all_payloads_verified": true,
+  "graphics_only": true,
+  "graphics_sanitized": true,
+  "shipping": false,
+  "previous_bytes": 16231352,
+  "replay_comparisons": 24,
+  "all_reference_pixels_and_commands_identical": true
+}

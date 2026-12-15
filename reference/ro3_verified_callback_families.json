@@ -1,0 +1,21 @@
+{
+  "original_program_sha256": "31181f6a6b8ca1fef3c6117113511dd3de42c31818d2942994ebbd7bb44c5598",
+  "families": [
+    {
+      "begin": 298100,
+      "end": 298188,
+      "stride": 8,
+      "sha256": "c033ff250f152d2a2b0f6f95208b5779c5e8d5f07708560a8f79e157a60b3008",
+      "instruction_pattern": "1d7c00XX032[ad]4e75",
+      "reason": "Exact original MOVE.B immediate/RTS callback family; includes targets observed missing during Arcade progression"
+    },
+    {
+      "begin": 298566,
+      "end": 298622,
+      "stride": 8,
+      "sha256": "363b83a3c18dcd088bba8c21a38a2a449225cfc99e990cea18cb62576a85c62e",
+      "instruction_pattern": "1d7c00XX032[ad]4e75",
+      "reason": "Exact original MOVE.B immediate/RTS callback family; includes targets observed missing during Arcade progression"
+    }
+  ]
+}

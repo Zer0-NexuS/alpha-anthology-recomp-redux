@@ -1,0 +1,16 @@
+{
+  "module": 348,
+  "module_sha256": "7eeac4c77041f3498b0ab7aecef841978d3687cf1880456e5a95a3ce93121e54",
+  "original_records_sha256": "5cb25fb8862dcf389ac029b98c9ab822e6459e1b1f72fffba461b8bdc72fca61",
+  "original_records_bytes": 1662728,
+  "characters": 29,
+  "samples": 6,
+  "fields": 32,
+  "records": 5568,
+  "native_source_palette": "675750",
+  "native_palette_bytes": 28800,
+  "recovered_program_palette": "1F6290",
+  "source_palette_sha256": "8497e296d0021d16b4cfb11e9ebec3b882a92a1327a8ad5170a459030211fb29",
+  "fixture_source_sha256": "b095031ea927da7d9f4181031ba2a1092bb7a1bc133d21124a8bab7662f1a210",
+  "runtime_decoder": false
+}

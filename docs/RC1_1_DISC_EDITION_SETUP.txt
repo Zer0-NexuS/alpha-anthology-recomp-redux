@@ -1,0 +1,119 @@
+STREET FIGHTER ALPHA ANTHOLOGY (RC1.1)
+Disc Edition setup for Windows 10 and 11 x64
+
+INSTALL AND IMPORT
+
+1. Extract the ZIP into a new writable folder, such as Games\AlphaAnthologyDisc.
+2. Run AlphaAnthologyDisc.exe. Choose a game and click Import Game File.
+3. Browse to an image made from your own media. You can also put it in the
+   media folder using a filename below. Browse accepts a different filename
+   when the contents match.
+4. When the status says Ready to play, click Play. Keep the selected image
+   accessible. The launcher saves its location and avoids reimporting it on
+   startup. Moving or replacing the image calls for a new import.
+
+Sega Saturn Zero 3 is playable with the included player and the supported
+Japanese CHD. Press Home or Esc in the game to open the options. The
+Alpha 3 MAX power meter is available under Enhanced Option. The Saturn
+player requires a Direct3D 11-capable graphics device.
+
+The portable RetroArch setup and matching bezels are included for the three
+cartridge entries. Copy your cartridge dump to its exact drop path below,
+then select that game and click Play. The launcher verifies the dump when
+you play it for the first time.
+
+Local build required means the media passed import and the card needs a
+separately built player or additional project files. In this download the
+PS2 and PSP imports prepare local build inputs. Importing their discs alone
+does not produce the native player executables. The setup guide below names
+the extra requirements.
+
+ORIGINAL MEDIA AND FILENAMES
+
+PlayStation 2
+  Game       Street Fighter Alpha Anthology (USA), SLUS-21317.
+  Filename   anthology-usa.iso or anthology-usa.chd
+  Format     Uncompressed 2048-byte-sector ISO, or single-track Mode 1 CHD.
+  Cards      Alpha, Alpha 2, Zero 2 Alpha, Alpha 2 Gold, Alpha 3,
+             Alpha 3 Upper (Anthology), HYPER, and Super Gem Fighter.
+  Output     cache\anthology\X_DATA.BIN, SYSTEM.CNF, SLUS_213.17,
+             and nine verified decoded modules in cache\anthology\modules.
+  Build      The native PS2-derived players require the build setup in
+             docs\BUILD.md and its additional developer inputs, including the
+             prepared board data and native code generation. The original
+             Y_DATA.BIN audio archive stays on your image. HYPER MAX is a
+             separate fan edition and requires its own built program and
+             fighter data as well as the Anthology input.
+
+PlayStation Portable
+  Game       Street Fighter Alpha 3 MAX (USA), ULUS-10062, version 1.00.
+  Filename   alpha3-max-usa.iso
+  Format     Uncompressed 246,808,576-byte ISO.
+  SHA-256    e962cca46c958535aab9cd5126070cab92bee1b79c83ed9eab98bc86bbcd919f
+  Output     The original UMD files in data\max\files\disc.
+  Build      The local native build also needs AlphaMax.exe, the prepared
+             image.bin and the original font extraction described in the
+             corresponding source. Generated game code stays local.
+
+Sega Saturn
+  Game       Street Fighter Zero 3 (Japan), T-1246G, V1.002.
+  Filename   zero3-saturn-japan.chd
+  Format     Multi-track CHD made from the complete disc rip, with the audio
+             tracks. The player reads the CHD directly.
+  Player     AlphaSaturn.exe is included. Japanese is the supplied release.
+
+Dreamcast
+  Game       Street Fighter Zero 3 for Matching Service (Japan), T1230M, V1.002.
+  Filename   zero3-matching-service-japan.chd
+  Format     CHD made from the full Dreamcast GD-ROM dump.
+  Player     Requires a local AlphaDreamcast.exe build.
+
+NAOMI
+  Game       Street Fighter Zero 3 Upper.
+  Filename   sfz3ugd.bin
+  Format     Extracted 180,355,072-byte game data image.
+  SHA-256    270668c7d28ab3cc0bbf04aa4b13a58313b8bda9f1bff960f65dd806877bd9a2
+  Player     Requires a local AlphaNaomi.exe build.
+
+Capcom Power System Changer
+  Game       Street Fighter Zero (Japan) or Alpha: Warriors' Dreams (USA).
+  Filename   sfzch.zip for Japan, sfach.zip for USA.
+  Format     ZIP containing the complete set of original board dumps.
+             The region is recognized from the member sizes and CRCs.
+  Player     Requires a local AlphaPublicity.exe build.
+
+Game Boy Color
+  Game       Street Fighter Alpha: Warriors' Dreams (USA), AFZE.
+  Drop path  data\gbc-alpha\game.gbc
+  Format     Raw 1,048,576-byte cartridge dump.
+  SHA-256    5393db89f3763c973438d8a6abd4ff83c404fe6cd58a8041adf2cd6d85535835
+  Player     Included RetroArch and Gambatte core with the GBC bezel.
+
+Game Boy Advance
+  Game       Street Fighter Alpha 3 (USA), AZUE.
+  Drop path  data\gba-alpha3\game.gba
+  Format     Raw 8,388,608-byte cartridge dump.
+  SHA-256    9b2170fc6b440a7c7f5bf2ad4103e5f97ff5bd0b07a1b50fda09d268f2623cec
+  Player     Included RetroArch and mGBA core with the GBA bezel.
+
+Super Nintendo
+  Game       Street Fighter Alpha 2 (USA), revision 0.
+  Drop path  data\snes-alpha2\game.sfc
+  Format     Raw, headerless 4,194,304-byte cartridge dump.
+  SHA-256    910a29f834199c63c22beddc749baba746da9922196a553255deade59f4fc127
+  Player     Included RetroArch and Snes9x core with the SNES bezel.
+
+LOCAL PLAYERS
+
+Keep the locally built Windows players beside AlphaAnthologyDisc.exe, with
+their own expected DLLs and data directories. The Anthology and HYPER cards
+use their own RC1.1 native data directories under data. A ready card launches
+its selected edition and uses its own save path. The included RetroArch
+profiles preserve the LCD3x GBC/GBA presentation and the 4:3 SNES viewport
+with Normal2x. Save data for the cartridge editions goes under saves.
+
+The included Corresponding_Source.zip contains the source, rebuild scripts,
+component notices, and links to the preceding signed source snapshot. Your
+chosen media, the derived assets, and any local build inputs remain on your PC.
+This free fan project includes no original game images, ROMs, BIOS files,
+soundtrack files, prepared game assets, or translated game program payloads.

@@ -1,0 +1,18 @@
+# Imported game data and local build outputs
+/build/
+/cache/
+/data/
+/discs/
+/dist/
+/evidence/
+/logs/
+/media/
+/saves/
+/third_party/RecompHostKit/vendor/windows/
+/third_party/SFA3MAX_PSP_Mapping/build/
+/third_party/SFA3MAX_PSP_Mapping/work/
+/third_party/SFA3MAX_PSP_Mapping/reports/pac_manifest.json
+__pycache__/
+*.py[cod]
+/third_party/hsfa/
+/third_party/pspdecrypt/

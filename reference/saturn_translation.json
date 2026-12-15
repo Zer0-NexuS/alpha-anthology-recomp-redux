@@ -1,0 +1,29 @@
+{
+  "language_default": "English",
+  "language_options": [
+    "English",
+    "Japanese"
+  ],
+  "version": "3.0b",
+  "author": "Lemongrwab",
+  "variant": "Western names, standard character availability",
+  "unlocked_variant": false,
+  "applied_before_iso_boot": true,
+  "original_chd_modified": false,
+  "runtime_mapping": "One-pass original/literal/fill mapping. No target-copy chains.",
+  "translation_file": "data/saturn/english-3.0b.apatch",
+  "verification": "All 480 supplied replacement files match SHA-256 through the production reader; 1650 CD audio sectors unchanged after TOC shift; full source and canonical target checksums match patch author.",
+  "evidence": [
+    "evidence/saturn_translation_patch.json",
+    "evidence/saturn_translation_native_reads.json",
+    "evidence/saturn_mednafen_gpu_english_stream.json",
+    "evidence/saturn_mednafen_gpu_neutral_english_full_intro_stream.json"
+  ],
+  "intro": "Original 4:3 intro in both formats; English OPENING.Z identity recognized.",
+  "save_files": {
+    "English": "saturn/zero3-english.bup",
+    "Japanese": "saturn/zero3.bup"
+  },
+  "windows_player_compiled": true,
+  "windows_runtime_tested": false
+}

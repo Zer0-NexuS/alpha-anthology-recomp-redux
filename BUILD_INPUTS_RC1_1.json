@@ -1,0 +1,8 @@
+{
+  "collection_player": "tools/build_board_check.py --app",
+  "saturn_player": "tools/build_saturn_windows.py --cpu-backend mednafen",
+  "psp_max_player": "tools/build_max.py --native-layout --desktop --windows",
+  "reference_ps2_product": "SLUS-21317",
+  "reference_saturn_product": "T-1246G V1.002",
+  "reference_psp_product": "ULUS-10062 1.00"
+}

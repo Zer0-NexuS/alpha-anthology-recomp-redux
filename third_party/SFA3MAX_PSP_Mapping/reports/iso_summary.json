@@ -1,0 +1,32 @@
+{
+  "source_name": "sfa3m.iso",
+  "sha256": "e962cca46c958535aab9cd5126070cab92bee1b79c83ed9eab98bc86bbcd919f",
+  "size_bytes": 246808576,
+  "volume": "STREET_FIGHTER_ALPHA3_MAX",
+  "metadata": {
+    "BOOTABLE": 1,
+    "CATEGORY": "UG",
+    "DISC_ID": "ULUS10062",
+    "DISC_NUMBER": 1,
+    "DISC_TOTAL": 1,
+    "DISC_VERSION": "1.00",
+    "PARENTAL_LEVEL": 5,
+    "PSP_SYSTEM_VER": "2.50",
+    "REGION": 32768,
+    "TITLE": "STREET FIGHTER ALPHA3 MAX"
+  },
+  "file_count": 381,
+  "file_bytes": 216019949,
+  "pac_count": 313,
+  "pac_members": 2513,
+  "file_extensions": {
+    ".PNG": 2,
+    ".SFO": 2,
+    ".BIN": 5,
+    ".bin": 1,
+    ".at3": 51,
+    ".pac": 313,
+    ".prx": 7
+  },
+  "playable_dreamcast_build": false
+}

@@ -1,0 +1,706 @@
+{
+  "reference_document": "SFA3_Upper_Windows_CPU_Stutter_Fix_Log.md",
+  "update": "Hyper Alpha runtime update 2",
+  "platform": "Linux x86_64 SDL dummy devices",
+  "scope": "Full FBNeo frontend and ZIP loader; scripted 5100-frame Ryu-Ken route. Frame work excludes pacing waits and diagnostic writes. Shared Linux environment; some profiling overlapped build activity.",
+  "windows_hardware_timing_tested": false,
+  "windows_startup_previous_build_user_confirmed": true,
+  "frame_budget_ms": 16.77008,
+  "before_label": "baseline_final",
+  "after_label": "final_host",
+  "mean_processing_reduction_percent": 92.15314727556874,
+  "backends": {
+    "default": "cached x64 blocks using original ee_state",
+    "optional": "68000 backend selected by HYPER_CPU=68000 or Start_Hyper_Alpha_68000.bat"
+  },
+  "timing_unchanged": {
+    "game_hz": 59.63,
+    "output_sample_rate_hz": 48000,
+    "frontend_pacing": true,
+    "vsync_settings": true
+  },
+  "audio_loading": {
+    "momo_banks_resident": 33,
+    "initial_audio_bytes": 40657676,
+    "zip_inflate_chunk_bytes": 16384,
+    "retains_loop_bytes": true,
+    "payload_crc_checked_on_complete_entry": true
+  },
+  "rom_archives_unchanged": [
+    "hsfan.zip",
+    "hsfana01.zip",
+    "hsfana02.zip",
+    "hsfana03.zip",
+    "hsfana04.zip",
+    "hsfana05.zip"
+  ],
+  "verification": {
+    "frames_per_run": 5100,
+    "captures_equal_across_all_three_runs": true,
+    "capture_count": 21,
+    "instructions_including_initialization": 345227085,
+    "profiled_instructions": 342357150,
+    "sound_commands": 37,
+    "music_commands": 2,
+    "effect_commands": 22,
+    "announcer_commands": 3,
+    "unmapped_sound_commands": 0,
+    "captures": {
+      "hyper_sample_0300.rgb565": {
+        "bytes": 172032,
+        "sha256": "f22d8b4c4abd0e26ce0366003ef762590fc04be6628abf9a52ba28ddcaf05971"
+      },
+      "hyper_sample_0600.rgb565": {
+        "bytes": 172032,
+        "sha256": "a4b5067da9183c4733946af5bb7b3f6985c69e62767aaeb95853fd4b6a41fbcf"
+      },
+      "hyper_sample_0900.rgb565": {
+        "bytes": 172032,
+        "sha256": "f22d8b4c4abd0e26ce0366003ef762590fc04be6628abf9a52ba28ddcaf05971"
+      },
+      "hyper_sample_1200.rgb565": {
+        "bytes": 172032,
+        "sha256": "d4dc8f835bd33019babbdbe5be4fffa7db354009504d689ec20378addcbe6df7"
+      },
+      "hyper_sample_1500.rgb565": {
+        "bytes": 172032,
+        "sha256": "d0dcfa75ae1ec89d4d60f9459c8e1d47db6449031b9b8084b95d8f4f927697c9"
+      },
+      "hyper_sample_1800.rgb565": {
+        "bytes": 172032,
+        "sha256": "5a742a5c9644c5030cd7437e584c37152e05a6a7f083bd7f5aafbf5512947b6c"
+      },
+      "hyper_sample_2100.rgb565": {
+        "bytes": 172032,
+        "sha256": "9c7b533058750513cb49d479a8ddd70402866007344a369683870aa9fd14531e"
+      },
+      "hyper_sample_2400.rgb565": {
+        "bytes": 172032,
+        "sha256": "178d15bfc406ca8d29f9ad12775bee957e40ca2628fa88157bad4f9732a0900e"
+      },
+      "hyper_sample_2700.rgb565": {
+        "bytes": 172032,
+        "sha256": "6b1cda706eea28400187e890de8e539c91eafe5fd9aaa561714f7608fa52e24f"
+      },
+      "hyper_sample_3000.rgb565": {
+        "bytes": 172032,
+        "sha256": "b9688e3bdf2e267710f520c569129208f30efe891c167f01109f905b7daa97ad"
+      },
+      "hyper_sample_3300.rgb565": {
+        "bytes": 172032,
+        "sha256": "50f4e2ff9a3ea5e3450c962bef13623505bac6ec0d559230b2e59f61663495cd"
+      },
+      "hyper_sample_3600.rgb565": {
+        "bytes": 172032,
+        "sha256": "5bd4d278a42af2081e12f01625122df63ed098b3389cf1f721b9dbfbbf1dafa2"
+      },
+      "hyper_sample_3900.rgb565": {
+        "bytes": 172032,
+        "sha256": "de89470f3089e25cbec6d84957fe9d9e15cfd89babf192205eff004638415d17"
+      },
+      "hyper_sample_4200.rgb565": {
+        "bytes": 172032,
+        "sha256": "bc8a9edb97bd6a029db022f4fc2af91338bcf9e4850084e1402c071c86f3c4e1"
+      },
+      "hyper_sample_4500.rgb565": {
+        "bytes": 172032,
+        "sha256": "0630603c5be878be7333c1cba814419adfb5efd18d224b7945bae81a4c74f495"
+      },
+      "hyper_sample_4800.rgb565": {
+        "bytes": 172032,
+        "sha256": "009473eceaa208440c488fb73233aa51b8fb0a45508f1c7f433945597cbdad85"
+      },
+      "hyper_sample_5100.rgb565": {
+        "bytes": 172032,
+        "sha256": "33a149e0454336868fb8ebbbf9eeeb70e821089d939933451d57febab15dc3e0"
+      },
+      "hyper_windows_frame.rgb565": {
+        "bytes": 172032,
+        "sha256": "33a149e0454336868fb8ebbbf9eeeb70e821089d939933451d57febab15dc3e0"
+      },
+      "hyper_windows_audio.s16le": {
+        "bytes": 16422000,
+        "sha256": "967ce9c8a0bb8458642bc8f31153be99d87ccdbe73b5b459d651b2acfba1e970"
+      },
+      "hyper_final_cpu.bin": {
+        "bytes": 51124,
+        "sha256": "a3ca3e7a926c6b41f9f51c45ffc15fd754cccc6eb9152408281c4a49e3ed0db9"
+      },
+      "hyper_final_ram.bin": {
+        "bytes": 33554432,
+        "sha256": "01811af11018cbd606d465244a696b4ceee12230b7539369e0e1aef91dc3f636"
+      }
+    }
+  },
+  "runs": {
+    "baseline_final": {
+      "cpu": "68000",
+      "processing": {
+        "mean_ms": 11.217537424814314,
+        "p95_ms": 26.451753899,
+        "p99_ms": 31.480514899,
+        "max_ms": 112.88569389,
+        "over_frame_budget": 978
+      },
+      "stages": {
+        "game_us": {
+          "mean_ms": 10.656711533333333,
+          "p95_ms": 26.0141,
+          "p99_ms": 30.894299999999998,
+          "max_ms": 111.889,
+          "over_frame_budget": 842
+        },
+        "audio_update_us": {
+          "mean_ms": 0.017354303000588236,
+          "p95_ms": 0.000905999,
+          "p99_ms": 0.004036990000000001,
+          "max_ms": 56.8371,
+          "over_frame_budget": 2
+        },
+        "mix_us": {
+          "mean_ms": 0.014795114754901962,
+          "p95_ms": 0.033114899999999996,
+          "p99_ms": 0.09182689999999999,
+          "max_ms": 1.11035,
+          "over_frame_budget": 0
+        },
+        "draw_us": {
+          "mean_ms": 0.5286764737254902,
+          "p95_ms": 0.892817,
+          "p99_ms": 1.5583900000000002,
+          "max_ms": 8.36972,
+          "over_frame_budget": 0
+        }
+      },
+      "slowest_frames": [
+        {
+          "frame": "3702",
+          "game_us": "111889",
+          "audio_update_us": "4.03699",
+          "mix_us": "31.8859",
+          "draw_us": "960.771",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "627023",
+          "total_us": 112885.69389
+        },
+        {
+          "frame": "4749",
+          "game_us": "77775.5",
+          "audio_update_us": "0.932999",
+          "mix_us": "14.2439",
+          "draw_us": "994.92",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "133157",
+          "total_us": 78785.596899
+        },
+        {
+          "frame": "3992",
+          "game_us": "15541.4",
+          "audio_update_us": "56837.1",
+          "mix_us": "20.1009",
+          "draw_us": "844.365",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "98931",
+          "total_us": 73242.9659
+        },
+        {
+          "frame": "4747",
+          "game_us": "56348.3",
+          "audio_update_us": "0.724999",
+          "mix_us": "14.1059",
+          "draw_us": "587.054",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "97407",
+          "total_us": 56950.184899
+        },
+        {
+          "frame": "3790",
+          "game_us": "55274.6",
+          "audio_update_us": "0.697999",
+          "mix_us": "21.1009",
+          "draw_us": "987.876",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "94873",
+          "total_us": 56284.274899
+        },
+        {
+          "frame": "4782",
+          "game_us": "55182",
+          "audio_update_us": "0.736999",
+          "mix_us": "18.2259",
+          "draw_us": "757.189",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "133346",
+          "total_us": 55958.151899
+        },
+        {
+          "frame": "2755",
+          "game_us": "54676.3",
+          "audio_update_us": "0.823999",
+          "mix_us": "32.2539",
+          "draw_us": "565.418",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "83917",
+          "total_us": 55274.795899000004
+        },
+        {
+          "frame": "4770",
+          "game_us": "50837.4",
+          "audio_update_us": "0.881999",
+          "mix_us": "14.0279",
+          "draw_us": "348.361",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "133247",
+          "total_us": 51200.670899000004
+        },
+        {
+          "frame": "1403",
+          "game_us": "50405.7",
+          "audio_update_us": "0.945999",
+          "mix_us": "4.12799",
+          "draw_us": "77.6999",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "603166",
+          "total_us": 50488.47388899999
+        },
+        {
+          "frame": "4734",
+          "game_us": "47331.5",
+          "audio_update_us": "17.3259",
+          "mix_us": "19.1889",
+          "draw_us": "366.319",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "134516",
+          "total_us": 47734.3338
+        },
+        {
+          "frame": "4761",
+          "game_us": "44828.1",
+          "audio_update_us": "4.13199",
+          "mix_us": "33.2009",
+          "draw_us": "1127.43",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "133448",
+          "total_us": 45992.86289
+        },
+        {
+          "frame": "4878",
+          "game_us": "44907.7",
+          "audio_update_us": "0.753999",
+          "mix_us": "31.8649",
+          "draw_us": "584.989",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "136169",
+          "total_us": 45525.307899
+        }
+      ]
+    },
+    "final_host": {
+      "cpu": "host",
+      "processing": {
+        "mean_ms": 0.8802236410331371,
+        "p95_ms": 1.546217899,
+        "p99_ms": 2.905968899,
+        "max_ms": 22.713169899,
+        "over_frame_budget": 1
+      },
+      "stages": {
+        "game_us": {
+          "mean_ms": 0.27689104662745095,
+          "p95_ms": 0.6277780000000001,
+          "p99_ms": 1.24167,
+          "max_ms": 18.4099,
+          "over_frame_budget": 1
+        },
+        "audio_update_us": {
+          "mean_ms": 0.0013049345488235296,
+          "p95_ms": 0.000784999,
+          "p99_ms": 0.00262999,
+          "max_ms": 1.38202,
+          "over_frame_budget": 0
+        },
+        "mix_us": {
+          "mean_ms": 0.021283133582352943,
+          "p95_ms": 0.0451759,
+          "p99_ms": 0.244989,
+          "max_ms": 1.71017,
+          "over_frame_budget": 0
+        },
+        "draw_us": {
+          "mean_ms": 0.5807445262745098,
+          "p95_ms": 1.05355,
+          "p99_ms": 2.0445,
+          "max_ms": 6.9693000000000005,
+          "over_frame_budget": 0
+        }
+      },
+      "slowest_frames": [
+        {
+          "frame": "2777",
+          "game_us": "18409.9",
+          "audio_update_us": "0.646999",
+          "mix_us": "15.2429",
+          "draw_us": "4287.38",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "84220",
+          "total_us": 22713.169899
+        },
+        {
+          "frame": "4574",
+          "game_us": "1829.32",
+          "audio_update_us": "2.47299",
+          "mix_us": "37.9039",
+          "draw_us": "6969.3",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "98050",
+          "total_us": 8838.99689
+        },
+        {
+          "frame": "2581",
+          "game_us": "4315.14",
+          "audio_update_us": "18.9349",
+          "mix_us": "52.6079",
+          "draw_us": "4366.73",
+          "asset_us": "2092.22",
+          "asset_bytes": "319719",
+          "assets": "1",
+          "instructions": "90711",
+          "total_us": 8753.4128
+        },
+        {
+          "frame": "4601",
+          "game_us": "1547.73",
+          "audio_update_us": "2.24199",
+          "mix_us": "50.8469",
+          "draw_us": "5557.67",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "98211",
+          "total_us": 7158.4888900000005
+        },
+        {
+          "frame": "576",
+          "game_us": "115.605",
+          "audio_update_us": "0.393999",
+          "mix_us": "3.23999",
+          "draw_us": "6552.81",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "33134",
+          "total_us": 6672.048989000001
+        },
+        {
+          "frame": "3628",
+          "game_us": "161.161",
+          "audio_update_us": "0.398999",
+          "mix_us": "13.6469",
+          "draw_us": "6024.83",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "45504",
+          "total_us": 6200.036899
+        },
+        {
+          "frame": "3427",
+          "game_us": "3764.5",
+          "audio_update_us": "25.5759",
+          "mix_us": "435.429",
+          "draw_us": "1699.39",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "43179",
+          "total_us": 5924.8949
+        },
+        {
+          "frame": "3959",
+          "game_us": "1214.54",
+          "audio_update_us": "0.677999",
+          "mix_us": "14.6939",
+          "draw_us": "4301.08",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "111813",
+          "total_us": 5530.991899
+        },
+        {
+          "frame": "1477",
+          "game_us": "231.302",
+          "audio_update_us": "0.580999",
+          "mix_us": "4.73999",
+          "draw_us": "4650.82",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "23807",
+          "total_us": 4887.442989
+        },
+        {
+          "frame": "4727",
+          "game_us": "420.891",
+          "audio_update_us": "0.729999",
+          "mix_us": "14.3839",
+          "draw_us": "4161.62",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "98006",
+          "total_us": 4597.6248989999995
+        },
+        {
+          "frame": "1437",
+          "game_us": "473.675",
+          "audio_update_us": "2.78199",
+          "mix_us": "22.0459",
+          "draw_us": "4024.05",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "23821",
+          "total_us": 4522.55289
+        },
+        {
+          "frame": "3960",
+          "game_us": "1672.53",
+          "audio_update_us": "1382.02",
+          "mix_us": "20.4869",
+          "draw_us": "1427.72",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "111734",
+          "total_us": 4502.7569
+        }
+      ]
+    },
+    "final_68000": {
+      "cpu": "68000",
+      "processing": {
+        "mean_ms": 10.569024162615293,
+        "p95_ms": 25.251886899000002,
+        "p99_ms": 29.424663899,
+        "max_ms": 61.550885889999996,
+        "over_frame_budget": 685
+      },
+      "stages": {
+        "game_us": {
+          "mean_ms": 10.026104684313726,
+          "p95_ms": 24.7442,
+          "p99_ms": 28.6384,
+          "max_ms": 53.6646,
+          "over_frame_budget": 597
+        },
+        "audio_update_us": {
+          "mean_ms": 0.001201589005490196,
+          "p95_ms": 0.0008329990000000001,
+          "p99_ms": 0.00236499,
+          "max_ms": 1.09868,
+          "over_frame_budget": 0
+        },
+        "mix_us": {
+          "mean_ms": 0.019126877060784312,
+          "p95_ms": 0.0374339,
+          "p99_ms": 0.231107,
+          "max_ms": 0.579731,
+          "over_frame_budget": 0
+        },
+        "draw_us": {
+          "mean_ms": 0.5225910122352941,
+          "p95_ms": 0.7902720000000001,
+          "p99_ms": 1.5228199999999998,
+          "max_ms": 51.66,
+          "over_frame_budget": 1
+        }
+      },
+      "slowest_frames": [
+        {
+          "frame": "107",
+          "game_us": "9872.98",
+          "audio_update_us": "2.49799",
+          "mix_us": "15.4079",
+          "draw_us": "51660",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "30163",
+          "total_us": 61550.88589
+        },
+        {
+          "frame": "3702",
+          "game_us": "53664.6",
+          "audio_update_us": "0.483999",
+          "mix_us": "13.7379",
+          "draw_us": "841.238",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "627023",
+          "total_us": 54520.059899
+        },
+        {
+          "frame": "108",
+          "game_us": "50478.4",
+          "audio_update_us": "0.762999",
+          "mix_us": "3.50599",
+          "draw_us": "522.647",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "30159",
+          "total_us": 51005.315989
+        },
+        {
+          "frame": "1403",
+          "game_us": "49623.4",
+          "audio_update_us": "0.449999",
+          "mix_us": "3.28899",
+          "draw_us": "100.911",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "603166",
+          "total_us": 49728.049989
+        },
+        {
+          "frame": "4976",
+          "game_us": "46544.8",
+          "audio_update_us": "0.604999",
+          "mix_us": "14.5089",
+          "draw_us": "415.681",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "98067",
+          "total_us": 46975.594899
+        },
+        {
+          "frame": "1461",
+          "game_us": "38684.4",
+          "audio_update_us": "0.446999",
+          "mix_us": "11.2489",
+          "draw_us": "521.322",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "23821",
+          "total_us": 39217.417899
+        },
+        {
+          "frame": "20",
+          "game_us": "38118.3",
+          "audio_update_us": "0.495999",
+          "mix_us": "3.36499",
+          "draw_us": "294.693",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "408969",
+          "total_us": 38416.853989
+        },
+        {
+          "frame": "16",
+          "game_us": "37937.5",
+          "audio_update_us": "0.509999",
+          "mix_us": "3.26599",
+          "draw_us": "94.9339",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "423617",
+          "total_us": 38036.209889
+        },
+        {
+          "frame": "1870",
+          "game_us": "37158.6",
+          "audio_update_us": "0.305999",
+          "mix_us": "11.7269",
+          "draw_us": "75.1759",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "430264",
+          "total_us": 37245.808799
+        },
+        {
+          "frame": "4632",
+          "game_us": "33110.2",
+          "audio_update_us": "0.428999",
+          "mix_us": "14.2989",
+          "draw_us": "355.943",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "134657",
+          "total_us": 33480.870898999994
+        },
+        {
+          "frame": "4899",
+          "game_us": "33055.3",
+          "audio_update_us": "0.361999",
+          "mix_us": "14.6079",
+          "draw_us": "361.293",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "135994",
+          "total_us": 33431.562899000004
+        },
+        {
+          "frame": "4182",
+          "game_us": "32682.3",
+          "audio_update_us": "10.2299",
+          "mix_us": "23.9529",
+          "draw_us": "575.543",
+          "asset_us": "0",
+          "asset_bytes": "0",
+          "assets": "0",
+          "instructions": "138559",
+          "total_us": 33292.025799999996
+        }
+      ]
+    }
+  },
+  "windows_executable": {
+    "file": "fbneo-hyper-alpha.exe",
+    "bytes": 44649472,
+    "sha256": "d2757ad2bf78cf7e988c3fe5399f009d6030002f7ae6529a0e6dde4cea29cfc7",
+    "format": "PE32+ x86-64",
+    "external_runtime_dlls": [
+      "SDL2.dll",
+      "SDL2_image.dll",
+      "libwinpthread-1.dll"
+    ]
+  }
+}

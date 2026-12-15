@@ -1,0 +1,1431 @@
+{
+  "sha256": "3b613b5a580bb67bf380d130b57c61b6355d7c792886c3a89292f6aaef294acb",
+  "machine": "PSP MIPS",
+  "elf_type": "0xffa0",
+  "entry": 0,
+  "flags": "0x10a23001",
+  "text_bytes": 2065236,
+  "bss_bytes": 10802260,
+  "resident_span_bytes": 13771796,
+  "resident_span_mib": 13.133808135986328,
+  "additional_heap_stack_and_assets_included": false,
+  "import_libraries": 24,
+  "import_functions": 181,
+  "imports": [
+    {
+      "library": "IoFileMgrForUser",
+      "function_count": 10,
+      "functions": [
+        {
+          "nid": "0x3251ea56",
+          "name": "sceIoPollAsync",
+          "stub_address": 2066604
+        },
+        {
+          "nid": "0x6a638d83",
+          "name": "sceIoRead",
+          "stub_address": 2066612
+        },
+        {
+          "nid": "0xa0b5a7c2",
+          "name": "sceIoReadAsync",
+          "stub_address": 2066620
+        },
+        {
+          "nid": "0x42ec03ac",
+          "name": "sceIoWrite",
+          "stub_address": 2066628
+        },
+        {
+          "nid": "0x27eb27b8",
+          "name": "sceIoLseek",
+          "stub_address": 2066636
+        },
+        {
+          "nid": "0xace946e8",
+          "name": "sceIoGetstat",
+          "stub_address": 2066644
+        },
+        {
+          "nid": "0x779103a0",
+          "name": "sceIoRename",
+          "stub_address": 2066652
+        },
+        {
+          "nid": "0x54f5fb11",
+          "name": "sceIoDevctl",
+          "stub_address": 2066660
+        },
+        {
+          "nid": "0x810c4bc3",
+          "name": "sceIoClose",
+          "stub_address": 2066668
+        },
+        {
+          "nid": "0x109f50bc",
+          "name": "sceIoOpen",
+          "stub_address": 2066676
+        }
+      ]
+    },
+    {
+      "library": "LoadExecForUser",
+      "function_count": 2,
+      "functions": [
+        {
+          "nid": "0x05572a5f",
+          "name": "sceKernelExitGame",
+          "stub_address": 2066588
+        },
+        {
+          "nid": "0x4ac57943",
+          "name": "sceKernelRegisterExitCallback",
+          "stub_address": 2066596
+        }
+      ]
+    },
+    {
+      "library": "ModuleMgrForUser",
+      "function_count": 7,
+      "functions": [
+        {
+          "nid": "0xf0a26395",
+          "name": null,
+          "stub_address": 2066532
+        },
+        {
+          "nid": "0xd8b73127",
+          "name": "sceKernelGetModuleIdByAddress",
+          "stub_address": 2066540
+        },
+        {
+          "nid": "0xb7f46618",
+          "name": "sceKernelLoadModuleByID",
+          "stub_address": 2066548
+        },
+        {
+          "nid": "0x50f0c1ec",
+          "name": "sceKernelStartModule",
+          "stub_address": 2066556
+        },
+        {
+          "nid": "0xd1ff982a",
+          "name": "sceKernelStopModule",
+          "stub_address": 2066564
+        },
+        {
+          "nid": "0x2e0911aa",
+          "name": "sceKernelUnloadModule",
+          "stub_address": 2066572
+        },
+        {
+          "nid": "0xd675ebb8",
+          "name": "sceKernelSelfStopUnloadModule",
+          "stub_address": 2066580
+        }
+      ]
+    },
+    {
+      "library": "StdioForUser",
+      "function_count": 3,
+      "functions": [
+        {
+          "nid": "0x172d316e",
+          "name": "sceKernelStdin",
+          "stub_address": 2066508
+        },
+        {
+          "nid": "0xa6bab2e9",
+          "name": "sceKernelStdout",
+          "stub_address": 2066516
+        },
+        {
+          "nid": "0xf78ba90a",
+          "name": "sceKernelStderr",
+          "stub_address": 2066524
+        }
+      ]
+    },
+    {
+      "library": "SysMemUserForUser",
+      "function_count": 6,
+      "functions": [
+        {
+          "nid": "0x9d9a5ba1",
+          "name": "sceKernelGetBlockHeadAddr",
+          "stub_address": 2066460
+        },
+        {
+          "nid": "0x7591c7db",
+          "name": "sceKernelSetCompiledSdkVersion",
+          "stub_address": 2066468
+        },
+        {
+          "nid": "0xf77d77cb",
+          "name": null,
+          "stub_address": 2066476
+        },
+        {
+          "nid": "0x13a5abef",
+          "name": "sceKernelPrintf",
+          "stub_address": 2066484
+        },
+        {
+          "nid": "0x237dbd4f",
+          "name": "sceKernelAllocPartitionMemory",
+          "stub_address": 2066492
+        },
+        {
+          "nid": "0xb6d61d02",
+          "name": "sceKernelFreePartitionMemory",
+          "stub_address": 2066500
+        }
+      ]
+    },
+    {
+      "library": "ThreadManForUser",
+      "function_count": 26,
+      "functions": [
+        {
+          "nid": "0x446d8de6",
+          "name": "sceKernelCreateThread",
+          "stub_address": 2066252
+        },
+        {
+          "nid": "0x9fa03cd3",
+          "name": "sceKernelDeleteThread",
+          "stub_address": 2066260
+        },
+        {
+          "nid": "0xf475845d",
+          "name": "sceKernelStartThread",
+          "stub_address": 2066268
+        },
+        {
+          "nid": "0xaa73c935",
+          "name": "sceKernelExitThread",
+          "stub_address": 2066276
+        },
+        {
+          "nid": "0x809ce29b",
+          "name": "sceKernelExitDeleteThread",
+          "stub_address": 2066284
+        },
+        {
+          "nid": "0x616403ba",
+          "name": "sceKernelTerminateThread",
+          "stub_address": 2066292
+        },
+        {
+          "nid": "0x383f7bcc",
+          "name": "sceKernelTerminateDeleteThread",
+          "stub_address": 2066300
+        },
+        {
+          "nid": "0x293b45b8",
+          "name": "sceKernelGetThreadId",
+          "stub_address": 2066308
+        },
+        {
+          "nid": "0x9ace131e",
+          "name": "sceKernelSleepThread",
+          "stub_address": 2066316
+        },
+        {
+          "nid": "0xd59ead2f",
+          "name": "sceKernelWakeupThread",
+          "stub_address": 2066324
+        },
+        {
+          "nid": "0xfccfad26",
+          "name": "sceKernelCancelWakeupThread",
+          "stub_address": 2066332
+        },
+        {
+          "nid": "0x278c0df5",
+          "name": "sceKernelWaitThreadEnd",
+          "stub_address": 2066340
+        },
+        {
+          "nid": "0xceadeb47",
+          "name": "sceKernelDelayThread",
+          "stub_address": 2066348
+        },
+        {
+          "nid": "0x68da9e36",
+          "name": "sceKernelDelayThreadCB",
+          "stub_address": 2066356
+        },
+        {
+          "nid": "0xd6da4ba1",
+          "name": "sceKernelCreateSema",
+          "stub_address": 2066364
+        },
+        {
+          "nid": "0x28b6489c",
+          "name": "sceKernelDeleteSema",
+          "stub_address": 2066372
+        },
+        {
+          "nid": "0x3f53e640",
+          "name": "sceKernelSignalSema",
+          "stub_address": 2066380
+        },
+        {
+          "nid": "0x4e3a1105",
+          "name": "sceKernelWaitSema",
+          "stub_address": 2066388
+        },
+        {
+          "nid": "0x55c20a00",
+          "name": "sceKernelCreateEventFlag",
+          "stub_address": 2066396
+        },
+        {
+          "nid": "0xef9e4c70",
+          "name": "sceKernelDeleteEventFlag",
+          "stub_address": 2066404
+        },
+        {
+          "nid": "0x1fb15a32",
+          "name": "sceKernelSetEventFlag",
+          "stub_address": 2066412
+        },
+        {
+          "nid": "0x812346e4",
+          "name": "sceKernelClearEventFlag",
+          "stub_address": 2066420
+        },
+        {
+          "nid": "0x402fcf22",
+          "name": "sceKernelWaitEventFlag",
+          "stub_address": 2066428
+        },
+        {
+          "nid": "0x30fd48f0",
+          "name": "sceKernelPollEventFlag",
+          "stub_address": 2066436
+        },
+        {
+          "nid": "0xe81caf8f",
+          "name": "sceKernelCreateCallback",
+          "stub_address": 2066444
+        },
+        {
+          "nid": "0xedba5844",
+          "name": "sceKernelDeleteCallback",
+          "stub_address": 2066452
+        }
+      ]
+    },
+    {
+      "library": "UtilsForUser",
+      "function_count": 6,
+      "functions": [
+        {
+          "nid": "0xbfa98062",
+          "name": "sceKernelDcacheInvalidateRange",
+          "stub_address": 2066204
+        },
+        {
+          "nid": "0x91e4f6a7",
+          "name": "sceKernelLibcClock",
+          "stub_address": 2066212
+        },
+        {
+          "nid": "0x27cc57f0",
+          "name": "sceKernelLibcTime",
+          "stub_address": 2066220
+        },
+        {
+          "nid": "0x71ec4271",
+          "name": "sceKernelLibcGettimeofday",
+          "stub_address": 2066228
+        },
+        {
+          "nid": "0x79d1c3fa",
+          "name": "sceKernelDcacheWritebackAll",
+          "stub_address": 2066236
+        },
+        {
+          "nid": "0x3ee30821",
+          "name": "sceKernelDcacheWritebackRange",
+          "stub_address": 2066244
+        }
+      ]
+    },
+    {
+      "library": "sceSuspendForUser",
+      "function_count": 3,
+      "functions": [
+        {
+          "nid": "0xeadb1bd7",
+          "name": "sceKernelPowerLock",
+          "stub_address": 2066180
+        },
+        {
+          "nid": "0x3aee7261",
+          "name": "sceKernelPowerUnlock",
+          "stub_address": 2066188
+        },
+        {
+          "nid": "0x090ccb3f",
+          "name": "sceKernelPowerTick",
+          "stub_address": 2066196
+        }
+      ]
+    },
+    {
+      "library": "sceAudio",
+      "function_count": 9,
+      "functions": [
+        {
+          "nid": "0x136caf51",
+          "name": "sceAudioOutputBlocking",
+          "stub_address": 2066108
+        },
+        {
+          "nid": "0xe2d56b2d",
+          "name": "sceAudioOutputPanned",
+          "stub_address": 2066116
+        },
+        {
+          "nid": "0x13f592bc",
+          "name": "sceAudioOutputPannedBlocking",
+          "stub_address": 2066124
+        },
+        {
+          "nid": "0x5ec81c55",
+          "name": "sceAudioChReserve",
+          "stub_address": 2066132
+        },
+        {
+          "nid": "0x6fc46853",
+          "name": "sceAudioChRelease",
+          "stub_address": 2066140
+        },
+        {
+          "nid": "0xb011922f",
+          "name": "sceAudioGetChannelRestLength",
+          "stub_address": 2066148
+        },
+        {
+          "nid": "0xcb2e439e",
+          "name": "sceAudioSetChannelDataLen",
+          "stub_address": 2066156
+        },
+        {
+          "nid": "0x95fd0c2d",
+          "name": "sceAudioChangeChannelConfig",
+          "stub_address": 2066164
+        },
+        {
+          "nid": "0xb7e1d8e7",
+          "name": "sceAudioChangeChannelVolume",
+          "stub_address": 2066172
+        }
+      ]
+    },
+    {
+      "library": "sceLibFont",
+      "function_count": 10,
+      "functions": [
+        {
+          "nid": "0x67f17ed7",
+          "name": null,
+          "stub_address": 2066028
+        },
+        {
+          "nid": "0x574b6fbc",
+          "name": null,
+          "stub_address": 2066036
+        },
+        {
+          "nid": "0x27f6e642",
+          "name": null,
+          "stub_address": 2066044
+        },
+        {
+          "nid": "0xbc75d85b",
+          "name": null,
+          "stub_address": 2066052
+        },
+        {
+          "nid": "0x099ef33c",
+          "name": null,
+          "stub_address": 2066060
+        },
+        {
+          "nid": "0xa834319d",
+          "name": null,
+          "stub_address": 2066068
+        },
+        {
+          "nid": "0x3aea8cb6",
+          "name": null,
+          "stub_address": 2066076
+        },
+        {
+          "nid": "0x0da7535e",
+          "name": null,
+          "stub_address": 2066084
+        },
+        {
+          "nid": "0xdcc80c2f",
+          "name": null,
+          "stub_address": 2066092
+        },
+        {
+          "nid": "0xca1e6945",
+          "name": null,
+          "stub_address": 2066100
+        }
+      ]
+    },
+    {
+      "library": "sceAtrac3plus",
+      "function_count": 8,
+      "functions": [
+        {
+          "nid": "0x61eb33f5",
+          "name": "sceAtracReleaseAtracID",
+          "stub_address": 2065964
+        },
+        {
+          "nid": "0x7a20e7af",
+          "name": "sceAtracSetDataAndGetID",
+          "stub_address": 2065972
+        },
+        {
+          "nid": "0x6a8c3cd5",
+          "name": "sceAtracDecodeData",
+          "stub_address": 2065980
+        },
+        {
+          "nid": "0x9ae849a7",
+          "name": "sceAtracGetRemainFrame",
+          "stub_address": 2065988
+        },
+        {
+          "nid": "0x83e85ea0",
+          "name": "sceAtracGetSecondBufferInfo",
+          "stub_address": 2065996
+        },
+        {
+          "nid": "0xa2bba8be",
+          "name": "sceAtracGetSoundSample",
+          "stub_address": 2066004
+        },
+        {
+          "nid": "0x868120b5",
+          "name": "sceAtracSetLoopNum",
+          "stub_address": 2066012
+        },
+        {
+          "nid": "0xe88f759b",
+          "name": "sceAtracGetInternalErrorInfo",
+          "stub_address": 2066020
+        }
+      ]
+    },
+    {
+      "library": "sceSasCore",
+      "function_count": 21,
+      "functions": [
+        {
+          "nid": "0xa3589d81",
+          "name": "__sceSasCore",
+          "stub_address": 2065796
+        },
+        {
+          "nid": "0x50a14dfc",
+          "name": "__sceSasCoreWithMix",
+          "stub_address": 2065804
+        },
+        {
+          "nid": "0x68a46b95",
+          "name": "__sceSasGetEndFlag",
+          "stub_address": 2065812
+        },
+        {
+          "nid": "0x440ca7d8",
+          "name": "__sceSasSetVolume",
+          "stub_address": 2065820
+        },
+        {
+          "nid": "0xad84d37f",
+          "name": "__sceSasSetPitch",
+          "stub_address": 2065828
+        },
+        {
+          "nid": "0x99944089",
+          "name": "__sceSasSetVoice",
+          "stub_address": 2065836
+        },
+        {
+          "nid": "0xb7660a23",
+          "name": "__sceSasSetNoise",
+          "stub_address": 2065844
+        },
+        {
+          "nid": "0x019b25eb",
+          "name": "__sceSasSetADSR",
+          "stub_address": 2065852
+        },
+        {
+          "nid": "0x9ec3676a",
+          "name": "__sceSasSetADSRmode",
+          "stub_address": 2065860
+        },
+        {
+          "nid": "0x5f9529f6",
+          "name": "__sceSasSetSL",
+          "stub_address": 2065868
+        },
+        {
+          "nid": "0x74ae582a",
+          "name": "__sceSasGetEnvelopeHeight",
+          "stub_address": 2065876
+        },
+        {
+          "nid": "0xcbcd4f79",
+          "name": "__sceSasSetSimpleADSR",
+          "stub_address": 2065884
+        },
+        {
+          "nid": "0x42778a9f",
+          "name": "__sceSasInit",
+          "stub_address": 2065892
+        },
+        {
+          "nid": "0xa0cf2fa4",
+          "name": "__sceSasSetKeyOff",
+          "stub_address": 2065900
+        },
+        {
+          "nid": "0x76f01aca",
+          "name": "__sceSasSetKeyOn",
+          "stub_address": 2065908
+        },
+        {
+          "nid": "0x787d04d5",
+          "name": "__sceSasSetPause",
+          "stub_address": 2065916
+        },
+        {
+          "nid": "0x2c8e6ab3",
+          "name": "__sceSasGetPauseFlag",
+          "stub_address": 2065924
+        },
+        {
+          "nid": "0xf983b186",
+          "name": "__sceSasRevVON",
+          "stub_address": 2065932
+        },
+        {
+          "nid": "0xd5a229c9",
+          "name": "__sceSasRevEVOL",
+          "stub_address": 2065940
+        },
+        {
+          "nid": "0x33d4ab37",
+          "name": "__sceSasRevType",
+          "stub_address": 2065948
+        },
+        {
+          "nid": "0x267a6dd2",
+          "name": "__sceSasRevParam",
+          "stub_address": 2065956
+        }
+      ]
+    },
+    {
+      "library": "sceCtrl",
+      "function_count": 2,
+      "functions": [
+        {
+          "nid": "0x1f4011e6",
+          "name": "sceCtrlSetSamplingMode",
+          "stub_address": 2065780
+        },
+        {
+          "nid": "0x1f803938",
+          "name": "sceCtrlReadBufferPositive",
+          "stub_address": 2065788
+        }
+      ]
+    },
+    {
+      "library": "sceDisplay",
+      "function_count": 6,
+      "functions": [
+        {
+          "nid": "0x0e20f177",
+          "name": "sceDisplaySetMode",
+          "stub_address": 2065732
+        },
+        {
+          "nid": "0x289d82fe",
+          "name": "sceDisplaySetFrameBuf",
+          "stub_address": 2065740
+        },
+        {
+          "nid": "0x9c6eaad7",
+          "name": "sceDisplayGetVcount",
+          "stub_address": 2065748
+        },
+        {
+          "nid": "0x36cdfade",
+          "name": "sceDisplayWaitVblank",
+          "stub_address": 2065756
+        },
+        {
+          "nid": "0x984c27e7",
+          "name": "sceDisplayWaitVblankStart",
+          "stub_address": 2065764
+        },
+        {
+          "nid": "0x773dd3a3",
+          "name": "sceDisplayGetCurrentHcount",
+          "stub_address": 2065772
+        }
+      ]
+    },
+    {
+      "library": "sceGe_user",
+      "function_count": 10,
+      "functions": [
+        {
+          "nid": "0xe47e40e4",
+          "name": "sceGeEdramGetAddr",
+          "stub_address": 2065652
+        },
+        {
+          "nid": "0xab49e76a",
+          "name": "sceGeListEnQueue",
+          "stub_address": 2065660
+        },
+        {
+          "nid": "0x1c0d95a6",
+          "name": "sceGeListEnQueueHead",
+          "stub_address": 2065668
+        },
+        {
+          "nid": "0xe0d68148",
+          "name": "sceGeListUpdateStallAddr",
+          "stub_address": 2065676
+        },
+        {
+          "nid": "0x03444eb4",
+          "name": "sceGeListSync",
+          "stub_address": 2065684
+        },
+        {
+          "nid": "0xb287bd61",
+          "name": "sceGeDrawSync",
+          "stub_address": 2065692
+        },
+        {
+          "nid": "0xb448ec0d",
+          "name": "sceGeBreak",
+          "stub_address": 2065700
+        },
+        {
+          "nid": "0x4c06e472",
+          "name": "sceGeContinue",
+          "stub_address": 2065708
+        },
+        {
+          "nid": "0xa4fc06a4",
+          "name": "sceGeSetCallback",
+          "stub_address": 2065716
+        },
+        {
+          "nid": "0x05db22ce",
+          "name": "sceGeUnsetCallback",
+          "stub_address": 2065724
+        }
+      ]
+    },
+    {
+      "library": "sceUtility",
+      "function_count": 6,
+      "functions": [
+        {
+          "nid": "0x50c4cd57",
+          "name": "sceUtilitySavedataInitStart",
+          "stub_address": 2065604
+        },
+        {
+          "nid": "0x9790b33c",
+          "name": "sceUtilitySavedataShutdownStart",
+          "stub_address": 2065612
+        },
+        {
+          "nid": "0xd4b95ffb",
+          "name": "sceUtilitySavedataUpdate",
+          "stub_address": 2065620
+        },
+        {
+          "nid": "0x8874dbe0",
+          "name": "sceUtilitySavedataGetStatus",
+          "stub_address": 2065628
+        },
+        {
+          "nid": "0x34b78343",
+          "name": "sceUtilityGetSystemParamString",
+          "stub_address": 2065636
+        },
+        {
+          "nid": "0x1579a159",
+          "name": "sceUtilityLoadNetModule",
+          "stub_address": 2065644
+        }
+      ]
+    },
+    {
+      "library": "sceUmdUser",
+      "function_count": 4,
+      "functions": [
+        {
+          "nid": "0x46ebb729",
+          "name": "sceUmdCheckMedium",
+          "stub_address": 2065572
+        },
+        {
+          "nid": "0xc6183d47",
+          "name": "sceUmdActivate",
+          "stub_address": 2065580
+        },
+        {
+          "nid": "0x8ef08fce",
+          "name": "sceUmdWaitDriveStat",
+          "stub_address": 2065588
+        },
+        {
+          "nid": "0x6b4a146c",
+          "name": "sceUmdGetDriveStat",
+          "stub_address": 2065596
+        }
+      ]
+    },
+    {
+      "library": "sceDmac",
+      "function_count": 1,
+      "functions": [
+        {
+          "nid": "0x617f3fe6",
+          "name": "sceDmacMemcpy",
+          "stub_address": 2065564
+        }
+      ]
+    },
+    {
+      "library": "scePower",
+      "function_count": 2,
+      "functions": [
+        {
+          "nid": "0x04b7766e",
+          "name": "scePowerRegisterCallback",
+          "stub_address": 2065548
+        },
+        {
+          "nid": "0xdfa8baf8",
+          "name": "scePowerUnregisterCallback",
+          "stub_address": 2065556
+        }
+      ]
+    },
+    {
+      "library": "sceNet",
+      "function_count": 4,
+      "functions": [
+        {
+          "nid": "0x39af39a6",
+          "name": "sceNetInit",
+          "stub_address": 2065516
+        },
+        {
+          "nid": "0x281928a9",
+          "name": "sceNetTerm",
+          "stub_address": 2065524
+        },
+        {
+          "nid": "0x50647530",
+          "name": "sceNetFreeThreadinfo",
+          "stub_address": 2065532
+        },
+        {
+          "nid": "0x0bf0a3ae",
+          "name": "sceNetGetLocalEtherAddr",
+          "stub_address": 2065540
+        }
+      ]
+    },
+    {
+      "library": "sceNetAdhoc",
+      "function_count": 14,
+      "functions": [
+        {
+          "nid": "0xe1d621d7",
+          "name": "sceNetAdhocInit",
+          "stub_address": 2065404
+        },
+        {
+          "nid": "0xa62c6f57",
+          "name": "sceNetAdhocTerm",
+          "stub_address": 2065412
+        },
+        {
+          "nid": "0x6f92741b",
+          "name": "sceNetAdhocPdpCreate",
+          "stub_address": 2065420
+        },
+        {
+          "nid": "0xabed3790",
+          "name": "sceNetAdhocPdpSend",
+          "stub_address": 2065428
+        },
+        {
+          "nid": "0xdfe53e03",
+          "name": "sceNetAdhocPdpRecv",
+          "stub_address": 2065436
+        },
+        {
+          "nid": "0x7f27bb5e",
+          "name": "sceNetAdhocPdpDelete",
+          "stub_address": 2065444
+        },
+        {
+          "nid": "0x877f6d66",
+          "name": "sceNetAdhocPtpOpen",
+          "stub_address": 2065452
+        },
+        {
+          "nid": "0xfc6fc07b",
+          "name": "sceNetAdhocPtpConnect",
+          "stub_address": 2065460
+        },
+        {
+          "nid": "0xe08bdac1",
+          "name": "sceNetAdhocPtpListen",
+          "stub_address": 2065468
+        },
+        {
+          "nid": "0x9df81198",
+          "name": "sceNetAdhocPtpAccept",
+          "stub_address": 2065476
+        },
+        {
+          "nid": "0x4da4c788",
+          "name": "sceNetAdhocPtpSend",
+          "stub_address": 2065484
+        },
+        {
+          "nid": "0x8bea2b3e",
+          "name": "sceNetAdhocPtpRecv",
+          "stub_address": 2065492
+        },
+        {
+          "nid": "0x9ac2eeac",
+          "name": "sceNetAdhocPtpFlush",
+          "stub_address": 2065500
+        },
+        {
+          "nid": "0x157e6225",
+          "name": "sceNetAdhocPtpClose",
+          "stub_address": 2065508
+        }
+      ]
+    },
+    {
+      "library": "sceNetAdhocctl",
+      "function_count": 11,
+      "functions": [
+        {
+          "nid": "0xe26f226e",
+          "name": "sceNetAdhocctlInit",
+          "stub_address": 2065316
+        },
+        {
+          "nid": "0x9d689e13",
+          "name": "sceNetAdhocctlTerm",
+          "stub_address": 2065324
+        },
+        {
+          "nid": "0x0ad043ed",
+          "name": "sceNetAdhocctlConnect",
+          "stub_address": 2065332
+        },
+        {
+          "nid": "0x08fff7a0",
+          "name": "sceNetAdhocctlScan",
+          "stub_address": 2065340
+        },
+        {
+          "nid": "0x34401d65",
+          "name": "sceNetAdhocctlDisconnect",
+          "stub_address": 2065348
+        },
+        {
+          "nid": "0x20b317a0",
+          "name": "sceNetAdhocctlAddHandler",
+          "stub_address": 2065356
+        },
+        {
+          "nid": "0x6402490b",
+          "name": "sceNetAdhocctlDelHandler",
+          "stub_address": 2065364
+        },
+        {
+          "nid": "0x75ecd386",
+          "name": "sceNetAdhocctlGetState",
+          "stub_address": 2065372
+        },
+        {
+          "nid": "0x8916c003",
+          "name": "sceNetAdhocctlGetNameByAddr",
+          "stub_address": 2065380
+        },
+        {
+          "nid": "0xded9d28e",
+          "name": "sceNetAdhocctlGetParameter",
+          "stub_address": 2065388
+        },
+        {
+          "nid": "0x81aee1be",
+          "name": "sceNetAdhocctlGetScanInfo",
+          "stub_address": 2065396
+        }
+      ]
+    },
+    {
+      "library": "sceNetAdhocMatching",
+      "function_count": 8,
+      "functions": [
+        {
+          "nid": "0x2a2a1e07",
+          "name": "sceNetAdhocMatchingInit",
+          "stub_address": 2065252
+        },
+        {
+          "nid": "0x7945ecda",
+          "name": "sceNetAdhocMatchingTerm",
+          "stub_address": 2065260
+        },
+        {
+          "nid": "0xca5eda6f",
+          "name": "sceNetAdhocMatchingCreate",
+          "stub_address": 2065268
+        },
+        {
+          "nid": "0x93ef3843",
+          "name": "sceNetAdhocMatchingStart",
+          "stub_address": 2065276
+        },
+        {
+          "nid": "0x32b156b3",
+          "name": "sceNetAdhocMatchingStop",
+          "stub_address": 2065284
+        },
+        {
+          "nid": "0xf16eaf4f",
+          "name": "sceNetAdhocMatchingDelete",
+          "stub_address": 2065292
+        },
+        {
+          "nid": "0x5e3d4b79",
+          "name": "sceNetAdhocMatchingSelectTarget",
+          "stub_address": 2065300
+        },
+        {
+          "nid": "0xea3c6108",
+          "name": "sceNetAdhocMatchingCancelTarget",
+          "stub_address": 2065308
+        }
+      ]
+    },
+    {
+      "library": "Kernel_Library",
+      "function_count": 2,
+      "functions": [
+        {
+          "nid": "0x092968f4",
+          "name": "sceKernelCpuSuspendIntr",
+          "stub_address": 2065236
+        },
+        {
+          "nid": "0x5f10d406",
+          "name": "sceKernelCpuResumeIntr",
+          "stub_address": 2065244
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "name": "",
+      "type": 0,
+      "address": 0,
+      "file_offset": 0,
+      "size": 0
+    },
+    {
+      "name": ".text",
+      "type": 1,
+      "address": 0,
+      "file_offset": 116,
+      "size": 2065236
+    },
+    {
+      "name": ".rel.text",
+      "type": 1879048352,
+      "address": 0,
+      "file_offset": 2972696,
+      "size": 506352
+    },
+    {
+      "name": ".sceStub.text.Kernel_Library",
+      "type": 1,
+      "address": 2065236,
+      "file_offset": 2065352,
+      "size": 16
+    },
+    {
+      "name": ".sceStub.text.sceNetAdhocMatching",
+      "type": 1,
+      "address": 2065252,
+      "file_offset": 2065368,
+      "size": 64
+    },
+    {
+      "name": ".sceStub.text.sceNetAdhocctl",
+      "type": 1,
+      "address": 2065316,
+      "file_offset": 2065432,
+      "size": 88
+    },
+    {
+      "name": ".sceStub.text.sceNetAdhoc",
+      "type": 1,
+      "address": 2065404,
+      "file_offset": 2065520,
+      "size": 112
+    },
+    {
+      "name": ".sceStub.text.sceNet",
+      "type": 1,
+      "address": 2065516,
+      "file_offset": 2065632,
+      "size": 32
+    },
+    {
+      "name": ".sceStub.text.scePower",
+      "type": 1,
+      "address": 2065548,
+      "file_offset": 2065664,
+      "size": 16
+    },
+    {
+      "name": ".sceStub.text.sceDmac",
+      "type": 1,
+      "address": 2065564,
+      "file_offset": 2065680,
+      "size": 8
+    },
+    {
+      "name": ".sceStub.text.sceUmdUser",
+      "type": 1,
+      "address": 2065572,
+      "file_offset": 2065688,
+      "size": 32
+    },
+    {
+      "name": ".sceStub.text.sceUtility",
+      "type": 1,
+      "address": 2065604,
+      "file_offset": 2065720,
+      "size": 48
+    },
+    {
+      "name": ".sceStub.text.sceGe_user",
+      "type": 1,
+      "address": 2065652,
+      "file_offset": 2065768,
+      "size": 80
+    },
+    {
+      "name": ".sceStub.text.sceDisplay",
+      "type": 1,
+      "address": 2065732,
+      "file_offset": 2065848,
+      "size": 48
+    },
+    {
+      "name": ".sceStub.text.sceCtrl",
+      "type": 1,
+      "address": 2065780,
+      "file_offset": 2065896,
+      "size": 16
+    },
+    {
+      "name": ".sceStub.text.sceSasCore",
+      "type": 1,
+      "address": 2065796,
+      "file_offset": 2065912,
+      "size": 168
+    },
+    {
+      "name": ".sceStub.text.sceAtrac3plus",
+      "type": 1,
+      "address": 2065964,
+      "file_offset": 2066080,
+      "size": 64
+    },
+    {
+      "name": ".sceStub.text.sceLibFont",
+      "type": 1,
+      "address": 2066028,
+      "file_offset": 2066144,
+      "size": 80
+    },
+    {
+      "name": ".sceStub.text.sceAudio",
+      "type": 1,
+      "address": 2066108,
+      "file_offset": 2066224,
+      "size": 72
+    },
+    {
+      "name": ".sceStub.text.sceSuspendForUser",
+      "type": 1,
+      "address": 2066180,
+      "file_offset": 2066296,
+      "size": 24
+    },
+    {
+      "name": ".sceStub.text.UtilsForUser",
+      "type": 1,
+      "address": 2066204,
+      "file_offset": 2066320,
+      "size": 48
+    },
+    {
+      "name": ".sceStub.text.ThreadManForUser",
+      "type": 1,
+      "address": 2066252,
+      "file_offset": 2066368,
+      "size": 208
+    },
+    {
+      "name": ".sceStub.text.SysMemUserForUser",
+      "type": 1,
+      "address": 2066460,
+      "file_offset": 2066576,
+      "size": 48
+    },
+    {
+      "name": ".sceStub.text.StdioForUser",
+      "type": 1,
+      "address": 2066508,
+      "file_offset": 2066624,
+      "size": 24
+    },
+    {
+      "name": ".sceStub.text.ModuleMgrForUser",
+      "type": 1,
+      "address": 2066532,
+      "file_offset": 2066648,
+      "size": 56
+    },
+    {
+      "name": ".sceStub.text.LoadExecForUser",
+      "type": 1,
+      "address": 2066588,
+      "file_offset": 2066704,
+      "size": 16
+    },
+    {
+      "name": ".sceStub.text.IoFileMgrForUser",
+      "type": 1,
+      "address": 2066604,
+      "file_offset": 2066720,
+      "size": 80
+    },
+    {
+      "name": ".lib.ent.top",
+      "type": 1,
+      "address": 2066684,
+      "file_offset": 2066800,
+      "size": 4
+    },
+    {
+      "name": ".lib.ent",
+      "type": 1,
+      "address": 2066688,
+      "file_offset": 2066804,
+      "size": 16
+    },
+    {
+      "name": ".rel.lib.ent",
+      "type": 1879048352,
+      "address": 0,
+      "file_offset": 3479048,
+      "size": 8
+    },
+    {
+      "name": ".lib.ent.btm",
+      "type": 1,
+      "address": 2066704,
+      "file_offset": 2066820,
+      "size": 4
+    },
+    {
+      "name": ".lib.stub.top",
+      "type": 1,
+      "address": 2066708,
+      "file_offset": 2066824,
+      "size": 4
+    },
+    {
+      "name": ".lib.stub",
+      "type": 1,
+      "address": 2066712,
+      "file_offset": 2066828,
+      "size": 480
+    },
+    {
+      "name": ".rel.lib.stub",
+      "type": 1879048352,
+      "address": 0,
+      "file_offset": 3479056,
+      "size": 576
+    },
+    {
+      "name": ".lib.stub.btm",
+      "type": 1,
+      "address": 2067192,
+      "file_offset": 2067308,
+      "size": 4
+    },
+    {
+      "name": ".rodata.sceModuleInfo",
+      "type": 1,
+      "address": 2067196,
+      "file_offset": 2067312,
+      "size": 52
+    },
+    {
+      "name": ".rel.rodata.sceModuleInfo",
+      "type": 1879048352,
+      "address": 0,
+      "file_offset": 3479632,
+      "size": 32
+    },
+    {
+      "name": ".rodata.sceResident",
+      "type": 1,
+      "address": 2067248,
+      "file_offset": 2067364,
+      "size": 484
+    },
+    {
+      "name": ".rel.rodata.sceResident",
+      "type": 1879048352,
+      "address": 0,
+      "file_offset": 3479664,
+      "size": 40
+    },
+    {
+      "name": ".rodata.sceNid",
+      "type": 1,
+      "address": 2067732,
+      "file_offset": 2067848,
+      "size": 724
+    },
+    {
+      "name": ".rodata",
+      "type": 1,
+      "address": 2068464,
+      "file_offset": 2068580,
+      "size": 24048
+    },
+    {
+      "name": ".rel.rodata",
+      "type": 1879048352,
+      "address": 0,
+      "file_offset": 3479704,
+      "size": 9272
+    },
+    {
+      "name": ".data",
+      "type": 1,
+      "address": 2092512,
+      "file_offset": 2092628,
+      "size": 876856
+    },
+    {
+      "name": ".rel.data",
+      "type": 1879048352,
+      "address": 0,
+      "file_offset": 3488976,
+      "size": 204288
+    },
+    {
+      "name": ".cplinit",
+      "type": 1,
+      "address": 2969368,
+      "file_offset": 2969484,
+      "size": 8
+    },
+    {
+      "name": ".ctors",
+      "type": 1,
+      "address": 2969376,
+      "file_offset": 2969492,
+      "size": 8
+    },
+    {
+      "name": ".dtors",
+      "type": 1,
+      "address": 2969384,
+      "file_offset": 2969500,
+      "size": 8
+    },
+    {
+      "name": ".psp_lib_mark_",
+      "type": 1,
+      "address": 2969392,
+      "file_offset": 2969508,
+      "size": 80
+    },
+    {
+      "name": ".psp_lib_markimport_",
+      "type": 1,
+      "address": 2969472,
+      "file_offset": 2969588,
+      "size": 20
+    },
+    {
+      "name": ".rel.psp_lib_markimport_",
+      "type": 1879048352,
+      "address": 0,
+      "file_offset": 3693264,
+      "size": 40
+    },
+    {
+      "name": ".bss",
+      "type": 8,
+      "address": 2969536,
+      "file_offset": 2969608,
+      "size": 10802260
+    },
+    {
+      "name": ".shstrtab",
+      "type": 3,
+      "address": 0,
+      "file_offset": 2969608,
+      "size": 1007
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "scope": "Entire anthology",
+  "target_cpu_cores": 4,
+  "gpu_output_required": true,
+  "target": "Stable original-speed gameplay with correct frame pacing and continuous audio on a low-spec PC",
+  "measurement": "Profile original CPU/memory behavior and native host CPU/render/audio times; optimize measured bottlenecks without changing gameplay speed",
+  "original_platform_memory_context": "User cites original game working memory no greater than 64 MiB; this is technical context, explicitly not a requested allocation or process-memory cap",
+  "multi_gigabyte_requirement_accepted": false,
+  "only_active_game_resources_expected": true,
+  "windows_low_spec_acceptance_verified": false,
+  "widescreen_intro_exception": "Original aspect ratio is permitted for the raster intro animation when wide mode is selected; the FMV remains removed. Other scenes retain the full 16:9 requirement.",
+  "target_refresh_hz": 59.637405,
+  "target_frame_period_ms": 16.76799988195328,
+  "windows_native_graphics_api": "Direct3D 11",
+  "player_software_rasterization_allowed": false,
+  "player_software_fallback_allowed": false,
+  "cpu_rendering_reference": "Developer-only oracle and regression checks; excluded from the required player path",
+  "active_task": "Saturn Direct3D GPU tile/sprite/background rendering"
+}

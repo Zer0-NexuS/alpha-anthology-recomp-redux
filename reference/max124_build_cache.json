@@ -1,0 +1,47 @@
+{
+  "source_checkpoint": 124,
+  "shipping": false,
+  "archive": {
+    "path": "cache/build/max124_build.tar.xz",
+    "bytes": 19382480,
+    "sha256": "c923e8f1d8b75a62ccd6cfc13d827325e24e5f05e829814a67f0cc57e5cf6543",
+    "files": 20,
+    "all_payloads_verified": true,
+    "anchors": [
+      {
+        "path": "cache/build/collection_windows_aot.tar.xz",
+        "sha256": "e526a9352b4c88315a362ad9e402c7315c7135bad5ead6ca143554b1dc3282c2"
+      },
+      {
+        "path": "cache/build/menu118_windows.tar.xz",
+        "sha256": "3726a3843615ef36fa9168287d32b191ac0f9f33d071dd22ecb78d250cc37440"
+      },
+      {
+        "path": "cache/build/dreamcast_windows_aot.tar.xz",
+        "sha256": "e190f7c56a27a9fcc3f4e24341a922d42a6e4e2e92b1a9f9ced7ff6c3b94f952"
+      },
+      {
+        "path": "cache/build/regression119_windows.tar.xz",
+        "sha256": "2c2d9e53cdd8eac5e95b7b1f09be77598104112074701d64224268808930d9d9"
+      },
+      {
+        "path": "cache/build/native120_windows.tar.xz",
+        "sha256": "667fcda7bf6c6acd60bae5f0f3895aa52c6af66cc77c426cc5f8f0cf822b10a4"
+      },
+      {
+        "path": "cache/build/native121_windows.tar.xz",
+        "sha256": "87080d599e785e4cc1afd839de4bd60e95bf4e62106322f2d7a84ad78493bb31"
+      },
+      {
+        "path": "cache/build/native122_windows.tar.xz",
+        "sha256": "0c00b7159603f36ba449401a6c7e5c3f440c19e8687435c91a5dd445b95f9938"
+      },
+      {
+        "path": "cache/build/publicity123_build.tar.xz",
+        "sha256": "361f8a4ed63e3ba979e468b7f95a81e48bb5f7fa4f7e475ecfb5622f8fce40e6"
+      }
+    ],
+    "platform": "Windows x64 MAX17/selector17; private pacing and concurrency diagnostics",
+    "windows_execution_verified": false
+  }
+}

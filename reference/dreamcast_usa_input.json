@@ -1,0 +1,2958 @@
+{
+  "original_parts": [
+    {
+      "filename": "Street Fighter Alpha 3 (USA).part1.rar",
+      "bytes": 367001600,
+      "sha256": "e6b35bb70e66480f9000d79165846a35266473134db3236c8acbd9360f44f803",
+      "library_file_id": "private backup reference"
+    },
+    {
+      "filename": "Street Fighter Alpha 3 (USA).part2.rar",
+      "bytes": 298231644,
+      "sha256": "0c013bda6b9d789fdccb459d365951a3b6d87a218f06eb9ce3584d26ae4cb5a4",
+      "library_file_id": "private backup reference"
+    }
+  ],
+  "chd": {
+    "path": "../upload/dreamcast-usa/extracted/Street Fighter Alpha 3 (USA).chd",
+    "bytes": 672511547,
+    "sha256": "1680185284880cd20a2d17d7294b62e15413965257f401bed82923106c671971",
+    "version": 4
+  },
+  "archive_crc_verified": true,
+  "status": "Original USA donor privately readable; no player core changes",
+  "ip_header": "SEGA SEGAKATANA SEGA ENTERPRISES468D GD-ROM1/1   U      07BBA10 T1203N    V1.00120000429        1ST_READ.BIN    SEGA LC-T-12    STREET FIGHTER ALPHA3 SAIKYO-DOJO                                                                                               ",
+  "files": [
+    {
+      "path": "/0GDTEX.PVR",
+      "bytes": 131104,
+      "lba": 545140
+    },
+    {
+      "path": "/1ST_READ.BIN",
+      "bytes": 7771136,
+      "lba": 545205
+    },
+    {
+      "path": "/2_DP.BIN",
+      "bytes": 2813444,
+      "lba": 211017
+    },
+    {
+      "path": "/AKE.PAC",
+      "bytes": 364544,
+      "lba": 543459
+    },
+    {
+      "path": "/ASCII.PVR",
+      "bytes": 131088,
+      "lba": 543637
+    },
+    {
+      "path": "/ASCII2.PVR",
+      "bytes": 131088,
+      "lba": 543702
+    },
+    {
+      "path": "/BD00.PAC",
+      "bytes": 147456,
+      "lba": 511012
+    },
+    {
+      "path": "/BD01.PAC",
+      "bytes": 135168,
+      "lba": 511606
+    },
+    {
+      "path": "/BD02.PAC",
+      "bytes": 135168,
+      "lba": 512303
+    },
+    {
+      "path": "/BD03.PAC",
+      "bytes": 135168,
+      "lba": 513299
+    },
+    {
+      "path": "/BD04.PAC",
+      "bytes": 151552,
+      "lba": 513859
+    },
+    {
+      "path": "/BD05.PAC",
+      "bytes": 135168,
+      "lba": 514921
+    },
+    {
+      "path": "/BD06.PAC",
+      "bytes": 135168,
+      "lba": 515540
+    },
+    {
+      "path": "/BD07.PAC",
+      "bytes": 135168,
+      "lba": 516878
+    },
+    {
+      "path": "/BD08.PAC",
+      "bytes": 151552,
+      "lba": 517432
+    },
+    {
+      "path": "/BD09.PAC",
+      "bytes": 151552,
+      "lba": 518161
+    },
+    {
+      "path": "/BD0A.PAC",
+      "bytes": 135168,
+      "lba": 518903
+    },
+    {
+      "path": "/BD0B.PAC",
+      "bytes": 151552,
+      "lba": 519678
+    },
+    {
+      "path": "/BD0C.PAC",
+      "bytes": 151552,
+      "lba": 520273
+    },
+    {
+      "path": "/BD0D.PAC",
+      "bytes": 151552,
+      "lba": 520806
+    },
+    {
+      "path": "/BD0E.PAC",
+      "bytes": 151552,
+      "lba": 521520
+    },
+    {
+      "path": "/BD0F.PAC",
+      "bytes": 151552,
+      "lba": 522249
+    },
+    {
+      "path": "/BD10.PAC",
+      "bytes": 135168,
+      "lba": 522978
+    },
+    {
+      "path": "/BD11.PAC",
+      "bytes": 135168,
+      "lba": 523861
+    },
+    {
+      "path": "/BD15.PAC",
+      "bytes": 135168,
+      "lba": 525061
+    },
+    {
+      "path": "/BD16.PAC",
+      "bytes": 151552,
+      "lba": 526104
+    },
+    {
+      "path": "/BD17.PAC",
+      "bytes": 135168,
+      "lba": 526766
+    },
+    {
+      "path": "/BD18.PAC",
+      "bytes": 135168,
+      "lba": 527343
+    },
+    {
+      "path": "/BD19.PAC",
+      "bytes": 151552,
+      "lba": 528008
+    },
+    {
+      "path": "/BD1A.PAC",
+      "bytes": 192512,
+      "lba": 528870
+    },
+    {
+      "path": "/BD1B.PAC",
+      "bytes": 135168,
+      "lba": 529731
+    },
+    {
+      "path": "/BD1C.PAC",
+      "bytes": 135168,
+      "lba": 530510
+    },
+    {
+      "path": "/BD1D.PAC",
+      "bytes": 178176,
+      "lba": 531263
+    },
+    {
+      "path": "/BD1E.PAC",
+      "bytes": 135168,
+      "lba": 532045
+    },
+    {
+      "path": "/BD1F.PAC",
+      "bytes": 135168,
+      "lba": 532744
+    },
+    {
+      "path": "/BD20.PAC",
+      "bytes": 135168,
+      "lba": 533430
+    },
+    {
+      "path": "/BD21.PAC",
+      "bytes": 151552,
+      "lba": 534101
+    },
+    {
+      "path": "/BD22.PAC",
+      "bytes": 151552,
+      "lba": 534713
+    },
+    {
+      "path": "/BD23.PAC",
+      "bytes": 135168,
+      "lba": 535393
+    },
+    {
+      "path": "/DLPL00.BIN",
+      "bytes": 65536,
+      "lba": 510861
+    },
+    {
+      "path": "/DLPL01.BIN",
+      "bytes": 65536,
+      "lba": 510893
+    },
+    {
+      "path": "/DLPL02.BIN",
+      "bytes": 65536,
+      "lba": 510829
+    },
+    {
+      "path": "/DP2.INI",
+      "bytes": 2344,
+      "lba": 212391
+    },
+    {
+      "path": "/EFCT.PAC",
+      "bytes": 409600,
+      "lba": 543259
+    },
+    {
+      "path": "/END00.BIN",
+      "bytes": 65654,
+      "lba": 447521
+    },
+    {
+      "path": "/END00.PAC",
+      "bytes": 2312192,
+      "lba": 447554
+    },
+    {
+      "path": "/END01.BIN",
+      "bytes": 60498,
+      "lba": 448683
+    },
+    {
+      "path": "/END01.PAC",
+      "bytes": 2215936,
+      "lba": 448713
+    },
+    {
+      "path": "/END02.BIN",
+      "bytes": 59926,
+      "lba": 449795
+    },
+    {
+      "path": "/END02.PAC",
+      "bytes": 1785856,
+      "lba": 449825
+    },
+    {
+      "path": "/END03.BIN",
+      "bytes": 65278,
+      "lba": 450697
+    },
+    {
+      "path": "/END03.PAC",
+      "bytes": 2709504,
+      "lba": 450729
+    },
+    {
+      "path": "/END04.BIN",
+      "bytes": 66226,
+      "lba": 452052
+    },
+    {
+      "path": "/END04.PAC",
+      "bytes": 2480128,
+      "lba": 452085
+    },
+    {
+      "path": "/END05.BIN",
+      "bytes": 59006,
+      "lba": 453296
+    },
+    {
+      "path": "/END05.PAC",
+      "bytes": 1828864,
+      "lba": 453325
+    },
+    {
+      "path": "/END06.BIN",
+      "bytes": 69046,
+      "lba": 454218
+    },
+    {
+      "path": "/END06.PAC",
+      "bytes": 2682880,
+      "lba": 454252
+    },
+    {
+      "path": "/END07.BIN",
+      "bytes": 62894,
+      "lba": 455562
+    },
+    {
+      "path": "/END07.PAC",
+      "bytes": 1998848,
+      "lba": 455593
+    },
+    {
+      "path": "/END08.BIN",
+      "bytes": 59978,
+      "lba": 456569
+    },
+    {
+      "path": "/END08.PAC",
+      "bytes": 2226176,
+      "lba": 456599
+    },
+    {
+      "path": "/END09.BIN",
+      "bytes": 56878,
+      "lba": 457686
+    },
+    {
+      "path": "/END09.PAC",
+      "bytes": 1908736,
+      "lba": 457714
+    },
+    {
+      "path": "/END0A.BIN",
+      "bytes": 61134,
+      "lba": 458646
+    },
+    {
+      "path": "/END0A.PAC",
+      "bytes": 2775040,
+      "lba": 458676
+    },
+    {
+      "path": "/END0B.BIN",
+      "bytes": 63130,
+      "lba": 460031
+    },
+    {
+      "path": "/END0B.PAC",
+      "bytes": 2074624,
+      "lba": 460062
+    },
+    {
+      "path": "/END0C.BIN",
+      "bytes": 63530,
+      "lba": 461075
+    },
+    {
+      "path": "/END0C.PAC",
+      "bytes": 2160640,
+      "lba": 461107
+    },
+    {
+      "path": "/END0D.BIN",
+      "bytes": 64370,
+      "lba": 462162
+    },
+    {
+      "path": "/END0D.PAC",
+      "bytes": 2279424,
+      "lba": 462194
+    },
+    {
+      "path": "/END0E.BIN",
+      "bytes": 62554,
+      "lba": 463307
+    },
+    {
+      "path": "/END0E.PAC",
+      "bytes": 2297856,
+      "lba": 463338
+    },
+    {
+      "path": "/END0F.BIN",
+      "bytes": 68818,
+      "lba": 464460
+    },
+    {
+      "path": "/END0F.PAC",
+      "bytes": 2609152,
+      "lba": 464494
+    },
+    {
+      "path": "/END10.BIN",
+      "bytes": 71306,
+      "lba": 465768
+    },
+    {
+      "path": "/END10.PAC",
+      "bytes": 2686976,
+      "lba": 465803
+    },
+    {
+      "path": "/END11.BIN",
+      "bytes": 60174,
+      "lba": 467115
+    },
+    {
+      "path": "/END11.PAC",
+      "bytes": 1898496,
+      "lba": 467145
+    },
+    {
+      "path": "/END15.BIN",
+      "bytes": 61974,
+      "lba": 468072
+    },
+    {
+      "path": "/END15.PAC",
+      "bytes": 2062336,
+      "lba": 468103
+    },
+    {
+      "path": "/END16.BIN",
+      "bytes": 64142,
+      "lba": 469110
+    },
+    {
+      "path": "/END16.PAC",
+      "bytes": 2443264,
+      "lba": 469142
+    },
+    {
+      "path": "/END17.BIN",
+      "bytes": 57518,
+      "lba": 470335
+    },
+    {
+      "path": "/END17.PAC",
+      "bytes": 1613824,
+      "lba": 470364
+    },
+    {
+      "path": "/END18.BIN",
+      "bytes": 65282,
+      "lba": 471152
+    },
+    {
+      "path": "/END18.PAC",
+      "bytes": 2088960,
+      "lba": 471184
+    },
+    {
+      "path": "/END19.BIN",
+      "bytes": 66970,
+      "lba": 472204
+    },
+    {
+      "path": "/END19.PAC",
+      "bytes": 2381824,
+      "lba": 472237
+    },
+    {
+      "path": "/END1A.BIN",
+      "bytes": 67498,
+      "lba": 473400
+    },
+    {
+      "path": "/END1A.PAC",
+      "bytes": 2447360,
+      "lba": 473433
+    },
+    {
+      "path": "/END1B.BIN",
+      "bytes": 66958,
+      "lba": 474628
+    },
+    {
+      "path": "/END1B.PAC",
+      "bytes": 2353152,
+      "lba": 474661
+    },
+    {
+      "path": "/END1C.BIN",
+      "bytes": 59898,
+      "lba": 475810
+    },
+    {
+      "path": "/END1C.PAC",
+      "bytes": 2332672,
+      "lba": 475840
+    },
+    {
+      "path": "/END1D.BIN",
+      "bytes": 66890,
+      "lba": 476979
+    },
+    {
+      "path": "/END1D.PAC",
+      "bytes": 2234368,
+      "lba": 477012
+    },
+    {
+      "path": "/END1E.BIN",
+      "bytes": 57378,
+      "lba": 478103
+    },
+    {
+      "path": "/END1E.PAC",
+      "bytes": 1384448,
+      "lba": 478132
+    },
+    {
+      "path": "/END1F.BIN",
+      "bytes": 59902,
+      "lba": 478808
+    },
+    {
+      "path": "/END1F.PAC",
+      "bytes": 1935360,
+      "lba": 478838
+    },
+    {
+      "path": "/END20.BIN",
+      "bytes": 64478,
+      "lba": 479783
+    },
+    {
+      "path": "/END20.PAC",
+      "bytes": 2443264,
+      "lba": 479815
+    },
+    {
+      "path": "/END21.BIN",
+      "bytes": 65570,
+      "lba": 481008
+    },
+    {
+      "path": "/END21.PAC",
+      "bytes": 2299904,
+      "lba": 481041
+    },
+    {
+      "path": "/END22.BIN",
+      "bytes": 60510,
+      "lba": 482164
+    },
+    {
+      "path": "/END22.PAC",
+      "bytes": 2099200,
+      "lba": 482194
+    },
+    {
+      "path": "/END23.BIN",
+      "bytes": 59646,
+      "lba": 483219
+    },
+    {
+      "path": "/END23.PAC",
+      "bytes": 1740800,
+      "lba": 483249
+    },
+    {
+      "path": "/ENTRY.PAC",
+      "bytes": 47104,
+      "lba": 541210
+    },
+    {
+      "path": "/LOADER.BIN",
+      "bytes": 149344,
+      "lba": 543767
+    },
+    {
+      "path": "/LOGO.PAC",
+      "bytes": 14336,
+      "lba": 541233
+    },
+    {
+      "path": "/MAIGO.BIN",
+      "bytes": 14856,
+      "lba": 212393
+    },
+    {
+      "path": "/MANATEE.DRV",
+      "bytes": 33568,
+      "lba": 543840
+    },
+    {
+      "path": "/MEMORY.PAC",
+      "bytes": 47104,
+      "lba": 541240
+    },
+    {
+      "path": "/MSEL.PAC",
+      "bytes": 692224,
+      "lba": 541263
+    },
+    {
+      "path": "/NET.PAC",
+      "bytes": 110592,
+      "lba": 541601
+    },
+    {
+      "path": "/NW_MES.PAC",
+      "bytes": 268288,
+      "lba": 541655
+    },
+    {
+      "path": "/OP00.PAC",
+      "bytes": 163840,
+      "lba": 484925
+    },
+    {
+      "path": "/OP01.PAC",
+      "bytes": 163840,
+      "lba": 485005
+    },
+    {
+      "path": "/OP02.PAC",
+      "bytes": 163840,
+      "lba": 485085
+    },
+    {
+      "path": "/OP03.PAC",
+      "bytes": 163840,
+      "lba": 485165
+    },
+    {
+      "path": "/OP04.PAC",
+      "bytes": 161792,
+      "lba": 485245
+    },
+    {
+      "path": "/OP05.PAC",
+      "bytes": 161792,
+      "lba": 485324
+    },
+    {
+      "path": "/OP06.PAC",
+      "bytes": 163840,
+      "lba": 485403
+    },
+    {
+      "path": "/OP07.PAC",
+      "bytes": 165888,
+      "lba": 485483
+    },
+    {
+      "path": "/OP08.PAC",
+      "bytes": 167936,
+      "lba": 485564
+    },
+    {
+      "path": "/OP09.PAC",
+      "bytes": 165888,
+      "lba": 485646
+    },
+    {
+      "path": "/OP0A.PAC",
+      "bytes": 161792,
+      "lba": 485727
+    },
+    {
+      "path": "/OP0B.PAC",
+      "bytes": 159744,
+      "lba": 485806
+    },
+    {
+      "path": "/OP0C.PAC",
+      "bytes": 169984,
+      "lba": 485884
+    },
+    {
+      "path": "/OP0D.PAC",
+      "bytes": 163840,
+      "lba": 485967
+    },
+    {
+      "path": "/OP0E.PAC",
+      "bytes": 167936,
+      "lba": 486047
+    },
+    {
+      "path": "/OP0F.PAC",
+      "bytes": 159744,
+      "lba": 486129
+    },
+    {
+      "path": "/OP10.PAC",
+      "bytes": 159744,
+      "lba": 486207
+    },
+    {
+      "path": "/OP11.PAC",
+      "bytes": 157696,
+      "lba": 486285
+    },
+    {
+      "path": "/OP12.PAC",
+      "bytes": 159744,
+      "lba": 486362
+    },
+    {
+      "path": "/OP14.PAC",
+      "bytes": 161792,
+      "lba": 486440
+    },
+    {
+      "path": "/OP15.PAC",
+      "bytes": 167936,
+      "lba": 486519
+    },
+    {
+      "path": "/OP16.PAC",
+      "bytes": 163840,
+      "lba": 486601
+    },
+    {
+      "path": "/OP17.PAC",
+      "bytes": 165888,
+      "lba": 486681
+    },
+    {
+      "path": "/OP18.PAC",
+      "bytes": 159744,
+      "lba": 486762
+    },
+    {
+      "path": "/OP19.PAC",
+      "bytes": 167936,
+      "lba": 486840
+    },
+    {
+      "path": "/OP1A.PAC",
+      "bytes": 172032,
+      "lba": 486922
+    },
+    {
+      "path": "/OP1B.PAC",
+      "bytes": 161792,
+      "lba": 487006
+    },
+    {
+      "path": "/OP1C.PAC",
+      "bytes": 163840,
+      "lba": 487085
+    },
+    {
+      "path": "/OP1D.PAC",
+      "bytes": 161792,
+      "lba": 487165
+    },
+    {
+      "path": "/OP1E.PAC",
+      "bytes": 157696,
+      "lba": 487244
+    },
+    {
+      "path": "/OP1F.PAC",
+      "bytes": 155648,
+      "lba": 487321
+    },
+    {
+      "path": "/OP20.PAC",
+      "bytes": 161792,
+      "lba": 487397
+    },
+    {
+      "path": "/OP21.PAC",
+      "bytes": 155648,
+      "lba": 487476
+    },
+    {
+      "path": "/OP22.PAC",
+      "bytes": 161792,
+      "lba": 487552
+    },
+    {
+      "path": "/OP23.PAC",
+      "bytes": 165888,
+      "lba": 487631
+    },
+    {
+      "path": "/OP24.PAC",
+      "bytes": 165888,
+      "lba": 487712
+    },
+    {
+      "path": "/OPEN.PAC",
+      "bytes": 3287040,
+      "lba": 538863
+    },
+    {
+      "path": "/OPT.PAC",
+      "bytes": 270336,
+      "lba": 540468
+    },
+    {
+      "path": "/P0000.BIN",
+      "bytes": 2670592,
+      "lba": 212409
+    },
+    {
+      "path": "/P0000.DVI",
+      "bytes": 667648,
+      "lba": 538537
+    },
+    {
+      "path": "/P0010.BIN",
+      "bytes": 1949696,
+      "lba": 213713
+    },
+    {
+      "path": "/P0020.BIN",
+      "bytes": 17465344,
+      "lba": 214665
+    },
+    {
+      "path": "/P0030.BIN",
+      "bytes": 712704,
+      "lba": 223193
+    },
+    {
+      "path": "/P0040.BIN",
+      "bytes": 696320,
+      "lba": 223541
+    },
+    {
+      "path": "/P0040.DVI",
+      "bytes": 174080,
+      "lba": 538452
+    },
+    {
+      "path": "/P0050.BIN",
+      "bytes": 4857856,
+      "lba": 223881
+    },
+    {
+      "path": "/P0060.BIN",
+      "bytes": 966656,
+      "lba": 226253
+    },
+    {
+      "path": "/P0070.BIN",
+      "bytes": 3145728,
+      "lba": 226725
+    },
+    {
+      "path": "/P0080.BIN",
+      "bytes": 2670592,
+      "lba": 228261
+    },
+    {
+      "path": "/P0080.DVI",
+      "bytes": 667648,
+      "lba": 538126
+    },
+    {
+      "path": "/P0090.BIN",
+      "bytes": 2818048,
+      "lba": 229565
+    },
+    {
+      "path": "/P0090.DVI",
+      "bytes": 704512,
+      "lba": 537782
+    },
+    {
+      "path": "/P00A0.BIN",
+      "bytes": 2850816,
+      "lba": 230941
+    },
+    {
+      "path": "/P00B0.BIN",
+      "bytes": 3866624,
+      "lba": 232333
+    },
+    {
+      "path": "/P00C0.BIN",
+      "bytes": 10502144,
+      "lba": 234221
+    },
+    {
+      "path": "/P00D0.BIN",
+      "bytes": 10993664,
+      "lba": 239349
+    },
+    {
+      "path": "/P00E0.BIN",
+      "bytes": 10452992,
+      "lba": 244717
+    },
+    {
+      "path": "/P00F0.BIN",
+      "bytes": 13434880,
+      "lba": 249821
+    },
+    {
+      "path": "/P0100.BIN",
+      "bytes": 12795904,
+      "lba": 256381
+    },
+    {
+      "path": "/P0110.BIN",
+      "bytes": 8273920,
+      "lba": 262629
+    },
+    {
+      "path": "/P0120.BIN",
+      "bytes": 14876672,
+      "lba": 266669
+    },
+    {
+      "path": "/P0130.BIN",
+      "bytes": 10321920,
+      "lba": 273933
+    },
+    {
+      "path": "/P0140.BIN",
+      "bytes": 6553600,
+      "lba": 278973
+    },
+    {
+      "path": "/P0150.BIN",
+      "bytes": 7684096,
+      "lba": 282173
+    },
+    {
+      "path": "/P0160.BIN",
+      "bytes": 9502720,
+      "lba": 285925
+    },
+    {
+      "path": "/P0170.BIN",
+      "bytes": 14123008,
+      "lba": 290565
+    },
+    {
+      "path": "/P0180.BIN",
+      "bytes": 8142848,
+      "lba": 297461
+    },
+    {
+      "path": "/P0190.BIN",
+      "bytes": 12009472,
+      "lba": 301437
+    },
+    {
+      "path": "/P01A0.BIN",
+      "bytes": 9502720,
+      "lba": 307301
+    },
+    {
+      "path": "/P01B0.BIN",
+      "bytes": 9895936,
+      "lba": 311941
+    },
+    {
+      "path": "/P01C0.BIN",
+      "bytes": 9240576,
+      "lba": 316773
+    },
+    {
+      "path": "/P01D0.BIN",
+      "bytes": 15826944,
+      "lba": 321285
+    },
+    {
+      "path": "/P01E0.BIN",
+      "bytes": 12632064,
+      "lba": 329013
+    },
+    {
+      "path": "/P01F0.BIN",
+      "bytes": 11632640,
+      "lba": 335181
+    },
+    {
+      "path": "/P0200.BIN",
+      "bytes": 9404416,
+      "lba": 340861
+    },
+    {
+      "path": "/P0210.BIN",
+      "bytes": 11894784,
+      "lba": 345453
+    },
+    {
+      "path": "/P0220.BIN",
+      "bytes": 12877824,
+      "lba": 351261
+    },
+    {
+      "path": "/P0230.BIN",
+      "bytes": 10387456,
+      "lba": 357549
+    },
+    {
+      "path": "/P0240.BIN",
+      "bytes": 9306112,
+      "lba": 362621
+    },
+    {
+      "path": "/P0250.BIN",
+      "bytes": 13615104,
+      "lba": 367165
+    },
+    {
+      "path": "/P0260.BIN",
+      "bytes": 13910016,
+      "lba": 373813
+    },
+    {
+      "path": "/P0270.BIN",
+      "bytes": 11108352,
+      "lba": 380605
+    },
+    {
+      "path": "/P0280.BIN",
+      "bytes": 11206656,
+      "lba": 386029
+    },
+    {
+      "path": "/P0290.BIN",
+      "bytes": 10452992,
+      "lba": 391501
+    },
+    {
+      "path": "/P02A0.BIN",
+      "bytes": 14434304,
+      "lba": 396605
+    },
+    {
+      "path": "/P02B0.BIN",
+      "bytes": 9830400,
+      "lba": 403653
+    },
+    {
+      "path": "/P02C0.BIN",
+      "bytes": 13058048,
+      "lba": 408453
+    },
+    {
+      "path": "/P02D0.BIN",
+      "bytes": 14680064,
+      "lba": 414829
+    },
+    {
+      "path": "/P02E0.BIN",
+      "bytes": 12713984,
+      "lba": 421997
+    },
+    {
+      "path": "/P02F0.BIN",
+      "bytes": 13762560,
+      "lba": 428205
+    },
+    {
+      "path": "/P0300.BIN",
+      "bytes": 9846784,
+      "lba": 434925
+    },
+    {
+      "path": "/P0310.BIN",
+      "bytes": 10518528,
+      "lba": 439733
+    },
+    {
+      "path": "/P0320.BIN",
+      "bytes": 4407296,
+      "lba": 444869
+    },
+    {
+      "path": "/P0320.DVI",
+      "bytes": 1101824,
+      "lba": 537244
+    },
+    {
+      "path": "/P0330.BIN",
+      "bytes": 1024000,
+      "lba": 447021
+    },
+    {
+      "path": "/P0340.DVI",
+      "bytes": 2375680,
+      "lba": 536084
+    },
+    {
+      "path": "/PITU.PAC",
+      "bytes": 518144,
+      "lba": 540600
+    },
+    {
+      "path": "/PL00.PAC",
+      "bytes": 921600,
+      "lba": 511084
+    },
+    {
+      "path": "/PL00A.BIN",
+      "bytes": 57372,
+      "lba": 510925
+    },
+    {
+      "path": "/PL00B.BIN",
+      "bytes": 57372,
+      "lba": 510954
+    },
+    {
+      "path": "/PL00C.BIN",
+      "bytes": 57372,
+      "lba": 510983
+    },
+    {
+      "path": "/PL01.PAC",
+      "bytes": 886784,
+      "lba": 511672
+    },
+    {
+      "path": "/PL01A.BIN",
+      "bytes": 48260,
+      "lba": 511534
+    },
+    {
+      "path": "/PL01B.BIN",
+      "bytes": 48260,
+      "lba": 511558
+    },
+    {
+      "path": "/PL01C.BIN",
+      "bytes": 48260,
+      "lba": 511582
+    },
+    {
+      "path": "/PL02.PAC",
+      "bytes": 878592,
+      "lba": 512369
+    },
+    {
+      "path": "/PL02A.BIN",
+      "bytes": 66592,
+      "lba": 512105
+    },
+    {
+      "path": "/PL02B.BIN",
+      "bytes": 66592,
+      "lba": 512138
+    },
+    {
+      "path": "/PL02C.BIN",
+      "bytes": 66592,
+      "lba": 512171
+    },
+    {
+      "path": "/PL03.PAC",
+      "bytes": 821248,
+      "lba": 513365
+    },
+    {
+      "path": "/PL03A.BIN",
+      "bytes": 47368,
+      "lba": 513227
+    },
+    {
+      "path": "/PL03B.BIN",
+      "bytes": 47368,
+      "lba": 513251
+    },
+    {
+      "path": "/PL03C.BIN",
+      "bytes": 47368,
+      "lba": 513275
+    },
+    {
+      "path": "/PL04.PAC",
+      "bytes": 849920,
+      "lba": 513933
+    },
+    {
+      "path": "/PL04A.BIN",
+      "bytes": 63104,
+      "lba": 513766
+    },
+    {
+      "path": "/PL04B.BIN",
+      "bytes": 63104,
+      "lba": 513797
+    },
+    {
+      "path": "/PL04C.BIN",
+      "bytes": 63104,
+      "lba": 513828
+    },
+    {
+      "path": "/PL05.PAC",
+      "bytes": 954368,
+      "lba": 514987
+    },
+    {
+      "path": "/PL05A.BIN",
+      "bytes": 43896,
+      "lba": 514855
+    },
+    {
+      "path": "/PL05B.BIN",
+      "bytes": 43896,
+      "lba": 514877
+    },
+    {
+      "path": "/PL05C.BIN",
+      "bytes": 43896,
+      "lba": 514899
+    },
+    {
+      "path": "/PL06.PAC",
+      "bytes": 1030144,
+      "lba": 515606
+    },
+    {
+      "path": "/PL06A.BIN",
+      "bytes": 58192,
+      "lba": 515453
+    },
+    {
+      "path": "/PL06B.BIN",
+      "bytes": 58192,
+      "lba": 515482
+    },
+    {
+      "path": "/PL06C.BIN",
+      "bytes": 58192,
+      "lba": 515511
+    },
+    {
+      "path": "/PL07.PAC",
+      "bytes": 808960,
+      "lba": 516944
+    },
+    {
+      "path": "/PL07A.BIN",
+      "bytes": 59864,
+      "lba": 516788
+    },
+    {
+      "path": "/PL07B.BIN",
+      "bytes": 59864,
+      "lba": 516818
+    },
+    {
+      "path": "/PL07C.BIN",
+      "bytes": 59864,
+      "lba": 516848
+    },
+    {
+      "path": "/PL08.PAC",
+      "bytes": 1138688,
+      "lba": 517506
+    },
+    {
+      "path": "/PL08A.BIN",
+      "bytes": 63036,
+      "lba": 517339
+    },
+    {
+      "path": "/PL08B.BIN",
+      "bytes": 63036,
+      "lba": 517370
+    },
+    {
+      "path": "/PL08C.BIN",
+      "bytes": 63036,
+      "lba": 517401
+    },
+    {
+      "path": "/PL09.PAC",
+      "bytes": 1220608,
+      "lba": 518235
+    },
+    {
+      "path": "/PL09A.BIN",
+      "bytes": 65684,
+      "lba": 518062
+    },
+    {
+      "path": "/PL09B.BIN",
+      "bytes": 65684,
+      "lba": 518095
+    },
+    {
+      "path": "/PL09C.BIN",
+      "bytes": 65684,
+      "lba": 518128
+    },
+    {
+      "path": "/PL0A.PAC",
+      "bytes": 1280000,
+      "lba": 518969
+    },
+    {
+      "path": "/PL0AA.BIN",
+      "bytes": 47248,
+      "lba": 518831
+    },
+    {
+      "path": "/PL0AB.BIN",
+      "bytes": 47248,
+      "lba": 518855
+    },
+    {
+      "path": "/PL0AC.BIN",
+      "bytes": 47248,
+      "lba": 518879
+    },
+    {
+      "path": "/PL0B.PAC",
+      "bytes": 913408,
+      "lba": 519752
+    },
+    {
+      "path": "/PL0BA.BIN",
+      "bytes": 57044,
+      "lba": 519594
+    },
+    {
+      "path": "/PL0BB.BIN",
+      "bytes": 57044,
+      "lba": 519622
+    },
+    {
+      "path": "/PL0BC.BIN",
+      "bytes": 57044,
+      "lba": 519650
+    },
+    {
+      "path": "/PL0C.PAC",
+      "bytes": 798720,
+      "lba": 520347
+    },
+    {
+      "path": "/PL0CA.BIN",
+      "bytes": 49728,
+      "lba": 520198
+    },
+    {
+      "path": "/PL0CB.BIN",
+      "bytes": 49728,
+      "lba": 520223
+    },
+    {
+      "path": "/PL0CC.BIN",
+      "bytes": 49728,
+      "lba": 520248
+    },
+    {
+      "path": "/PL0D.PAC",
+      "bytes": 1114112,
+      "lba": 520880
+    },
+    {
+      "path": "/PL0DA.BIN",
+      "bytes": 45128,
+      "lba": 520737
+    },
+    {
+      "path": "/PL0DB.BIN",
+      "bytes": 45128,
+      "lba": 520760
+    },
+    {
+      "path": "/PL0DC.BIN",
+      "bytes": 45128,
+      "lba": 520783
+    },
+    {
+      "path": "/PL0E.PAC",
+      "bytes": 1144832,
+      "lba": 521594
+    },
+    {
+      "path": "/PL0EA.BIN",
+      "bytes": 64600,
+      "lba": 521424
+    },
+    {
+      "path": "/PL0EB.BIN",
+      "bytes": 64600,
+      "lba": 521456
+    },
+    {
+      "path": "/PL0EC.BIN",
+      "bytes": 64600,
+      "lba": 521488
+    },
+    {
+      "path": "/PL0F.PAC",
+      "bytes": 1144832,
+      "lba": 522323
+    },
+    {
+      "path": "/PL0FA.BIN",
+      "bytes": 64724,
+      "lba": 522153
+    },
+    {
+      "path": "/PL0FB.BIN",
+      "bytes": 64724,
+      "lba": 522185
+    },
+    {
+      "path": "/PL0FC.BIN",
+      "bytes": 64724,
+      "lba": 522217
+    },
+    {
+      "path": "/PL10.PAC",
+      "bytes": 1445888,
+      "lba": 523044
+    },
+    {
+      "path": "/PL10A.BIN",
+      "bytes": 64832,
+      "lba": 522882
+    },
+    {
+      "path": "/PL10B.BIN",
+      "bytes": 64832,
+      "lba": 522914
+    },
+    {
+      "path": "/PL10C.BIN",
+      "bytes": 64832,
+      "lba": 522946
+    },
+    {
+      "path": "/PL11.PAC",
+      "bytes": 1105920,
+      "lba": 523927
+    },
+    {
+      "path": "/PL11A.BIN",
+      "bytes": 74504,
+      "lba": 523750
+    },
+    {
+      "path": "/PL11B.BIN",
+      "bytes": 74504,
+      "lba": 523787
+    },
+    {
+      "path": "/PL11C.BIN",
+      "bytes": 74504,
+      "lba": 523824
+    },
+    {
+      "path": "/PL12.PAC",
+      "bytes": 854016,
+      "lba": 514438
+    },
+    {
+      "path": "/PL12A.BIN",
+      "bytes": 61056,
+      "lba": 514348
+    },
+    {
+      "path": "/PL12B.BIN",
+      "bytes": 61056,
+      "lba": 514378
+    },
+    {
+      "path": "/PL12C.BIN",
+      "bytes": 61056,
+      "lba": 514408
+    },
+    {
+      "path": "/PL13.PAC",
+      "bytes": 1105920,
+      "lba": 524467
+    },
+    {
+      "path": "/PL14.PAC",
+      "bytes": 1212416,
+      "lba": 516196
+    },
+    {
+      "path": "/PL14A.BIN",
+      "bytes": 58628,
+      "lba": 516109
+    },
+    {
+      "path": "/PL14B.BIN",
+      "bytes": 58628,
+      "lba": 516138
+    },
+    {
+      "path": "/PL14C.BIN",
+      "bytes": 58628,
+      "lba": 516167
+    },
+    {
+      "path": "/PL15.PAC",
+      "bytes": 782336,
+      "lba": 525127
+    },
+    {
+      "path": "/PL15A.BIN",
+      "bytes": 35172,
+      "lba": 525007
+    },
+    {
+      "path": "/PL15B.BIN",
+      "bytes": 35172,
+      "lba": 525025
+    },
+    {
+      "path": "/PL15C.BIN",
+      "bytes": 35172,
+      "lba": 525043
+    },
+    {
+      "path": "/PL16.PAC",
+      "bytes": 1007616,
+      "lba": 526178
+    },
+    {
+      "path": "/PL16A.BIN",
+      "bytes": 63092,
+      "lba": 526011
+    },
+    {
+      "path": "/PL16B.BIN",
+      "bytes": 63092,
+      "lba": 526042
+    },
+    {
+      "path": "/PL16C.BIN",
+      "bytes": 63092,
+      "lba": 526073
+    },
+    {
+      "path": "/PL17.PAC",
+      "bytes": 923648,
+      "lba": 526832
+    },
+    {
+      "path": "/PL17A.BIN",
+      "bytes": 63880,
+      "lba": 526670
+    },
+    {
+      "path": "/PL17B.BIN",
+      "bytes": 63880,
+      "lba": 526702
+    },
+    {
+      "path": "/PL17C.BIN",
+      "bytes": 63880,
+      "lba": 526734
+    },
+    {
+      "path": "/PL18.PAC",
+      "bytes": 1054720,
+      "lba": 527409
+    },
+    {
+      "path": "/PL18A.BIN",
+      "bytes": 40828,
+      "lba": 527283
+    },
+    {
+      "path": "/PL18B.BIN",
+      "bytes": 40828,
+      "lba": 527303
+    },
+    {
+      "path": "/PL18C.BIN",
+      "bytes": 40828,
+      "lba": 527323
+    },
+    {
+      "path": "/PL19.PAC",
+      "bytes": 1392640,
+      "lba": 528082
+    },
+    {
+      "path": "/PL19A.BIN",
+      "bytes": 56832,
+      "lba": 527924
+    },
+    {
+      "path": "/PL19B.BIN",
+      "bytes": 56832,
+      "lba": 527952
+    },
+    {
+      "path": "/PL19C.BIN",
+      "bytes": 56832,
+      "lba": 527980
+    },
+    {
+      "path": "/PL1A.PAC",
+      "bytes": 1380352,
+      "lba": 528964
+    },
+    {
+      "path": "/PL1AA.BIN",
+      "bytes": 71732,
+      "lba": 528762
+    },
+    {
+      "path": "/PL1AB.BIN",
+      "bytes": 71732,
+      "lba": 528798
+    },
+    {
+      "path": "/PL1AC.BIN",
+      "bytes": 71732,
+      "lba": 528834
+    },
+    {
+      "path": "/PL1B.PAC",
+      "bytes": 1275904,
+      "lba": 529797
+    },
+    {
+      "path": "/PL1BA.BIN",
+      "bytes": 62996,
+      "lba": 529638
+    },
+    {
+      "path": "/PL1BB.BIN",
+      "bytes": 62996,
+      "lba": 529669
+    },
+    {
+      "path": "/PL1BC.BIN",
+      "bytes": 62996,
+      "lba": 529700
+    },
+    {
+      "path": "/PL1C.PAC",
+      "bytes": 1253376,
+      "lba": 530576
+    },
+    {
+      "path": "/PL1CA.BIN",
+      "bytes": 60528,
+      "lba": 530420
+    },
+    {
+      "path": "/PL1CB.BIN",
+      "bytes": 60528,
+      "lba": 530450
+    },
+    {
+      "path": "/PL1CC.BIN",
+      "bytes": 60528,
+      "lba": 530480
+    },
+    {
+      "path": "/PL1D.PAC",
+      "bytes": 1251328,
+      "lba": 531350
+    },
+    {
+      "path": "/PL1DA.BIN",
+      "bytes": 50616,
+      "lba": 531188
+    },
+    {
+      "path": "/PL1DB.BIN",
+      "bytes": 50616,
+      "lba": 531213
+    },
+    {
+      "path": "/PL1DC.BIN",
+      "bytes": 50616,
+      "lba": 531238
+    },
+    {
+      "path": "/PL1E.PAC",
+      "bytes": 1099776,
+      "lba": 532111
+    },
+    {
+      "path": "/PL1EA.BIN",
+      "bytes": 55696,
+      "lba": 531961
+    },
+    {
+      "path": "/PL1EB.BIN",
+      "bytes": 55696,
+      "lba": 531989
+    },
+    {
+      "path": "/PL1EC.BIN",
+      "bytes": 55696,
+      "lba": 532017
+    },
+    {
+      "path": "/PL1F.PAC",
+      "bytes": 1140736,
+      "lba": 532810
+    },
+    {
+      "path": "/PL1FA.BIN",
+      "bytes": 64836,
+      "lba": 532648
+    },
+    {
+      "path": "/PL1FB.BIN",
+      "bytes": 64836,
+      "lba": 532680
+    },
+    {
+      "path": "/PL1FC.BIN",
+      "bytes": 64836,
+      "lba": 532712
+    },
+    {
+      "path": "/PL20.PAC",
+      "bytes": 1103872,
+      "lba": 533496
+    },
+    {
+      "path": "/PL20A.BIN",
+      "bytes": 42616,
+      "lba": 533367
+    },
+    {
+      "path": "/PL20B.BIN",
+      "bytes": 42616,
+      "lba": 533388
+    },
+    {
+      "path": "/PL20C.BIN",
+      "bytes": 42616,
+      "lba": 533409
+    },
+    {
+      "path": "/PL21.PAC",
+      "bytes": 978944,
+      "lba": 534175
+    },
+    {
+      "path": "/PL21A.BIN",
+      "bytes": 44648,
+      "lba": 534035
+    },
+    {
+      "path": "/PL21B.BIN",
+      "bytes": 44648,
+      "lba": 534057
+    },
+    {
+      "path": "/PL21C.BIN",
+      "bytes": 44648,
+      "lba": 534079
+    },
+    {
+      "path": "/PL22.PAC",
+      "bytes": 1124352,
+      "lba": 534787
+    },
+    {
+      "path": "/PL22A.BIN",
+      "bytes": 39480,
+      "lba": 534653
+    },
+    {
+      "path": "/PL22B.BIN",
+      "bytes": 39480,
+      "lba": 534673
+    },
+    {
+      "path": "/PL22C.BIN",
+      "bytes": 39480,
+      "lba": 534693
+    },
+    {
+      "path": "/PL23.PAC",
+      "bytes": 1280000,
+      "lba": 535459
+    },
+    {
+      "path": "/PL23A.BIN",
+      "bytes": 38308,
+      "lba": 535336
+    },
+    {
+      "path": "/PL23B.BIN",
+      "bytes": 38308,
+      "lba": 535355
+    },
+    {
+      "path": "/PL23C.BIN",
+      "bytes": 38308,
+      "lba": 535374
+    },
+    {
+      "path": "/PL24.PAC",
+      "bytes": 878592,
+      "lba": 512798
+    },
+    {
+      "path": "/PL24A.BIN",
+      "bytes": 66788,
+      "lba": 512204
+    },
+    {
+      "path": "/PL24B.BIN",
+      "bytes": 66788,
+      "lba": 512237
+    },
+    {
+      "path": "/PL24C.BIN",
+      "bytes": 66788,
+      "lba": 512270
+    },
+    {
+      "path": "/PL25.PAC",
+      "bytes": 911360,
+      "lba": 525566
+    },
+    {
+      "path": "/PL25A.BIN",
+      "bytes": 37436,
+      "lba": 525509
+    },
+    {
+      "path": "/PL25B.BIN",
+      "bytes": 37436,
+      "lba": 525528
+    },
+    {
+      "path": "/PL25C.BIN",
+      "bytes": 37436,
+      "lba": 525547
+    },
+    {
+      "path": "/RK00.PAC",
+      "bytes": 38912,
+      "lba": 484155
+    },
+    {
+      "path": "/RK01.PAC",
+      "bytes": 36864,
+      "lba": 484174
+    },
+    {
+      "path": "/RK02.PAC",
+      "bytes": 36864,
+      "lba": 484192
+    },
+    {
+      "path": "/RK03.PAC",
+      "bytes": 43008,
+      "lba": 484210
+    },
+    {
+      "path": "/RK04.PAC",
+      "bytes": 30720,
+      "lba": 484231
+    },
+    {
+      "path": "/RK05.PAC",
+      "bytes": 36864,
+      "lba": 484246
+    },
+    {
+      "path": "/RK06.PAC",
+      "bytes": 45056,
+      "lba": 484264
+    },
+    {
+      "path": "/RK07.PAC",
+      "bytes": 34816,
+      "lba": 484286
+    },
+    {
+      "path": "/RK08.PAC",
+      "bytes": 49152,
+      "lba": 484303
+    },
+    {
+      "path": "/RK09.PAC",
+      "bytes": 59392,
+      "lba": 484327
+    },
+    {
+      "path": "/RK0A.PAC",
+      "bytes": 49152,
+      "lba": 484356
+    },
+    {
+      "path": "/RK0B.PAC",
+      "bytes": 38912,
+      "lba": 484380
+    },
+    {
+      "path": "/RK0C.PAC",
+      "bytes": 32768,
+      "lba": 484399
+    },
+    {
+      "path": "/RK0D.PAC",
+      "bytes": 45056,
+      "lba": 484415
+    },
+    {
+      "path": "/RK0E.PAC",
+      "bytes": 47104,
+      "lba": 484437
+    },
+    {
+      "path": "/RK0F.PAC",
+      "bytes": 49152,
+      "lba": 484460
+    },
+    {
+      "path": "/RK10.PAC",
+      "bytes": 55296,
+      "lba": 484484
+    },
+    {
+      "path": "/RK11.PAC",
+      "bytes": 40960,
+      "lba": 484511
+    },
+    {
+      "path": "/RK12.PAC",
+      "bytes": 32768,
+      "lba": 484531
+    },
+    {
+      "path": "/RK14.PAC",
+      "bytes": 47104,
+      "lba": 484547
+    },
+    {
+      "path": "/RK15.PAC",
+      "bytes": 45056,
+      "lba": 484570
+    },
+    {
+      "path": "/RK16.PAC",
+      "bytes": 45056,
+      "lba": 484592
+    },
+    {
+      "path": "/RK17.PAC",
+      "bytes": 36864,
+      "lba": 484614
+    },
+    {
+      "path": "/RK18.PAC",
+      "bytes": 43008,
+      "lba": 484632
+    },
+    {
+      "path": "/RK19.PAC",
+      "bytes": 55296,
+      "lba": 484653
+    },
+    {
+      "path": "/RK1A.PAC",
+      "bytes": 55296,
+      "lba": 484680
+    },
+    {
+      "path": "/RK1B.PAC",
+      "bytes": 38912,
+      "lba": 484707
+    },
+    {
+      "path": "/RK1C.PAC",
+      "bytes": 49152,
+      "lba": 484726
+    },
+    {
+      "path": "/RK1D.PAC",
+      "bytes": 45056,
+      "lba": 484750
+    },
+    {
+      "path": "/RK1E.PAC",
+      "bytes": 38912,
+      "lba": 484772
+    },
+    {
+      "path": "/RK1F.PAC",
+      "bytes": 40960,
+      "lba": 484791
+    },
+    {
+      "path": "/RK20.PAC",
+      "bytes": 53248,
+      "lba": 484811
+    },
+    {
+      "path": "/RK21.PAC",
+      "bytes": 53248,
+      "lba": 484837
+    },
+    {
+      "path": "/RK22.PAC",
+      "bytes": 43008,
+      "lba": 484863
+    },
+    {
+      "path": "/RK23.PAC",
+      "bytes": 43008,
+      "lba": 484884
+    },
+    {
+      "path": "/RK24.PAC",
+      "bytes": 40960,
+      "lba": 484905
+    },
+    {
+      "path": "/RK_COM.PAC",
+      "bytes": 114688,
+      "lba": 484099
+    },
+    {
+      "path": "/SD_NR.BIN",
+      "bytes": 1280,
+      "lba": 543857
+    },
+    {
+      "path": "/SD_SE.BIN",
+      "bytes": 1072,
+      "lba": 543858
+    },
+    {
+      "path": "/SEL.PAC",
+      "bytes": 780288,
+      "lba": 542160
+    },
+    {
+      "path": "/SEL0.PAC",
+      "bytes": 262144,
+      "lba": 542541
+    },
+    {
+      "path": "/SELECT.PAC",
+      "bytes": 1153024,
+      "lba": 542669
+    },
+    {
+      "path": "/SG_DPLDR.BIN",
+      "bytes": 14856,
+      "lba": 212401
+    },
+    {
+      "path": "/SIGN.PAC",
+      "bytes": 55296,
+      "lba": 543232
+    },
+    {
+      "path": "/ST00.PAC",
+      "bytes": 849920,
+      "lba": 494721
+    },
+    {
+      "path": "/ST01.PAC",
+      "bytes": 960512,
+      "lba": 495136
+    },
+    {
+      "path": "/ST02.PAC",
+      "bytes": 593920,
+      "lba": 495605
+    },
+    {
+      "path": "/ST03.PAC",
+      "bytes": 827392,
+      "lba": 495895
+    },
+    {
+      "path": "/ST04.PAC",
+      "bytes": 1886208,
+      "lba": 496299
+    },
+    {
+      "path": "/ST05.PAC",
+      "bytes": 688128,
+      "lba": 497220
+    },
+    {
+      "path": "/ST06.PAC",
+      "bytes": 958464,
+      "lba": 497556
+    },
+    {
+      "path": "/ST07.PAC",
+      "bytes": 714752,
+      "lba": 498024
+    },
+    {
+      "path": "/ST08.PAC",
+      "bytes": 708608,
+      "lba": 498373
+    },
+    {
+      "path": "/ST09.PAC",
+      "bytes": 724992,
+      "lba": 498719
+    },
+    {
+      "path": "/ST0A.PAC",
+      "bytes": 1925120,
+      "lba": 499073
+    },
+    {
+      "path": "/ST0B.PAC",
+      "bytes": 561152,
+      "lba": 500013
+    },
+    {
+      "path": "/ST0C.PAC",
+      "bytes": 821248,
+      "lba": 500287
+    },
+    {
+      "path": "/ST0D.PAC",
+      "bytes": 821248,
+      "lba": 500688
+    },
+    {
+      "path": "/ST0E.PAC",
+      "bytes": 839680,
+      "lba": 501089
+    },
+    {
+      "path": "/ST0F.PAC",
+      "bytes": 954368,
+      "lba": 501499
+    },
+    {
+      "path": "/ST10.PAC",
+      "bytes": 776192,
+      "lba": 501965
+    },
+    {
+      "path": "/ST11.PAC",
+      "bytes": 821248,
+      "lba": 502344
+    },
+    {
+      "path": "/ST15.PAC",
+      "bytes": 1304576,
+      "lba": 502745
+    },
+    {
+      "path": "/ST16.PAC",
+      "bytes": 1136640,
+      "lba": 503382
+    },
+    {
+      "path": "/ST17.PAC",
+      "bytes": 593920,
+      "lba": 503937
+    },
+    {
+      "path": "/ST18.PAC",
+      "bytes": 542720,
+      "lba": 504227
+    },
+    {
+      "path": "/ST19.PAC",
+      "bytes": 1087488,
+      "lba": 504492
+    },
+    {
+      "path": "/ST1A.PAC",
+      "bytes": 1087488,
+      "lba": 505023
+    },
+    {
+      "path": "/ST1B.PAC",
+      "bytes": 954368,
+      "lba": 505554
+    },
+    {
+      "path": "/ST1C.PAC",
+      "bytes": 821248,
+      "lba": 506020
+    },
+    {
+      "path": "/ST1D.PAC",
+      "bytes": 555008,
+      "lba": 506421
+    },
+    {
+      "path": "/ST1E.PAC",
+      "bytes": 1925120,
+      "lba": 506692
+    },
+    {
+      "path": "/ST20.PAC",
+      "bytes": 595968,
+      "lba": 507632
+    },
+    {
+      "path": "/ST21.PAC",
+      "bytes": 954368,
+      "lba": 507923
+    },
+    {
+      "path": "/ST22.PAC",
+      "bytes": 780288,
+      "lba": 508389
+    },
+    {
+      "path": "/ST23.PAC",
+      "bytes": 821248,
+      "lba": 508770
+    },
+    {
+      "path": "/ST24.PAC",
+      "bytes": 593920,
+      "lba": 509171
+    },
+    {
+      "path": "/ST25.PAC",
+      "bytes": 552960,
+      "lba": 509461
+    },
+    {
+      "path": "/ST26.PAC",
+      "bytes": 552960,
+      "lba": 509731
+    },
+    {
+      "path": "/ST27.PAC",
+      "bytes": 552960,
+      "lba": 510001
+    },
+    {
+      "path": "/ST28.PAC",
+      "bytes": 552960,
+      "lba": 510271
+    },
+    {
+      "path": "/ST29.PAC",
+      "bytes": 589824,
+      "lba": 510541
+    },
+    {
+      "path": "/TITLE.PAC",
+      "bytes": 430080,
+      "lba": 541786
+    },
+    {
+      "path": "/TITLESND.PAC",
+      "bytes": 335872,
+      "lba": 541996
+    },
+    {
+      "path": "/VRAM.PVM",
+      "bytes": 1049152,
+      "lba": 543859
+    },
+    {
+      "path": "/WIN00.PAC",
+      "bytes": 385024,
+      "lba": 487793
+    },
+    {
+      "path": "/WIN01.PAC",
+      "bytes": 391168,
+      "lba": 487981
+    },
+    {
+      "path": "/WIN02.PAC",
+      "bytes": 385024,
+      "lba": 488172
+    },
+    {
+      "path": "/WIN03.PAC",
+      "bytes": 380928,
+      "lba": 488360
+    },
+    {
+      "path": "/WIN04.PAC",
+      "bytes": 380928,
+      "lba": 488546
+    },
+    {
+      "path": "/WIN05.PAC",
+      "bytes": 382976,
+      "lba": 488732
+    },
+    {
+      "path": "/WIN06.PAC",
+      "bytes": 385024,
+      "lba": 488919
+    },
+    {
+      "path": "/WIN07.PAC",
+      "bytes": 380928,
+      "lba": 489107
+    },
+    {
+      "path": "/WIN08.PAC",
+      "bytes": 387072,
+      "lba": 489293
+    },
+    {
+      "path": "/WIN09.PAC",
+      "bytes": 385024,
+      "lba": 489482
+    },
+    {
+      "path": "/WIN0A.PAC",
+      "bytes": 382976,
+      "lba": 489670
+    },
+    {
+      "path": "/WIN0B.PAC",
+      "bytes": 376832,
+      "lba": 489857
+    },
+    {
+      "path": "/WIN0C.PAC",
+      "bytes": 380928,
+      "lba": 490041
+    },
+    {
+      "path": "/WIN0D.PAC",
+      "bytes": 382976,
+      "lba": 490227
+    },
+    {
+      "path": "/WIN0E.PAC",
+      "bytes": 380928,
+      "lba": 490414
+    },
+    {
+      "path": "/WIN0F.PAC",
+      "bytes": 385024,
+      "lba": 490600
+    },
+    {
+      "path": "/WIN10.PAC",
+      "bytes": 380928,
+      "lba": 490788
+    },
+    {
+      "path": "/WIN11.PAC",
+      "bytes": 387072,
+      "lba": 490974
+    },
+    {
+      "path": "/WIN12.PAC",
+      "bytes": 387072,
+      "lba": 491163
+    },
+    {
+      "path": "/WIN14.PAC",
+      "bytes": 387072,
+      "lba": 491352
+    },
+    {
+      "path": "/WIN15.PAC",
+      "bytes": 385024,
+      "lba": 491541
+    },
+    {
+      "path": "/WIN16.PAC",
+      "bytes": 385024,
+      "lba": 491729
+    },
+    {
+      "path": "/WIN17.PAC",
+      "bytes": 382976,
+      "lba": 491917
+    },
+    {
+      "path": "/WIN18.PAC",
+      "bytes": 380928,
+      "lba": 492104
+    },
+    {
+      "path": "/WIN19.PAC",
+      "bytes": 380928,
+      "lba": 492290
+    },
+    {
+      "path": "/WIN1A.PAC",
+      "bytes": 385024,
+      "lba": 492476
+    },
+    {
+      "path": "/WIN1B.PAC",
+      "bytes": 380928,
+      "lba": 492664
+    },
+    {
+      "path": "/WIN1C.PAC",
+      "bytes": 387072,
+      "lba": 492850
+    },
+    {
+      "path": "/WIN1D.PAC",
+      "bytes": 387072,
+      "lba": 493039
+    },
+    {
+      "path": "/WIN1E.PAC",
+      "bytes": 380928,
+      "lba": 493228
+    },
+    {
+      "path": "/WIN1F.PAC",
+      "bytes": 382976,
+      "lba": 493414
+    },
+    {
+      "path": "/WIN20.PAC",
+      "bytes": 380928,
+      "lba": 493601
+    },
+    {
+      "path": "/WIN21.PAC",
+      "bytes": 376832,
+      "lba": 493787
+    },
+    {
+      "path": "/WIN22.PAC",
+      "bytes": 378880,
+      "lba": 493971
+    },
+    {
+      "path": "/WIN23.PAC",
+      "bytes": 382976,
+      "lba": 494156
+    },
+    {
+      "path": "/WIN24.PAC",
+      "bytes": 385024,
+      "lba": 494343
+    },
+    {
+      "path": "/WIN25.PAC",
+      "bytes": 389120,
+      "lba": 494531
+    },
+    {
+      "path": "/WORLD.PAC",
+      "bytes": 217088,
+      "lba": 540853
+    },
+    {
+      "path": "/WR_LOAD.PAC",
+      "bytes": 36864,
+      "lba": 540959
+    },
+    {
+      "path": "/WR_SCR.PAC",
+      "bytes": 401408,
+      "lba": 540977
+    },
+    {
+      "path": "/ZERO3.MLT",
+      "bytes": 1044992,
+      "lba": 544372
+    },
+    {
+      "path": "/ZERO3.PVR",
+      "bytes": 524304,
+      "lba": 544883
+    },
+    {
+      "path": "/ZETT.PAC",
+      "bytes": 75776,
+      "lba": 541173
+    },
+    {
+      "path": "/DPWWW/INDEX.HTM",
+      "bytes": 898,
+      "lba": 210826
+    },
+    {
+      "path": "/DPWWW/SPACER.GIF",
+      "bytes": 43,
+      "lba": 210825
+    },
+    {
+      "path": "/DPWWW/TOP01.GIF",
+      "bytes": 5299,
+      "lba": 210806
+    },
+    {
+      "path": "/DPWWW/TOP02.GIF",
+      "bytes": 3772,
+      "lba": 210809
+    },
+    {
+      "path": "/DPWWW/TOP03.GIF",
+      "bytes": 21558,
+      "lba": 210811
+    },
+    {
+      "path": "/DPWWW/TOP04.GIF",
+      "bytes": 1710,
+      "lba": 210822
+    },
+    {
+      "path": "/DPWWW/TOP06.GIF",
+      "bytes": 1607,
+      "lba": 210823
+    },
+    {
+      "path": "/DPWWW/TOP07.GIF",
+      "bytes": 1297,
+      "lba": 210824
+    },
+    {
+      "path": "/DPWWW/WARNING/LOCAL_AUTH01_UK.HTM",
+      "bytes": 1135,
+      "lba": 210978
+    },
+    {
+      "path": "/DPWWW/WARNING/LOGONFAIL_UK.GIF",
+      "bytes": 1016,
+      "lba": 210979
+    },
+    {
+      "path": "/DPWWW/WARNING/RECONFAIL_UK.GIF",
+      "bytes": 546,
+      "lba": 210980
+    },
+    {
+      "path": "/DPWWW/DPHELP/INDEX.HTML",
+      "bytes": 1519,
+      "lba": 210827
+    },
+    {
+      "path": "/DPWWW/DPHELP/HTML/01.HTML",
+      "bytes": 1162,
+      "lba": 210828
+    },
+    {
+      "path": "/DPWWW/DPHELP/HTML/02.HTML",
+      "bytes": 9964,
+      "lba": 210829
+    },
+    {
+      "path": "/DPWWW/DPHELP/HTML/03.HTML",
+      "bytes": 882,
+      "lba": 210834
+    },
+    {
+      "path": "/DPWWW/DPHELP/HTML/04.HTML",
+      "bytes": 2429,
+      "lba": 210835
+    },
+    {
+      "path": "/DPWWW/DPHELP/HTML/05.HTML",
+      "bytes": 1520,
+      "lba": 210837
+    },
+    {
+      "path": "/DPWWW/DPHELP/HTML/06.HTML",
+      "bytes": 2562,
+      "lba": 210838
+    },
+    {
+      "path": "/DPWWW/DPHELP/HTML/07.HTML",
+      "bytes": 2261,
+      "lba": 210840
+    },
+    {
+      "path": "/DPWWW/DPHELP/HTML/ACCESS.JPG",
+      "bytes": 7157,
+      "lba": 210842
+    },
+    {
+      "path": "/DPWWW/DPHELP/HTML/ADX.JPG",
+      "bytes": 6344,
+      "lba": 210846
+    },
+    {
+      "path": "/DPWWW/DPHELP/HTML/CONN.JPG",
+      "bytes": 50785,
+      "lba": 210850
+    },
+    {
+      "path": "/DPWWW/DPHELP/HTML/EW.HTML",
+      "bytes": 2135,
+      "lba": 210875
+    },
+    {
+      "path": "/DPWWW/DPHELP/HTML/GS.HTML",
+      "bytes": 2265,
+      "lba": 210877
+    },
+    {
+      "path": "/DPWWW/DPHELP/HTML/JV_LITE.JPG",
+      "bytes": 5399,
+      "lba": 210879
+    },
+    {
+      "path": "/DPWWW/DPHELP/HTML/KB.JPG",
+      "bytes": 111231,
+      "lba": 210882
+    },
+    {
+      "path": "/DPWWW/DPHELP/HTML/LOGO.JPG",
+      "bytes": 13546,
+      "lba": 210937
+    },
+    {
+      "path": "/DPWWW/DPHELP/HTML/MACROMEDIA.JPG",
+      "bytes": 6480,
+      "lba": 210944
+    },
+    {
+      "path": "/DPWWW/DPHELP/HTML/MPEGSOFDEC.JPG",
+      "bytes": 6299,
+      "lba": 210948
+    },
+    {
+      "path": "/DPWWW/DPHELP/HTML/NETFRONT.JPG",
+      "bytes": 10030,
+      "lba": 210952
+    },
+    {
+      "path": "/DPWWW/DPHELP/HTML/PAD.JPG",
+      "bytes": 42854,
+      "lba": 210957
+    },
+    {
+      "path": "/DPTEX/C_M_S.PVR",
+      "bytes": 524320,
+      "lba": 208770
+    },
+    {
+      "path": "/DPTEX/C_NAME.PVR",
+      "bytes": 67616,
+      "lba": 209027
+    },
+    {
+      "path": "/DPTEX/FLAGTEX001.PVR",
+      "bytes": 524320,
+      "lba": 209129
+    },
+    {
+      "path": "/DPTEX/FLAGTEX002.PVR",
+      "bytes": 524320,
+      "lba": 209386
+    },
+    {
+      "path": "/DPTEX/F_BGTEX01.PVR",
+      "bytes": 67616,
+      "lba": 209061
+    },
+    {
+      "path": "/DPTEX/F_BGTEX02.PVR",
+      "bytes": 67616,
+      "lba": 209095
+    },
+    {
+      "path": "/DPTEX/JYOUCYU0.PVR",
+      "bytes": 524320,
+      "lba": 209643
+    },
+    {
+      "path": "/DPTEX/JYOUCYU1.PVR",
+      "bytes": 67616,
+      "lba": 209900
+    },
+    {
+      "path": "/DPTEX/OPTION01.PVR",
+      "bytes": 67616,
+      "lba": 209934
+    },
+    {
+      "path": "/DPTEX/OPTION02.PVR",
+      "bytes": 67616,
+      "lba": 209968
+    },
+    {
+      "path": "/DPTEX/SKB_BASE.PVR",
+      "bytes": 67616,
+      "lba": 210002
+    },
+    {
+      "path": "/DPTEX/SKB_EISU.PVR",
+      "bytes": 67616,
+      "lba": 210036
+    },
+    {
+      "path": "/DPTEX/SKB_KANA.PVR",
+      "bytes": 67616,
+      "lba": 210070
+    },
+    {
+      "path": "/DPTEX/SKB_V102.PVR",
+      "bytes": 67616,
+      "lba": 210104
+    },
+    {
+      "path": "/DPTEX/SU_ICON.PVR",
+      "bytes": 67616,
+      "lba": 210138
+    },
+    {
+      "path": "/DPTEX/TAG_SU.PVR",
+      "bytes": 67616,
+      "lba": 210172
+    },
+    {
+      "path": "/DPTEX/VMSPART2.PVR",
+      "bytes": 524320,
+      "lba": 210206
+    },
+    {
+      "path": "/DPTEX/VMSPARTS.PVR",
+      "bytes": 524320,
+      "lba": 210463
+    },
+    {
+      "path": "/DPTEX/WALLPAPER.PVR",
+      "bytes": 174796,
+      "lba": 210720
+    },
+    {
+      "path": "/DPSS/001.GIF",
+      "bytes": 3506,
+      "lba": 210981
+    },
+    {
+      "path": "/DPSS/002.GIF",
+      "bytes": 5970,
+      "lba": 210983
+    },
+    {
+      "path": "/DPSS/003.GIF",
+      "bytes": 7168,
+      "lba": 210986
+    },
+    {
+      "path": "/DPSS/004.GIF",
+      "bytes": 5907,
+      "lba": 210990
+    },
+    {
+      "path": "/DPSS/005.GIF",
+      "bytes": 6177,
+      "lba": 210993
+    },
+    {
+      "path": "/DPSS/006.GIF",
+      "bytes": 6155,
+      "lba": 210997
+    },
+    {
+      "path": "/DPSS/007.GIF",
+      "bytes": 4967,
+      "lba": 211001
+    },
+    {
+      "path": "/DPSS/008.GIF",
+      "bytes": 5496,
+      "lba": 211004
+    },
+    {
+      "path": "/DPSS/009.GIF",
+      "bytes": 5894,
+      "lba": 211007
+    },
+    {
+      "path": "/DPSS/010.GIF",
+      "bytes": 5716,
+      "lba": 211010
+    },
+    {
+      "path": "/DPSS/011.GIF",
+      "bytes": 6994,
+      "lba": 211013
+    },
+    {
+      "path": "/DPFONT/S16EU04P.DAT",
+      "bytes": 16384,
+      "lba": 208696
+    },
+    {
+      "path": "/DPFONT/S18EU04P.DAT",
+      "bytes": 23040,
+      "lba": 208704
+    },
+    {
+      "path": "/DPFONT/S20EU04P.DAT",
+      "bytes": 25600,
+      "lba": 208716
+    },
+    {
+      "path": "/DPFONT/S24EU04P.DAT",
+      "bytes": 36864,
+      "lba": 208729
+    },
+    {
+      "path": "/DPFONT/S26EU04P.DAT",
+      "bytes": 46592,
+      "lba": 208747
+    },
+    {
+      "path": "/DPETC/DP2.DPS",
+      "bytes": 56123,
+      "lba": 206802
+    },
+    {
+      "path": "/DPETC/DP2SOUND.MLT",
+      "bytes": 1781696,
+      "lba": 205932
+    },
+    {
+      "path": "/DPETC/MANATEE.DRV",
+      "bytes": 36160,
+      "lba": 206830
+    },
+    {
+      "path": "/DPETC/MESSAGE.INI",
+      "bytes": 43874,
+      "lba": 206848
+    },
+    {
+      "path": "/DPETC/SOFTKEY.DPS",
+      "bytes": 67829,
+      "lba": 206870
+    },
+    {
+      "path": "/DPETC/VMS.DPS",
+      "bytes": 7151,
+      "lba": 206904
+    },
+    {
+      "path": "/DPETC/VOICE.AFS",
+      "bytes": 3661824,
+      "lba": 206908
+    },
+    {
+      "path": "/CAPLOGO/18HIKARI.PVR",
+      "bytes": 10956,
+      "lba": 205596
+    },
+    {
+      "path": "/CAPLOGO/2DLOGO.PVR",
+      "bytes": 174796,
+      "lba": 205602
+    },
+    {
+      "path": "/CAPLOGO/CAPLOGO00.NJ",
+      "bytes": 45612,
+      "lba": 205688
+    },
+    {
+      "path": "/CAPLOGO/CAPLOGO01.NJ",
+      "bytes": 16208,
+      "lba": 205711
+    },
+    {
+      "path": "/CAPLOGO/CAPLOGO02.NJ",
+      "bytes": 8084,
+      "lba": 205719
+    },
+    {
+      "path": "/CAPLOGO/CAPLOGO03.NJ",
+      "bytes": 18328,
+      "lba": 205723
+    },
+    {
+      "path": "/CAPLOGO/CAPLOGO04.NJ",
+      "bytes": 7084,
+      "lba": 205732
+    },
+    {
+      "path": "/CAPLOGO/CAPLOGO05.NJ",
+      "bytes": 45612,
+      "lba": 205736
+    },
+    {
+      "path": "/CAPLOGO/CAPLOGO06.NJ",
+      "bytes": 376,
+      "lba": 205759
+    },
+    {
+      "path": "/CAPLOGO/DM1809.PVR",
+      "bytes": 174796,
+      "lba": 205760
+    },
+    {
+      "path": "/CAPLOGO/DM1823.PVR",
+      "bytes": 174796,
+      "lba": 205846
+    }
+  ],
+  "selected": {
+    "/1ST_READ.BIN": {
+      "bytes": 7771136,
+      "sha256": "f071a30af108ceea39955559e4291472347de37d70ffb8120c320255f1d6c3b5"
+    },
+    "/OP00.PAC": {
+      "bytes": 163840,
+      "sha256": "fb682d4ef89c0fde75b9b87c3504fdd8a9d2621ddbc5816583e79369a857211f"
+    },
+    "/MSEL.PAC": {
+      "bytes": 692224,
+      "sha256": "b5fa067f04666950d50294aabf76e5b3e0e811dc50b485de7d67156bc7703ad6"
+    },
+    "/SEL.PAC": {
+      "bytes": 780288,
+      "sha256": "41ed5ae944e0debff3795c4b208fa8b62f5c23771a0a1718fc6e37d423adce64"
+    },
+    "/TITLE.PAC": {
+      "bytes": 430080,
+      "sha256": "c540b8ee3e93798e54611653b9bb8083579833b6106d63a1072e0ed3328da098"
+    },
+    "/OPT.PAC": {
+      "bytes": 270336,
+      "sha256": "2ffe224fd7db0f2af7d418d02e6093864ee1f9f904c46501137ddcf6e389c133"
+    },
+    "/END00.BIN": {
+      "bytes": 65654,
+      "sha256": "cd88724b4076a29bdce0af7d56fc9e3f8bcb0197eca07a72151758dc73a16b21"
+    },
+    "/END00.PAC": {
+      "bytes": 2312192,
+      "sha256": "f96141f8388872fed6481344d4e3313eeb296fe0eabf0d0789724628d1f0deb4"
+    },
+    "/WIN00.PAC": {
+      "bytes": 385024,
+      "sha256": "275375c9cc3e732532638ea18d8cfd4db0a9a39b2d45eac56aac7156d551a7ac"
+    },
+    "/ASCII.PVR": {
+      "bytes": 131088,
+      "sha256": "19e4709dbff767861782c4476846eda63b2fa6430a29d16533877c4f09867a3a"
+    },
+    "/ASCII2.PVR": {
+      "bytes": 131088,
+      "sha256": "d594f75166c58683ad443f283570167712379149018d77836d711d945e704874"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "scope": "REFERENCE_AND_SUPPORT_UTILITIES",
+  "files": [
+    {
+      "path": "CPS2_MIPS_to_68000_GPT_Workflow.md",
+      "size_bytes": 26967,
+      "sha256": "92fad224993344affda581fcd01649597dee1440e4a0dab308294ac2742ecf11"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 1093,
+      "sha256": "68c3b517089fda83f73456acb1c57d49b7ae33b9e794a60e5ac8233d3769b4a4"
+    },
+    {
+      "path": "examples/constant_conversion.json",
+      "size_bytes": 762,
+      "sha256": "c9f11e88f561e8ec07806277906658ce0f2c22c9f3d219c0d2ab2830747007bb"
+    },
+    {
+      "path": "examples/upper_register_mapping.md",
+      "size_bytes": 3508,
+      "sha256": "eb068aeea4e5ad4b5d94104fc6ce08365465791b38f849f52488cd5e6bf2c1b6"
+    },
+    {
+      "path": "profiles/upper_register_reference.json",
+      "size_bytes": 2388,
+      "sha256": "cb202834c7d25454d05856a7ce1ccb217221a25e99e336dff7046d2a435cf016"
+    },
+    {
+      "path": "scripts/float_to_fixed.py",
+      "size_bytes": 5943,
+      "sha256": "38c57fdabe967aae13ce71bd64dede4c8e7101354a87f861b75f9b5a1fedd9b2"
+    },
+    {
+      "path": "scripts/generate_register_map.py",
+      "size_bytes": 4015,
+      "sha256": "6dc98f821137ce7d6208998abfad386f26ef641536748a027422ae4c9fc75e74"
+    },
+    {
+      "path": "scripts/rom_audit.py",
+      "size_bytes": 5008,
+      "sha256": "a492f494c69746c62c405c98564ff03a7c2f8c8379115ccfc0c4a3a57e476604"
+    },
+    {
+      "path": "validation/HELPER_VALIDATION.md",
+      "size_bytes": 1755,
+      "sha256": "94b22da5629c146166a59bafc5cd2fb8e7cbc7e16d4b43ca69f507416592e0e0"
+    },
+    {
+      "path": "validation/test_helpers.py",
+      "size_bytes": 9108,
+      "sha256": "2090f3dfb7ebe5b014fbb60b05d9918dba2108d515721ea5e05cdfd004adc5ad"
+    }
+  ]
+}

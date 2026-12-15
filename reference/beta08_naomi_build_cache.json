@@ -1,0 +1,10 @@
+{
+  "path": "cache/build/beta08_naomi_delta.tar.xz",
+  "sha256": "09350257124072e852086490740917a3a8af7105ca03070d2a6e985257cbdf2e",
+  "bytes": 17922656,
+  "changed_files": 35,
+  "anchor": "cache/build/beta07_naomi_native.tar.xz",
+  "anchor_sha256": "a031abdd6819647673f06f3a3a360ec19fd78665af6f9295f6b40de6afb9905f",
+  "all_payloads_verified": true,
+  "shipping": false
+}

@@ -1,0 +1,11 @@
+{
+  "module_sha256": "e89c078ac6da0f7483ef4928573996a51fc0f08be140bd802b4542590dc798aa",
+  "original_records_sha256": "56a7debca3732dc4fe4c520732013341cbdf8def9962e60c97ad4660ce882e35",
+  "bytes": 1320200,
+  "records": 4416,
+  "characters": 23,
+  "samples": 6,
+  "fields": 32,
+  "original_controller_navigation": true,
+  "fixture_artifact_sha256": "60f0af74efa148fde56749d9e6c54278fdf66c983572359198b58256e0d22ad9"
+}

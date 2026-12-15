@@ -1,0 +1,23 @@
+{
+  "path": "cache/build/regression119_windows.tar.xz",
+  "bytes": 22800288,
+  "sha256": "2c2d9e53cdd8eac5e95b7b1f09be77598104112074701d64224268808930d9d9",
+  "files": 1090,
+  "naomi_units": 163,
+  "anchors": [
+    {
+      "path": "cache/build/collection_windows_aot.tar.xz",
+      "sha256": "e526a9352b4c88315a362ad9e402c7315c7135bad5ead6ca143554b1dc3282c2"
+    },
+    {
+      "path": "cache/build/menu118_windows.tar.xz",
+      "sha256": "3726a3843615ef36fa9168287d32b191ac0f9f33d071dd22ecb78d250cc37440"
+    },
+    {
+      "path": "cache/build/dreamcast_windows_aot.tar.xz",
+      "sha256": "e190f7c56a27a9fcc3f4e24341a922d42a6e4e2e92b1a9f9ced7ff6c3b94f952"
+    }
+  ],
+  "all_payloads_verified": true,
+  "shipping": false
+}

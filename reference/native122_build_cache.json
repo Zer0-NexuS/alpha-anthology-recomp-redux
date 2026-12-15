@@ -1,0 +1,92 @@
+{
+  "source_checkpoint": 122,
+  "shipping": false,
+  "archives": [
+    {
+      "path": "cache/build/native122_windows.tar.xz",
+      "bytes": 39283868,
+      "sha256": "0c00b7159603f36ba449401a6c7e5c3f440c19e8687435c91a5dd445b95f9938",
+      "files": 23,
+      "all_payloads_verified": true,
+      "anchors": [
+        {
+          "path": "cache/build/collection_windows_aot.tar.xz",
+          "sha256": "e526a9352b4c88315a362ad9e402c7315c7135bad5ead6ca143554b1dc3282c2"
+        },
+        {
+          "path": "cache/build/menu118_windows.tar.xz",
+          "sha256": "3726a3843615ef36fa9168287d32b191ac0f9f33d071dd22ecb78d250cc37440"
+        },
+        {
+          "path": "cache/build/dreamcast_windows_aot.tar.xz",
+          "sha256": "e190f7c56a27a9fcc3f4e24341a922d42a6e4e2e92b1a9f9ced7ff6c3b94f952"
+        },
+        {
+          "path": "cache/build/regression119_windows.tar.xz",
+          "sha256": "2c2d9e53cdd8eac5e95b7b1f09be77598104112074701d64224268808930d9d9"
+        },
+        {
+          "path": "cache/build/native120_windows.tar.xz",
+          "sha256": "667fcda7bf6c6acd60bae5f0f3895aa52c6af66cc77c426cc5f8f0cf822b10a4"
+        },
+        {
+          "path": "cache/build/native121_windows.tar.xz",
+          "sha256": "87080d599e785e4cc1afd839de4bd60e95bf4e62106322f2d7a84ad78493bb31"
+        },
+        {
+          "path": "cache/build/naomi121_private_profile.tar.xz",
+          "sha256": "20c8123326f77d175df05ced89b9fa7e82c70e92a2443562e91f61f7571c4a8f"
+        }
+      ],
+      "platform": "Windows x64; exact checked Patch15 binaries"
+    },
+    {
+      "path": "cache/build/native122_private.tar.xz",
+      "bytes": 56133744,
+      "sha256": "6f1d5ef0e807e165cbbe37c56dbf9a4a44b406e794ec09bd0616507f9e478e71",
+      "files": 663,
+      "all_payloads_verified": true,
+      "anchors": [
+        {
+          "path": "cache/build/collection_windows_aot.tar.xz",
+          "sha256": "e526a9352b4c88315a362ad9e402c7315c7135bad5ead6ca143554b1dc3282c2"
+        },
+        {
+          "path": "cache/build/menu118_windows.tar.xz",
+          "sha256": "3726a3843615ef36fa9168287d32b191ac0f9f33d071dd22ecb78d250cc37440"
+        },
+        {
+          "path": "cache/build/dreamcast_windows_aot.tar.xz",
+          "sha256": "e190f7c56a27a9fcc3f4e24341a922d42a6e4e2e92b1a9f9ced7ff6c3b94f952"
+        },
+        {
+          "path": "cache/build/regression119_windows.tar.xz",
+          "sha256": "2c2d9e53cdd8eac5e95b7b1f09be77598104112074701d64224268808930d9d9"
+        },
+        {
+          "path": "cache/build/native120_windows.tar.xz",
+          "sha256": "667fcda7bf6c6acd60bae5f0f3895aa52c6af66cc77c426cc5f8f0cf822b10a4"
+        },
+        {
+          "path": "cache/build/native121_windows.tar.xz",
+          "sha256": "87080d599e785e4cc1afd839de4bd60e95bf4e62106322f2d7a84ad78493bb31"
+        },
+        {
+          "path": "cache/build/naomi121_private_profile.tar.xz",
+          "sha256": "20c8123326f77d175df05ced89b9fa7e82c70e92a2443562e91f61f7571c4a8f"
+        }
+      ],
+      "platform": "Private native diagnostics and original translator; never a release player",
+      "windows_performance_evidence": false
+    },
+    {
+      "path": "cache/build/dreamcast122_review.tar.xz",
+      "bytes": 3536856,
+      "sha256": "7319a494f1f9ed48f7d40fcfaca0912690ea584973be1636ce4969911dfd8dc4",
+      "files": 38,
+      "all_payloads_verified": true,
+      "scope": "Exact raw captured VRAM/registers/commands/RGBA; sparse menu review only",
+      "windows_performance_evidence": false
+    }
+  ]
+}

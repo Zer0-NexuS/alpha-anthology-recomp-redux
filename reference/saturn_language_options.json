@@ -1,0 +1,17 @@
+{
+  "status": "implemented_and_native_verified_windows_runtime_pending",
+  "default": "English",
+  "options": [
+    "English",
+    "Japanese"
+  ],
+  "japanese": "Unpatched game",
+  "selection": "Before launching Saturn from the collection",
+  "uploaded_patch_name": "Street Fighter Zero 3 Saturn - English Translation 3.0b - Lemongrwab.zip",
+  "uploaded_patch_library_id": "private backup reference",
+  "patch_contents_inspected": true,
+  "standard_patch_applied": true,
+  "unlocked_characters_variant_applied": false,
+  "source_checkpoint": 104,
+  "details": "reference/saturn_translation.json"
+}

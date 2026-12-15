@@ -1,0 +1,15 @@
+# Select original OPTION with real game inputs; frontend opens native rules.
+90 400 0
+94 0 0
+180 4 0
+184 0 0
+210 4 0
+214 0 0
+240 4 0
+244 0 0
+270 4 0
+274 0 0
+300 4 0
+304 0 0
+360 10 0
+364 0 0

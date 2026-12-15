@@ -1,0 +1,11 @@
+{
+  "path": "cache/oracle/saturn/all_character_layout.tar.xz",
+  "bytes": 17207224,
+  "sha256": "6d8ecdd08acd31cb4ed1bf6e4f4b9c82bd9fbdb1a2cc08aab2cbfee9ce52883d",
+  "roster_paths": 33,
+  "graphics_captures": 99,
+  "graphics_only": true,
+  "execution_save_states": false,
+  "all_payloads_verified": true,
+  "shipping": false
+}

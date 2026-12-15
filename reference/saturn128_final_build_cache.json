@@ -1,0 +1,14 @@
+{
+  "source_checkpoint": 128,
+  "shipping": false,
+  "archive": {
+    "path": "cache/build/saturn128_final_build.tar.xz",
+    "bytes": 4581760,
+    "sha256": "1fee2e06a03498989efca5da7cfa3d00a351508a18e7256c5f514a083c65738c",
+    "files": 640,
+    "all_payloads_verified": true,
+    "platform": "Windows x64 Saturn19 final layered travel; private graphics replay diagnostics",
+    "content_bound_objects_and_link": true,
+    "windows_execution_verified": false
+  }
+}

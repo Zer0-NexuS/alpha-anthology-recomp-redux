@@ -1,0 +1,14 @@
+{
+  "source_checkpoint": 131,
+  "shipping": false,
+  "archive": {
+    "path": "cache/build/saturn131_build.tar.xz",
+    "bytes": 4587672,
+    "sha256": "304a84f3e6860768a41210dc0dfa620486c10f0465af4db2c8388a79897735f5",
+    "files": 640,
+    "all_payloads_verified": true,
+    "platform": "Windows x64 Saturn19 native-height and post-win ISM correction; private graphics replay diagnostics",
+    "content_bound_objects_and_link": true,
+    "windows_execution_verified": false
+  }
+}

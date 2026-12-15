@@ -1,0 +1,56 @@
+{
+  "game": "saturn_zero3",
+  "owner_required_targets": {
+    "normal": {
+      "width": 384,
+      "height": 224,
+      "display_aspect": [
+        4,
+        3
+      ]
+    },
+    "wide": {
+      "width": 512,
+      "height": 224,
+      "display_aspect": [
+        16,
+        9
+      ]
+    }
+  },
+  "logical_pixel_aspect": [
+    7,
+    9
+  ],
+  "output": {
+    "width": 1920,
+    "height": 1080
+  },
+  "default_mode": "wide",
+  "integer_pixel_mode_available": true,
+  "default_filter": "normal2x",
+  "internal_bilinear": false,
+  "user_output_filtering_only": true,
+  "all_scenes_require_adaptation": false,
+  "source_frame_stretch_permitted": false,
+  "sprite_proportions_preserved": true,
+  "players_confined_to_4_3_in_wide_mode": false,
+  "renderer_implementation_verified": false,
+  "native_canvas_pixel_evidence": "evidence/saturn_native_canvases.json",
+  "viewport_geometry_implementation_verified": true,
+  "full_scene_gameplay_and_hud_verified": false,
+  "widescreen_required_scenes": [
+    "title",
+    "menus",
+    "selection",
+    "versus",
+    "gameplay",
+    "results",
+    "continue",
+    "endings"
+  ],
+  "original_aspect_permitted_scenes": [
+    "raster intro animation"
+  ],
+  "fmv_removed_required": true
+}

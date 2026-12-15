@@ -1,0 +1,20 @@
+{
+  "application_release": "Flycast v2.7",
+  "source": "https://github.com/flyinghead/flycast/tree/v2.7/core/lua",
+  "reference_only": true,
+  "usa_media_id": "T1203N",
+  "original_media_launched": true,
+  "complete_selection_or_map_trace_claimed": false,
+  "gdb_in_official_appimage": false,
+  "reason_trace_stopped": "Owner clarified to remove Japanese map text while preserving existing English; no hand translation requested.",
+  "lua_sources": [
+    {
+      "path": "reference/flycast_v2_7_lua/lua.cpp",
+      "sha256": "d986a7b1c1f1b6bff6dfb2f73bd7f45c0f5546f61e10c3ff928d66c6040cf25a"
+    },
+    {
+      "path": "reference/flycast_v2_7_lua/lua.h",
+      "sha256": "158948e70b7b9105296de9efedb34779eb346510d21b46029a5040781116ffb7"
+    }
+  ]
+}

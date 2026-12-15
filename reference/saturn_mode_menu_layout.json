@@ -1,0 +1,90 @@
+{
+  "scene": "Saturn Zero 3 mode menu",
+  "authored_background": {
+    "base": "00040000",
+    "bitmap_dimensions": [
+      512,
+      256
+    ],
+    "authored_dimensions": [
+      384,
+      224
+    ],
+    "bits_per_pixel": 4,
+    "authored_bytes": 43008,
+    "authored_sha256": "74914e6974f401fb4a4a4f150dbbc9080c63afe955fee8f6ae5e8334cf1b9af3",
+    "authored_fnv64": 10030408800162249383
+  },
+  "widescreen_treatment": {
+    "canvas": [
+      512,
+      224
+    ],
+    "uniform_magnification": [
+      4,
+      3
+    ],
+    "sample_bitmap_x": "floor(3*x/4)",
+    "sample_bitmap_y": "17+floor(3*y/4)",
+    "sampled_bitmap_rectangle": [
+      0,
+      17,
+      384,
+      185
+    ],
+    "foreground_geometry": "Unchanged",
+    "normal_384_mode": "Unchanged"
+  },
+  "fixture_archive": "cache/oracle/saturn/mode_menu_layout.tar.xz",
+  "archive_bytes": 8098428,
+  "archive_sha256": "654cb1ef0428b986717607a7bab904267cf3109fb54d15c44dbfbb588ec1ca13",
+  "members": [
+    {
+      "member": "field-600.v2",
+      "bytes": 531592,
+      "sha256": "ab2e930291db50c4bb6e91002b577f10157c99ad6d44bafbf5680c5a61ae8f5f"
+    },
+    {
+      "member": "field-600.render",
+      "bytes": 10314816,
+      "sha256": "2d6320c3845d2c8c7339c19c8f278eccb5193954950b5dd9a87b337ce032f6c7"
+    },
+    {
+      "member": "field-600.mode-shader-input",
+      "bytes": 3087512,
+      "sha256": "ef1e72c2bb16ea0feea182dbfb5aed7c597a4c3d6b6c0c6fe3ff3b7d44fea969"
+    },
+    {
+      "member": "field-700.v2",
+      "bytes": 531592,
+      "sha256": "c1d7208e2120103427f19e271c8959202b3a713269342681e48ba272344bda9f"
+    },
+    {
+      "member": "field-700.render",
+      "bytes": 10314816,
+      "sha256": "994ecab903e25850f1c5682683b1cc68898be3c8789eba0ba24b154c4dfde3f5"
+    },
+    {
+      "member": "field-700.mode-shader-input",
+      "bytes": 3087512,
+      "sha256": "78510d2c1f36e1c1fbe44f2fc00d760a7db71f3ae7568e33468c5e83b8e19e9c"
+    },
+    {
+      "member": "field-800.v2",
+      "bytes": 531592,
+      "sha256": "ad8ae32efc7bb1ea6d4bf1c6354dbf43d4a081599a715eab2c317f42fec83eff"
+    },
+    {
+      "member": "field-800.render",
+      "bytes": 10314816,
+      "sha256": "3c4d561b919b827aa9f4eb0e90cfb7769607d14390141ebd476a5eaeb0a93a8e"
+    },
+    {
+      "member": "field-800.mode-shader-input",
+      "bytes": 3087512,
+      "sha256": "e3d1b020f54fe931930ec60569d539fcca4500c5bd90509d4ed31fb157ee66bd"
+    }
+  ],
+  "execution_resume_permitted": false,
+  "windows_image_confirmation_pending": true
+}

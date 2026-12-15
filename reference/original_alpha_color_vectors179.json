@@ -1,0 +1,21 @@
+{
+  "module": 206,
+  "module_sha256": "6049bda3a1196e0cc09d4a35ed1cd74259685c96bc7d38f75c1d4b29bd2be84d",
+  "original_records_sha256": "f5195ceca808e6fc056e7979b9f204f384b9c7a07c71df8c07527b6a08e628a4",
+  "original_records_bytes": 499208,
+  "characters": 13,
+  "samples": 4,
+  "fields": 32,
+  "records": 1664,
+  "original_actor_palette_at": "634000+2*32",
+  "source_palette_writer": [
+    "3D83F4",
+    "3D843C"
+  ],
+  "native_palette_bytes": 13312,
+  "source_palette_at": "4948D0",
+  "source_program_palette": "FCD10",
+  "fixture_source_sha256": "7e3c7d07326abda2fe9ccdf4394a8d80064d990199a061f0e7f9585d27c0be0a",
+  "definition_source_sha256": "3d488ecaebae35966eaf7f19292bf2ff5c9ac41714b5c5ffd58786e4ede3e471",
+  "runtime_decoder": false
+}

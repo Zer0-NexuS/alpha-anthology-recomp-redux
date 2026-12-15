@@ -1,0 +1,769 @@
+{
+  "archive_name": "Hyper_68K_Source_Checkpoint_01.zip",
+  "library_file_id": "private backup reference",
+  "archive_sha256": "236f485b2099a9e9979bb6569cfcd923e616adedf49621bb1cca98c4a333b1d3",
+  "retained_files": [
+    {
+      "path": "extract_hyper_audio.py",
+      "bytes": 1685
+    },
+    {
+      "path": "test_hyper_audio.cpp",
+      "bytes": 3479
+    },
+    {
+      "path": "test_audio_assets.cpp",
+      "bytes": 3269
+    },
+    {
+      "path": "AUDIO_VERIFICATION.md",
+      "bytes": 3797
+    },
+    {
+      "path": "Start_Hyper_Alpha.bat",
+      "bytes": 866
+    },
+    {
+      "path": "Start_Hyper_Alpha_Gamepads.bat",
+      "bytes": 885
+    },
+    {
+      "path": "STARTUP_FIX.md",
+      "bytes": 2269
+    },
+    {
+      "path": "verify_fbneo_startup.py",
+      "bytes": 2986
+    },
+    {
+      "path": "RUNTIME_OPTIMIZATION.md",
+      "bytes": 4913
+    },
+    {
+      "path": "profile_hyper_runtime.py",
+      "bytes": 3646
+    },
+    {
+      "path": "Start_Hyper_Alpha_68000.bat",
+      "bytes": 101
+    },
+    {
+      "path": "analysis/audio/hyper_audio_manifest.json",
+      "bytes": 694576
+    },
+    {
+      "path": "analysis/audio/hyper_audio_trace.log",
+      "bytes": 6030
+    },
+    {
+      "path": "analysis/audio/hyper_audio_gameplay.log",
+      "bytes": 6314
+    },
+    {
+      "path": "analysis/audio/hyper_audio_m68k.log",
+      "bytes": 7658
+    },
+    {
+      "path": "analysis/audio/audio_assets_test.log",
+      "bytes": 306
+    },
+    {
+      "path": "analysis/audio/audio_decoder_verification.json",
+      "bytes": 332
+    },
+    {
+      "path": "analysis/audio/audio_runtime_parity.json",
+      "bytes": 455
+    },
+    {
+      "path": "analysis/audio/audio_archive_verification.json",
+      "bytes": 175
+    },
+    {
+      "path": "analysis/audio/hyper_specials.log",
+      "bytes": 12699
+    },
+    {
+      "path": "analysis/audio/hyper_sound_5a9b48.asm",
+      "bytes": 16018
+    },
+    {
+      "path": "analysis/audio/test_hyper_audio_m68k.cpp",
+      "bytes": 3499
+    },
+    {
+      "path": "analysis/audio/test_hyper_specials.cpp",
+      "bytes": 3645
+    },
+    {
+      "path": "analysis/audio/windows_audio_imports.txt",
+      "bytes": 147
+    },
+    {
+      "path": "analysis/startup/startup_before_fix.log",
+      "bytes": 3521
+    },
+    {
+      "path": "analysis/startup/startup_after_fix.log",
+      "bytes": 4775
+    },
+    {
+      "path": "analysis/startup/startup_missing_archive.log",
+      "bytes": 4741
+    },
+    {
+      "path": "analysis/startup/fbneo_startup_verification.json",
+      "bytes": 923
+    },
+    {
+      "path": "analysis/runtime/hyper_runtime_comparison.json",
+      "bytes": 20827
+    },
+    {
+      "path": "analysis/selection/hyper_select_probe.cpp",
+      "bytes": 5400
+    },
+    {
+      "path": "analysis/selection/boss_selection_verification.json",
+      "bytes": 1371
+    },
+    {
+      "path": "analysis/runtime/baseline/summary.json",
+      "bytes": 7756
+    },
+    {
+      "path": "analysis/runtime/baseline/hyper_frames.csv",
+      "bytes": 253094
+    },
+    {
+      "path": "analysis/runtime/baseline/run.log",
+      "bytes": 9336
+    },
+    {
+      "path": "analysis/runtime/host_only/summary.json",
+      "bytes": 7734
+    },
+    {
+      "path": "analysis/runtime/host_only/hyper_frames.csv",
+      "bytes": 253135
+    },
+    {
+      "path": "analysis/runtime/host_only/run.log",
+      "bytes": 6532
+    },
+    {
+      "path": "analysis/runtime/optimized/summary.json",
+      "bytes": 7720
+    },
+    {
+      "path": "analysis/runtime/optimized/hyper_frames.csv",
+      "bytes": 253352
+    },
+    {
+      "path": "analysis/runtime/optimized/run.log",
+      "bytes": 7733
+    },
+    {
+      "path": "analysis/runtime/baseline_final/summary.json",
+      "bytes": 7752
+    },
+    {
+      "path": "analysis/runtime/baseline_final/hyper_frames.csv",
+      "bytes": 252961
+    },
+    {
+      "path": "analysis/runtime/baseline_final/run.log",
+      "bytes": 9336
+    },
+    {
+      "path": "analysis/runtime/final_host/summary.json",
+      "bytes": 7697
+    },
+    {
+      "path": "analysis/runtime/final_host/hyper_frames.csv",
+      "bytes": 253228
+    },
+    {
+      "path": "analysis/runtime/final_host/run.log",
+      "bytes": 7666
+    },
+    {
+      "path": "analysis/runtime/final_68000/summary.json",
+      "bytes": 7740
+    },
+    {
+      "path": "analysis/runtime/final_68000/hyper_frames.csv",
+      "bytes": 253047
+    },
+    {
+      "path": "analysis/runtime/final_68000/run.log",
+      "bytes": 10493
+    },
+    {
+      "path": "fbneo/makefile.sdl2",
+      "bytes": 17155
+    },
+    {
+      "path": "fbneo/makefile.burn_rules",
+      "bytes": 14397
+    },
+    {
+      "path": "fbneo/src/burner/sdl/main.cpp",
+      "bytes": 14432
+    },
+    {
+      "path": "fbneo/src/burner/sdl/drv.cpp",
+      "bytes": 5197
+    },
+    {
+      "path": "fbneo/src/burner/sdl/bzip.cpp",
+      "bytes": 22290
+    },
+    {
+      "path": "fbneo/src/cpu/m68000_intf.cpp",
+      "bytes": 58956
+    },
+    {
+      "path": "licenses/FBNeo.txt",
+      "bytes": 11249
+    },
+    {
+      "path": "licenses/GCC_runtime_copyright.txt",
+      "bytes": 75729
+    },
+    {
+      "path": "licenses/MinGW_copyright.txt",
+      "bytes": 37808
+    },
+    {
+      "path": "licenses/SDL2.txt",
+      "bytes": 884
+    },
+    {
+      "path": "licenses/SDL2_Linux_copyright.txt",
+      "bytes": 26342
+    },
+    {
+      "path": "licenses/SDL2_image.txt",
+      "bytes": 878
+    },
+    {
+      "path": "licenses/SDL2_image_Linux_copyright.txt",
+      "bytes": 6230
+    },
+    {
+      "path": "licenses/SoftFloat.txt",
+      "bytes": 1738
+    },
+    {
+      "path": "test_hyper_probe.cpp",
+      "bytes": 716
+    },
+    {
+      "path": "test_hyper_boot.cpp",
+      "bytes": 2804
+    },
+    {
+      "path": "build_hyper_objects.py",
+      "bytes": 1381
+    },
+    {
+      "path": "build_hyper_shared.py",
+      "bytes": 956
+    },
+    {
+      "path": "link_hyper_banks.py",
+      "bytes": 2495
+    },
+    {
+      "path": "build_hyper_host_archive.py",
+      "bytes": 2824
+    },
+    {
+      "path": "build_hyper_host_linux.py",
+      "bytes": 2767
+    },
+    {
+      "path": "make_hyper_rom.py",
+      "bytes": 2713
+    },
+    {
+      "path": "stage_hyper_frontend.py",
+      "bytes": 3330
+    },
+    {
+      "path": "package_windows.py",
+      "bytes": 3762
+    },
+    {
+      "path": "aot/compile_hyper.py",
+      "bytes": 6484
+    },
+    {
+      "path": "aot/audit_hyper_dependencies.py",
+      "bytes": 2273
+    },
+    {
+      "path": "aot/compile_hyper_dependencies.py",
+      "bytes": 5025
+    },
+    {
+      "path": "aot/integer_emitter.py",
+      "bytes": 3332
+    },
+    {
+      "path": "aot/lowered_emitter.py",
+      "bytes": 2473
+    },
+    {
+      "path": "aot/shared_emitter.py",
+      "bytes": 5321
+    },
+    {
+      "path": "aot/upper_machine.hpp",
+      "bytes": 2880
+    },
+    {
+      "path": "aot/host_machine.hpp",
+      "bytes": 365
+    },
+    {
+      "path": "aot/hyper_host_table.cpp",
+      "bytes": 9348238
+    },
+    {
+      "path": "aot/host_support/fast_dispatch.hpp",
+      "bytes": 972
+    },
+    {
+      "path": "aot/hyper_generated/translation.json",
+      "bytes": 8764208
+    },
+    {
+      "path": "aot/hyper_generated/shared_translation.json",
+      "bytes": 1198970
+    },
+    {
+      "path": "aot/hyper_generated/upper_000.cpp",
+      "bytes": 1132710
+    },
+    {
+      "path": "aot/hyper_generated/upper_001.cpp",
+      "bytes": 1311981
+    },
+    {
+      "path": "aot/hyper_generated/upper_002.cpp",
+      "bytes": 1468401
+    },
+    {
+      "path": "aot/hyper_generated/upper_003.cpp",
+      "bytes": 1203331
+    },
+    {
+      "path": "aot/hyper_generated/upper_004.cpp",
+      "bytes": 1280434
+    },
+    {
+      "path": "aot/hyper_generated/upper_005.cpp",
+      "bytes": 1203219
+    },
+    {
+      "path": "aot/hyper_generated/upper_006.cpp",
+      "bytes": 1283178
+    },
+    {
+      "path": "aot/hyper_generated/upper_007.cpp",
+      "bytes": 1323635
+    },
+    {
+      "path": "aot/hyper_generated/upper_008.cpp",
+      "bytes": 1383290
+    },
+    {
+      "path": "aot/hyper_generated/upper_009.cpp",
+      "bytes": 1255366
+    },
+    {
+      "path": "aot/hyper_generated/upper_010.cpp",
+      "bytes": 1234348
+    },
+    {
+      "path": "aot/hyper_generated/upper_011.cpp",
+      "bytes": 1321498
+    },
+    {
+      "path": "aot/hyper_generated/upper_012.cpp",
+      "bytes": 1311855
+    },
+    {
+      "path": "aot/hyper_generated/upper_013.cpp",
+      "bytes": 1297215
+    },
+    {
+      "path": "aot/hyper_generated/upper_014.cpp",
+      "bytes": 1302389
+    },
+    {
+      "path": "aot/hyper_generated/upper_015.cpp",
+      "bytes": 1334429
+    },
+    {
+      "path": "aot/hyper_generated/upper_016.cpp",
+      "bytes": 1334033
+    },
+    {
+      "path": "aot/hyper_generated/upper_017.cpp",
+      "bytes": 1359574
+    },
+    {
+      "path": "aot/hyper_generated/upper_018.cpp",
+      "bytes": 1354647
+    },
+    {
+      "path": "aot/hyper_generated/upper_019.cpp",
+      "bytes": 1296857
+    },
+    {
+      "path": "aot/hyper_generated/upper_020.cpp",
+      "bytes": 1333983
+    },
+    {
+      "path": "aot/hyper_generated/upper_021.cpp",
+      "bytes": 1318982
+    },
+    {
+      "path": "aot/hyper_generated/upper_022.cpp",
+      "bytes": 1328092
+    },
+    {
+      "path": "aot/hyper_generated/upper_023.cpp",
+      "bytes": 1330837
+    },
+    {
+      "path": "aot/hyper_generated/upper_024.cpp",
+      "bytes": 1296504
+    },
+    {
+      "path": "aot/hyper_generated/upper_025.cpp",
+      "bytes": 1317126
+    },
+    {
+      "path": "aot/hyper_generated/upper_026.cpp",
+      "bytes": 1302633
+    },
+    {
+      "path": "aot/hyper_generated/upper_027.cpp",
+      "bytes": 1323006
+    },
+    {
+      "path": "aot/hyper_generated/upper_028.cpp",
+      "bytes": 1352558
+    },
+    {
+      "path": "aot/hyper_generated/upper_029.cpp",
+      "bytes": 1304717
+    },
+    {
+      "path": "aot/hyper_generated/upper_030.cpp",
+      "bytes": 1319312
+    },
+    {
+      "path": "aot/hyper_generated/upper_031.cpp",
+      "bytes": 1313709
+    },
+    {
+      "path": "aot/hyper_generated/upper_032.cpp",
+      "bytes": 1307206
+    },
+    {
+      "path": "aot/hyper_generated/upper_033.cpp",
+      "bytes": 1441440
+    },
+    {
+      "path": "aot/hyper_generated/upper_034.cpp",
+      "bytes": 1379294
+    },
+    {
+      "path": "aot/hyper_generated/upper_035.cpp",
+      "bytes": 1351908
+    },
+    {
+      "path": "aot/hyper_generated/upper_036.cpp",
+      "bytes": 1356558
+    },
+    {
+      "path": "aot/hyper_generated/upper_037.cpp",
+      "bytes": 1325722
+    },
+    {
+      "path": "aot/hyper_generated/upper_038.cpp",
+      "bytes": 1320346
+    },
+    {
+      "path": "aot/hyper_generated/upper_039.cpp",
+      "bytes": 1330150
+    },
+    {
+      "path": "aot/hyper_generated/upper_040.cpp",
+      "bytes": 1341242
+    },
+    {
+      "path": "aot/hyper_generated/upper_041.cpp",
+      "bytes": 1326236
+    },
+    {
+      "path": "aot/hyper_generated/upper_042.cpp",
+      "bytes": 1363396
+    },
+    {
+      "path": "aot/hyper_generated/upper_043.cpp",
+      "bytes": 1260126
+    },
+    {
+      "path": "aot/hyper_generated/upper_044.cpp",
+      "bytes": 1309451
+    },
+    {
+      "path": "aot/hyper_generated/upper_045.cpp",
+      "bytes": 1296458
+    },
+    {
+      "path": "aot/hyper_generated/upper_046.cpp",
+      "bytes": 1267278
+    },
+    {
+      "path": "aot/hyper_generated/upper_047.cpp",
+      "bytes": 1230427
+    },
+    {
+      "path": "aot/hyper_generated/upper_048.cpp",
+      "bytes": 1235503
+    },
+    {
+      "path": "aot/hyper_generated/upper_049.cpp",
+      "bytes": 1182527
+    },
+    {
+      "path": "aot/hyper_generated/upper_050.cpp",
+      "bytes": 1243895
+    },
+    {
+      "path": "aot/hyper_generated/upper_051.cpp",
+      "bytes": 1221813
+    },
+    {
+      "path": "aot/hyper_generated/upper_052.cpp",
+      "bytes": 1217495
+    },
+    {
+      "path": "aot/hyper_generated/upper_053.cpp",
+      "bytes": 1286649
+    },
+    {
+      "path": "aot/hyper_generated/upper_054.cpp",
+      "bytes": 1247845
+    },
+    {
+      "path": "aot/hyper_generated/upper_055.cpp",
+      "bytes": 1277297
+    },
+    {
+      "path": "aot/hyper_generated/upper_056.cpp",
+      "bytes": 1269869
+    },
+    {
+      "path": "aot/hyper_generated/upper_057.cpp",
+      "bytes": 1106313
+    },
+    {
+      "path": "aot/hyper_generated/upper_058.cpp",
+      "bytes": 1162267
+    },
+    {
+      "path": "aot/hyper_generated/upper_059.cpp",
+      "bytes": 1225321
+    },
+    {
+      "path": "aot/hyper_generated/upper_100.cpp",
+      "bytes": 1193605
+    },
+    {
+      "path": "aot/hyper_generated/upper_101.cpp",
+      "bytes": 1506114
+    },
+    {
+      "path": "aot/hyper_generated/upper_102.cpp",
+      "bytes": 1154320
+    },
+    {
+      "path": "aot/hyper_generated/upper_103.cpp",
+      "bytes": 936205
+    },
+    {
+      "path": "aot/hyper_generated/upper_104.cpp",
+      "bytes": 1100422
+    },
+    {
+      "path": "aot/hyper_generated/upper_105.cpp",
+      "bytes": 1194653
+    },
+    {
+      "path": "aot/hyper_generated/upper_112.cpp",
+      "bytes": 1060340
+    },
+    {
+      "path": "aot/hyper_generated/upper_113.cpp",
+      "bytes": 233774
+    },
+    {
+      "path": "hyper_dependency_audit.json",
+      "bytes": 889356
+    },
+    {
+      "path": "objects_manifest.json",
+      "bytes": 10500
+    },
+    {
+      "path": "layout.json",
+      "bytes": 14055
+    },
+    {
+      "path": "analysis/entry_candidates.json",
+      "bytes": 731
+    },
+    {
+      "path": "analysis/boot_probe.log",
+      "bytes": 431
+    },
+    {
+      "path": "analysis/m68k_boot_probe.log",
+      "bytes": 4463
+    },
+    {
+      "path": "analysis/test_hyper_m68k_boot.cpp",
+      "bytes": 2813
+    },
+    {
+      "path": "analysis/game_platform_68k.hpp",
+      "bytes": 14761
+    },
+    {
+      "path": "analysis/bank_files.txt",
+      "bytes": 952
+    },
+    {
+      "path": "analysis/hyper_match_5100.png",
+      "bytes": 38988
+    },
+    {
+      "path": "windows_port/board_config_hyper.hpp",
+      "bytes": 76
+    },
+    {
+      "path": "windows_port/board_state.hpp",
+      "bytes": 313
+    },
+    {
+      "path": "windows_port/fbneo_driver.cpp",
+      "bytes": 9539
+    },
+    {
+      "path": "windows_port/fbneo_machine.hpp",
+      "bytes": 2009
+    },
+    {
+      "path": "windows_port/fbneo_machine_68k.hpp",
+      "bytes": 12111
+    },
+    {
+      "path": "windows_port/fbneo_machine_host.hpp",
+      "bytes": 2071
+    },
+    {
+      "path": "windows_port/fbneo_machine_runtime.hpp",
+      "bytes": 1060
+    },
+    {
+      "path": "windows_port/game_platform.hpp",
+      "bytes": 17912
+    },
+    {
+      "path": "windows_port/native_audio.hpp",
+      "bytes": 16594
+    },
+    {
+      "path": "windows_port/native_options.hpp",
+      "bytes": 3056
+    },
+    {
+      "path": "windows_port/native_qsound.hpp",
+      "bytes": 129
+    },
+    {
+      "path": "windows_port/native_stream.hpp",
+      "bytes": 495
+    },
+    {
+      "path": "windows_port/native_verification.hpp",
+      "bytes": 3345
+    },
+    {
+      "path": "windows_port/rom_catalog.hpp",
+      "bytes": 137705
+    },
+    {
+      "path": "windows_port/run.cpp",
+      "bytes": 14165
+    },
+    {
+      "path": "inputs/X_0544.dec",
+      "bytes": 9925120
+    },
+    {
+      "path": "analysis/build/sdl_main_shim.cpp",
+      "bytes": 113
+    },
+    {
+      "path": "README_HYPER_PORT.md",
+      "bytes": 9519
+    },
+    {
+      "path": "README_WINDOWS.md",
+      "bytes": 3579
+    },
+    {
+      "path": "BOSS_SELECTION_FIX.md",
+      "bytes": 2531
+    },
+    {
+      "path": "windows_port/platform/native_video.hpp",
+      "bytes": 9110
+    },
+    {
+      "path": "package_palette_patch.py",
+      "bytes": 1085
+    },
+    {
+      "path": "package_checkpoint.py",
+      "bytes": 5687
+    },
+    {
+      "path": "analysis/selection/palette_fix_verification.json",
+      "bytes": 925
+    },
+    {
+      "path": "analysis/selection/hyper_palette_probe.cpp",
+      "bytes": 7056
+    },
+    {
+      "path": "analysis/selection/palette_p1_fixed.png",
+      "bytes": 21209
+    },
+    {
+      "path": "analysis/selection/palette_p2_fixed.png",
+      "bytes": 22419
+    }
+  ],
+  "excluded_reproducible_binary": "windows/hyper_host.a",
+  "use": "Original HYPER module, resource, platform, audio and direct native-execution reference. Existing evidence is upstream evidence, not current integration acceptance."
+}

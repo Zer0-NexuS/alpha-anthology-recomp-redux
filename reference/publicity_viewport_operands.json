@@ -1,0 +1,141 @@
+{
+  "program_sha256": "fd7155f38eac76493cb183ef24320cd874f260c4d0e3ac4accb1e6d73441b57b",
+  "sites": [
+    {
+      "pc": 67500,
+      "original": "0c4001c0",
+      "operand": "object_right"
+    },
+    {
+      "pc": 67506,
+      "original": "303c01c0",
+      "operand": "object_right"
+    },
+    {
+      "pc": 67510,
+      "original": "024001ff",
+      "operand": "object_x_mask"
+    },
+    {
+      "pc": 67644,
+      "original": "0c4001c0",
+      "operand": "object_right"
+    },
+    {
+      "pc": 67650,
+      "original": "303c01c0",
+      "operand": "object_right"
+    },
+    {
+      "pc": 67654,
+      "original": "024001ff",
+      "operand": "object_x_mask"
+    },
+    {
+      "pc": 67806,
+      "original": "0c4001c0",
+      "operand": "object_right"
+    },
+    {
+      "pc": 67812,
+      "original": "303c01c0",
+      "operand": "object_right"
+    },
+    {
+      "pc": 67816,
+      "original": "024001ff",
+      "operand": "object_x_mask"
+    },
+    {
+      "pc": 67946,
+      "original": "0c4001c0",
+      "operand": "object_right"
+    },
+    {
+      "pc": 67952,
+      "original": "303c01c0",
+      "operand": "object_right"
+    },
+    {
+      "pc": 67976,
+      "original": "024001ff",
+      "operand": "object_x_mask"
+    },
+    {
+      "pc": 68068,
+      "original": "0c4001c0",
+      "operand": "object_right"
+    },
+    {
+      "pc": 68074,
+      "original": "303c01c0",
+      "operand": "object_right"
+    },
+    {
+      "pc": 68098,
+      "original": "024001ff",
+      "operand": "object_x_mask"
+    },
+    {
+      "pc": 78524,
+      "original": "06400040",
+      "operand": "padding"
+    },
+    {
+      "pc": 78528,
+      "original": "0c400200",
+      "operand": "cull_width"
+    },
+    {
+      "pc": 78612,
+      "original": "06400040",
+      "operand": "padding"
+    },
+    {
+      "pc": 78616,
+      "original": "0c400200",
+      "operand": "cull_width"
+    },
+    {
+      "pc": 102908,
+      "original": "6100042c",
+      "operand": "begin"
+    },
+    {
+      "pc": 102982,
+      "original": "302e0046",
+      "operand": "right"
+    },
+    {
+      "pc": 103012,
+      "original": "302e0044",
+      "operand": "left"
+    },
+    {
+      "pc": 121766,
+      "original": "906d0290",
+      "operand": "origin"
+    },
+    {
+      "pc": 121846,
+      "original": "04400180",
+      "operand": "width"
+    },
+    {
+      "pc": 121958,
+      "original": "906d0290",
+      "operand": "origin"
+    },
+    {
+      "pc": 121990,
+      "original": "906d0290",
+      "operand": "origin"
+    },
+    {
+      "pc": 121996,
+      "original": "04400180",
+      "operand": "width"
+    }
+  ],
+  "artwork_substitution": false
+}

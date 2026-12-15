@@ -1,0 +1,12 @@
+{
+  "original_sha256": "497b38ee883280be3dfc788fd2d4355ed583c1e9af84486a196bdf2b6dc4cca9",
+  "table_address": "0x8c0e3d48",
+  "table_bytes": "2a6f038c9c6f038c8270038c",
+  "observed_entry": "0x8c036f2a",
+  "entries": [
+    "0x8c036f2a",
+    "0x8c036f9c",
+    "0x8c037082"
+  ],
+  "runtime_decoder": false
+}

@@ -1,0 +1,17 @@
+# Absolute tick, P1 mask, P2 mask (masks hexadecimal). Zero releases inputs.
+90 400 0
+94 0 0
+180 10 0
+184 0 0
+300 10 0
+304 0 0
+420 10 0
+424 0 0
+540 10 0
+544 0 0
+900 4 0
+930 1 0
+932 11 0
+936 0 0
+1080 10 0
+1084 0 0

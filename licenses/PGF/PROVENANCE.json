@@ -1,0 +1,23 @@
+{
+  "repository": "https://github.com/hrydgard/ppsspp",
+  "reference_commit": "a21c3f379f22b94b5e6e5d500607fdc05635604f",
+  "files": {
+    "PGF.h": {
+      "original_git_blob": "6d4af2107da83a6e51fec8ad4d48857f9c7ee836",
+      "adapted_sha256": "c7a59ff94737026db51a887974b0f6e51d09017535beb7cecc6098d8fda5186e"
+    },
+    "PGF.cpp": {
+      "original_git_blob": "35f2ee86c3c9b06d14d8849aded6c8d9a78a81c3",
+      "adapted_sha256": "f4267e52969fcfbe93bcfe9ced1bdba62183ebd37ecc2d93604738f787a827f7"
+    }
+  },
+  "license": "GPL-2.0-or-later header; PGF.cpp notes JPCSP incorporation makes the combined codec GPL-3.0-or-later",
+  "changes": [
+    "Replace emulator memory access with checked native PSP memory bindings",
+    "Remove emulator GPU cache notifications; native software renderer shares the same memory",
+    "Remove emulator-specific save-state serialization",
+    "Use little-endian fixed-width host types",
+    "Initialize font-data length and define 32-bit masks without signed shift overflow"
+  ],
+  "font_assets": "Original firmware 2.50 files recovered from updater already in supplied MAX USA ISO; no replacement fonts"
+}

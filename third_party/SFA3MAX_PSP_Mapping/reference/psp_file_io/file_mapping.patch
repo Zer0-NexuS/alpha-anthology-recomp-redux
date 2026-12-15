@@ -1,0 +1,38 @@
+--- vendor/psprecomp/src/hle/iofilemgr.c
++++ src/iofilemgr_max.c
+@@ -32,7 +32,7 @@
+ #define PSP_O_CREAT  0x0200
+ #define PSP_O_TRUNC  0x0400
+ 
+-typedef struct { FILE *f; int used; } io_file;
++typedef struct { FILE *f; int used; char guest_path[512]; } io_file;
+ 
+ typedef struct {
+     int used;
+@@ -84,7 +84,8 @@
+     else if (!strncmp(p, "host0:", 6)) { p += 6; sub = "host"; }
+ 
+     while (*p == '/' || *p == '\\') p++;
+-    snprintf(out, cap, "%s/%s/%s", g_root, sub, p);
++    if (!strcmp(sub, "disc")) snprintf(out, cap, "%s/%s", g_root, p);
++    else snprintf(out, cap, "%s/%s/%s", g_root, sub, p);
+ }
+ 
+ static void hle_Open(void) {
+@@ -112,6 +113,7 @@
+     for (int i = 0; i < MAX_FILES; i++) {
+         if (g_file[i].used) continue;
+         g_file[i].f = f;
++        snprintf(g_file[i].guest_path, sizeof g_file[i].guest_path, "%s", guest);
+         g_file[i].used = 1;
+         psp_ret((uint32_t)(i + 3));   /* 0-2 are reserved for the std streams */
+         return;
+@@ -292,3 +294,8 @@
+     psp_hle_register(0xE3EB004C, "IoFileMgrForUser", "sceIoDread",  hle_Dread);
+     psp_hle_register(0xEB092469, "IoFileMgrForUser", "sceIoDclose", hle_Dclose);
+ }
++
++const char *psp_max_file_path(uint32_t fd) {
++    if (fd < 3 || fd >= 3 + MAX_FILES || !g_file[fd - 3].used) return NULL;
++    return g_file[fd - 3].guest_path;
++}

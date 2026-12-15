@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "purpose": "Development-only original NAOMI entry observation. Not a shipping runtime.",
+  "source": {
+    "repository": "https://github.com/flyinghead/flycast",
+    "commit": "5aa091fde632fb332c8d8c34e280d62dc951954c",
+    "archive_bytes": 35768957,
+    "url": "https://codeload.github.com/flyinghead/flycast/tar.gz/5aa091fde632fb332c8d8c34e280d62dc951954c",
+    "sha256": "e33c0db25a297a94312288d3056bed43ef1dd8cb8e26fc7538f16d679e51da33"
+  },
+  "modules": [
+    {
+      "name": "DreamPicoPort-API",
+      "commit": "e06d9f6c59833fc7bb7f2a33c960614489811ef8",
+      "archive_bytes": 31786,
+      "sha256": "96cda92f84de0f6eae1a240fdd43bf3b410334e325d2f2148a1fb4553629f236",
+      "url": "https://codeload.github.com/OrangeFox86/DreamPicoPort-API/tar.gz/e06d9f6c59833fc7bb7f2a33c960614489811ef8",
+      "destination": "core/deps/DreamPicoPort-API"
+    },
+    {
+      "name": "asio",
+      "commit": "d3402006e84efb6114ff93e4f2b8508412ed80d5",
+      "archive_bytes": 2858075,
+      "sha256": "0364ea2e2b9c1623e32a9587e0e2da08669f0f8d0f6be9abaa48e57d992ed079",
+      "url": "https://codeload.github.com/flyinghead/asio/tar.gz/d3402006e84efb6114ff93e4f2b8508412ed80d5",
+      "destination": "core/deps/asio"
+    },
+    {
+      "name": "freetype",
+      "commit": "0a0221a1347e2f1e07c395263540026e9a0aa7c7",
+      "archive_bytes": 2517889,
+      "sha256": "11cd478953fc1d382f20a233b8e2aed6c31b47cbf0568c4bdb3334bcc1550698",
+      "url": "https://codeload.github.com/freetype/freetype/tar.gz/0a0221a1347e2f1e07c395263540026e9a0aa7c7",
+      "destination": "core/deps/freetype"
+    },
+    {
+      "name": "libchdr",
+      "commit": "5f82799f2c8cad1e9cd26d39a0f8d36369a5534b",
+      "archive_bytes": 4222985,
+      "sha256": "11b01f5d376128c78100e48ad5db34edd0d33510fd047a5a22c03aa8e35cfd00",
+      "url": "https://codeload.github.com/flyinghead/libchdr/tar.gz/5f82799f2c8cad1e9cd26d39a0f8d36369a5534b",
+      "destination": "core/deps/libchdr"
+    },
+    {
+      "name": "libjuice",
+      "commit": "77daa8befd828046169adbb012d8de928bfdcdd4",
+      "archive_bytes": 101503,
+      "sha256": "2cf9d6e37974bdf330b92692229b0af72ca9fe2d767893c81a776cafb9369471",
+      "url": "https://codeload.github.com/paullouisageneau/libjuice/tar.gz/77daa8befd828046169adbb012d8de928bfdcdd4",
+      "destination": "core/deps/libjuice"
+    },
+    {
+      "name": "rcheevos",
+      "commit": "3106e6d3d274b63c59976cb07dda94a292ab45ca",
+      "archive_bytes": 673505,
+      "sha256": "97f94c416a24bb7965f2ce80af37b6c8001958bd5680b0535bbcf275d4d6654b",
+      "url": "https://codeload.github.com/RetroAchievements/rcheevos/tar.gz/3106e6d3d274b63c59976cb07dda94a292ab45ca",
+      "destination": "core/deps/rcheevos"
+    },
+    {
+      "name": "tinygettext",
+      "commit": "41572a67f96013691685a38f0032f3c97aa34f79",
+      "archive_bytes": 69459,
+      "sha256": "1ceb1c0f77caaf500806cdd8a14e122762e43ce3a399a2aa228dfc0174ede709",
+      "url": "https://codeload.github.com/flyinghead/tinygettext/tar.gz/41572a67f96013691685a38f0032f3c97aa34f79",
+      "destination": "core/deps/tinygettext"
+    },
+    {
+      "name": "websocketpp",
+      "commit": "1b11fd301531e6df35a6107c1e8665b1e77a2d8e",
+      "archive_bytes": 701611,
+      "sha256": "1b88a0d45642bb2f9e4144ddf2e2586b112c669f176d257333a75e8a926683ae",
+      "url": "https://codeload.github.com/zaphoyd/websocketpp/tar.gz/1b11fd301531e6df35a6107c1e8665b1e77a2d8e",
+      "destination": "core/deps/websocketpp"
+    },
+    {
+      "name": "xbyak",
+      "commit": "0d67fd1530016b7c56f3cd74b3fca920f4c3e2b4",
+      "archive_bytes": 293437,
+      "sha256": "18aa05ac8e4bd5f5cb52c5481b86ba02cac395ad8cdbec6fe5acac94ad546dc8",
+      "url": "https://codeload.github.com/herumi/xbyak/tar.gz/0d67fd1530016b7c56f3cd74b3fca920f4c3e2b4",
+      "destination": "core/deps/xbyak"
+    },
+    {
+      "commit": "9a51e13802d930feb7261ba8876940659b258cb7",
+      "url": "https://codeload.github.com/Grumbel/tinycmmc/tar.gz/9a51e13802d930feb7261ba8876940659b258cb7",
+      "sha256": "60ed6cd061401ad76ebcde9e4b8847b85b4dfa0a86cf2bd7d99fa01f9a233a1d",
+      "destination": "core/deps/tinygettext/external/tinycmmc"
+    }
+  ],
+  "cmake": {
+    "url": "https://files.pythonhosted.org/packages/59/e8/096984b89133681533650b9078c5ed1c5c9b534e869b5487f22d4de1935c/cmake-3.31.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "sha256": "1c8b05df0602365da91ee6a3336fe57525b137706c4ab5675498f662ae1dbcec",
+    "bytes": 27800904
+  },
+  "development_packages": [
+    {
+      "name": "libsdl2-dev_2.26.5+dfsg-1_amd64.deb",
+      "bytes": 1050108,
+      "url": "https://deb.debian.org/debian/pool/main/libs/libsdl2/libsdl2-dev_2.26.5+dfsg-1_amd64.deb",
+      "sha256": "c5f5d683f8a1c0772e75e82c0696e03476ddbb012ee0fc592d8472ebee524940"
+    },
+    {
+      "name": "libgl-dev_1.7.0-3+b1_amd64.deb",
+      "bytes": 99772,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libgl-dev_1.7.0-3+b1_amd64.deb",
+      "sha256": "ae05db54fc3a732ad2f223a497061798978956d3c808bf984a9cd6190b957428"
+    },
+    {
+      "name": "libglx-dev_1.7.0-3+b1_amd64.deb",
+      "bytes": 14976,
+      "url": "https://deb.debian.org/debian/pool/main/libg/libglvnd/libglx-dev_1.7.0-3+b1_amd64.deb",
+      "sha256": "745bfb52177d92b39dc89819112d181d21a635376ea8a7431cf2823d6249c33b"
+    },
+    {
+      "name": "libx11-dev_1.8.4-2+deb12u2_amd64.deb",
+      "bytes": 836976,
+      "url": "https://deb.debian.org/debian/pool/main/libx/libx11/libx11-dev_1.8.4-2+deb12u2_amd64.deb",
+      "sha256": "8493220d4309af1907a1f2f6eeb204c8103dafcc368394fbc4a0858c28612ff9"
+    },
+    {
+      "name": "x11proto-dev_2025.1-1_all.deb",
+      "bytes": 604564,
+      "url": "https://deb.debian.org/debian/pool/main/x/xorgproto/x11proto-dev_2025.1-1_all.deb",
+      "sha256": "01362eb7d3ca1d0f40b99bc1c369aa5d5f411b0d4a64323a21e111b65d89a45f"
+    },
+    {
+      "name": "libxext-dev_1.3.4-1+b4_amd64.deb",
+      "bytes": 104744,
+      "url": "https://deb.debian.org/debian/pool/main/libx/libxext/libxext-dev_1.3.4-1+b4_amd64.deb",
+      "sha256": "7ba3db0e619af0c49b952b63a4dc5210a293c5968bb013eb5ebf54a83b03017e"
+    }
+  ]
+}
