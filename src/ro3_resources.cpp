@@ -191,8 +191,18 @@ bool Ro3Resources::Write(uint32_t at, uint16_t value, uint16_t mask) {
         }
         queuedGemScrollPage = gemStageScrollPage(next) ? next : 0;
     }
-    if(profile.nativeAnthologyAudio&&at==0x61801E&&(mask&0x00FF)&&(value&0xFF)!=0xFF){
-        m.soundRam[15]=value&0xFF;AudioCommand();return true;
+    if(at==0x61801E&&(mask&0x00FF)&&(value&0xFF)!=0xFF){
+        if(profile.nativeAnthologyAudio){
+            m.soundRam[15]=value&0xFF;AudioCommand();return true;
+        }
+        if(profile.restoreGemVersusMusic){
+            // Anthology's VS requests select empty entries in the recovered
+            // QSound bank. Route them to its original one- and two-player cues.
+            switch(word(m.soundRam)){
+            case 0x0403: put(m.soundRam,0x000c); break;
+            case 0x0404: put(m.soundRam,0x000f); break;
+            }
+        }
     }
     if(at>=profile.portBase&&at-profile.portBase<=profile.portBytes-2){
         auto *p=portRam.data()+at-profile.portBase;put(p,combine(word(p),value,mask));return true;

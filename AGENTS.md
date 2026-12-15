@@ -8,3 +8,4 @@
 - Record actual left, center, and right captures for each stage and edition, including separate day and night variants. Check the background, stage sprites, and super meters together. Carry the reported Saturn defects and MAX Sagat in the verification record until visual evidence closes them.
 - Run the Saturn intro through its audio ending. Exercise Start and menu cues through their complete tails. Preserve original audio timing through hidden loading fields.
 - Record the build digests and results, then report which checks passed and which remain open. Preserve the matching source, dependency identities, and regression evidence with the build.
+- For every fix, update the Git source, private Google Drive backup, current Library source archive, and full Windows developer build. Reopen the saved copies and verify that they identify the same source and executable. Keep the rollback available and record any open platform checks.

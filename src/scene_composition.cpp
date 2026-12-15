@@ -1079,12 +1079,16 @@ static bool DrawGemFighterLine(NativeGame &game, SceneFrame &frame, int row) {
                         (uint32_t tile, uint16_t attr, int &x, int &y) {
         const unsigned palette = attr & 31;
         const int top = ((y + 16 - ((attr & 0x80) ? 0 : regY)) & 0x3ff) - 16;
-        const bool gemGauge = top >= 184 && palette < 0x10 && palette != 0x0a;
+        // The HUD and the falling gems share palettes. Only tiles from the
+        // HUD atlas can take the gauge offset when they cross this row.
+        const bool hudTile = tile >= 0x34440 && tile < 0x35000;
+        const bool gemGauge = hudTile && top >= 184 && palette < 0x10 && palette != 0x0a;
+        const bool chestGem = tile >= 0x3c660 && tile < 0x3c780;
         const bool panelFace = palette < 0x1a && (tile == 0x34460 || (tile >= 0x34b00 && tile < 0x34c00));
         if (gemGauge) {
             const int nativeX = NativeObjectX(x, attr, regX);
             x += nativeX < sourceWidth/2 ? -wideSide : wideSide;
-        } else if (!panelFace && (palette >= 0x10 || palette == 0x0a)) {
+        } else if (!panelFace && (chestGem || palette >= 0x10 || palette == 0x0a)) {
             x += shift;
         }
         return true;

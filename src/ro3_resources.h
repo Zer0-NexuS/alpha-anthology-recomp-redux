@@ -27,6 +27,7 @@ struct ResourceProfile {
     bool graftPlaneSwitches = false;
     bool wrapUnflippedObjects = false;
     uint32_t videoPageSelectors = 0;
+    bool restoreGemVersusMusic = false;
     static ResourceProfile HyperMax() {
         auto p = Hyper();
         p.graftPlaneSwitches = true;
@@ -63,6 +64,7 @@ struct ResourceProfile {
         p.staticObjectBanks={537,538,539,0,0,0,0,0};
         p.wrapUnflippedObjects=true;
         p.videoPageSelectors=0xff801c;
+        p.restoreGemVersusMusic=true;
         return p;
     }
 };
