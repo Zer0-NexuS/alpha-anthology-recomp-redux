@@ -1,5 +1,6 @@
 # Alpha Anthology release verification
 
+- Require actual visual verification for every build and a scoped percentage in every project update. Follow [Build verification and release integrity](docs/BUILD_VERIFICATION.md). This applies to developer builds, package revisions and releases.
 - Build and ship Windows x64. Validate all archives together in an empty installation directory.
 - Run `tools/package_full_anthology.py` for each release. Publish only after it accepts the executable receipts, installed dependencies, carousel, native gameplay, audio, and stage evidence for that build.
 - Use the CPS2Recomp camera behavior for the console collection. HYPER and HYPER MAX follow the Alpha 3 display and stage policy.

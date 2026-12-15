@@ -1,0 +1,22 @@
+# Build verification and release integrity
+
+## Before a build
+
+- Start from a pinned source commit and a new work directory. Identify the target, title and edition. Record the game-data revision, optional media, compiler and SDK identity, generated-code cache, shader inputs and expected installed paths.
+- Use the maintained object and link guards. A reusable object needs the current recipe key, matching object bytes, and matching transitive inputs. A usable executable needs a successful current link and a matching receipt covering the actual compiler, linker, libraries and input digests. Reject old receipts and timestamps as evidence of a current build. Quarantine a failed output so an earlier EXE cannot be selected by accident.
+- Keep player components, original/enhanced variants, generated caches, audio, saves and owner media independently identified. Hash and count numbered parts before assembly. For an update that touches one component, compare every carried-forward player and shared asset against the verified baseline manifest.
+
+## Visual evidence for every build
+
+- Run the build and inspect real output for every delivered executable build, including developer builds and changes outside the renderer. Capture a boot-to-gameplay smoke route as well as the changed or affected route. Code review, a compiler pass and headless unit tests support the result. Visual acceptance requires actual captured frames.
+- Record the executable SHA-256, source revision, game data identity, platform, renderer, resolution, aspect ratio, settings, scenario, and the capture files and hashes. Link the evidence from the build's verification record. Reuse an evidence set only for byte-identical artifacts and matching runtime inputs and settings. Keep the baseline labeled separately in paired comparisons.
+- Inspect screenshots and a clip for flicker, scrolling, timing or other motion changes. Use matching routes, fields and aspect modes in before/after comparisons. For a stage or camera fix, inspect left, center and right, both walls, jumps, attacks and transitions in 4:3 and 16:9 for affected editions. Include separate day/night versions. Keep the all-stage visual audit and individual regression routes attached to the change.
+- Mark development-host captures as development-host evidence. Run the actual Windows executable from the clean package on its target GPU path before accepting Windows visuals, audio, performance or playability. If screenshots or clips for that exact build are missing, leave its visual gate open. Label interim cross-build artifacts accordingly.
+- Report a scoped percentage in every project update, including status-only updates. State the check or gate the percentage represents and carry pending verification forward.
+
+## Regression and packaging gates
+
+- Re-run the reported failure with its title, edition, route, stage, aspect mode and settings. Compare against the prior verified build and original game where appropriate. Cover nearby modes and shared paths, including startup, intro/attract, title and menus, select/VS, gameplay/HUD, post-match, audio tails, and cold and older saves. Use dedicated online checks with both peers on the same build ID, data and settings when network behavior or its inputs change.
+- Package from an empty staging tree and explicit current manifests. Verify counts, expected paths, case-folded path uniqueness, dependencies, package bytes and per-file SHA-256. Exclude unlisted files, legacy EXEs, prior ZIPs, generated results, user saves/logs, optional packs and private media unless the selected edition expressly includes them.
+- Use the maintained packager checks for the selected edition. Extract the new archives together into another empty directory, verify their installed files and exercise the real launcher. Check expected missing-media and fallback behavior and verify that an update replaces only its intended files. Before promoting, verify current visual evidence and close the required target-platform checks.
+- Publish a dated build receipt that links the exact source, patch, binaries, cache/dependency identities, game-data requirements and captured evidence. Reopen destination copies and compare their hashes to the staged files. Keep the existing verified release and rollback available until the replacement and its recovery path pass. Remove redundant old material only after verifying replacement coverage and retaining required parent archives and backups.

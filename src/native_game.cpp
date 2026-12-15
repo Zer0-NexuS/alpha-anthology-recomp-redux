@@ -780,7 +780,7 @@ rhk::net::Bytes NativeGame::save() const {
     if(assets->alpha1){auto values=alphaSettings.values;auto extra=alphaSettings.extra;auto versus=alphaSettings.versus;auto ready=alphaRecordsReady;ar.Pod(values);ar.Pod(extra);ar.Pod(versus);ar.Pod(ready);}
     auto arena=wideArena;ar.Pod(arena);
     if(assets->gemfighter){auto colors=gemfighterPaletteData;ar.Vec(colors);uint8_t request=originalOptionRequested,exit=originalOptionExit;
-        ar.Pod(request);ar.Pod(exit);auto secret=gemfighterSettings.secret;ar.Pod(secret);}
+        ar.Pod(request);ar.Pod(exit);auto secret=gemfighterSettings.secret;ar.Pod(secret);resources->SerializeGemFighterVideo(ar);}
     if(assets->hyper){auto colors=hyperPaletteData;ar.Vec(colors);uint8_t request=originalOptionRequested,exit=originalOptionExit;
         ar.Pod(request);ar.Pod(exit);auto value=hyperSettings;ar.Pod(value.secret);ar.Pod(value.playerSecret);ar.Pod(value.playerMasks);ar.Pod(value.secretMode);}
     if(assets->upper){auto colors=upperPaletteData;ar.Vec(colors);uint8_t request=originalOptionRequested,exit=originalOptionExit;
@@ -801,7 +801,7 @@ rhk::net::Bytes NativeGame::save() const {
         auto secret=alphaSettings.secret;auto bgm=alphaSettings.bgmVersion;ar.Pod(secret);ar.Pod(bgm);}
     if (!ar.Ok() || payload.size()>8*1024*1024) throw std::runtime_error("Snapshot size invalid");
     rhk::net::Bytes out(80+payload.size());
-    std::memcpy(out.data(),"ALPHAST1",8); put32(out.data()+8,assets->gold?10:assets->alpha2?11:assets->zero2alpha?12:assets->alpha1?13:assets->isAlpha3()?14:assets->upper?15:assets->hyper?16:assets->gemfighter?17:6); put32(out.data()+12,payload.size());
+    std::memcpy(out.data(),"ALPHAST1",8); put32(out.data()+8,assets->gold?10:assets->alpha2?11:assets->zero2alpha?12:assets->alpha1?13:assets->isAlpha3()?14:assets->upper?15:assets->hyper?16:assets->gemfighter?18:6); put32(out.data()+12,payload.size());
     std::copy(assets->identity.begin(),assets->identity.end(),out.begin()+16);
     crypto_hash_sha256(out.data()+48,payload.data(),payload.size());
     std::copy(payload.begin(),payload.end(),out.begin()+80); return out;
@@ -816,7 +816,7 @@ void NativeGame::load(std::span<const uint8_t> incoming) {
         ||assets->isAlpha3()&&version==14
         ||assets->upper&&version==15
         ||assets->hyper&&version==16
-        ||assets->gemfighter&&version==17;
+        ||assets->gemfighter&&(version==17||version==18);
     if (incoming.size()<80 || std::memcmp(incoming.data(),"ALPHAST1",8) || !compatible ||
         incoming.size()-80!=get32(incoming.data()+12) || incoming.size()>8*1024*1024+80)
         throw std::runtime_error("Incompatible save state");
@@ -833,7 +833,7 @@ void NativeGame::load(std::span<const uint8_t> incoming) {
     if(get32(incoming.data()+8)>=2)ar.Pod(replacement.settings.values);
     if(assets->gemfighter){
         auto& value=replacement.gemfighterSettings;
-        if(version==17){ar.Pod(value.values);ar.Pod(value.extra);ar.Pod(value.versus);ar.Pod(value.playerWords);ar.Pod(value.nativeMode);ar.Pod(replacement.gemfighterRecordsReady);}
+        if(version>=17){ar.Pod(value.values);ar.Pod(value.extra);ar.Pod(value.versus);ar.Pod(value.playerWords);ar.Pod(value.nativeMode);ar.Pod(replacement.gemfighterRecordsReady);}
         else{
             replacement.gemfighterRecordsReady=replacement.board->Read8(0xff8119)==1;
             if(replacement.gemfighterRecordsReady){
@@ -899,11 +899,12 @@ void NativeGame::load(std::span<const uint8_t> incoming) {
     if(assets->alpha1&&version==13){ar.Pod(replacement.alphaSettings.values);ar.Pod(replacement.alphaSettings.extra);ar.Pod(replacement.alphaSettings.versus);ar.Pod(replacement.alphaRecordsReady);}
     else if(assets->alpha1)replacement.alphaRecordsReady=replacement.board->Read8(0xff8199)==1;
     if(get32(incoming.data()+8)>=6)ar.Pod(replacement.wideArena);
-    if(assets->gemfighter&&version==17){
+    if(assets->gemfighter&&version>=17){
         ar.Vec(replacement.gemfighterPaletteData);ar.Check(replacement.gemfighterPaletteData.empty()||replacement.gemfighterPaletteData.size()==7680);
         if(ar.Ok()&&!replacement.gemfighterPaletteData.empty())replacement.gemfighterPalettes(replacement.gemfighterPaletteData);
         uint8_t request=0,exit=0;ar.Pod(request);ar.Pod(exit);ar.Check(request<=1&&exit<=1);
         replacement.originalOptionRequested=request;replacement.originalOptionExit=exit;ar.Pod(replacement.gemfighterSettings.secret);
+        if(version==18)replacement.resources->SerializeGemFighterVideo(ar);
     }
     if(assets->hyper&&version==16){
         ar.Vec(replacement.hyperPaletteData);ar.Check(replacement.hyperPaletteData.empty()||replacement.hyperPaletteData.size()==0x11800);

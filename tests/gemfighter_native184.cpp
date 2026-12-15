@@ -59,21 +59,26 @@ int main(int argc,char**argv)try{
     std::cout<<"GEM_NATIVE_DATA_PASS scalar=4800 secret=128 extended=256 versus=4 flag_CCR="<<flagCases<<" export=64 import=64 palette=128 unrelated_RAM_and_program_preserved=true"<<std::endl;
     alpha::GemFighterOptions value;value.values[0]=6;game.gemfighterOptions(value);game.reset(0);game.machine().drawing=false;
     for(unsigned f=0;f<600;f++)game.step({});need(game.recordsReady()&&game.machine().Read8(0xff8121)==6,"Gem natural original settings initialization failed");
-    const auto colored=game.save();need(colored[8]==17,"Gem snapshot version differs");alpha::NativeGame restored(assets);restored.load(colored);need(restored.save()==colored,"Gem state17 exact restoration differs");
-    constexpr size_t fields=21,metadata=18,colors=7680;const size_t paletteAt=colored.size()-colors-metadata,settingsAt=paletteAt-1-fields;
+    const auto colored=game.save();need(colored[8]==18,"Gem snapshot version differs");alpha::NativeGame restored(assets);restored.load(colored);need(restored.save()==colored,"Gem state18 exact restoration differs");
+    constexpr size_t scrollPageBytes=2,fields=21,metadata=18+scrollPageBytes,colors=7680;
+    const size_t paletteAt=colored.size()-colors-metadata,settingsAt=paletteAt-1-fields;
     unsigned rejected=0;
-    for(unsigned kind=0;kind<12;kind++){
+    for(unsigned kind=0;kind<13;kind++){
         auto bad=colored;
         if(kind==0)bad.pop_back();if(kind==1)seal(bad,16);if(kind==2)bad.back()^=1;if(kind==3)bad[settingsAt]=8;if(kind==4)bad[settingsAt+9]=2;if(kind==5)bad[settingsAt+20]=2;
         if(kind==6)bad[paletteAt-1]=2;if(kind==7)bad[paletteAt+8+colors]=2;if(kind==8)bad[paletteAt+8+colors+1]=2;if(kind==9)bad[paletteAt+8+31]^=1;if(kind==10)bad[16]^=1;if(kind==11)bad.push_back(0);
-        if(kind!=1&&kind!=2)seal(bad,17);bool caught=false;try{restored.load(bad);}catch(const std::exception&){caught=true;}need(caught&&restored.save()==colored,"Rejected Gem snapshot changed active game");rejected++;
+        if(kind==12)bad.back()=0xff;
+        if(kind!=1&&kind!=2)seal(bad,18);bool caught=false;try{restored.load(bad);}catch(const std::exception&){caught=true;}need(caught&&restored.save()==colored,"Rejected Gem snapshot changed active game");rejected++;
     }
+    auto prior=colored;prior.resize(prior.size()-scrollPageBytes);seal(prior,17);restored.load(prior);
+    need(restored.gemfighterOptions()==game.gemfighterOptions()&&restored.machine().ram==game.machine().ram,
+         "Gem legacy17 recovery changed original RAM/settings");
     // Construct an exact older-layout state: only the documented new typed
     // and palette/menu fields are removed; all original machine bytes remain.
     game.gemfighterPalettes(std::vector<uint8_t>(program.begin()+0x172680,program.begin()+0x174480));
     auto modern=game.save();auto legacy=modern;legacy.resize(paletteAt);legacy.erase(legacy.end()-fields-1,legacy.end()-1);seal(legacy,6);restored.load(legacy);
     need(restored.gemfighterOptions()==value&&restored.machine().ram==game.machine().ram,"Gem legacy6 typed recovery changed original RAM/settings");
-    std::cout<<"GEM_NATIVE_STATE_PASS version17=true legacy6=true palette_bytes=7680 rejected="<<rejected<<std::endl;
+    std::cout<<"GEM_NATIVE_STATE_PASS version18=true legacy17=true legacy6=true palette_bytes=7680 rejected="<<rejected<<std::endl;
     // Original14C0/14E2 masks confirm to0300 (Punch/Kick);14D6/14EE
     // separately adds Start8000. Special0400 is not title confirmation.
     for(unsigned confirm:{0x10u,0x20u,0x400u}){
@@ -87,7 +92,7 @@ int main(int argc,char**argv)try{
         bool requested=false;for(unsigned f=0;f<120&&!requested;f++){game.step({f<3?confirm:0,0});requested=game.takeOriginalOptionRequest();}need(requested,"Gem original title OPTION did not request its own menu");
         const auto waiting=game.save();restored.load(waiting);need(restored.save()==waiting,"Gem waiting state restore differs");restored.finishOriginalOptions();game.load(restored.save());
         for(unsigned f=0;f<180;f++)game.step({});
-        const auto done=game.save();need(done[done.size()-9]==0&&done[done.size()-10]==0&&game.machine().Read16(0xff8000)==4&&game.machine().Read8(assets->modeCursor())==5&&!game.takeOriginalOptionRequest(),"Gem original Exit did not finish its pending task and retain title OPTION");
+        const auto done=game.save();need(done[done.size()-9-scrollPageBytes]==0&&done[done.size()-10-scrollPageBytes]==0&&game.machine().Read16(0xff8000)==4&&game.machine().Read8(assets->modeCursor())==5&&!game.takeOriginalOptionRequest(),"Gem original Exit did not finish its pending task and retain title OPTION");
         // A retained cursor alone could hide a parked game. Require ordinary
         // controller navigation after the original native Exit continuation.
         for(unsigned f=0;f<33;f++)game.step({f<3?1u:0u,0});need(game.machine().Read8(assets->modeCursor())==6,"Gem title was not controllable after Exit");
@@ -95,5 +100,5 @@ int main(int argc,char**argv)try{
         std::cout<<"GEM_TITLE_RETURN_CONTROLLER confirm="<<confirm<<" pending_flags_cleared=true navigation=5_6_5"<<std::endl;
     }
     need(!game.machine().cpu.interpreted&&!game.machine().soundCpu.interpreted&&!restored.machine().cpu.interpreted&&!restored.machine().soundCpu.interpreted,"Gem interpreted instructions");
-    std::cout<<"GEM_NATIVE_PASS original_OPTION_controller_entry_exit=true confirm_buttons=Punch_Kick_Start no_cursor_RAM_assists=true data_cases_source_bound=true state17_legacy6=true interpreted=0/0 frontend=false Windows_runtime=false\n";
+    std::cout<<"GEM_NATIVE_PASS original_OPTION_controller_entry_exit=true confirm_buttons=Punch_Kick_Start no_cursor_RAM_assists=true data_cases_source_bound=true state18_legacy17_legacy6=true interpreted=0/0 frontend=false Windows_runtime=false\n";
 }catch(const std::exception&e){std::cerr<<e.what()<<'\n';return 1;}

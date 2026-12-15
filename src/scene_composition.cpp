@@ -1007,7 +1007,7 @@ static void DrawAlpha2GrassLine(cps2recomp::Video &video,int row,bool slidingPor
 static bool DrawGemFighterLine(NativeGame &game, SceneFrame &frame, int row) {
     auto &machine = game.machine();
     auto &video = machine.video;
-    const bool round = gemfighter::Round(machine) && gemfighter::StageLoaded(machine);
+    const bool round = gemfighter::StagePicture(machine);
     if (!round) {
         DrawNativeMenuLine(game, frame, row);
         const unsigned phase = machine.Read16(0xff800c);
@@ -1016,20 +1016,20 @@ static bool DrawGemFighterLine(NativeGame &game, SceneFrame &frame, int row) {
         return false;
     }
 
-    // Pocket Fighter's arcade stage measurements, in its own stage order.
-    // The PS2 port retains the same near maps and parallax travel.
-    // cps2recomp/games/pocket_fighter/src/widescreen.cpp (GPL-3.0-only).
+    // Compare the PS2 maps in one coordinate system. The second Scroll 1
+    // page changes the map origin, so its local register is not the layer's
+    // actual travel. The fields below are the slower planes' original ends.
     static constexpr int16_t farPlanes[][3][2] = {
-        {{0, 128}, {0, 0}, {0, 0}},
-        {{0, 128}, {0, 0}, {0, 0}},
-        {{48, 112}, {0, 0}, {88, 168}},
+        {{0, 0}, {0, 0}, {0, 0}},
+        {{0, 0}, {0, 0}, {0, 0}},
+        {{48, 208}, {0, 0}, {88, 168}},
         {{0, 128}, {0, 0}, {0, 0}},
         {{400, 624}, {0, 0}, {0, 0}},
-        {{0, 128}, {0, 0}, {112, 144}},
+        {{0, 0}, {0, 0}, {0, 0}},
         {{32, 224}, {0, 0}, {64, 192}},
-        {{0, 128}, {0, 0}, {32, 224}},
+        {{0, 0}, {0, 0}, {32, 224}},
     };
-    const unsigned stage = machine.Read16(0xff8180) / 2;
+    const unsigned stage = gemfighter::Stage(machine);
     const int left = machine.Read16(gemfighter::cameraLeft);
     const int right = machine.Read16(gemfighter::cameraRight);
     // The live Scroll 2 register already contains the camera for this raster.
@@ -1045,6 +1045,35 @@ static bool DrawGemFighterLine(NativeGame &game, SceneFrame &frame, int row) {
     std::fill(std::begin(video.wide.scroll), std::end(video.wide.scroll), shift);
     if (stage < std::size(farPlanes))
         cps2recomp::wide::FarPlanes(video.wide.scroll, farPlanes[stage], shown, left, right, true, wideSide, {});
+    if (stage == 5) {
+        // The forge's far plate is painted from column 0 to 511. Showing
+        // that entire plate covers the gap above the beams when players jump.
+        // The nearer planes and the vertical scroll still follow the game.
+        video.wide.scroll[2] = int16_t(machine.cpsA[10]);
+    }
+    const auto page = machine.cpsA[1];
+    const int secondOrigin = gemfighter::ScrollOnePageOrigin(stage);
+    auto previousTile = std::move(video.tileOverride);
+    if (secondOrigin && (page == gemfighter::firstScrollPage || page == gemfighter::secondScrollPage)) {
+        constexpr int pageWidth = 64 * 8;
+        const bool onSecondPage = page == gemfighter::secondScrollPage;
+        const int alternateDelta = onSecondPage ? secondOrigin : -secondOrigin;
+        const auto *alternateMap = machine.videoRam.data() + (onSecondPage ? 0 : 0x10000);
+        const int firstX = int16_t(machine.cpsA[6]) - video.wide.scroll[0];
+        video.tileOverride = [alternateMap, firstX, alternateDelta]
+            (int plane, int, int mapRow, int x, uint16_t &code, uint16_t &attr) {
+            if (plane != 0) return false;
+            const int localX = firstX + x;
+            if (localX >= 0 && localX < pageWidth) return false;
+            const int otherX = localX + alternateDelta;
+            if (otherX < 0 || otherX >= pageWidth) return false;
+            const auto cell = (mapRow & 31) + ((otherX / 8) << 5) + ((mapRow & 32) << 6);
+            const auto *tile = alternateMap + 4 * cell;
+            code = uint16_t(tile[0] << 8) | tile[1];
+            attr = uint16_t(tile[2] << 8) | tile[3];
+            return true;
+        };
+    }
     video.placeObjectKeepsY = true;
     video.placeObject = [shift, regX=machine.objectRegs[4], regY=machine.objectRegs[5]]
                         (uint32_t tile, uint16_t attr, int &x, int &y) {
@@ -1061,6 +1090,7 @@ static bool DrawGemFighterLine(NativeGame &game, SceneFrame &frame, int row) {
         return true;
     };
     video.RenderLine(row, frame.pixels.data() + row * wideWidth);
+    video.tileOverride = std::move(previousTile);
     video.placeObjectKeepsY = previousKeepsY;
     video.placeObject = std::move(previousPlacement);
     video.wide = previousWide;

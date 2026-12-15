@@ -2,6 +2,10 @@
 
 A Windows x64 fan project with the Alpha series, Super Gem Fighter Mini Mix and HYPER Street Fighter Alpha MAX. Pick widescreen or classic 4:3 on supported games and play compatible peer-to-peer matches with rollback.
 
+## Gem Fighter Battle Update
+
+This checkout includes the later battle source patch for 4:3 and 16:9 background flicker, scrolling and tile gaps. See the [battle checkpoint and current test status](docs/rc1.2/GEM_FIGHTER_BATTLE_UPDATE.md) and the [build verification rules](docs/BUILD_VERIFICATION.md). The original six-archive RC 1.2 release remains the installation baseline for the separate Battle Update.
+
 ## RC 1.2 in play
 
 **Gem Fighter** restores the original 4:3 intro and transitions to 16:9 at the title. All eight arenas were played through their full widescreen camera travel.
@@ -43,9 +47,9 @@ See [credits](credit.md), the [fan project disclaimer](DISCLAIMER.md) and the [c
 
 ## Source provenance
 
-`SOURCE_PROVENANCE.json` authenticates this checkout. The source watermark credits Jayde SheLion (Alpha Anthology Dev) for project integration. RC 1.2 uses a release-specific Ed25519 key.
+`SOURCE_PROVENANCE.json` authenticates this checkout. The source watermark credits Jayde SheLion (Alpha Anthology Dev) for project integration. This source checkpoint uses a new Ed25519 signing key. The signed RC 1.2 baseline remains at commit `ba6000883145a507a70b692dde93a7a893bbbe78`.
 
 ```sh
 python -m pip install cryptography
-python tools/verify_source_provenance.py . --fingerprint 37e8829ad774cffd2d00c3345c8156ecb921cafe6f7a50ad0c90c245e2d5e4e5
+python tools/verify_source_provenance.py . --fingerprint a1bd007b47587a4c3e9277ac5ab63d954d66d5d15a3ef47c9b77f06969a1c646
 ```

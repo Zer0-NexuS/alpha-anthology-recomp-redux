@@ -1,0 +1,997 @@
+{
+  "exe_sha256": "1d9e848b465ddba5d5eaa6bc2f0f4e0e8cb12e2d981ac66e00651de0647ca79f",
+  "baseline_exe_sha256": "8601afc372df79f101cfbde8ff2ac82ccc5865dd6990131a4fd2476029392a6e",
+  "capture_origin": "NativeGame and WideScene on the Linux development host, with original owner game data.",
+  "target": "Windows 10/11 x64",
+  "windows_desktop_executed": false,
+  "battle_fields_reviewed": 30080,
+  "full_width_gap_fields_16x9": 0,
+  "scroll_one_motion_before_maximum_px": 133,
+  "scroll_one_motion_after_maximum_px": 7,
+  "rebuilt_aot_cpu_path": true,
+  "interpreted_cpu_blocks": 0,
+  "interpreted_sound_blocks": 0,
+  "intro_and_title_frames_matched": {
+    "0": 384,
+    "12": 384,
+    "13": 384,
+    "18": 384,
+    "23": 384,
+    "28": 384,
+    "30": 384,
+    "32": 384,
+    "34": 384,
+    "35": 384,
+    "41": 384,
+    "58": 384,
+    "538": 384,
+    "539": 384,
+    "556": 384,
+    "557": 384,
+    "563": 384,
+    "580": 384,
+    "760": 384,
+    "761": 384,
+    "778": 384,
+    "779": 384,
+    "785": 384,
+    "791": 384,
+    "911": 384,
+    "1008": 384,
+    "1137": 384,
+    "1217": 384,
+    "1457": 384,
+    "1490": 384,
+    "1569": 384,
+    "1610": 384,
+    "1706": 384,
+    "1866": 384,
+    "2018": 384,
+    "2075": 384,
+    "2168": 384,
+    "2310": 384,
+    "2489": 384,
+    "2554": 384,
+    "2807": 384,
+    "3080": 384,
+    "3236": 384,
+    "3237": 384,
+    "3238": 384,
+    "3366": 384,
+    "3423": 384,
+    "3480": 384,
+    "3637": 384,
+    "3662": 384,
+    "3799": 384,
+    "3816": 384,
+    "3865": 384,
+    "3914": 384,
+    "3955": 384,
+    "3994": 384,
+    "4031": 384,
+    "4064": 384,
+    "4129": 384,
+    "4227": 384,
+    "4356": 384,
+    "4388": 384,
+    "4389": 512,
+    "4390": 512,
+    "4470": 512,
+    "4509": 512,
+    "4574": 512,
+    "4635": 512,
+    "4668": 512,
+    "4701": 512,
+    "4734": 512,
+    "4783": 512,
+    "4862": 512,
+    "4928": 512,
+    "4929": 512,
+    "4930": 512,
+    "4947": 512,
+    "4948": 512,
+    "4954": 512,
+    "4955": 512,
+    "4957": 512
+  },
+  "save_restore_crossing": {
+    "current-0": true,
+    "current-1": true,
+    "legacy-0": true,
+    "legacy-1": true
+  },
+  "stages": [
+    {
+      "stage": "Felicia’s shop",
+      "native_stage_id": 0,
+      "second_page_origin_px": 128,
+      "modes": {
+        "16:9": {
+          "battle_fields_reviewed": 1880,
+          "maximum_unpainted_span_px": 0,
+          "fields_with_full_tile_width_backdrop_exposed": 0,
+          "maximum_scroll_one_motion_before_px": 131,
+          "maximum_scroll_one_motion_after_px": 5,
+          "large_scroll_one_jumps_before": 4,
+          "large_scroll_one_jumps_after": 0,
+          "captures": [
+            {
+              "position": "Left",
+              "native_field": 2235,
+              "camera_x": 64,
+              "sha256": "1ee73d297ac271eadfb3d137eb72850077200ca7642c95fb3cc9c97351dc4de3",
+              "fighter_x": [
+                16,
+                56
+              ]
+            },
+            {
+              "position": "Center",
+              "native_field": 1695,
+              "camera_x": 128,
+              "sha256": "efcc1fbb191e6343a18c0b2e549c30504251cd42bce52971495bed635e98cf1c",
+              "fighter_x": [
+                232,
+                408
+              ]
+            },
+            {
+              "position": "Right",
+              "native_field": 2825,
+              "camera_x": 192,
+              "sha256": "c41379eaeeb1b15b11752663ee4045a201202bb887727410d203801463324972",
+              "fighter_x": [
+                584,
+                624
+              ]
+            }
+          ]
+        },
+        "4:3": {
+          "battle_fields_reviewed": 1880,
+          "maximum_unpainted_span_px": 0,
+          "fields_with_full_tile_width_backdrop_exposed": 0,
+          "maximum_scroll_one_motion_before_px": 131,
+          "maximum_scroll_one_motion_after_px": 5,
+          "large_scroll_one_jumps_before": 4,
+          "large_scroll_one_jumps_after": 0,
+          "captures": [
+            {
+              "position": "Left",
+              "native_field": 2235,
+              "camera_x": 0,
+              "sha256": "c2054841c783b194a0a4b1eb6238ac9395701dbac975ac219e46698f9b92cdc4",
+              "fighter_x": [
+                16,
+                56
+              ]
+            },
+            {
+              "position": "Center",
+              "native_field": 1695,
+              "camera_x": 128,
+              "sha256": "3227c6ba73caeb4f36e9dcbafdc88c77da428716dfbe121a73876e03a3cb9ac7",
+              "fighter_x": [
+                232,
+                408
+              ]
+            },
+            {
+              "position": "Right",
+              "native_field": 2825,
+              "camera_x": 256,
+              "sha256": "04ed9dfea82526b445ff647cdc31de3ad1d6d9e6e1cae0cf1e96c3a982c695e0",
+              "fighter_x": [
+                584,
+                624
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "stage": "Ibuki’s big screen",
+      "native_stage_id": 1,
+      "second_page_origin_px": 128,
+      "modes": {
+        "16:9": {
+          "battle_fields_reviewed": 1880,
+          "maximum_unpainted_span_px": 1,
+          "fields_with_full_tile_width_backdrop_exposed": 0,
+          "maximum_scroll_one_motion_before_px": 132,
+          "maximum_scroll_one_motion_after_px": 7,
+          "large_scroll_one_jumps_before": 6,
+          "large_scroll_one_jumps_after": 0,
+          "captures": [
+            {
+              "position": "Left",
+              "native_field": 2235,
+              "camera_x": 64,
+              "sha256": "a522b3511ef84b390259a10388e4da40ea2946998bedb27d2e64a32ec034a170",
+              "fighter_x": [
+                16,
+                56
+              ]
+            },
+            {
+              "position": "Center",
+              "native_field": 1695,
+              "camera_x": 128,
+              "sha256": "c6bc26bef831a3cf16e6fe57c1ded45e0a1ef94be527e614c0ff015e41edd180",
+              "fighter_x": [
+                232,
+                408
+              ]
+            },
+            {
+              "position": "Right",
+              "native_field": 2825,
+              "camera_x": 192,
+              "sha256": "d0a5878b9d6ef7eb1baad5c89ec371bb90154edaf2543dbcd07173523b6a0e73",
+              "fighter_x": [
+                584,
+                624
+              ]
+            }
+          ]
+        },
+        "4:3": {
+          "battle_fields_reviewed": 1880,
+          "maximum_unpainted_span_px": 1,
+          "fields_with_full_tile_width_backdrop_exposed": 0,
+          "maximum_scroll_one_motion_before_px": 132,
+          "maximum_scroll_one_motion_after_px": 7,
+          "large_scroll_one_jumps_before": 6,
+          "large_scroll_one_jumps_after": 0,
+          "captures": [
+            {
+              "position": "Left",
+              "native_field": 2235,
+              "camera_x": 0,
+              "sha256": "b2acc8e11a844d2fd0be11b533a912d72fb5bc946094bdbba40ec7b9b94beb54",
+              "fighter_x": [
+                16,
+                56
+              ]
+            },
+            {
+              "position": "Center",
+              "native_field": 1695,
+              "camera_x": 128,
+              "sha256": "51d78e0e7b2d13fd55ed2a5eab6d0d9a1d77162389b525bbc9ef875f22a1ed6b",
+              "fighter_x": [
+                232,
+                408
+              ]
+            },
+            {
+              "position": "Right",
+              "native_field": 2825,
+              "camera_x": 256,
+              "sha256": "d667659496d7b4efc8e8aaf89e6927b22b20a8fc84b0a82511a05255f6487c50",
+              "fighter_x": [
+                584,
+                624
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "stage": "Hsien-Ko’s snowy village",
+      "native_stage_id": 2,
+      "second_page_origin_px": 96,
+      "modes": {
+        "16:9": {
+          "battle_fields_reviewed": 1880,
+          "maximum_unpainted_span_px": 0,
+          "fields_with_full_tile_width_backdrop_exposed": 0,
+          "maximum_scroll_one_motion_before_px": 98,
+          "maximum_scroll_one_motion_after_px": 4,
+          "large_scroll_one_jumps_before": 6,
+          "large_scroll_one_jumps_after": 0,
+          "captures": [
+            {
+              "position": "Left",
+              "native_field": 2235,
+              "camera_x": 64,
+              "sha256": "d0378aea113fd078cb2209b905b6d84f73b8dcaea17256c7dc4400d24b47ccee",
+              "fighter_x": [
+                16,
+                56
+              ]
+            },
+            {
+              "position": "Center",
+              "native_field": 1695,
+              "camera_x": 128,
+              "sha256": "c423b2ee3d5f2ae2f20165d1ea160c03ca4487e89a602280929c89ebd471054b",
+              "fighter_x": [
+                232,
+                408
+              ]
+            },
+            {
+              "position": "Right",
+              "native_field": 2825,
+              "camera_x": 192,
+              "sha256": "70064039330dda72a4bae84c9d585fa17758a4af303c6a74136b0ea20182a811",
+              "fighter_x": [
+                584,
+                624
+              ]
+            }
+          ]
+        },
+        "4:3": {
+          "battle_fields_reviewed": 1880,
+          "maximum_unpainted_span_px": 0,
+          "fields_with_full_tile_width_backdrop_exposed": 0,
+          "maximum_scroll_one_motion_before_px": 98,
+          "maximum_scroll_one_motion_after_px": 4,
+          "large_scroll_one_jumps_before": 6,
+          "large_scroll_one_jumps_after": 0,
+          "captures": [
+            {
+              "position": "Left",
+              "native_field": 2235,
+              "camera_x": 0,
+              "sha256": "3ac937bebf67db8cd25598ff53dc3a39124ece584e10b48b21d5644a7807648c",
+              "fighter_x": [
+                16,
+                56
+              ]
+            },
+            {
+              "position": "Center",
+              "native_field": 1695,
+              "camera_x": 128,
+              "sha256": "a2acbc8313bb67126967859937b965b43c96f4da6cd72fe74619d4155142bb9b",
+              "fighter_x": [
+                232,
+                408
+              ]
+            },
+            {
+              "position": "Right",
+              "native_field": 2825,
+              "camera_x": 256,
+              "sha256": "5a0196cf8034f76511a8824ba6be00528abbfa450de35e1d9f2aa18ab818f0af",
+              "fighter_x": [
+                584,
+                624
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "stage": "Chun-Li and Sakura’s elephant stage",
+      "native_stage_id": 3,
+      "second_page_origin_px": 0,
+      "modes": {
+        "16:9": {
+          "battle_fields_reviewed": 1880,
+          "maximum_unpainted_span_px": 0,
+          "fields_with_full_tile_width_backdrop_exposed": 0,
+          "maximum_scroll_one_motion_before_px": 4,
+          "maximum_scroll_one_motion_after_px": 4,
+          "large_scroll_one_jumps_before": 0,
+          "large_scroll_one_jumps_after": 0,
+          "captures": [
+            {
+              "position": "Left",
+              "native_field": 2235,
+              "camera_x": 64,
+              "sha256": "b9925f96faa2df8d2d20934686f31e221ce361359be185e56491f9b68af0f5e5",
+              "fighter_x": [
+                16,
+                56
+              ]
+            },
+            {
+              "position": "Center",
+              "native_field": 1695,
+              "camera_x": 128,
+              "sha256": "81f7b2ac8f18c44584bf6caf780500021c6e9de341a640155830e5406ae260ab",
+              "fighter_x": [
+                232,
+                408
+              ]
+            },
+            {
+              "position": "Right",
+              "native_field": 2825,
+              "camera_x": 192,
+              "sha256": "395fa86e7ce22d48cb1c4e3557b35aa322293077a955221bc667008253eeae2c",
+              "fighter_x": [
+                584,
+                624
+              ]
+            }
+          ]
+        },
+        "4:3": {
+          "battle_fields_reviewed": 1880,
+          "maximum_unpainted_span_px": 0,
+          "fields_with_full_tile_width_backdrop_exposed": 0,
+          "maximum_scroll_one_motion_before_px": 4,
+          "maximum_scroll_one_motion_after_px": 4,
+          "large_scroll_one_jumps_before": 0,
+          "large_scroll_one_jumps_after": 0,
+          "captures": [
+            {
+              "position": "Left",
+              "native_field": 2235,
+              "camera_x": 0,
+              "sha256": "4ab35b090cb31fcd13b131bb338b4f1ed39f63ae2d5697218b71a19ce4ba88de",
+              "fighter_x": [
+                16,
+                56
+              ]
+            },
+            {
+              "position": "Center",
+              "native_field": 1695,
+              "camera_x": 128,
+              "sha256": "31cf133b138ebe8b1b9c2e7c7a574251bdf115231f584ac002cb6eaf4ca31749",
+              "fighter_x": [
+                232,
+                408
+              ]
+            },
+            {
+              "position": "Right",
+              "native_field": 2825,
+              "camera_x": 256,
+              "sha256": "f2a9733d452b7286a68eae304e0e82d41e0c7cb8b258073a8f484e428812799a",
+              "fighter_x": [
+                584,
+                624
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "stage": "Morrigan and Dan’s Chinatown",
+      "native_stage_id": 4,
+      "second_page_origin_px": 0,
+      "modes": {
+        "16:9": {
+          "battle_fields_reviewed": 1880,
+          "maximum_unpainted_span_px": 7,
+          "fields_with_full_tile_width_backdrop_exposed": 0,
+          "maximum_scroll_one_motion_before_px": 5,
+          "maximum_scroll_one_motion_after_px": 5,
+          "large_scroll_one_jumps_before": 0,
+          "large_scroll_one_jumps_after": 0,
+          "captures": [
+            {
+              "position": "Left",
+              "native_field": 2235,
+              "camera_x": 64,
+              "sha256": "0810651ca68aeb04f5252afe3ea33acfdee23e1e5721f89de73c6f953060803c",
+              "fighter_x": [
+                16,
+                56
+              ]
+            },
+            {
+              "position": "Center",
+              "native_field": 1695,
+              "camera_x": 128,
+              "sha256": "d5f405487229492f131ce3f5757aa309fcd92b8e7b1e2b0a2d66c6a08a8e572f",
+              "fighter_x": [
+                232,
+                408
+              ]
+            },
+            {
+              "position": "Right",
+              "native_field": 2825,
+              "camera_x": 192,
+              "sha256": "038bdb62483466cf2404e89322c42bf227a0ca3bfa9ed212dd09104e7b6017c4",
+              "fighter_x": [
+                584,
+                624
+              ]
+            }
+          ]
+        },
+        "4:3": {
+          "battle_fields_reviewed": 1880,
+          "maximum_unpainted_span_px": 5,
+          "fields_with_full_tile_width_backdrop_exposed": 0,
+          "maximum_scroll_one_motion_before_px": 5,
+          "maximum_scroll_one_motion_after_px": 5,
+          "large_scroll_one_jumps_before": 0,
+          "large_scroll_one_jumps_after": 0,
+          "captures": [
+            {
+              "position": "Left",
+              "native_field": 2235,
+              "camera_x": 0,
+              "sha256": "efacf2c57457aceeaaae9dc8942a847b8c145aa78288fda15bbfdec129401ca4",
+              "fighter_x": [
+                16,
+                56
+              ]
+            },
+            {
+              "position": "Center",
+              "native_field": 1695,
+              "camera_x": 128,
+              "sha256": "b4ae45fec20784e6a1732d938ce839fc554cb07e018ec7fa3d76c15f4bb16f8c",
+              "fighter_x": [
+                232,
+                408
+              ]
+            },
+            {
+              "position": "Right",
+              "native_field": 2825,
+              "camera_x": 256,
+              "sha256": "f01d71e36b0fd6f067c4873d5a214c2811f34156789ecbd6620adb64ec2b1ca5",
+              "fighter_x": [
+                584,
+                624
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "stage": "Ryu’s forge",
+      "native_stage_id": 5,
+      "second_page_origin_px": 128,
+      "modes": {
+        "16:9": {
+          "battle_fields_reviewed": 1880,
+          "maximum_unpainted_span_px": 0,
+          "fields_with_full_tile_width_backdrop_exposed": 0,
+          "maximum_scroll_one_motion_before_px": 131,
+          "maximum_scroll_one_motion_after_px": 5,
+          "large_scroll_one_jumps_before": 4,
+          "large_scroll_one_jumps_after": 0,
+          "captures": [
+            {
+              "position": "Left",
+              "native_field": 2235,
+              "camera_x": 64,
+              "sha256": "f01276c0042d7d81297a346ac219d0c77b8572ce05dc9112c08be884d86b247d",
+              "fighter_x": [
+                16,
+                56
+              ]
+            },
+            {
+              "position": "Center",
+              "native_field": 1695,
+              "camera_x": 128,
+              "sha256": "3725af84fadfc9dcccfd3ec758d9b3acc970b9ef0bb16049959d353a94673b81",
+              "fighter_x": [
+                232,
+                408
+              ]
+            },
+            {
+              "position": "Right",
+              "native_field": 2825,
+              "camera_x": 192,
+              "sha256": "bdaac1dd3cd9ee75828202ec331febc204e01355ed173989cf0ea1730c461f49",
+              "fighter_x": [
+                584,
+                624
+              ]
+            }
+          ]
+        },
+        "4:3": {
+          "battle_fields_reviewed": 1880,
+          "maximum_unpainted_span_px": 10,
+          "fields_with_full_tile_width_backdrop_exposed": 30,
+          "maximum_scroll_one_motion_before_px": 131,
+          "maximum_scroll_one_motion_after_px": 5,
+          "large_scroll_one_jumps_before": 4,
+          "large_scroll_one_jumps_after": 0,
+          "captures": [
+            {
+              "position": "Left",
+              "native_field": 2235,
+              "camera_x": 0,
+              "sha256": "29b5f6de8067cb8fe1237d651df10b249383e48093c5d71b123e21d1d4e2eb16",
+              "fighter_x": [
+                16,
+                56
+              ]
+            },
+            {
+              "position": "Center",
+              "native_field": 1695,
+              "camera_x": 128,
+              "sha256": "5d782cc9e38cf3a3c7696b99757f02cdf1658d9cf76c60292d4b4d28c21fd923",
+              "fighter_x": [
+                232,
+                408
+              ]
+            },
+            {
+              "position": "Right",
+              "native_field": 2825,
+              "camera_x": 256,
+              "sha256": "af56c50027fde43adb43b22717c8b45d84f295db4e30d87bb6cf7b5c3c1c3a07",
+              "fighter_x": [
+                584,
+                624
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "stage": "Tessa and Akuma’s castle",
+      "native_stage_id": 6,
+      "second_page_origin_px": 0,
+      "modes": {
+        "16:9": {
+          "battle_fields_reviewed": 1880,
+          "maximum_unpainted_span_px": 0,
+          "fields_with_full_tile_width_backdrop_exposed": 0,
+          "maximum_scroll_one_motion_before_px": 4,
+          "maximum_scroll_one_motion_after_px": 4,
+          "large_scroll_one_jumps_before": 0,
+          "large_scroll_one_jumps_after": 0,
+          "captures": [
+            {
+              "position": "Left",
+              "native_field": 2235,
+              "camera_x": 64,
+              "sha256": "95ad5667b196c50bf5adef40ac300c27af7608a9dee9b8604ca284f207d1f493",
+              "fighter_x": [
+                16,
+                56
+              ]
+            },
+            {
+              "position": "Center",
+              "native_field": 1695,
+              "camera_x": 128,
+              "sha256": "53ea6b79bd07cc63a72bcb0cf041a0155188ae3af18b74e756b13ab7afda49da",
+              "fighter_x": [
+                232,
+                408
+              ]
+            },
+            {
+              "position": "Right",
+              "native_field": 2825,
+              "camera_x": 192,
+              "sha256": "5abeffadd956c13604f5ff6aa0333938673e9ee6d5e0c8274533adf8e643a89e",
+              "fighter_x": [
+                584,
+                624
+              ]
+            }
+          ]
+        },
+        "4:3": {
+          "battle_fields_reviewed": 1880,
+          "maximum_unpainted_span_px": 0,
+          "fields_with_full_tile_width_backdrop_exposed": 0,
+          "maximum_scroll_one_motion_before_px": 4,
+          "maximum_scroll_one_motion_after_px": 4,
+          "large_scroll_one_jumps_before": 0,
+          "large_scroll_one_jumps_after": 0,
+          "captures": [
+            {
+              "position": "Left",
+              "native_field": 2235,
+              "camera_x": 0,
+              "sha256": "319be863a1245a1dd3ba147ca4f6721fb3b72a530885f63603a98afa355c7aa4",
+              "fighter_x": [
+                16,
+                56
+              ]
+            },
+            {
+              "position": "Center",
+              "native_field": 1695,
+              "camera_x": 128,
+              "sha256": "f8c3c6cbc2de9dd63812648ed404f918903079e6fda8ca47e89764a8622b8958",
+              "fighter_x": [
+                232,
+                408
+              ]
+            },
+            {
+              "position": "Right",
+              "native_field": 2825,
+              "camera_x": 256,
+              "sha256": "3cdd7caaa548ea8b0fbaa843fab5a4d0c325f67d3dcc0e9fea511af22f729e14",
+              "fighter_x": [
+                584,
+                624
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "stage": "Ken and Zangief’s hall",
+      "native_stage_id": 7,
+      "second_page_origin_px": 128,
+      "modes": {
+        "16:9": {
+          "battle_fields_reviewed": 1880,
+          "maximum_unpainted_span_px": 0,
+          "fields_with_full_tile_width_backdrop_exposed": 0,
+          "maximum_scroll_one_motion_before_px": 133,
+          "maximum_scroll_one_motion_after_px": 5,
+          "large_scroll_one_jumps_before": 8,
+          "large_scroll_one_jumps_after": 0,
+          "captures": [
+            {
+              "position": "Left",
+              "native_field": 2235,
+              "camera_x": 64,
+              "sha256": "a8c84f3cf8021fcbdee4d0f5b63db0fe6c318d13bdc4c57d45b48bba188d294c",
+              "fighter_x": [
+                16,
+                56
+              ]
+            },
+            {
+              "position": "Center",
+              "native_field": 1695,
+              "camera_x": 128,
+              "sha256": "8e9248dc36860049e41efcc72b7ed54f628b85b525a3c5e7808b3b8c9a21a0be",
+              "fighter_x": [
+                232,
+                408
+              ]
+            },
+            {
+              "position": "Right",
+              "native_field": 2825,
+              "camera_x": 192,
+              "sha256": "94d08248576a9f5e48262576f19966a65dcb561162bca1d1a11209631d411eb9",
+              "fighter_x": [
+                584,
+                624
+              ]
+            }
+          ]
+        },
+        "4:3": {
+          "battle_fields_reviewed": 1880,
+          "maximum_unpainted_span_px": 0,
+          "fields_with_full_tile_width_backdrop_exposed": 0,
+          "maximum_scroll_one_motion_before_px": 133,
+          "maximum_scroll_one_motion_after_px": 5,
+          "large_scroll_one_jumps_before": 6,
+          "large_scroll_one_jumps_after": 0,
+          "captures": [
+            {
+              "position": "Left",
+              "native_field": 2235,
+              "camera_x": 0,
+              "sha256": "d0c2cd142818b4e6994dbd5f872b9d6c6a6aa93ee2a1b10a89f485e176ac4c42",
+              "fighter_x": [
+                16,
+                56
+              ]
+            },
+            {
+              "position": "Center",
+              "native_field": 1695,
+              "camera_x": 128,
+              "sha256": "343a097e4df14266aa12ae96539877b8edb97cab07dfdec4442eabfbe96535d6",
+              "fighter_x": [
+                232,
+                408
+              ]
+            },
+            {
+              "position": "Right",
+              "native_field": 2825,
+              "camera_x": 256,
+              "sha256": "064cd9b27ad7eaeccf21af3e1811d6eb551e93fd3c49eb7abf21b9c15bf04c14",
+              "fighter_x": [
+                584,
+                624
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "native_options_and_saved_state_check": "Passed original option vectors, versions 6/17/18, transactional rejection, and title inputs.",
+  "attract_fields": 16700,
+  "source_patch_sha256": "a24c4a44dfc6c2f8352760d5c36f42187c142101c8d436384c878edf66aa0825",
+  "source_files": {
+    "src/gemfighter_widescreen.h": "a071969f48aee0e12bac95cb9aa713b715d01a495005a8e54f5790161e6286c8",
+    "src/ro3_resources.h": "406a076c8b0ba58a2ce0ec98282cb0951614e6d8e8b3e7f4f1ba27e33d9d071f",
+    "src/ro3_resources.cpp": "827344ce2c441f834a1d4d54a32747642ae8a7bb59a4ed8e2c0b4468405c1f62",
+    "src/native_game.cpp": "c8592e79f67bd0ca95c53ce8c2148c80e5f83f6bd285f94e86eefbc943be62a7",
+    "src/scene_composition.cpp": "4ef339fa3d13810177b36f649f86bec570ccabe2313c6da7b46fd5a15aec08f9",
+    "tests/gemfighter_native184.cpp": "0c4138c446618694c8b749a78f05c791cabe072795af0ffbff9bcbd3abb93b5b"
+  },
+  "install_verification": {
+    "windows_x64_imports": [
+      "ADVAPI32.dll",
+      "IPHLPAPI.DLL",
+      "KERNEL32.dll",
+      "SDL3.dll",
+      "USER32.dll",
+      "WINHTTP.dll",
+      "WS2_32.dll",
+      "api-ms-win-crt-convert-l1-1-0.dll",
+      "api-ms-win-crt-environment-l1-1-0.dll",
+      "api-ms-win-crt-filesystem-l1-1-0.dll",
+      "api-ms-win-crt-heap-l1-1-0.dll",
+      "api-ms-win-crt-locale-l1-1-0.dll",
+      "api-ms-win-crt-math-l1-1-0.dll",
+      "api-ms-win-crt-multibyte-l1-1-0.dll",
+      "api-ms-win-crt-private-l1-1-0.dll",
+      "api-ms-win-crt-runtime-l1-1-0.dll",
+      "api-ms-win-crt-stdio-l1-1-0.dll",
+      "api-ms-win-crt-string-l1-1-0.dll",
+      "api-ms-win-crt-time-l1-1-0.dll"
+    ],
+    "clean_install_asset_count": 1168,
+    "source_link_verified": true,
+    "verified_player_sha256": "1d9e848b465ddba5d5eaa6bc2f0f4e0e8cb12e2d981ac66e00651de0647ca79f",
+    "gem_data_verified": 8,
+    "windows_desktop_executed": false,
+    "install_gate": {
+      "windows_imports": {
+        "AlphaAnthology.exe": [
+          "ADVAPI32.dll",
+          "IPHLPAPI.DLL",
+          "KERNEL32.dll",
+          "SDL3.dll",
+          "USER32.dll",
+          "WINHTTP.dll",
+          "WS2_32.dll",
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-multibyte-l1-1-0.dll",
+          "api-ms-win-crt-private-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-time-l1-1-0.dll"
+        ],
+        "AlphaDreamcast.exe": [
+          "ADVAPI32.dll",
+          "KERNEL32.dll",
+          "SDL3.dll",
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-multibyte-l1-1-0.dll",
+          "api-ms-win-crt-private-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-time-l1-1-0.dll"
+        ],
+        "AlphaMax.exe": [
+          "ADVAPI32.dll",
+          "KERNEL32.dll",
+          "SDL3.dll",
+          "WINMM.dll",
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-multibyte-l1-1-0.dll",
+          "api-ms-win-crt-private-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-time-l1-1-0.dll",
+          "api-ms-win-crt-utility-l1-1-0.dll"
+        ],
+        "AlphaNaomi.exe": [
+          "ADVAPI32.dll",
+          "KERNEL32.dll",
+          "SDL3.dll",
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-multibyte-l1-1-0.dll",
+          "api-ms-win-crt-private-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-time-l1-1-0.dll"
+        ],
+        "AlphaPublicity.exe": [
+          "KERNEL32.dll",
+          "SDL3.dll",
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-multibyte-l1-1-0.dll",
+          "api-ms-win-crt-private-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-time-l1-1-0.dll"
+        ],
+        "AlphaSaturn.exe": [
+          "ADVAPI32.dll",
+          "D3DCOMPILER_47.dll",
+          "KERNEL32.dll",
+          "SDL3.dll",
+          "api-ms-win-crt-convert-l1-1-0.dll",
+          "api-ms-win-crt-environment-l1-1-0.dll",
+          "api-ms-win-crt-filesystem-l1-1-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-multibyte-l1-1-0.dll",
+          "api-ms-win-crt-private-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "api-ms-win-crt-string-l1-1-0.dll",
+          "api-ms-win-crt-time-l1-1-0.dll",
+          "dbghelp.dll"
+        ],
+        "SDL3.dll": [
+          "ADVAPI32.dll",
+          "GDI32.dll",
+          "IMM32.dll",
+          "KERNEL32.dll",
+          "OLEAUT32.dll",
+          "SETUPAPI.dll",
+          "SHELL32.dll",
+          "USER32.dll",
+          "VERSION.dll",
+          "WINMM.dll",
+          "msvcrt.dll",
+          "ole32.dll"
+        ]
+      },
+      "indexed_stereo_tracks": {},
+      "hyper_audio_included": false
+    },
+    "carousel_gate": {
+      "collection_startup_clock": true,
+      "hyper_max_carousel_capture_sha256": "f82a32c937177db417ad789f140cfe98b7509129c39a994291ce46b3436b9e7c",
+      "exit_confirmation": true,
+      "menu_music_replay": true
+    }
+  },
+  "visual_outputs": {
+    "Gem_Fighter_Full_Stage_Audit.pdf": "f28e21dd8e70f545828ef67e34569afea63b5c58c213ceca00d0fe02bc0404a0",
+    "Gem_Fighter_All_Stages_1080p60.mp4": "511d70de70d7213960a8fc52da62ed1d7f58efb8ac34e3a7a30a2f397de4abd1"
+  },
+  "toolchain": "clang version 23.1.7 (https://github.com/llvm/llvm-project.git 6532c21545b74e8dbc62183785d397da73e2442e)",
+  "update_install_requires_existing_runtime": true
+}

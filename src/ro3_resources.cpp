@@ -1,4 +1,5 @@
 #include "ro3_resources.h"
+#include "gemfighter_widescreen.h"
 #include "hyper_audio.h"
 #include <fstream>
 #include <sstream>
@@ -9,6 +10,18 @@ namespace {
 uint16_t word(const uint8_t *p) { return (p[0] << 8) | p[1]; }
 void put(uint8_t *p, uint16_t v) { p[0] = v >> 8; p[1] = v; }
 uint16_t combine(uint16_t old, uint16_t value, uint16_t mask) { return (old & ~mask) | (value & mask); }
+
+uint16_t gemVideoBank(uint16_t selector) {
+    return selector >= 0x6800 && selector < 0x6c00 ? selector + 0x2800 : 0;
+}
+
+bool gemStageUsesPagedScroll(const cps2recomp::Machine &machine) {
+    return gemfighter::StagePicture(machine) && gemfighter::ScrollOnePageOrigin(gemfighter::Stage(machine));
+}
+
+bool gemStageScrollPage(uint16_t bank) {
+    return bank == gemfighter::firstScrollPage || bank == gemfighter::secondScrollPage;
+}
 
 // Ingrid's MAX selection preview merges the two PSP layers into 15 opaque pens.
 // The six matching palettes follow the original costume order in select_u.pac.
@@ -107,10 +120,10 @@ Ro3Resources::Ro3Resources(cps2recomp::Machine &machine, const std::filesystem::
             if (profile.videoPageSelectors) {
                 // Gem Fighter's three scroll maps, row table and CLUT are selected
                 // in work RAM. Recovery relocated these pages from 680000 to 900000.
-                for (unsigned page = 0; page < 5; ++page) {
-                    const auto bank = m.Read16(profile.videoPageSelectors + 2 * page);
-                    if (bank >= 0x6800 && bank < 0x6c00)
-                        m.cpsA[page + 1] = bank + 0x2800;
+                const unsigned firstLivePage = gemStageUsesPagedScroll(m) ? 1 : 0;
+                for (unsigned page = firstLivePage; page < 5; ++page) {
+                    const auto bank = gemVideoBank(m.Read16(profile.videoPageSelectors + 2 * page));
+                    if (bank) m.cpsA[page + 1] = bank;
                 }
             }
             m.video.CopyPalette();
@@ -156,6 +169,28 @@ void Ro3Resources::SetPlane(unsigned plane, uint16_t value) {
     }
 }
 bool Ro3Resources::Write(uint32_t at, uint16_t value, uint16_t mask) {
+    if (at == 0x80410c && profile.videoPageSelectors && m.cpu.pc == 0x1556) {
+        // The native scroll routine uploads its previously queued X before
+        // staging the next X. Carry the selected tile map through the same
+        // delay. During battle the live selector can reset briefly as the
+        // stage logic computes the next pair.
+        const auto next = gemVideoBank(m.Read16(profile.videoPageSelectors));
+        if (gemStageUsesPagedScroll(m)) {
+            if (queuedGemScrollPage) {
+                m.cpsA[1] = queuedGemScrollPage;
+            } else {
+                // Old snapshots did not carry the queued page. Recover it
+                // from the two staged X words and the original page origins.
+                const int stage = gemfighter::Stage(m);
+                const int camera = int16_t(m.Read16(0xff8052)) + cps2recomp::Video::kFirstColumn;
+                const int expected = stage == 2 ? 48 + camera / 2 + (camera / 2) / 4 : camera;
+                const int local = int16_t(value) + cps2recomp::Video::kFirstColumn;
+                m.cpsA[1] = expected - local > gemfighter::ScrollOnePageOrigin(stage) / 2
+                    ? gemfighter::secondScrollPage : gemfighter::firstScrollPage;
+            }
+        }
+        queuedGemScrollPage = gemStageScrollPage(next) ? next : 0;
+    }
     if(profile.nativeAnthologyAudio&&at==0x61801E&&(mask&0x00FF)&&(value&0xFF)!=0xFF){
         m.soundRam[15]=value&0xFF;AudioCommand();return true;
     }
@@ -314,6 +349,10 @@ void Ro3Resources::Serialize(cps2recomp::Archive &ar,bool includePortRam) {
     ar.Pod(lists); ar.Pod(tiles); ar.Pod(missing); ar.Pod(truncated);
     if(includePortRam){ar.Vec(portRam);ar.Check(portRam.size()==profile.portBytes);}
     if(hyperAudio)hyperAudio->Serialize(ar);
+}
+void Ro3Resources::SerializeGemFighterVideo(cps2recomp::Archive &ar) {
+    ar.Pod(queuedGemScrollPage);
+    ar.Check(!queuedGemScrollPage || gemStageScrollPage(queuedGemScrollPage));
 }
 void Ro3Resources::AudioFrame(){
     if(hyperAudio)hyperAudio->Frame(m.audio);

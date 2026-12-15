@@ -72,6 +72,7 @@ public:
                  const std::filesystem::path &audio={}, std::span<const uint8_t> maxVoices={});
     ~Ro3Resources();
     void Serialize(cps2recomp::Archive &ar,bool includePortRam=true);
+    void SerializeGemFighterVideo(cps2recomp::Archive &ar);
     void AudioFrame();
     void AudioCommand();
     uint16_t PlaneCodeForRender(unsigned plane,uint16_t local) const { return ConvertPlane(plane,local); }
@@ -92,6 +93,7 @@ private:
     std::array<uint32_t, 3> bases = {};
     int animationBank = 456;
     std::array<uint16_t, 3> graftPlaneRegisters = {};
+    uint16_t queuedGemScrollPage = 0;
     bool Write(uint32_t at, uint16_t value, uint16_t mask);
     bool Read(uint32_t at,uint16_t &value);
     void Publish(uint32_t page, uint32_t end);
