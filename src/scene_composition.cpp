@@ -315,7 +315,8 @@ static void DrawSceneLine(NativeGame &game,SceneFrame &frame,std::vector<uint32_
                 const int nativeX=NativeObjectX(x,attr,regX);
                 const int top=((y+16-((attr&0x80)?0:regY))&0x3ff)-16;
                 // Names and portraits travel with the outward end of each bar.
-                if(top<24&&(nativeX<48||nativeX>=320)&&((attr&31)<0x15||(attr&31)==0x16))
+                if(top<24&&(hyper_max_hud::nameGlyph(tile,attr)||
+                   ((nativeX<48||nativeX>=320)&&((attr&31)<0x15||(attr&31)==0x16))))
                     x+=nativeX<sourceWidth/2?-wideSide:wideSide;
                 return true;
             };

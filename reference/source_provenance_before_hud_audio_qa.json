@@ -1,0 +1,14 @@
+{
+  "statement": {
+    "format": "alpha-anthology-source-checkout-v2",
+    "project": "Street Fighter Alpha Anthology",
+    "release": "RC 1.2.3 regression repair candidate; Windows visual gate open",
+    "credit": "Jayde SheLion (Alpha Anthology Dev)",
+    "sha256": "b214a91e6d4c19010bc713b886d006ff2f83cea724f94f652f2381d0ebb93141",
+    "file_count": 5924,
+    "prior_source_public_key_sha256": "0f1eec2d13dc509867212bedb6457d463ff46a42cf884e1a7ddeb9e4e78b5164",
+    "scope": "Development source checkpoint. Does not approve a Windows release."
+  },
+  "ed25519_public_key": "8b649e28b66274fcdac4c03249eb8b88a1bcf89792a87f71ae4dd3b742c2c802",
+  "ed25519_signature": "63fe05ccd6777a652be4879b201a4eeefd1094d213533ac856309b370d0cdaebe2f88c429e31ba3826270a47203a49f754a8e299befc19bc877a53305ea34b03"
+}

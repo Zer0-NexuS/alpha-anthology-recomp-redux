@@ -1,6 +1,7 @@
 # Imported game data and local build outputs
 /build/
 /cache/
+/PrivateRestore/
 /data/
 /discs/
 /dist/
@@ -16,3 +17,4 @@ __pycache__/
 *.py[cod]
 /third_party/hsfa/
 /third_party/pspdecrypt/
+/smpc.bin

@@ -3,6 +3,7 @@
 #include "native_audio_file.h"
 #include "native_opus_stream.h"
 #include "native_x_audio.h"
+#include "hyper_result_cue.h"
 #include "../third_party/cps2recomp/machine/machine.h"
 #include <fstream>
 
@@ -39,7 +40,16 @@ HyperAudio::HyperAudio(cps2recomp::Machine& board,const std::filesystem::path& d
     :impl(std::make_unique<Impl>(board,directory,maxVoices)){}
 HyperAudio::~HyperAudio()=default;
 void HyperAudio::Command(){
-    impl->sound.command([this](uint32_t at){return impl->byte(at);},impl->board.frame);
+    const uint16_t requested=(uint16_t(impl->board.soundRam[0])<<8)|impl->board.soundRam[1];
+    const uint16_t resolved=hyperResultCue(requested,impl->board);
+    if(resolved!=requested&&std::getenv("HYPER_AUDIO_TRACE"))
+        std::fprintf(stderr,"HYPER_RESULT_CUE frame=%llu requested=%04x delivered=%04x\n",
+                     (unsigned long long)impl->board.frame,requested,resolved);
+    impl->sound.command([this,resolved](uint32_t at){
+        if(at==0xbe0001)return uint8_t(resolved>>8);
+        if(at==0xbe0003)return uint8_t(resolved);
+        return impl->byte(at);
+    },impl->board.frame);
     impl->board.soundRam[15]=0xFF;
 }
 void HyperAudio::Frame(std::vector<int16_t>& output){

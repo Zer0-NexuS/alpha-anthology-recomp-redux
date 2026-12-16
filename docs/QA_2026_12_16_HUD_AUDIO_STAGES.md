@@ -1,0 +1,26 @@
+# RC 1.2.3 HUD, audio and every-stage replay audit - 2026-12-16
+
+This checkpoint corrects split HYPER MAX player names in widescreen, nonzero post-KO music fades that disposed of the loop, and sole-human VS result announcements. KO and timeout outcomes are checked for either human side. A visual audit also found the grafted Upper cloud arena reading Hyper block libraries; seven pinned native LEA sites now select the existing Upper libraries for that arena. Original program bytes, original AOT cache files, timing and art stay intact. Derived compilation inputs and the transformation tool are included in the build receipts.
+
+The original Upper and HYPER MAX selectors each retain 35 stage IDs (0-39 excluding 18, 19, 20, 30 and 31). The previous Upper inventory included two nonselectable IDs and omitted four late arenas. The corrected stage/edition inventory totals 337: Alpha 13; Alpha 2, Gold and Zero 2 Alpha 18 each; Alpha 3 26; Upper 35; HYPER 4; HYPER MAX 35; PSP MAX 38; Saturn Japanese and English 35 each; CP Changer USA and Japan 13 each; Gem Fighter 8; MIX v032 28. Left, center and right views are retained for every entry in the private audit PDF, gallery and image manifest.
+
+## Measured regressions
+
+- All 37 HYPER MAX names pass on both sides. The HUD-only change preserves all 37 paired authentic 4:3 views pixel for pixel.
+- The actual FF07-to-FF06 music sequence fails before the repair and sustains its loop afterward. Zero-target stop fades and mid-fade save/load PCM equivalence pass.
+- All eight native KO/timeout and P1/P2 win/loss routes pass with the correct delivered result cue and no silent fields in the final 600-field music window. Twenty focused cue cases also preserve draws, two humans, COM/COM and unrelated scenes.
+- The cloud repair passes 83 library-selection cases and 25 matching native pose comparisons: 20 views of other stages remain identical; all five affected cloud-arena views are corrected. Original AOT tampering is rejected before output replacement.
+- All 132 non-MAX CPS collection stage entries pass the final current-producer replay. All 387 overlapping baseline views retain identical pixels; newly retained Upper arenas are reviewed separately.
+- Gem Fighter already contains the native 403-to-0x0c and 404-to-0x0f VS music routing in the authoritative parent source. Both actual VS routes produce music in all 459 measured fields. All eight stages in both aspects pass the motion/sprite sweep. This checkpoint retains that routing; it does not claim to introduce it again.
+- Saturn runs the current paced production field routine, preserving sound execution through hidden loading fields. Two 16,000-field postbattle loops cover 16 transitions total. The active fight phase has at most one consecutive zero-output field for the monitored music voice pair. The intermittent reported dropout does not reproduce. No speculative audio watchdog or forced track restart is added. The old full-install and current Windows pacing disassemblies differ only in import locations; rebuilding is not claimed as a new Saturn audio fix.
+- PSP MAX 38 stages, Saturn 70 stage/language entries, CP Changer 26 entries, Gem Fighter eight and MIX 28 pass their scoped native stage replays. Sagat's PSP statue is also checked across 19 sampled motion frames. Saturn captures use current production GPU-command construction with a literal composition-shader reference, replacing an inaccurate older CPU-canvas diagnostic.
+- Alpha 3 lethal supers in both aspects, Publicity lethal supers in both regions and aspects, MIX cold title/extended attract, and HYPER MAX legacy/health/power meters pass their retained native regressions.
+- Four current Windows x64 players have fresh transitive-input build receipts. The complete launcher checks all eight EXE/DLL identities, preserving original media assembly. All 14 release-gate unit tests pass. The intentional player-contract revision retains the previous contract as rollback.
+
+## Evidence boundary and release status
+
+The private image manifest identifies exact native pixels and producer hashes. CPS/Saturn non-square native buffers are displayed in the intended full 16:9 viewport. Diagnostic stage selection, fighter placement and health assistance are labeled and are absent from the Windows players. Rejected probes, incomplete captures and older CPU Saturn images are excluded from accepted evidence.
+
+These are native development replays and fresh Windows cross builds, not execution of the Windows EXEs on a target GPU. Windows hardware rendering, device audio, frame-time acceptance and the separately required both-aspect release audit are not claimed. The maintained target visual gate stays active; this is a development candidate, without release promotion. The owner's observation that these development captures usually translate correctly to their Windows system does not relabel their origin.
+
+Public Git contains source and verification notes. Owner-supplied media, rendered game evidence and the private rebuild cache stay in private delivery and backups. The current signed source record, current receipts and archive inventories must agree; retained rollback material is labeled separately.

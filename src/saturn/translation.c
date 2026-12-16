@@ -90,3 +90,14 @@ int alpha_saturn_translation_attach(disc *d,const char *path,const char *cache,a
  fprintf(stderr,"SATURN_TRANSLATION language=English version=3.0b standard=true spans=%u data_track_frames=%llu original_track_frames=%llu source_verification_cached=%d single_pass=true\n",count,(unsigned long long)(target/2352),(unsigned long long)(source/2352),cached);
  if(progress)progress(user,100,"English translation ready");return 1;
 }
+
+#ifdef ALPHA_SATURN_DIAGNOSTICS
+int alpha_saturn_translation_diagnostic_rebind(disc *owner,const disc *fresh){
+ translation *c=find(owner);unsigned char before[20],after[20];
+ if(!c||!fresh||fresh->nfiles||!alpha_saturn_chd_identity(&c->original,before)||!alpha_saturn_chd_identity(fresh,after)||memcmp(before,after,20)||
+    fresh->ntracks!=c->original.ntracks||fresh->total_sectors!=c->original.total_sectors||fresh->pregap_in_file!=c->original.pregap_in_file||memcmp(fresh->tracks,c->original.tracks,sizeof(fresh->tracks)))return 0;
+ /* Do not close the inherited description: the parent still owns its offset.
+  * The owner keeps its translated TOC, and both raw paths use the fresh handle. */
+ c->original=*fresh;c->last_sector=UINT32_MAX;owner->chd_context=fresh->chd_context;return 1;
+}
+#endif

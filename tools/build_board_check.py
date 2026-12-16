@@ -78,10 +78,10 @@ def main():
     p.add_argument('--sdl-library', type=Path)
     p.add_argument('--sodium-library', type=Path)
     p.add_argument('--restored-receipt', type=Path,
-                   help='Verify the RC 1.2 owner cache against its archived Windows link receipt')
+                   help='Verify the owner cache against its archived Windows link receipt, including native development replays')
     a = p.parse_args(); a.work.mkdir(parents=True, exist_ok=True)
-    if a.restored_receipt and (not a.app or a.test_source or a.scene_proof or 'mingw' not in a.compiler):
-        p.error('--restored-receipt requires the Windows collection app target')
+    if a.restored_receipt and not a.app:
+        p.error('--restored-receipt requires the collection app SDK options')
     restored_sources = verify_restored_generated_cache(a.restored_receipt) if a.restored_receipt else None
     if not restored_sources and a.additional_generated:subprocess.run(['python3',str(ROOT/'tools/generate_upper_native182.py'),'--check'],check=True)
     if not restored_sources and any(name=='hyper'for name,_,_ in a.linked_game):subprocess.run(['python3',str(ROOT/'tools/generate_hyper_native183.py'),'--check'],check=True)
@@ -113,6 +113,7 @@ def main():
         secondary+=sorted(a.additional_sound.glob('z80_*.cpp'))
     sources+=secondary
     linked_sources={}
+    derived_inputs={}
     for name,main,sound in a.linked_game:
         if not re.fullmatch('[a-z][a-z0-9_]*',name) or name=='upper':raise ValueError('Invalid or reserved linked-game name')
         if name in linked_sources:raise ValueError('Duplicate linked-game name')
@@ -123,6 +124,12 @@ def main():
                 raise ValueError('Unverified Gem Fighter input in the restored cache')
             from prepare_gemfighter_widescreen import prepare
             units=prepare(units,a.work/'gemfighter-widescreen')
+        if name=='hyper_max':
+            if restored_sources and any(unit.resolve() not in restored_sources for unit in units):
+                raise ValueError('Unverified HYPER MAX input in the restored cache')
+            from prepare_hyper_max_stage_data import prepare
+            units,checked_inputs=prepare(units,a.work/'hyper-max-stage-data')
+            derived_inputs.update(checked_inputs)
         linked_sources[name]=units;sources+=units
     if a.app:
         if not all([a.vendor,a.sdl_library,a.sodium_library]): raise ValueError('Provide the SDL3/libsodium SDK and libraries')
@@ -284,7 +291,7 @@ def main():
             stem='trace_'+stem
         obj = a.work/(stem+'.o'); dep = obj.with_suffix('.d'); stamp = obj.with_suffix('.sha256')
         def signature():
-            inputs = {source}
+            inputs = {source,*derived_inputs.get(source,[])}
             if dep.exists():
                 inputs.update(Path(s) for s in dep.read_text().replace('\\\n',' ').split(':',1)[-1].split())
             h = hashlib.sha256(source_identity+repr(source_flags).encode())
@@ -296,9 +303,9 @@ def main():
             (obj.with_suffix('.build.json').exists() and any(r['path']==str(compiler_path)
              for r in json.loads(obj.with_suffix('.build.json').read_text())['inputs'])))
         if not obj.exists() or not stamp.exists() or stamp.read_text() != sig or not reusable_object(obj,sig) or not compiler_recorded:
-            before=file_records([*dependencies(source,dep if dep.exists()else None),compiler_path])
+            before=file_records([*dependencies(source,dep if dep.exists()else None),compiler_path,*derived_inputs.get(source,[])])
             subprocess.run([source_compiler,*source_flags,'-MMD','-MF',str(dep),'-c',str(source),'-o',str(obj)],check=True)
-            sig=signature();record_object(obj,sig,source,dep,before,extra_inputs=[compiler_path]);stamp.write_text(sig)
+            sig=signature();record_object(obj,sig,source,dep,before,extra_inputs=[compiler_path,*derived_inputs.get(source,[])]);stamp.write_text(sig)
         return obj
     if a.cpu_objects and a.cpu_objects.resolve()!=a.work.resolve():
         raise ValueError('Use one incremental work directory so compiler dependencies validate every CPU object')

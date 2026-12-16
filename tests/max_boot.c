@@ -118,6 +118,23 @@ static void finish(int status, const char *reason) {
 }
 void __wrap_psp_trace_enter(uint32_t addr) {
     __real_psp_trace_enter(addr);
+#ifdef ALPHA_MAX_NATIVE_LAYOUT
+    /* QA-only camera coverage: use the original fighter-span routine and
+     * original camera clamp. Never linked into the Windows desktop player. */
+    if(addr==0x0881E760u && getenv("MAX_QA_STAGE_SWEEP") &&
+       psp_read8(0x08E75912u)==2 && psp_read16(0x08E75914u)==3){
+        uint64_t field=psp_display_vblanks();
+        if(field>=4300 && field<5400){
+            int left=(int16_t)psp_read16(0x092E88A0u+68),right=(int16_t)psp_read16(0x092E88A0u+70);
+            int desired=field<4600?left+(right-left)/2:field<4950?left:right;int anchor=desired+72;
+            for(unsigned side=0;side<2;++side){uint32_t fighter=psp_cpu.r[PSP_REG_A0+side];
+                if(fighter>=0x08804000u&&fighter<0x09fff000u){psp_write32(fighter+16,(uint32_t)(anchor+(int)side*240)*65536u);
+                    if(field%50==0)fprintf(stderr,"MAX_QA_CAMERA_SPAN field=%llu side=%u fighter=%08X x=%d\n",(unsigned long long)field,side,fighter,anchor+(int)side*240);}
+
+            }
+        }
+    }
+#endif
     if(check_startup){
         if(addr==0x0888BFBCu && psp_read16(0x08E75912u)==4)
             startup_autoload_seen=1;

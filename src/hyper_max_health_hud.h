@@ -38,6 +38,17 @@ inline bool healthStrip(uint32_t tile, uint16_t attr) {
         ((palette == 27 || palette == 28) && tile >= 0x6b620 && tile <= 0x6b63e);
 }
 
+inline bool nameGlyph(uint32_t tile,uint16_t attr) {
+    if((attr&31)!=22)return false;
+    // The pinned roster emits four cells per name. Round pips use 69020
+    // in the same palette and retain their centered coordinates.
+    return (tile>=0x6b6f4&&tile<=0x6b6fb)||(tile>=0x6b718&&tile<=0x6b71f)||
+        (tile>=0x6b734&&tile<=0x6b73f)||(tile>=0x6b754&&tile<=0x6b75f)||
+        (tile>=0x6b774&&tile<=0x6b77f)||(tile>=0x6b7d4&&tile<=0x6b7df)||
+        (tile>=0x6b7e4&&tile<=0x6b80b)||(tile>=0x6b898&&tile<=0x6b89f)||
+        (tile>=0x6c420&&tile<=0x6c433)||(tile>=0xbc6cf&&tile<=0xbc6de);
+}
+
 inline uint32_t fillColour(unsigned column, unsigned width, bool right) {
     const unsigned ink = alpha_max_yellow_fill(column, width, right);
     const auto expand = [](unsigned value) { return (value << 3) | (value >> 2); };

@@ -1,0 +1,23 @@
+{
+  "program_sha256": "fdfbc649449808864e1fa3f9d4192691a2510c5f35490b9873b3559bc1fd828c",
+  "original_native_unit_sha256": "99fa726adcb718db3c477a37bfdc7a9db190a9de08359585b09082d0366c5388",
+  "stage_word": 78,
+  "original_libraries": {
+    "subblocks": "0x14e8e0",
+    "blocks": "0x14ebe0"
+  },
+  "grafted_upper_libraries": {
+    "subblocks": "0x410000",
+    "blocks": "0x413b80"
+  },
+  "grafted_native_instruction_references": [
+    "0A29C2",
+    "0A2AAC",
+    "0A2B0E",
+    "0A2B54",
+    "0A2BC0",
+    "0A2BD8",
+    "0A2BEC"
+  ],
+  "retained_guest_instruction_cycles": true
+}

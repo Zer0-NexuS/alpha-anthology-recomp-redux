@@ -180,7 +180,9 @@ public:
   }
   if(command>=0xff00){unsigned duration=param?std::max(1u,65535u/param):0,target=byte(0xbe0005)*65535u/255;
    switch(command){case 0xff00:stop(-1);music_gain=65535;break;case 0xff05:stop(1);stop(2);break;
-    case 0xff06:case 0xff07:if(duration){music_gain=target;fade(duration,target,false,command==0xff06);}break;
+    // Post-KO restores use FF06 with a nonzero target. Only a fade to
+    // silence may dispose of the stream; otherwise its loop must survive.
+    case 0xff06:case 0xff07:if(duration){music_gain=target;fade(duration,target,false,command==0xff06&&target==0);}break;
     case 0xff0c:case 0xff0d:if(duration){music_gain=command==0xff0c?65535:0;fade(duration,music_gain,true,false);}break;
     case 0xff02:if(param>=11&&param<=14){unsigned p=(param==12||param==14)?1:0,ch=byte(0x19d0839+p);if(ch<40)effect(voice_banks[ch],byte((param<=12?0x5d43a0:0x5d4380)+ch),100,pan,p);}break;default:break;}return;}
   if(command>=4608)return;unsigned at=0x5cb300+command*8,kind=byte(at)&127,index=byte(at+4),volume=byte(at+5),flags=byte(at+6);char name[32];

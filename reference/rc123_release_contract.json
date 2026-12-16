@@ -1,12 +1,12 @@
 {
   "version": "RC 1.2.3 / Zero 3 MIX v0.32",
   "players": {
-    "AlphaAnthology.exe": "4a95707476a7b5ef27d0eb6bdb19948e4d47b238c16ae2d86f3f8346bfd62095",
+    "AlphaAnthology.exe": "5096bef41c947925b5d47c7d4758f02c139169bbf2bd61cf7a56aeb110542e3b",
     "AlphaDreamcast.exe": "e37588387f2d4d3d094a7d3cda8aa75effc0a8511b26e3981631209b15c4a465",
-    "AlphaMax.exe": "9d04eebaf2d4880350565f900deb609d59bc20c74f68e221103306a4e5bbd400",
+    "AlphaMax.exe": "76e8c687f56987edcb0ad6ad5d76767d5cec2f8969175dbbc5af0b558a2e6ded",
     "AlphaNaomi.exe": "c64eb9457b48da0b89e7310080a01267a5ccf62d7df1ff6e94e9b66063e42ba1",
-    "AlphaPublicity.exe": "48080fb41ed3f6767cba573290a42a1afc056277741a0829ad303c510426b7b2",
-    "AlphaSaturn.exe": "a2d1cf99e1eb7941598b098d7b6013cf570098a26f8b21b76a6f69fe3f528a7a",
+    "AlphaPublicity.exe": "37c8a2ac5be2063d54dd6fb5618930464540e5da87dea9852380ddfef812cdf9",
+    "AlphaSaturn.exe": "c44efbccd5bfceb3274b83736ecf557a1c0304f7aec79a493df1903a8ac5273c",
     "data/handheld/retroarch/retroarch.exe": "81c11b6f24932bf7918f05eee8928035bff3887335fd2a081507c75e9d94d06a",
     "SDL3.dll": "66dd7dd2fdf956c0809f9afc0f325349bfbe80654cf6c46f990b2ecf8cf042fe"
   },
@@ -15,7 +15,15 @@
     "Alpha 3 lethal super KO in 4:3 and 16:9",
     "MIX cold title, ranking and extended attract playback",
     "Publicity super KO backdrop in USA and Japan, 4:3 and 16:9",
-    "Saturn Alpha 3 MAX meter component identity"
+    "Saturn Alpha 3 MAX meter component identity",
+    "HYPER MAX 37 names both sides and authentic mode unchanged",
+    "HYPER MAX KO and timeout results for either human side",
+    "HYPER post-KO nonzero music fade keeps looping",
+    "HYPER MAX Upper cloud-stage native library selection",
+    "Original Upper and HYPER MAX stage selector masks"
   ],
-  "windows_target_playthrough": "pending"
+  "windows_target_playthrough": "pending",
+  "previous_contract_sha256": "50375a8c0e0afbdee5b85c6c3cfba58225782d84f293290959406f4de2675c39",
+  "revision": "2026-12-16 HUD, result cue, music fade and cloud-library QA candidate",
+  "release_promoted": false
 }

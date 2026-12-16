@@ -290,12 +290,13 @@ int alpha_saturn_diagnostic_child_disc(alpha_saturn_runtime *r,const char *path)
  disc *fresh=calloc(1,sizeof(*fresh));if(!fresh)return fail(r,"Cannot allocate diagnostic disc reader");
  if(disc_open(fresh,path)){fail(r,fresh->err);free(fresh);return 0;}
  saturn_ip ip;
- int same=!ip_read(fresh,&ip)&&ip.valid&&!strcmp(ip.product_no,"T-1246G")&&!strcmp(ip.version,"V1.002")&&
-  fresh->nfiles==0&&fresh->ntracks==r->media.ntracks&&fresh->total_sectors==r->media.total_sectors&&
-  fresh->pregap_in_file==r->media.pregap_in_file&&
-  !memcmp(fresh->tracks,r->media.tracks,sizeof(fresh->tracks));
+ int translated=alpha_saturn_translation_active(&r->media);
+ int same=!ip_read(fresh,&ip)&&ip.valid&&!strcmp(ip.product_no,"T-1246G")&&!strcmp(ip.version,"V1.002")&&fresh->nfiles==0;
+ if(same&&translated)same=alpha_saturn_translation_diagnostic_rebind(&r->media,fresh);
+ else if(same)same=fresh->ntracks==r->media.ntracks&&fresh->total_sectors==r->media.total_sectors&&
+  fresh->pregap_in_file==r->media.pregap_in_file&&!memcmp(fresh->tracks,r->media.tracks,sizeof(fresh->tracks));
  if(!same){disc_close(fresh);free(fresh);return fail(r,"Diagnostic disc identity changed");}
  /* No close of the inherited FILE: fclose can seek/flush a shared offset. */
- r->media=*fresh;free(fresh);return 1;
+ if(!translated)r->media=*fresh;free(fresh);return 1;
 }
 #endif

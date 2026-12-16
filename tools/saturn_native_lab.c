@@ -13,12 +13,22 @@
 #include <sys/wait.h>
 #include <errno.h>
 #include "saturn_state_digest.h"
+#include "disc.h"
+#include "retail_stage_view.h"
+#ifdef ALPHA_SATURN_QA_CAPTURE
+extern int alpha_saturn_qa_configure(alpha_saturn_runtime *);
+extern int alpha_saturn_qa_step(alpha_saturn_runtime *);
+#define alpha_saturn_step alpha_saturn_qa_step
+#endif
 typedef struct {uint64_t cycle;unsigned port;uint16_t buttons;} event;
 static event events[512];
 static const char *disc_path;
+static int dev_stage=-1;
 static crypto_hash_sha256_state trial_audio;
 static uint64_t trial_audio_frames;
 static int trial_audio_active;
+static const char *tour_prefix;
+static FILE *tour_audio,*tour_trace;
 static void begin_audio(void){crypto_hash_sha256_init(&trial_audio);trial_audio_frames=0;trial_audio_active=1;}
 static void digest(const void *data,size_t n,char hex[65]){
  unsigned char h[32];crypto_hash_sha256(h,data,n);sodium_bin2hex(hex,65,h,32);
@@ -65,6 +75,13 @@ static int dump(alpha_saturn_runtime *r,const char *prefix,int full){
  if(!alpha_saturn_source_frame(r,pixels,704u*512u,&w,&h))ok=0;
  else{snprintf(path,sizeof(path),"%s.source.png",prefix);if(png_write(path,pixels,w,h))ok=0;}
  free(pixels);
+ if(dev_stage>=0){
+  const iso_fs *fs=(const iso_fs *)s->cd.iso;char wanted[32];snprintf(wanted,sizeof(wanted),"/STG%02X.Z",dev_stage);const iso_entry *entry=NULL;
+  for(int i=0;fs&&i<fs->nentries;++i)if(!strcmp(fs->entries[i].path,wanted)){entry=&fs->entries[i];break;}
+  unsigned char sector[2048];track_mode mode;
+  if(!entry||disc_read_sector((disc *)s->cd.disc,entry->lba,sector,&mode)||memcmp(s->wram_h+0xb0000,sector,64))ok=0;
+  printf("STAGE_MODULE capture=%s requested=%s original_bytes_match=%d fingerprint=%08x\n",prefix,wanted,ok,alpha_saturn_stage_fingerprint(s));
+ }
  alpha_saturn_status st;alpha_saturn_get_status(r,&st);alpha_saturn_viewport_status v;alpha_saturn_diagnostic_viewport(r,&v);
  snprintf(path,sizeof(path),"%s.status.json",prefix);FILE *report=fopen(path,"w");
  if(!report)ok=0;
@@ -82,17 +99,55 @@ static int dump(alpha_saturn_runtime *r,const char *prefix,int full){
 static int advance(alpha_saturn_runtime *r,unsigned frames,unsigned p1,unsigned p2){
  if(!alpha_saturn_pad(r,0,p1)||!alpha_saturn_pad(r,1,p2))return 0;
  for(unsigned i=0;i<frames;++i){
+  if(dev_stage>=0){saturn *m=(saturn *)alpha_saturn_diagnostic_machine(r);m->wram_h[0x5da95]=(unsigned char)dev_stage;}
   if(!alpha_saturn_step(r))return 0;
   int16_t stereo[4096];size_t samples=alpha_saturn_audio(r,stereo,2048);
   if(trial_audio_active){crypto_hash_sha256_update(&trial_audio,(const unsigned char*)stereo,samples*4);trial_audio_frames+=samples;}
+  if(tour_audio&&fwrite(stereo,4,samples,tour_audio)!=samples)return 0;
+  if(tour_trace){
+   const saturn *s=alpha_saturn_diagnostic_machine(r);uint64_t energy=0;unsigned peak=0;
+   for(size_t n=0;n<samples*2;++n){unsigned v=(unsigned)abs((int)stereo[n]);if(v>peak)peak=v;energy+=(uint64_t)v*v;}
+   uint32_t stage=2166136261u;for(unsigned n=0;n<64;++n)stage=(stage^s->wram_h[0xb0000u+n])*16777619u;
+   fprintf(tour_trace,"%llu,%u,%u,%u,%u,%08x,%zu,%u,%llu,%d,%d,%d,%d\n",(unsigned long long)s->frames,s->wram_h[0x5da75],s->wram_h[0x5da79],s->wram_h[0x5da7d],s->wram_h[0x5da81],stage,samples,peak,(unsigned long long)energy,s->scsp_slot[14].active,s->scsp_slot[15].active,s->scsp_slot[14].output,s->scsp_slot[15].output);
+  }
+ }
+ return 1;
+}
+static int autofight(alpha_saturn_runtime *r,unsigned frames,unsigned loser){
+ unsigned previous=~0u,stage_previous=~0u;
+ for(unsigned field=0;field<frames;++field){
+  saturn *s=(saturn *)alpha_saturn_diagnostic_machine(r);unsigned pads[2]={0,0};
+  unsigned scene=((unsigned)s->wram_h[0x5da75]<<24)|((unsigned)s->wram_h[0x5da79]<<16)|((unsigned)s->wram_h[0x5da7d]<<8)|s->wram_h[0x5da81];
+  uint32_t stage=2166136261u;for(unsigned n=0;n<64;++n)stage=(stage^s->wram_h[0xb0000u+n])*16777619u;
+  int active=s->wram_h[0x5da75]==1&&s->wram_h[0x5da79]==2&&s->wram_h[0x5da7d]==3&&s->wram_h[0x5da81]==3;
+  if(scene!=previous||(active&&stage_previous!=stage)){
+   printf("AUTOFIGHT field=%llu scene=%08x stage=%08x loser=%u life_assist=true\n",(unsigned long long)s->frames,scene,stage,loser);
+   if(tour_prefix&&(active||s->wram_h[0x5da79]==3||s->wram_h[0x5da7d]==4)){char name[1024];snprintf(name,sizeof(name),"%s-field-%llu",tour_prefix,(unsigned long long)s->frames);if(!dump(r,name,0))return 0;}
+   previous=scene;if(active)stage_previous=stage;
+  }
+  if(active){
+   for(unsigned side=0;side<2;++side){unsigned at=(side?0x5dfec:0x5dbe4)+0x60;int life=(int16_t)((unsigned)s->wram_h[at]<<8|s->wram_h[at+1]);
+    if(life>0&&(side!=loser||life>1)){s->wram_h[at]=0;s->wram_h[at+1]=side==loser?1:144;}}
+   unsigned attacker=1-loser,base=attacker?0x5dffc:0x5dbf4,other_base=attacker?0x5dbf4:0x5dffc;
+   int x=(int16_t)((unsigned)s->wram_h[base]<<8|s->wram_h[base+1]),other=(int16_t)((unsigned)s->wram_h[other_base]<<8|s->wram_h[other_base+1]);pads[attacker]=(x<other?128:64)|(field%24<4?4:0);
+  }else if(field%30<4)pads[0]=pads[1]=s->wram_h[0x5da79]==3?8:4;
+  if(!advance(r,1,pads[0],pads[1]))return 0;
  }
  return 1;
 }
 static int sequence(alpha_saturn_runtime *r,const char *path){
  FILE *input=fopen(path,"r");if(!input)return 0;unsigned frames,p1,p2,total=0,rows=0;int ok=1;
- while(fscanf(input,"%u %x %x",&frames,&p1,&p2)==3){
+ char line[256],label[32];
+ while(fgets(line,sizeof(line),input)){
+  if(line[0]=='#'||line[0]=='\n')continue;
+  int fields=sscanf(line,"%u %x %x %31s",&frames,&p1,&p2,label);
+  if(fields<3){ok=0;break;}
   if(++rows>256||frames>3600||total+frames>10800||p1>65535||p2>65535||(p1&0x700u)||(p2&0x700u)){ok=0;break;}
   total+=frames;if(!advance(r,frames,p1,p2)){ok=0;break;}
+  if(tour_prefix&&fields==4){
+   for(unsigned n=0;label[n];++n)if(!((label[n]>='a'&&label[n]<='z')||(label[n]>='0'&&label[n]<='9')||label[n]=='-'||label[n]=='_')){ok=0;break;}
+   char path[1024];if(!ok||snprintf(path,sizeof(path),"%s-%s",tour_prefix,label)>=(int)sizeof(path)||!dump(r,path,0)){ok=0;break;}
+  }
  }
  if(!feof(input))ok=0;
  fclose(input);return ok&&rows;
@@ -114,15 +169,19 @@ int main(int argc,char **argv){
   events[count++]=(event){cycle,port,(uint16_t)buttons};
  }
  if(!feof(input)){fclose(input);return 2;}fclose(input);
- char error[256];alpha_saturn_runtime *r=alpha_saturn_create(argv[1],argv[2],error,sizeof(error));
+ char error[256];alpha_saturn_runtime_options options={0};options.translation_path=getenv("ALPHA_TRANSLATION_PACK");options.translation_verification_cache=getenv("ALPHA_TRANSLATION_CACHE");
+ alpha_saturn_runtime *r=alpha_saturn_create_with_options(argv[1],argv[2],&options,error,sizeof(error));
  if(!r){fprintf(stderr,"%s\n",error);return 2;}
  const char *width=getenv("ALPHA_SATURN_LAB_WIDTH");unsigned screen_width=width?(unsigned)strtoul(width,NULL,0):512;
  if(!alpha_saturn_screen(r,screen_width)||!alpha_saturn_diagnostic_culling(r,1))return 2;
+#ifdef ALPHA_SATURN_QA_CAPTURE
+ if(!alpha_saturn_qa_configure(r))return 2;
+#endif
  const char *features=getenv("ALPHA_SATURN_LAB_FEATURES");
  if(features && !alpha_saturn_diagnostic_viewport_features(r,(unsigned)strtoul(features,NULL,0)))return 2;
  if(!alpha_saturn_diagnostic_loading(r,getenv("ALPHA_SATURN_FAST_DATA")!=NULL))return 2;
  uint64_t limit=strtoull(argv[4],NULL,0),progress=1000000000ull;
- alpha_saturn_status st;alpha_saturn_get_status(r,&st);int ok=1;
+ alpha_saturn_status st;alpha_saturn_get_status(r,&st);int ok=1,failures=0;
  while(st.machine_cycles<limit){
   while(next<count&&events[next].cycle<=st.machine_cycles){
    if(!alpha_saturn_pad(r,events[next].port,events[next].buttons)){ok=0;break;}++next;
@@ -132,17 +191,23 @@ int main(int argc,char **argv){
   if(st.machine_cycles>=progress){printf("BOOT cycles=%llu\n",(unsigned long long)st.machine_cycles);progress+=1000000000ull;}
  }
  if(!ok){fprintf(stderr,"BOOT_STOP %s\n",alpha_saturn_error(r));return 1;}
- status(r,"READY");char line[2048];
+ status(r,"READY");char line[2048];unsigned parallel=1,children=0;const char *parallel_text=getenv("ALPHA_SATURN_LAB_PARALLEL");if(parallel_text){parallel=(unsigned)strtoul(parallel_text,NULL,10);if(parallel<1||parallel>4)return 2;}
  while(fgets(line,sizeof(line),stdin)){
   char cmd[32],prefix[768];unsigned frames,p1,p2,lo=0,hi=0;
   if(sscanf(line,"%31s",cmd)!=1)continue;
   if(!strcmp(cmd,"quit"))break;
   if(!strcmp(cmd,"status")){status(r,"STATUS");continue;}
+  unsigned requested_stage;
+  if(!strcmp(cmd,"stage")&&sscanf(line,"%*s %x",&requested_stage)==1&&requested_stage<=0x2d){dev_stage=(int)requested_stage;printf("STAGE fixture=%02x original_loader=true\n",requested_stage);continue;}
+  if(!strcmp(cmd,"stage")&&strstr(line,"off")){dev_stage=-1;puts("STAGE fixture=off");continue;}
+  unsigned requested_width;
+  if(!strcmp(cmd,"screen")&&sscanf(line,"%*s %u",&requested_width)==1){printf("SCREEN ok=%d\n",alpha_saturn_screen(r,requested_width)&&alpha_saturn_diagnostic_viewport_features(r,requested_width==512?7:0));continue;}
   unsigned flags;
   if(!strcmp(cmd,"features")&&sscanf(line,"%*s %u",&flags)==1){printf("FEATURES ok=%d\n",alpha_saturn_diagnostic_viewport_features(r,flags));continue;}
   if(!strcmp(cmd,"dump")&&sscanf(line,"%*s %767s",prefix)==1){printf("DUMP ok=%d prefix=%s\n",dump(r,prefix,1),prefix);continue;}
-  char sequence_path[768];
-  if((!strcmp(cmd,"probe")||!strcmp(cmd,"sequence"))&&sscanf(line,"%*s %767s %767s",sequence_path,prefix)==2){
+  char sequence_path[768];unsigned fight_frames=0,fight_loser=0;
+  int fight=!strcmp(cmd,"autofight")&&sscanf(line,"%*s %u %u %767s",&fight_frames,&fight_loser,prefix)==3&&fight_frames<=30000&&fight_loser<=1;
+  if(fight||((!strcmp(cmd,"probe")||!strcmp(cmd,"sequence")||!strcmp(cmd,"tour"))&&sscanf(line,"%*s %767s %767s",sequence_path,prefix)==2)){
    int full=!strcmp(cmd,"sequence");fflush(stdout);fflush(stderr);pid_t pid=fork();
    if(pid<0){perror("fork");continue;}
    if(!pid){
@@ -150,12 +215,20 @@ int main(int argc,char **argv){
 #ifdef ALPHA_SATURN_REFERENCE_CPU
     if(good){extern void alpha_saturn_code_trace_child(const char *);extern void alpha_saturn_sound_trace_child(const char *);alpha_saturn_code_trace_child(prefix);alpha_saturn_sound_trace_child(prefix);}
 #endif
-    begin_audio();if(good)good=sequence(r,sequence_path);
-    if(!good)fprintf(stderr,"TRIAL_STOP %s\n",alpha_saturn_error(r));
+    if(fight||!strcmp(cmd,"tour")){
+     char path[1024];tour_prefix=prefix;snprintf(path,sizeof(path),"%s-audio.s16",prefix);tour_audio=fopen(path,"wb");
+     snprintf(path,sizeof(path),"%s-fields.csv",prefix);tour_trace=fopen(path,"w");
+     if(!tour_audio||!tour_trace)good=0;
+     else fputs("field,main,sub,part,phase,stage_fingerprint,samples,peak,energy,music14_active,music15_active,music14_output,music15_output\n",tour_trace);
+    }
+    begin_audio();if(good)good=fight?autofight(r,fight_frames,fight_loser):sequence(r,sequence_path);
+    if(tour_audio&&fclose(tour_audio))good=0;if(tour_trace&&fclose(tour_trace))good=0;tour_audio=tour_trace=NULL;
+    if(!good){++failures;fprintf(stderr,"TRIAL_STOP %s\n",alpha_saturn_error(r));}
     if(!dump(r,prefix,full))good=0;
     status(r,"TRIAL");printf("RESULT ok=%d prefix=%s\n",good,prefix);fflush(stdout);fflush(stderr);_exit(good?0:1);
    }
-   int result;pid_t waited;do{waited=waitpid(pid,&result,0);}while(waited<0&&errno==EINTR);
+   ++children;if(parallel>1&&children<parallel)continue;
+   int result;pid_t waited;do{waited=waitpid(parallel>1?-1:pid,&result,0);}while(waited<0&&errno==EINTR);if(waited>0){--children;if(!WIFEXITED(result)||WEXITSTATUS(result))++failures;}
    if(waited<0)perror("waitpid");else printf("CHILD exit=%d\n",WIFEXITED(result)?WEXITSTATUS(result):-1);status(r,"PARENT");continue;
   }
   unsigned a,n,value;
@@ -183,7 +256,7 @@ int main(int argc,char **argv){
 #endif
     saturn *s=(saturn *)alpha_saturn_diagnostic_machine(r);s->wrange_lo=lo;s->wrange_hi=hi;s->nwrlog=0;
     begin_audio();if(good)good=advance(r,frames,p1,p2);
-    if(!good)fprintf(stderr,"TRIAL_STOP %s\n",alpha_saturn_error(r));
+    if(!good){++failures;fprintf(stderr,"TRIAL_STOP %s\n",alpha_saturn_error(r));}
     if(!dump(r,prefix,1))good=0;
     status(r,child?"TRIAL":"STEP");printf("RESULT ok=%d prefix=%s\n",good,prefix);fflush(stdout);fflush(stderr);
     if(child)_exit(good?0:1);
@@ -195,5 +268,6 @@ int main(int argc,char **argv){
   }
   puts("ERROR commands: status | dump prefix | trial/step fields p1hex p2hex prefix [watchLoHex watchHiHex] | peek addressHex bytes | poke addressHex bytes valueHex | quit");
  }
- alpha_saturn_destroy(r);return 0;
+ while(children){int result;pid_t waited;do{waited=waitpid(-1,&result,0);}while(waited<0&&errno==EINTR);if(waited<0){perror("waitpid");break;}--children;if(!WIFEXITED(result)||WEXITSTATUS(result))++failures;printf("CHILD exit=%d\n",WIFEXITED(result)?WEXITSTATUS(result):-1);}
+ alpha_saturn_destroy(r);return failures?1:0;
 }
