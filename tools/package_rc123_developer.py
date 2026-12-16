@@ -74,12 +74,18 @@ def main(argv=None):
         need(not path.is_symlink(), 'Unexpected release symlink ' + name)
     install_checks = check_install(install, args.readobj)
     groups = {row['filename']: [] for row in baseline['archives']}
-    final_archive = baseline['archives'][-1]['filename']
+    remaining = {row['filename']: 103_000_000-row['bytes'] for row in baseline['archives']}
     for path in paths:
         name = path.relative_to(install).as_posix()
         if name in media:
             continue
-        archive = expected[name]['archive'] if name in expected else final_archive
+        if name in expected:
+            archive = expected[name]['archive']
+        else:
+            weight = path.stat().st_size + 256
+            archive = next((key for key in reversed(groups) if remaining[key] >= weight), None)
+            need(archive is not None, 'Verification needs another upload volume ' + name)
+            remaining[archive] -= weight
         groups[archive].append({'path': name, 'bytes': path.stat().st_size, 'sha256': sha(path)})
     checked_paths([row for rows in groups.values() for row in rows])
     args.output.mkdir(parents=True, exist_ok=True)
