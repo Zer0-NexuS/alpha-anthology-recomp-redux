@@ -1,0 +1,1203 @@
+{
+  "release": "RC 1.2.3",
+  "baseline_source_commit": "19ea4a3195d9b6db6ab59bba38a308fdb13bff6c",
+  "development_host": "Linux",
+  "windows_gpu_execution": false,
+  "windows_target_playthrough": "pending",
+  "players": {
+    "AlphaAnthology.exe": "4a95707476a7b5ef27d0eb6bdb19948e4d47b238c16ae2d86f3f8346bfd62095",
+    "AlphaDreamcast.exe": "e37588387f2d4d3d094a7d3cda8aa75effc0a8511b26e3981631209b15c4a465",
+    "AlphaMax.exe": "9d04eebaf2d4880350565f900deb609d59bc20c74f68e221103306a4e5bbd400",
+    "AlphaNaomi.exe": "c64eb9457b48da0b89e7310080a01267a5ccf62d7df1ff6e94e9b66063e42ba1",
+    "AlphaPublicity.exe": "48080fb41ed3f6767cba573290a42a1afc056277741a0829ad303c510426b7b2",
+    "AlphaSaturn.exe": "a2d1cf99e1eb7941598b098d7b6013cf570098a26f8b21b76a6f69fe3f528a7a",
+    "data/handheld/retroarch/retroarch.exe": "81c11b6f24932bf7918f05eee8928035bff3887335fd2a081507c75e9d94d06a",
+    "SDL3.dll": "66dd7dd2fdf956c0809f9afc0f325349bfbe80654cf6c46f990b2ecf8cf042fe"
+  },
+  "development_player_sha256": "f97341b89ffac92021f2ca252182438b9d58b08267dda7c7e9ed227713df93f4",
+  "checks": {
+    "alpha3_super_finish": {
+      "passed": true,
+      "baseline_failure": "STRICT_NATIVE_Z80_MISSING pc=0CA4",
+      "lethal_cases": [
+        {
+          "aspect": "4x3",
+          "punch": "0x10",
+          "log_sha256": "538e0b37bbddd4008548ce821533b3cd6f778c2daffe458f825d0b0e1faf5d33"
+        },
+        {
+          "aspect": "4x3",
+          "punch": "0x20",
+          "log_sha256": "07083bf8240bf2973025f697cec9819cf5a79b47c57916a28e21b1e7b91b85fe"
+        },
+        {
+          "aspect": "4x3",
+          "punch": "0x40",
+          "log_sha256": "80e919323534d6819aae3aac0962f25c366352109935d30e0fbc078437fe2857"
+        },
+        {
+          "aspect": "16x9",
+          "punch": "0x10",
+          "log_sha256": "538e0b37bbddd4008548ce821533b3cd6f778c2daffe458f825d0b0e1faf5d33"
+        },
+        {
+          "aspect": "16x9",
+          "punch": "0x20",
+          "log_sha256": "07083bf8240bf2973025f697cec9819cf5a79b47c57916a28e21b1e7b91b85fe"
+        },
+        {
+          "aspect": "16x9",
+          "punch": "0x40",
+          "log_sha256": "80e919323534d6819aae3aac0962f25c366352109935d30e0fbc078437fe2857"
+        }
+      ],
+      "nonlethal_control": true,
+      "survives_to_local_field": 420,
+      "added_native_entries": [
+        "0CA4",
+        "0CAA"
+      ],
+      "original_dispatch_entries_retained": 478
+    },
+    "mix_title_attract": {
+      "passed": true,
+      "baseline_failure": "STRICT_NATIVE_MISSING pc=007110",
+      "idle_frames_per_display_case": 12000,
+      "display_cases": [
+        "4x3",
+        "16x9"
+      ],
+      "strict_native_zero_interpreted": true,
+      "arcade_training_save_roundtrip": true,
+      "stages": [
+        {
+          "stage": 0,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/0/Camera.tsv",
+              "sha256": "854bf3a1b6aa5859b7be2247640e9fce1a16ee4f82d17d81166ddaa82c5df586"
+            },
+            {
+              "file": "MIX_Stages/0/Center-16x9.png",
+              "sha256": "e97f4851799c1ed82cbe3d24b787f5baec19044e6e9aa70667d1bba36a2467a5"
+            },
+            {
+              "file": "MIX_Stages/0/Center-4x3.png",
+              "sha256": "a7e638f213fea1a93de438c74cef7de4c3d847c491b910fa18a032df1736c606"
+            },
+            {
+              "file": "MIX_Stages/0/Left-16x9.png",
+              "sha256": "a2fd4ea3a5e2864b6e49c770a06e14a32359f913c61710f317e596713b061c75"
+            },
+            {
+              "file": "MIX_Stages/0/Left-4x3.png",
+              "sha256": "1c6e979d34686c14a94d4459027cf20f2752c9c50305ffe7ec95018aeae660c2"
+            },
+            {
+              "file": "MIX_Stages/0/Motion.mp4",
+              "sha256": "7a2145130b6c3e18e45f8656326dda0d3e10ff65084b03ae7c029ed4313b8e2a"
+            },
+            {
+              "file": "MIX_Stages/0/Right-16x9.png",
+              "sha256": "5b56c5d78e251f9ba6a21b72d80bdee6787802571d2ccb31e6f63b105d6c45b4"
+            },
+            {
+              "file": "MIX_Stages/0/Right-4x3.png",
+              "sha256": "6566d5b21dd9d8afe4e89e0646f27f42048032bef2d8ab50dfdfa398d77ab931"
+            }
+          ]
+        },
+        {
+          "stage": 1,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/1/Camera.tsv",
+              "sha256": "eae45867629956b9eabb403f3c2c32302e39c72a688ce1d42763ed2b746b68c9"
+            },
+            {
+              "file": "MIX_Stages/1/Center-16x9.png",
+              "sha256": "db3a5a72867bb776b3b7c63116e40add6b8b9b23f347bea099eab601f78f0e0f"
+            },
+            {
+              "file": "MIX_Stages/1/Center-4x3.png",
+              "sha256": "5a894cd13eac27e352d42b35bda853589cd20f1995c0a7e80cce0389289e1220"
+            },
+            {
+              "file": "MIX_Stages/1/Left-16x9.png",
+              "sha256": "9d01664658720433185026044c57aae7e9cd762c5172ca302030b915bb313a62"
+            },
+            {
+              "file": "MIX_Stages/1/Left-4x3.png",
+              "sha256": "60b232bdca0fe41377076bacf81ec59d4f48d9f5d92fb62baddbca5ca8ef4c31"
+            },
+            {
+              "file": "MIX_Stages/1/Motion.mp4",
+              "sha256": "1b4c8710c1551bbe1e1eda3345c105c124aa89fb5aa351c4fd87ca6185b6e502"
+            },
+            {
+              "file": "MIX_Stages/1/Right-16x9.png",
+              "sha256": "bb2befe09e12cf496be33432dc1abc0f4b0f6d231894bc58744aa7932d4f570f"
+            },
+            {
+              "file": "MIX_Stages/1/Right-4x3.png",
+              "sha256": "4645bf44bed42ba4bb8f2a97379f53e2d5ee6264a22a9ffce4348d6eac1d4c53"
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/2/Camera.tsv",
+              "sha256": "b5f74ac5ba808a50783efcdbd2e7bd24ca6c20a4fa73417e83a2972fd9fc9377"
+            },
+            {
+              "file": "MIX_Stages/2/Center-16x9.png",
+              "sha256": "876d20c5e7acb1f5b36965712469e67b31e0d4bb626e02a1962267d4d6a1987c"
+            },
+            {
+              "file": "MIX_Stages/2/Center-4x3.png",
+              "sha256": "7b8b04310d535551bf27cd9c6d805104782225802a069df9ff1c8b6573decf5a"
+            },
+            {
+              "file": "MIX_Stages/2/Left-16x9.png",
+              "sha256": "e6ac76a98fb9e7a5c89159fa4289ca98abd5c7003339364fd800aa0e77f5d059"
+            },
+            {
+              "file": "MIX_Stages/2/Left-4x3.png",
+              "sha256": "05a191fd017660ac672f7275c37261a9fb84e41264820be872feb22bf31af54c"
+            },
+            {
+              "file": "MIX_Stages/2/Motion.mp4",
+              "sha256": "5ed7aeb453bb5242e5ff82539e54a1f90add04feb4e13f8f0e5fffc25abee3e2"
+            },
+            {
+              "file": "MIX_Stages/2/Right-16x9.png",
+              "sha256": "e3336545c3bfbf2f4d4a29947cbad2e1531a713e6f865da3f2bb92d9242509da"
+            },
+            {
+              "file": "MIX_Stages/2/Right-4x3.png",
+              "sha256": "af78625526ee4646c765d106294e4873e820a08f1bebff765fc5945fea3c34ef"
+            }
+          ]
+        },
+        {
+          "stage": 3,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/3/Camera.tsv",
+              "sha256": "52def252c9e005cb7411d5f9f4688064252660f9cc1c7cab1d540aa0810e7f48"
+            },
+            {
+              "file": "MIX_Stages/3/Center-16x9.png",
+              "sha256": "14dc43d00c72c46901ebcf7ae4288b653778c8356e2c1c773e113319dd95d68a"
+            },
+            {
+              "file": "MIX_Stages/3/Center-4x3.png",
+              "sha256": "89e9bc68bc27ab16596f8a6d6724e4116f516243d9cb36d1566fde7ba8efaa72"
+            },
+            {
+              "file": "MIX_Stages/3/Left-16x9.png",
+              "sha256": "7f5f21b56e4b5a5845464466ecaea93e3b311ac61aa6cd48fbed186da4085ff2"
+            },
+            {
+              "file": "MIX_Stages/3/Left-4x3.png",
+              "sha256": "a90069e27b38eeff0956540055d4eb0a1e9452114d74fc5d56f1e53160c19ecd"
+            },
+            {
+              "file": "MIX_Stages/3/Motion.mp4",
+              "sha256": "b6d1053e9725be8ce6da392a38f1d0ecb1569c4ea080b3735c5d1ba6bbba09ac"
+            },
+            {
+              "file": "MIX_Stages/3/Right-16x9.png",
+              "sha256": "15014d54d971e6ab412525255abd04f61c619d8c9e33b0a323a40e0a663b7a88"
+            },
+            {
+              "file": "MIX_Stages/3/Right-4x3.png",
+              "sha256": "07a69e66693735e67cf07da78fa261c9be0d6a70b98d5e3600fd8c5f39090b47"
+            }
+          ]
+        },
+        {
+          "stage": 4,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/4/Camera.tsv",
+              "sha256": "52def252c9e005cb7411d5f9f4688064252660f9cc1c7cab1d540aa0810e7f48"
+            },
+            {
+              "file": "MIX_Stages/4/Center-16x9.png",
+              "sha256": "b5200864369e4e3229dd93732be92dad972ae93fefd278d1e96ac8795a468151"
+            },
+            {
+              "file": "MIX_Stages/4/Center-4x3.png",
+              "sha256": "83551c3e714c7f940f7f941bc2686edac209c8770ed4c50cd92bf4ab1b49ece0"
+            },
+            {
+              "file": "MIX_Stages/4/Left-16x9.png",
+              "sha256": "d6f323331c32d0d53b5884a82f70949c6dfc17e4034f12a9da14d8b4a5af761c"
+            },
+            {
+              "file": "MIX_Stages/4/Left-4x3.png",
+              "sha256": "27c53c84bb39dac08233632c40e9962f94e8f15bae4024fd0e33029433bafcde"
+            },
+            {
+              "file": "MIX_Stages/4/Motion.mp4",
+              "sha256": "9d61ba233899d966529b91ddcdfd697d6a9bf9f254e94fd5def453de8d84e58c"
+            },
+            {
+              "file": "MIX_Stages/4/Right-16x9.png",
+              "sha256": "ea6f19faa622bafad844307aef5ec19bed4d6064b0d93d15a11b4c041ebe5836"
+            },
+            {
+              "file": "MIX_Stages/4/Right-4x3.png",
+              "sha256": "07fcf1fc7555218ad54378352c400a6780a554f38aedf92ddbb7e115d3a51b69"
+            }
+          ]
+        },
+        {
+          "stage": 5,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/5/Camera.tsv",
+              "sha256": "52def252c9e005cb7411d5f9f4688064252660f9cc1c7cab1d540aa0810e7f48"
+            },
+            {
+              "file": "MIX_Stages/5/Center-16x9.png",
+              "sha256": "a566c2cd799693564ffdd1497c2febbc3d7a173d454801315fad6a31b1efa23d"
+            },
+            {
+              "file": "MIX_Stages/5/Center-4x3.png",
+              "sha256": "348a3b5225e5654397fa9c11537a21b8b8a39a76c05256671bee7d5dd33b774e"
+            },
+            {
+              "file": "MIX_Stages/5/Left-16x9.png",
+              "sha256": "9041fae4e16806b9cc123f3408bfee761ec5c97e01ceed178f7ffcd1076504a7"
+            },
+            {
+              "file": "MIX_Stages/5/Left-4x3.png",
+              "sha256": "105b57e011d05ba12e153dd92bf8acd7680db2dcd4e23781690ba31be24972ad"
+            },
+            {
+              "file": "MIX_Stages/5/Motion.mp4",
+              "sha256": "95d25afc52664d094e6f7f20b3c3fad6c16e4246854594dbf0ad1c241acb7849"
+            },
+            {
+              "file": "MIX_Stages/5/Right-16x9.png",
+              "sha256": "e6cbe84a509946652682860572f63aa68a3b4b1fa23b34616e72f2de8afce3c2"
+            },
+            {
+              "file": "MIX_Stages/5/Right-4x3.png",
+              "sha256": "d29fc77498d550e0460bbd5081aaba4700d809f4e9c9d4e7eb694a31f39d9ee8"
+            }
+          ]
+        },
+        {
+          "stage": 6,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/6/Camera.tsv",
+              "sha256": "dfcb7b22d3c06db3ebc39b5e3bcc840041bdeb353c3611dbf3851ccb5cf728ed"
+            },
+            {
+              "file": "MIX_Stages/6/Center-16x9.png",
+              "sha256": "7c58984a0c20f261b86b77bfd562682c8749642f00546045195363104c87918e"
+            },
+            {
+              "file": "MIX_Stages/6/Center-4x3.png",
+              "sha256": "d0d0400284b41010a8538b7f1917a9d923878f66a1f7ff1df7fa2f4da6d0e00f"
+            },
+            {
+              "file": "MIX_Stages/6/Left-16x9.png",
+              "sha256": "2e60fa30ff248c9804ba94f46d59493f9298ecd71b5848397cda60dac820fde0"
+            },
+            {
+              "file": "MIX_Stages/6/Left-4x3.png",
+              "sha256": "c0f3bbf7127f8901ff3b641e25d0418d577f72066f1f9d4d8754f7382a8dc945"
+            },
+            {
+              "file": "MIX_Stages/6/Motion.mp4",
+              "sha256": "792f775d4fc4edbdcc0cee4f83130341e256d437e74e1aa7642f3eaa2df8e4af"
+            },
+            {
+              "file": "MIX_Stages/6/Right-16x9.png",
+              "sha256": "cb2a690072e9f9c03185a3b32f1ad34661eb1f87e3f0fe9bd88fffae7e6bbf30"
+            },
+            {
+              "file": "MIX_Stages/6/Right-4x3.png",
+              "sha256": "b0fea35691eb37593aeff9e275e03471d1488696721cdb3e01cad5a2e34f1f59"
+            }
+          ]
+        },
+        {
+          "stage": 7,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/7/Camera.tsv",
+              "sha256": "29d22fd5321f43bc847abc4d328ee7480b8cc6b4733fb8e38cd1b61922a948f8"
+            },
+            {
+              "file": "MIX_Stages/7/Center-16x9.png",
+              "sha256": "462ff788fbb6a697eef7addafb8077c22a890a68a067137a12beac1c9859effc"
+            },
+            {
+              "file": "MIX_Stages/7/Center-4x3.png",
+              "sha256": "2c0e1e353f14db1fc8153df1b167d4fbaff21ecec70f8114cb754067c367df9c"
+            },
+            {
+              "file": "MIX_Stages/7/Left-16x9.png",
+              "sha256": "f6b6b6acf8ffac01002c553347bb7292a787daf5f4b7fc1fa8bc8d37914914bd"
+            },
+            {
+              "file": "MIX_Stages/7/Left-4x3.png",
+              "sha256": "d73d2dde00ed89af05ae1a7a9b7a8660ab8db09bbec20524b89e32999cdc7efd"
+            },
+            {
+              "file": "MIX_Stages/7/Motion.mp4",
+              "sha256": "44da721df650340d7d432304384a055f2d6f39cf9aa9ad55da494c5c31b20e46"
+            },
+            {
+              "file": "MIX_Stages/7/Right-16x9.png",
+              "sha256": "4d366f4e22b2ef6c705f52b14d23e050f92c89fb7689fe993a575027441547d7"
+            },
+            {
+              "file": "MIX_Stages/7/Right-4x3.png",
+              "sha256": "1e7c13b6d6dd9d9dc3cb38c078b2fdf0f90d843cbd837a9442a911e06dcb9af4"
+            }
+          ]
+        },
+        {
+          "stage": 8,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/8/Camera.tsv",
+              "sha256": "0ec6fcfdd07bb3e1a77f52a0853dd3e6be9b9920cc223d4e8f9e598a793754bc"
+            },
+            {
+              "file": "MIX_Stages/8/Center-16x9.png",
+              "sha256": "b54c8d1b0f0d819f6273fe2267fd1b125b2c01fb1807e31396e7d8f9970c96d6"
+            },
+            {
+              "file": "MIX_Stages/8/Center-4x3.png",
+              "sha256": "33ea718d7e302cec3b704c236a42e80536ea4023e8764aa0e7ce41eca925b7fc"
+            },
+            {
+              "file": "MIX_Stages/8/Left-16x9.png",
+              "sha256": "bd4a4625843ccc53343bf851b9ee4e97be07424b0ee3a9df6dc51740a20b70d1"
+            },
+            {
+              "file": "MIX_Stages/8/Left-4x3.png",
+              "sha256": "b985d6ec3c0081d2dab7b24b70a6c76d7cd24f64a8884eca692217c0e4919d63"
+            },
+            {
+              "file": "MIX_Stages/8/Motion.mp4",
+              "sha256": "6dc83191374f3b6928a957e35ac116aba4c2e80c509b9711b6e1961a008e8991"
+            },
+            {
+              "file": "MIX_Stages/8/Right-16x9.png",
+              "sha256": "299a0d5e80cb474b6852cd43f7c5707c1f468b79697d42dc306b8765cf31cec5"
+            },
+            {
+              "file": "MIX_Stages/8/Right-4x3.png",
+              "sha256": "fd77ff32623c0d56d8be5162d227b8ad086696ad04956a8742adc84023e2e317"
+            }
+          ]
+        },
+        {
+          "stage": 9,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/9/Camera.tsv",
+              "sha256": "52def252c9e005cb7411d5f9f4688064252660f9cc1c7cab1d540aa0810e7f48"
+            },
+            {
+              "file": "MIX_Stages/9/Center-16x9.png",
+              "sha256": "62d940a8100772ef3186b11fc7391c7d09e1b87e89d9db44ae071c0da6e18712"
+            },
+            {
+              "file": "MIX_Stages/9/Center-4x3.png",
+              "sha256": "245e137d4349993b37f6100faadc7f7305daedac3d72b54d01c4ae2e8977bce3"
+            },
+            {
+              "file": "MIX_Stages/9/Left-16x9.png",
+              "sha256": "d8e3146673692f9491b00eec8edc73c5961220ae5b9d1534791b97861a1f1a6f"
+            },
+            {
+              "file": "MIX_Stages/9/Left-4x3.png",
+              "sha256": "acc1d6a541ba263bbeb425602ca7416fa7c067a709c9f0c2de6d06ffd835d576"
+            },
+            {
+              "file": "MIX_Stages/9/Motion.mp4",
+              "sha256": "e5bb3565b7769243547b17eefa9b097bf8263cf7452c584bc1460be05464961f"
+            },
+            {
+              "file": "MIX_Stages/9/Right-16x9.png",
+              "sha256": "2a41da931383f8e631e0c2a7c7adff74f4a70068227da8cfd423ee7021f030c7"
+            },
+            {
+              "file": "MIX_Stages/9/Right-4x3.png",
+              "sha256": "956a3dc8eaff1966c3b340386de9dde1bfe3aff121843527f958215f1c2e4a58"
+            }
+          ]
+        },
+        {
+          "stage": 10,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/10/Camera.tsv",
+              "sha256": "4f2c6aab046cd6de9075566c4319e2c7d988f388a09ba90c0e48a2a2849e3985"
+            },
+            {
+              "file": "MIX_Stages/10/Center-16x9.png",
+              "sha256": "503057c366a3c5134c01a39e9f656b7cbfe92ca1ececb13d8a0e0a7038d895c6"
+            },
+            {
+              "file": "MIX_Stages/10/Center-4x3.png",
+              "sha256": "40b939d79b49721e47cb40d2db235ac97c354ed20ccd945d730a96dca463b4a7"
+            },
+            {
+              "file": "MIX_Stages/10/Left-16x9.png",
+              "sha256": "5f3fb1cb70cad34e4f8884983156c1f00ad7a97fc5da1f9bb925bdfb162da9b8"
+            },
+            {
+              "file": "MIX_Stages/10/Left-4x3.png",
+              "sha256": "253d7e9a798b7d5671db7b37438f6d534fc94b4bce50e558760e0f1f902d06fc"
+            },
+            {
+              "file": "MIX_Stages/10/Motion.mp4",
+              "sha256": "671968002f94397f051bc6a6251e34948b36aa526aaa721faebe79c1ced882b9"
+            },
+            {
+              "file": "MIX_Stages/10/Right-16x9.png",
+              "sha256": "6e95ef956451084d594a4bcb6ad2228ad7dd9b531f7b74150f45fc3f88ea4bc8"
+            },
+            {
+              "file": "MIX_Stages/10/Right-4x3.png",
+              "sha256": "c058423f734ef4d61f26fda33aae5a237a0f43267d952a764e8c7999b167a196"
+            }
+          ]
+        },
+        {
+          "stage": 11,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/11/Camera.tsv",
+              "sha256": "227adfa46db5665cc5cf0ca0b6de2530c77077a457669077de8e74a79d6f8c09"
+            },
+            {
+              "file": "MIX_Stages/11/Center-16x9.png",
+              "sha256": "8483e52235056d47ef1a4d11fa5f2936cb7dddb04bfedfdf93d1ef0fe7ec0cce"
+            },
+            {
+              "file": "MIX_Stages/11/Center-4x3.png",
+              "sha256": "a6ea89e06df85fdfbe6fb8c5f79a2cc908f7058425c07a705f67eb4f6e14e452"
+            },
+            {
+              "file": "MIX_Stages/11/Left-16x9.png",
+              "sha256": "59b8e3f7c0da02e584cc67c07ef140cefe876af87c072a46cccae3f8308bbbde"
+            },
+            {
+              "file": "MIX_Stages/11/Left-4x3.png",
+              "sha256": "c13499546bdf8bf9db9f4535b91647a6638bfcc6877783c2b737f9b169cfc847"
+            },
+            {
+              "file": "MIX_Stages/11/Motion.mp4",
+              "sha256": "33ef3939ad7e3ab585db8f65c74b3f100423fce6685985ba569fb937b029c30e"
+            },
+            {
+              "file": "MIX_Stages/11/Right-16x9.png",
+              "sha256": "372505f0c940248c311330829f7880bc8cb84c5cc4bc07ff6fa85cb8c1d94d66"
+            },
+            {
+              "file": "MIX_Stages/11/Right-4x3.png",
+              "sha256": "5e0b2d739b459dd7c71365d876d912fca77634dc45bf4554fbbd065420776314"
+            }
+          ]
+        },
+        {
+          "stage": 12,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/12/Camera.tsv",
+              "sha256": "99ed6c00b54c294162eb84eba66d9ad1660ebed18c79b38e3a4e6dbe5c22b028"
+            },
+            {
+              "file": "MIX_Stages/12/Center-16x9.png",
+              "sha256": "54010fc3509010e90ff43cc5e27f3167be58eb3c2f7a068fea77284a6b0eb736"
+            },
+            {
+              "file": "MIX_Stages/12/Center-4x3.png",
+              "sha256": "080df8d2cd901e9197b847eb9e38fcc29c9c1f4632b46b15848f66947651e02a"
+            },
+            {
+              "file": "MIX_Stages/12/Left-16x9.png",
+              "sha256": "d13d6c203e4925e3a0cf495f86cf0ad62909a86d83f401fd800fb67981b456df"
+            },
+            {
+              "file": "MIX_Stages/12/Left-4x3.png",
+              "sha256": "b0272ce4f5e23c5ecd2ee47e972a1971c5bb9f7c085427191eb6138e07dd114a"
+            },
+            {
+              "file": "MIX_Stages/12/Motion.mp4",
+              "sha256": "b75b070a873326c00adab475c4960547991bfc5a2b3a74c31a8ed939111fed88"
+            },
+            {
+              "file": "MIX_Stages/12/Right-16x9.png",
+              "sha256": "6603337637cd2ac77b14a8f81a5d4ea6901db8eb52df879fdb32cb74c55c5830"
+            },
+            {
+              "file": "MIX_Stages/12/Right-4x3.png",
+              "sha256": "70f6edc6d45cf1b1401493e3ca6a78d758573a04ffb4b00e002528442c528020"
+            }
+          ]
+        },
+        {
+          "stage": 13,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/13/Camera.tsv",
+              "sha256": "799d6ed5b2402b1f226e8f5efe9ea87c2d65d6faccc58a3dee76c2669af44ea3"
+            },
+            {
+              "file": "MIX_Stages/13/Center-16x9.png",
+              "sha256": "d40fe5f6cddedc5e01a10ca19059854bf616b46eea82c3fbaebaa8fdc0c5f0fe"
+            },
+            {
+              "file": "MIX_Stages/13/Center-4x3.png",
+              "sha256": "db36e9942744ae965ab7f174c91926e57aaac994c546d9383ca433da2b9bdd71"
+            },
+            {
+              "file": "MIX_Stages/13/Left-16x9.png",
+              "sha256": "005a69ec6ed505e661a626b3e8673d00baa2b2656d2e894c62c222e198f7db44"
+            },
+            {
+              "file": "MIX_Stages/13/Left-4x3.png",
+              "sha256": "fceaab1da6d3a8459b106ddb9832771f59f4036adc9f22a11df9ffc667a7a2ef"
+            },
+            {
+              "file": "MIX_Stages/13/Motion.mp4",
+              "sha256": "24a44206177ad4afdae85649ffe34ed26bfeb4b2907ba77c49f08dbfad73b72b"
+            },
+            {
+              "file": "MIX_Stages/13/Right-16x9.png",
+              "sha256": "c3c8d3bd7be122d9cd52bcc60a98fbb73edbb8da2be5f44afb36d332756487c1"
+            },
+            {
+              "file": "MIX_Stages/13/Right-4x3.png",
+              "sha256": "e49cad6be9c33b3174859e2df17817429332ca5f0e1ed3ea5e70a79f05a7dcce"
+            }
+          ]
+        },
+        {
+          "stage": 14,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/14/Camera.tsv",
+              "sha256": "dfcb7b22d3c06db3ebc39b5e3bcc840041bdeb353c3611dbf3851ccb5cf728ed"
+            },
+            {
+              "file": "MIX_Stages/14/Center-16x9.png",
+              "sha256": "de8a549e97bb86668fb5def7252aa41fd87c9cf5af10a92953d2408edcc1ea46"
+            },
+            {
+              "file": "MIX_Stages/14/Center-4x3.png",
+              "sha256": "3e1cec6c98db500ea2db11b7ec4a0272afcb250176f62558e1e6e2471427524c"
+            },
+            {
+              "file": "MIX_Stages/14/Left-16x9.png",
+              "sha256": "dd86464f1dcea28933969262659729e685124b9048713d02e50946fce29cfe96"
+            },
+            {
+              "file": "MIX_Stages/14/Left-4x3.png",
+              "sha256": "cbcf7d760257a41f739dc472f4e1620fa1556c8955207d788cbd8fce102ca0e0"
+            },
+            {
+              "file": "MIX_Stages/14/Motion.mp4",
+              "sha256": "8571b37e9f3ea39c2261776b82d7eb47ba09027a85113e27169afff19fc73d9b"
+            },
+            {
+              "file": "MIX_Stages/14/Right-16x9.png",
+              "sha256": "4555b1405179d5928a69b62d7252e0aa2d64b1f6786b675dfe2f9cb33924241c"
+            },
+            {
+              "file": "MIX_Stages/14/Right-4x3.png",
+              "sha256": "26b69fe53456512f8b42351a7496f1b6ed7b79fb86c26e01e6a5c002d36b905e"
+            }
+          ]
+        },
+        {
+          "stage": 15,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/15/Camera.tsv",
+              "sha256": "c3cbcde359c3b4e7b0022c6614a7dd2eea54cc96ebec89bfb52066c0ac1f0f12"
+            },
+            {
+              "file": "MIX_Stages/15/Center-16x9.png",
+              "sha256": "6de6700517ba7c9d272aa04eea6324d166c0ff438b65ffd2c823dac5af746b21"
+            },
+            {
+              "file": "MIX_Stages/15/Center-4x3.png",
+              "sha256": "f08d6cfbd8fc013c0c0e80574bfc8719f318bca73b2730781d553ccfe8344381"
+            },
+            {
+              "file": "MIX_Stages/15/Left-16x9.png",
+              "sha256": "f60afde4dd72d976e2ffc107d9e77bbc6b3bab57a1faaeac89840c41db869da3"
+            },
+            {
+              "file": "MIX_Stages/15/Left-4x3.png",
+              "sha256": "601ef4ba047dc29f664195c3e9103d3e9ff29906154640872688e34c846bd6a5"
+            },
+            {
+              "file": "MIX_Stages/15/Motion.mp4",
+              "sha256": "12b903ddfbf058368e1521477c8c83a2c21cccd09c1fe33638887ca0a7f9d5a3"
+            },
+            {
+              "file": "MIX_Stages/15/Right-16x9.png",
+              "sha256": "e6aa83939c4c1b4bf633a04a57b808ff52cd20a5e32acd553a26a2df29d8b6dd"
+            },
+            {
+              "file": "MIX_Stages/15/Right-4x3.png",
+              "sha256": "46d06ef4d393f5a9b490ff631dd12695749e9b30597515287d44b9728b81e80d"
+            }
+          ]
+        },
+        {
+          "stage": 16,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/16/Camera.tsv",
+              "sha256": "7f1b4d71bd229e5e97dcf03bdd259aea481da6414b4509603068644d50b66c09"
+            },
+            {
+              "file": "MIX_Stages/16/Center-16x9.png",
+              "sha256": "3a08b0218cb91d3d24ca8e054ae8a186fedef0590e79d3aff10086a10865cfa0"
+            },
+            {
+              "file": "MIX_Stages/16/Center-4x3.png",
+              "sha256": "c42ee3ab16e4444e8acf3f232e262614992c04fdd9e293e0de4504a6b0212487"
+            },
+            {
+              "file": "MIX_Stages/16/Left-16x9.png",
+              "sha256": "ab2c81f2a7bc22706dee8a42fd8e81d4ecfcb162669066ff738225b92c3c6c6d"
+            },
+            {
+              "file": "MIX_Stages/16/Left-4x3.png",
+              "sha256": "533b8e509b2e9687c4790b06b726d287055818505daef5441a212bc3c39213de"
+            },
+            {
+              "file": "MIX_Stages/16/Motion.mp4",
+              "sha256": "1e006358edfd6320a793339676ca0de9099022335e9b93474933cecf256b1a34"
+            },
+            {
+              "file": "MIX_Stages/16/Right-16x9.png",
+              "sha256": "89448fb4f6b83abab5c71b9f2c9e152167f6eb80ce9f4d6abc6741df49423fe0"
+            },
+            {
+              "file": "MIX_Stages/16/Right-4x3.png",
+              "sha256": "d399942d9e265ebd383828db2a552475a62cb6b6be415abba83b6f48efca566d"
+            }
+          ]
+        },
+        {
+          "stage": 17,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/17/Camera.tsv",
+              "sha256": "428adda41946764e74b26180b67cec162742293bb8b7ddff1aa6155093bfb095"
+            },
+            {
+              "file": "MIX_Stages/17/Center-16x9.png",
+              "sha256": "fc8784bd9c5f285b446000846443c43318d66217fab014fea695f499f2904083"
+            },
+            {
+              "file": "MIX_Stages/17/Center-4x3.png",
+              "sha256": "0dbbf953956881cc9471a0e34e905d6b07005ac6a6e0aabaa2b9878e9ffa3cdd"
+            },
+            {
+              "file": "MIX_Stages/17/Left-16x9.png",
+              "sha256": "42d63f47bc92e5fc774b2c75ee3af6bb323d9851ff7cf0cad64fbb56052209b7"
+            },
+            {
+              "file": "MIX_Stages/17/Left-4x3.png",
+              "sha256": "1716f5df2eb30c3b3db3c39acd409eb78eaf7cad9a1c273ddb50991daa9b2177"
+            },
+            {
+              "file": "MIX_Stages/17/Motion.mp4",
+              "sha256": "ebec75825b2d70deb82a149c7ddbc8cd15f67680df62f219f342784ec5616946"
+            },
+            {
+              "file": "MIX_Stages/17/Right-16x9.png",
+              "sha256": "47b467e773dffb779e96f0e030645bbe8e2c852fba3b07ca5ce3417633bf8006"
+            },
+            {
+              "file": "MIX_Stages/17/Right-4x3.png",
+              "sha256": "60a18d9cb8c82ade0264a68fd6fed42f653d52bd1e83112bcceab69eae84b8af"
+            }
+          ]
+        },
+        {
+          "stage": 18,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/18/Camera.tsv",
+              "sha256": "6efecc976fcd61dc029e470215926d3e11984dfd4fba69fa17389c6d4af3173b"
+            },
+            {
+              "file": "MIX_Stages/18/Center-16x9.png",
+              "sha256": "f439ea37ab693f4f5c2ffbf8226256f0d57f3011be16c2c693dbde0424402dfa"
+            },
+            {
+              "file": "MIX_Stages/18/Center-4x3.png",
+              "sha256": "40cda0b30396028a36b1080bc341376bd5858bc59c38c0eb3065ea32bfbf2df5"
+            },
+            {
+              "file": "MIX_Stages/18/Left-16x9.png",
+              "sha256": "b55ff7f5e7175bc7defc64f24a058dfd276ac55f44da0774be10a99e0875c8d0"
+            },
+            {
+              "file": "MIX_Stages/18/Left-4x3.png",
+              "sha256": "eb55baec8125ba30f637d3c44beb0f74ad03af47bad33b55f67a3bd13a2d7eec"
+            },
+            {
+              "file": "MIX_Stages/18/Motion.mp4",
+              "sha256": "ea5a1ca7a6bbf0618814c38d7dec1d00cad98843ef4e02f419e6a5249310dbc5"
+            },
+            {
+              "file": "MIX_Stages/18/Right-16x9.png",
+              "sha256": "8338f5f162a2d6570d9189ba7dc65f10dad5c1c117bebb42c25d0f22fb0df8b6"
+            },
+            {
+              "file": "MIX_Stages/18/Right-4x3.png",
+              "sha256": "69718c168efc0cd1053807e5382e6eab8163818d33bc5880095097351ff37750"
+            }
+          ]
+        },
+        {
+          "stage": 20,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/20/Camera.tsv",
+              "sha256": "dfcb7b22d3c06db3ebc39b5e3bcc840041bdeb353c3611dbf3851ccb5cf728ed"
+            },
+            {
+              "file": "MIX_Stages/20/Center-16x9.png",
+              "sha256": "ec750c20bba0a5c151b180f3747eacc171e33ba87f5c2cdc3a6aeb3c8f8fbd97"
+            },
+            {
+              "file": "MIX_Stages/20/Center-4x3.png",
+              "sha256": "0e9261aba8ddd547634f9931c0db327183fd76160409cf36a70f93e8e8bb9176"
+            },
+            {
+              "file": "MIX_Stages/20/Left-16x9.png",
+              "sha256": "2e60fa30ff248c9804ba94f46d59493f9298ecd71b5848397cda60dac820fde0"
+            },
+            {
+              "file": "MIX_Stages/20/Left-4x3.png",
+              "sha256": "c0f3bbf7127f8901ff3b641e25d0418d577f72066f1f9d4d8754f7382a8dc945"
+            },
+            {
+              "file": "MIX_Stages/20/Motion.mp4",
+              "sha256": "a2e94394bc099aaf74ad93446c5e6367e948686be8a30900187413a891708c7b"
+            },
+            {
+              "file": "MIX_Stages/20/Right-16x9.png",
+              "sha256": "ed21b91aa7f7e57168c40d5068cedd133f8ba1572eb16b9cb96e325b6824ddad"
+            },
+            {
+              "file": "MIX_Stages/20/Right-4x3.png",
+              "sha256": "828900e55fcdf133427ba6e3e12ddc0a89f4052b6ee1278a52b192611d393600"
+            }
+          ]
+        },
+        {
+          "stage": 21,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/21/Camera.tsv",
+              "sha256": "4f2c6aab046cd6de9075566c4319e2c7d988f388a09ba90c0e48a2a2849e3985"
+            },
+            {
+              "file": "MIX_Stages/21/Center-16x9.png",
+              "sha256": "aa6046d8412778a2ad19b1fedf38bf8ba5a507e81397d2e3be50d637708afa88"
+            },
+            {
+              "file": "MIX_Stages/21/Center-4x3.png",
+              "sha256": "5e620cfa79abb658fe1ddc1cd4e2dc0e5d8a46f684be6770f371a0e10269410e"
+            },
+            {
+              "file": "MIX_Stages/21/Left-16x9.png",
+              "sha256": "f18f61c9ec943e8ffeaf1b2d994bc066518c39b06f96a66c2b107f6370fec495"
+            },
+            {
+              "file": "MIX_Stages/21/Left-4x3.png",
+              "sha256": "54943818d8270cf31f37519a27f2e04bef549f72b0883028d9e8d6f62e268f27"
+            },
+            {
+              "file": "MIX_Stages/21/Motion.mp4",
+              "sha256": "28aef89c4312bbb0d6876723ab371f68deb553cb0633087297f1d6cb254e64ad"
+            },
+            {
+              "file": "MIX_Stages/21/Right-16x9.png",
+              "sha256": "6adc87d2c34b1cc215bb059ba66b43912442d1710164ad8665b131da13bf5ab9"
+            },
+            {
+              "file": "MIX_Stages/21/Right-4x3.png",
+              "sha256": "8d2c17f6d4b3968be21bb18ef5e7dd5bd5d571b7c816c8fec742c8054d169c63"
+            }
+          ]
+        },
+        {
+          "stage": 22,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/22/Camera.tsv",
+              "sha256": "f14b25b04cd7aa69079cb6e4b2f13c1965ed36073150bf6a2fcfe00ca35bd38f"
+            },
+            {
+              "file": "MIX_Stages/22/Center-16x9.png",
+              "sha256": "81441930b8124cb46d427cd554315c6ad99044f22774f6e53b1f479a209d61d8"
+            },
+            {
+              "file": "MIX_Stages/22/Center-4x3.png",
+              "sha256": "ab45437ca05a439eff17e32efc4858138d0f97a7619ff8bd9ed03956c39fab11"
+            },
+            {
+              "file": "MIX_Stages/22/Left-16x9.png",
+              "sha256": "ff06822f32e595dd3fb29a3def479599e750cac092af1a6056966c2513efea51"
+            },
+            {
+              "file": "MIX_Stages/22/Left-4x3.png",
+              "sha256": "c7e25a07f37dccde2b5834301dd0cc654b4fb0f69dd7c83b16fcb2db22286bb2"
+            },
+            {
+              "file": "MIX_Stages/22/Motion.mp4",
+              "sha256": "aeb356610fb5430cdc1edb2baf15b7fa98cecd1e42a1c260300b7030c64d6f80"
+            },
+            {
+              "file": "MIX_Stages/22/Right-16x9.png",
+              "sha256": "2d661d0fe9fd7c294a4cc7650c158246ecfdcaf6447c070cacaa83912f010d5f"
+            },
+            {
+              "file": "MIX_Stages/22/Right-4x3.png",
+              "sha256": "6276b7678bafe20106224e26aaac1a42411412bbd3718f2c0aec8f5503649f0f"
+            }
+          ]
+        },
+        {
+          "stage": 24,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/24/Camera.tsv",
+              "sha256": "3a877fa643bcf47e4ff52e5cd1bb367c7b49c0a357cb32325e727ce89b71b740"
+            },
+            {
+              "file": "MIX_Stages/24/Center-16x9.png",
+              "sha256": "41e065d4d6ec1682cc1dd7d4f13f846dc4ed100ec0475ae78c2918451e3c88e5"
+            },
+            {
+              "file": "MIX_Stages/24/Center-4x3.png",
+              "sha256": "38eac71d6555bbd75313f0487fb9323439e69999bcfc7d5e28ee4d460eb640f0"
+            },
+            {
+              "file": "MIX_Stages/24/Left-16x9.png",
+              "sha256": "ebb3a1a0df31a4a72e2cd9e14c7161a5505b4951ecd290709c9acb2e67c86678"
+            },
+            {
+              "file": "MIX_Stages/24/Left-4x3.png",
+              "sha256": "09aeb03366bee984842f15e0826fabaee80952d423cb24da6776b1f81b95ea57"
+            },
+            {
+              "file": "MIX_Stages/24/Motion.mp4",
+              "sha256": "d0fb365160a54dcc999bf76a46e06b9f69dee92d0c2fc0b3df82bab798bc0951"
+            },
+            {
+              "file": "MIX_Stages/24/Right-16x9.png",
+              "sha256": "f9310955ae43ada00ef82ac25b568de036f064cfdbefedd2f1ce87c5f1a44488"
+            },
+            {
+              "file": "MIX_Stages/24/Right-4x3.png",
+              "sha256": "798682f7c9e8ba248c61874d3c7dd106e325d6163fefaa0c979484b90bcc493a"
+            }
+          ]
+        },
+        {
+          "stage": 25,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/25/Camera.tsv",
+              "sha256": "dfcb7b22d3c06db3ebc39b5e3bcc840041bdeb353c3611dbf3851ccb5cf728ed"
+            },
+            {
+              "file": "MIX_Stages/25/Center-16x9.png",
+              "sha256": "63677d704d17f1080bb0472c810f812975675c5c193a0abaa2a9d729892c3c8b"
+            },
+            {
+              "file": "MIX_Stages/25/Center-4x3.png",
+              "sha256": "df76a6385b16212544a42c25ca7d8f30f0d765ee4e99d24d10e3e19e157ab515"
+            },
+            {
+              "file": "MIX_Stages/25/Left-16x9.png",
+              "sha256": "2d93f763ac82b2360f62532cd1833a5fa8c231d14d508ee7f13ff674cdb325b9"
+            },
+            {
+              "file": "MIX_Stages/25/Left-4x3.png",
+              "sha256": "00cf7ed46c2fcf34415eb24cd48fcb922c950a813f5cd0e1b4bc726f8aa1fb0b"
+            },
+            {
+              "file": "MIX_Stages/25/Motion.mp4",
+              "sha256": "264f7da6eb71b8cdaca091b1b5cf9011c47375b7b51859049462cf46dba7e648"
+            },
+            {
+              "file": "MIX_Stages/25/Right-16x9.png",
+              "sha256": "6103a1484c4b5f2de7a1a3932dfbf74ce32dc5fe8f47923eefc9bc2a0d45340f"
+            },
+            {
+              "file": "MIX_Stages/25/Right-4x3.png",
+              "sha256": "77c88fb08285923ae6e8f89e3c75565f86dc8385084f63cdf44dc9a045f53ff7"
+            }
+          ]
+        },
+        {
+          "stage": 26,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/26/Camera.tsv",
+              "sha256": "5d93ecdc5a32bb93d9a35668ab9b9c74929152e5d45976b25845a4e3996cbbb5"
+            },
+            {
+              "file": "MIX_Stages/26/Center-16x9.png",
+              "sha256": "83766e354e6175402b73d3a34b855f486ec6021a3768b706a428710b5d917d75"
+            },
+            {
+              "file": "MIX_Stages/26/Center-4x3.png",
+              "sha256": "d5eba155a8cd5c328a8dbc709715d4d2576c29cdc7a762bcff691b3e673b6830"
+            },
+            {
+              "file": "MIX_Stages/26/Left-16x9.png",
+              "sha256": "1533d86cb4cf967b9037767c981737355c7f1b150e32ce6e80b8d343720b64f0"
+            },
+            {
+              "file": "MIX_Stages/26/Left-4x3.png",
+              "sha256": "55887624c09cefe295dd210ec8d0abe2ffe3b9c57dc0ec2a61ca024880fc0ff9"
+            },
+            {
+              "file": "MIX_Stages/26/Motion.mp4",
+              "sha256": "3e8b7e653f098d69ba48671b18465d1ede6fd72788f13589853aada76055e12a"
+            },
+            {
+              "file": "MIX_Stages/26/Right-16x9.png",
+              "sha256": "09eda58464bc652a7736ecda7d2f10e8d070899e02ecc852085649202e877645"
+            },
+            {
+              "file": "MIX_Stages/26/Right-4x3.png",
+              "sha256": "afe54c53fa7d88032fd6282383c809e47d9a2bdde945157c40c7cdadebae1fae"
+            }
+          ]
+        },
+        {
+          "stage": 27,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/27/Camera.tsv",
+              "sha256": "c0c6c6641643cd5a0650cf6b3c1dfd1eed6ac30f744c1d1e2cfafb1a1c0abfaf"
+            },
+            {
+              "file": "MIX_Stages/27/Center-16x9.png",
+              "sha256": "e86af10397dac8e3a9fbb0e38346b1403c8a4c8dfaddfff8d8e63b7623f7967b"
+            },
+            {
+              "file": "MIX_Stages/27/Center-4x3.png",
+              "sha256": "e7cbb589156eecda6952f4b203624acb302c0445939065ab7b7388df8bc9e4a9"
+            },
+            {
+              "file": "MIX_Stages/27/Left-16x9.png",
+              "sha256": "e89366a7813403e5524fdbd02635f0a840642d0872338457e9efcca74cb0ae44"
+            },
+            {
+              "file": "MIX_Stages/27/Left-4x3.png",
+              "sha256": "3fc259324ea35a7c240c2d2128c121874ca45ea566c13bfa3cb3297046984677"
+            },
+            {
+              "file": "MIX_Stages/27/Motion.mp4",
+              "sha256": "b70be9994554b17a4d949924305bb83969f336ae8910ce52ab414b64c6059eee"
+            },
+            {
+              "file": "MIX_Stages/27/Right-16x9.png",
+              "sha256": "e6ce1fc3fa61ab3396c4bbefc8d763ce49b4f34893e69fc17395408ff4570941"
+            },
+            {
+              "file": "MIX_Stages/27/Right-4x3.png",
+              "sha256": "336b29c2e8e30b61320cce61897f8b49136dc884ca8e46e4a3d3446871f4b32c"
+            }
+          ]
+        },
+        {
+          "stage": 28,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/28/Camera.tsv",
+              "sha256": "f489896e85ddc065515f9a50e40126f84a378801f724e343769c7c95240d0601"
+            },
+            {
+              "file": "MIX_Stages/28/Center-16x9.png",
+              "sha256": "c41977adad97d173d568cd394c2673a7adbf3c5775a751b32b5fa4972c49100b"
+            },
+            {
+              "file": "MIX_Stages/28/Center-4x3.png",
+              "sha256": "9204c049c99fb59221250cba6cdc55c68a58b69b78b31471eb3bbbfea070b6fe"
+            },
+            {
+              "file": "MIX_Stages/28/Left-16x9.png",
+              "sha256": "c5479d683534160b7a041604679d8542ccfc7a2bd0fede345c2817597440510a"
+            },
+            {
+              "file": "MIX_Stages/28/Left-4x3.png",
+              "sha256": "eacb6cbe0fdda89c111d68a502621bbf3a284ef6f4f4342ee65bc553a8c13967"
+            },
+            {
+              "file": "MIX_Stages/28/Motion.mp4",
+              "sha256": "f08b240981a8362ab4f910bcd7a1bee7024ba2eb8e855d656befd9ee0bbaa069"
+            },
+            {
+              "file": "MIX_Stages/28/Right-16x9.png",
+              "sha256": "61c18c6d18b319ab8dd6b5eef64f9b838ac866f33200e8b85a77eafcac833796"
+            },
+            {
+              "file": "MIX_Stages/28/Right-4x3.png",
+              "sha256": "7c5860edab474f08926e0826f641d53d533ac6370fcc0634800b0f8651c7f914"
+            }
+          ]
+        },
+        {
+          "stage": 29,
+          "consecutive_motion_windows_fields": 215,
+          "files": [
+            {
+              "file": "MIX_Stages/29/Camera.tsv",
+              "sha256": "4c029b103630926dc824719cbef32773e66dc2131d08782d5ade6c57809f3875"
+            },
+            {
+              "file": "MIX_Stages/29/Center-16x9.png",
+              "sha256": "b43202ecf3e95f0eb3a02c43e92e1b4b841b3f8b31f3077789daa3f79e60efda"
+            },
+            {
+              "file": "MIX_Stages/29/Center-4x3.png",
+              "sha256": "1c6329cebfa856fa9b20d397957172247e017cbcf49e1e872dd10d67f7f4a70f"
+            },
+            {
+              "file": "MIX_Stages/29/Left-16x9.png",
+              "sha256": "9198f90d931c8ddb9afa70fcc1ba98edfbe49a6e95bcad632bd12926091a01bd"
+            },
+            {
+              "file": "MIX_Stages/29/Left-4x3.png",
+              "sha256": "ddce68105fddc53946574b49d1130c50edecf8584d1357fcafd3ffb28f0b72c5"
+            },
+            {
+              "file": "MIX_Stages/29/Motion.mp4",
+              "sha256": "229940ad0db87e01dd1e64e0b35267ab741b66eeb1d727e5168a59c00805a3c9"
+            },
+            {
+              "file": "MIX_Stages/29/Right-16x9.png",
+              "sha256": "1ad19e4553ca71c673de09dd2766dce1e55010e37bf5f6efc3697a25debd2ad9"
+            },
+            {
+              "file": "MIX_Stages/29/Right-4x3.png",
+              "sha256": "53511c1a2968e8f17a1cb4b2b4dcf2d42965d41e5257b588cc07f9619fc0332a"
+            }
+          ]
+        }
+      ]
+    },
+    "publicity_super_finish": {
+      "passed": true,
+      "original_4x3_identical_frames": 31,
+      "lethal_region_aspect_cases": 4,
+      "nonlethal_controls": 1,
+      "effect_fields_per_lethal_case": 146,
+      "effect_pixels_match_original_plate": true
+    },
+    "saturn_meter_restore": {
+      "passed": true,
+      "restored_player_sha256": "a2d1cf99e1eb7941598b098d7b6013cf570098a26f8b21b76a6f69fe3f528a7a",
+      "matching_source_files": 227,
+      "actual_embedded_sm5_programs": {
+        "vdp1": "812ce2cbc132a8d15ba4416c164d20a4ecace330c5efb9ed8c7319730964d540",
+        "vdp2": "958243495db1f95ea63983fa5e5653985cdf84c4d09d412f3ef43f3bf04a69f9",
+        "presentation": "7a25c2bad72f2360f738a6ebaeff1a0e7e9fcfbb8286a104bd249166331e832b",
+        "restore_canvas": "e8bbc8f108c43a2c1c66785fea705ba6241d8023b0502505739d17d1e3a433c9"
+      },
+      "prior_pixel_comparison_receipt_sha256": "19bdced875b34cf6c4f2246996b3e366f7b882f86d81acd5ad1b0916654de13d",
+      "windows_gpu_execution": false
+    },
+    "gem_fighter_regression": {
+      "passed": true,
+      "matching_frames": 220,
+      "audio_identical": true,
+      "description": "Current collection objects replay the retained Gem Fighter VS and battle audio route"
+    },
+    "packaging_guards": {
+      "passed": true,
+      "checks": [
+        "Current eight player and dependency identities accepted",
+        "The stale Saturn executable is rejected",
+        "An extra older executable is rejected",
+        "A Windows case collision is rejected"
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "file": "Alpha_3_Super_Finish.png",
+      "sha256": "c37e8e6d6497c2f70b18a8b501187ba0f132269e33e0b6be011ceb073ed6b86c"
+    },
+    {
+      "file": "MIX_Title_and_Gameplay.png",
+      "sha256": "0b3451b4af41db2838058be9fa96135e440309ead6a0193c38dc0358551725b0"
+    },
+    {
+      "file": "Publicity_Super_Finish_Before_After.png",
+      "sha256": "79041988f2c470dd3ad38253fbb712c95558289480f5008614e228078238a691"
+    },
+    {
+      "file": "Saturn_Restored_Meters.png",
+      "sha256": "83d086afc2e969107b380d735b72a29a94415cf76a066ede810c289fc928587b"
+    }
+  ],
+  "source_files": {
+    "src/build_version.h": "9f2b741cd34baa0482fb814d97d0dbc0680a2081b4c0c0ec7c3d3dcfea69d51f",
+    "tools/prepare_alpha3_finisher_sound.py": "dbb244356e9c9ff9d8c021a81557d89c5948c61acc8f0dac5716f2f9029e4df3",
+    "reference/sfz3mix/main.txt": "1c59dccdf975bfb85560bf78874af204e8307c9d2082bd6a5fba391d76ec4daa",
+    "reference/sfz3mix/sound.txt": "4b568ce1182edffe96c5bb5524e593d1698405326dfec7f614f2dba09ab9af1a",
+    "src/publicity/shaders/layers.frag": "cdfc0d2e3437017427f2550ebb2237d2d79c989d34b63f2e0f7a397b9ef357cb",
+    "src/publicity/shaders/layers_precompiled.h": "5a6c991903dc79ccd016ffa20758d9d9ed813ba0dffaa8fd088dd66f13e1cb76",
+    "tools/verify_release_inventory.py": "33e308eb606bdddb39397474fd12c4be9d390ca9058c483ed21318f145dabba5"
+  }
+}

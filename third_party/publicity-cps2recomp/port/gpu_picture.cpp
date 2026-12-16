@@ -88,7 +88,8 @@ namespace {
         out[29] |= static_cast<uint32_t>(std::clamp(line - stageShift, 0, kHeight - 1)) << 16;
         out[30] = raster.Plus() ? 1 : 0;
         out[31] = o.side == 64 ? (o.outboardMeters ? 1u : 0u) |
-            (o.expandIntroEdges ? 2u : 0u) | (o.solidIntroEdges ? 4u : 0u) | (o.fillIntroLeft ? 8u : 0u) : 0u;
+            (o.expandIntroEdges ? 2u : 0u) | (o.solidIntroEdges ? 4u : 0u) | (o.fillIntroLeft ? 8u : 0u) |
+            (raster.Cps1() && cps2recomp::native_video::SuperFinishBackdrop(l) ? 16u : 0u) : 0u;
         if (raster.Cps1()) {
             out[21] = 1;
             out[22] = raster.Enable()[0] | (static_cast<uint32_t>(raster.Enable()[1]) << 8) | (static_cast<uint32_t>(raster.Enable()[2]) << 16);

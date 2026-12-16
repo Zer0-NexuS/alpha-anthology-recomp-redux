@@ -144,6 +144,23 @@ void Raster::Objects(const ObjectList &list, const PictureOptions &options) {
 
 void Raster::DrawScroll(int which, int rasterLine, const Layers &layers, const uint8_t *videoRam, const PictureOptions &options, int width,
                         uint16_t *pens, uint8_t *priority, uint8_t mark, const uint8_t *scrollExtra, uint8_t *high) const {
+    if (m_cps1 && which == 2 && options.side == 64 && SuperFinishBackdrop(layers)) {
+        auto original = options;
+        original.side = 0;
+        original.scroll[2] = 0;
+        uint16_t layer[kWidth];
+        std::fill_n(layer, kWidth, 0xffff);
+        uint8_t marks[kWidth]{}, front[kWidth]{};
+        DrawScroll(which, rasterLine, layers, videoRam, original, kWidth, layer, marks, mark, scrollExtra, front);
+        for (int x = 0; x < width; ++x) {
+            const int source = x * 3 / 4;
+            if (layer[source] == 0xffff) continue;
+            pens[x] = layer[source];
+            priority[x] |= marks[source];
+            if (high) high[x] = front[source];
+        }
+        return;
+    }
     if(options.expandIntroEdges&&options.side==64&&(which==0||(which==2&&(options.solidIntroEdges||options.fillIntroLeft)))){
         // Independent private tile raster. The shipped GPU-only player does
         // not link this pixel path. Keep transparency separate from prior layers.

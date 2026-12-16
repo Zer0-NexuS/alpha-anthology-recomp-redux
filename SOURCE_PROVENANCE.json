@@ -2,11 +2,11 @@
   "statement": {
     "format": "alpha-anthology-source-checkout-v2",
     "project": "Street Fighter Alpha Anthology",
-    "release": "RC 1.2 Ready-to-Play Edition source checkpoint",
+    "release": "RC 1.2.3 Full Developer source checkpoint",
     "credit": "Jayde SheLion (Alpha Anthology Dev)",
-    "sha256": "4d070e5bcde33884598262cd328ea09696c4806ef482d4b3ccdf675f8d333275",
-    "file_count": 5895
+    "sha256": "a1928a9a331464d7fcd4e4162147f8d33f00e83f95e9638068b4027f5e833104",
+    "file_count": 5921
   },
-  "ed25519_public_key": "3e2581cbeb3e2cde3d41c12372c772cc0792f606aea173f3c68e9b8823958c6b",
-  "ed25519_signature": "40ac3e7029789ae4e9fdcc48205d1f0dab74e25cdf5076d25300c39a386de527ee7aa668d858fee9a5c99ed4acf257f5ec63a5dbea2f04239249bcebb6a7c707"
+  "ed25519_public_key": "bbe9e1c07dcaa3911fe6234b60d5a68920643e1a80ccfc880001cd75756200ec",
+  "ed25519_signature": "e1d37916775f047dc3057cdf0e7db6a89e138e3be6506b196ae8fd92ce00d617f04f72c0915a815309323e9b532ac34663c0584884bc4be8fc90e4c66b09de01"
 }

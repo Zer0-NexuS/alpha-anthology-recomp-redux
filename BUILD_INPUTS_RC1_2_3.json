@@ -1,0 +1,25 @@
+{
+  "release": "RC 1.2.3",
+  "owner_baseline_commit": "19ea4a3195d9b6db6ab59bba38a308fdb13bff6c",
+  "players": {
+    "AlphaAnthology.exe": "4a95707476a7b5ef27d0eb6bdb19948e4d47b238c16ae2d86f3f8346bfd62095",
+    "AlphaDreamcast.exe": "e37588387f2d4d3d094a7d3cda8aa75effc0a8511b26e3981631209b15c4a465",
+    "AlphaMax.exe": "9d04eebaf2d4880350565f900deb609d59bc20c74f68e221103306a4e5bbd400",
+    "AlphaNaomi.exe": "c64eb9457b48da0b89e7310080a01267a5ccf62d7df1ff6e94e9b66063e42ba1",
+    "AlphaPublicity.exe": "48080fb41ed3f6767cba573290a42a1afc056277741a0829ad303c510426b7b2",
+    "AlphaSaturn.exe": "a2d1cf99e1eb7941598b098d7b6013cf570098a26f8b21b76a6f69fe3f528a7a",
+    "data/handheld/retroarch/retroarch.exe": "81c11b6f24932bf7918f05eee8928035bff3887335fd2a081507c75e9d94d06a",
+    "SDL3.dll": "66dd7dd2fdf956c0809f9afc0f325349bfbe80654cf6c46f990b2ecf8cf042fe"
+  },
+  "mix_aot_recipe": {
+    "main_entries_sha256": "1c59dccdf975bfb85560bf78874af204e8307c9d2082bd6a5fba391d76ec4daa",
+    "sound_entries_sha256": "4b568ce1182edffe96c5bb5524e593d1698405326dfec7f614f2dba09ab9af1a"
+  },
+  "alpha3_sound_program_sha256": "50df03344cf604262fd98f8157b4bb96de5806ef0be5d3cf9f9140b30b5c5b35",
+  "alpha3_added_sound_entries": [
+    "0CA4",
+    "0CAA"
+  ],
+  "build_cache_policy": "Use content-bound object and link receipts. Verify every clean installed file against the release manifest.",
+  "windows_target_playthrough": "pending"
+}

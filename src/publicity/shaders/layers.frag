@@ -106,6 +106,13 @@ bool Meter(uint code, uint attr) {
     return (attr & 0x180u) == 0x180u && palette >= 8u && palette <= 11u;
 }
 bool Screen(uint which, uint x, uint line, uint l, out uint pen, out uint penValue, out uint tileAttr) {
+    if (which == 2u && (lines[l + 31u] & 16u) != 0u) {
+        // Fit the authored effect plate across the wide viewport. The
+        // fighter objects keep their native scale and placement.
+        uint code;
+        const uint source = uint(int(lines[l + L_OWN_LEFT + which]) + int(x * 3u / 4u));
+        return ScreenSource(which, source, line, l, pen, penValue, tileAttr, code);
+    }
     if (which == 2u && (lines[l + 31u] & 8u) != 0u && int(x) < int(lines[l + L_OWN_LEFT + which])) {
         uint code;
         return ScreenSource(which, lines[l + L_OWN_LEFT + which], line, l, pen, penValue, tileAttr, code);

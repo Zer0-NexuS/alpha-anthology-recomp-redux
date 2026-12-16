@@ -5,8 +5,8 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def main():
- p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');a=p.parse_args()
- sdk=Path('/tmp/alpha-naomi-graphics/sysroot');compiler=sdk/'usr/bin/glslc';source=ROOT/'src/publicity/shaders/layers.frag';common=ROOT/'third_party/cps2recomp/video/shaders/common.glsl';out=ROOT/'build/publicity21/shaders/layers.spv';out.parent.mkdir(parents=True,exist_ok=True)
+ p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');p.add_argument('--compiler',type=Path);a=p.parse_args()
+ sdk=Path('/tmp/alpha-naomi-graphics/sysroot');compiler=a.compiler or sdk/'usr/bin/glslc';source=ROOT/'src/publicity/shaders/layers.frag';common=ROOT/'third_party/cps2recomp/video/shaders/common.glsl';out=ROOT/'build/publicity21/shaders/layers.spv';out.parent.mkdir(parents=True,exist_ok=True)
  env=dict(os.environ,LD_LIBRARY_PATH=str(sdk/'usr/lib/x86_64-linux-gnu'));flags=['-O','-I'+str(common.parent)]
  subprocess.run([str(compiler),*flags,str(source),'-o',str(out)],env=env,check=True)
  b=out.read_bytes();header='#pragma once\n// Generated offline by tools/precompile_publicity_layers.py.\nnamespace alpha::publicity::shaders {\ninline constexpr unsigned char layers[]={\n'+',\n'.join(','.join(map(str,b[i:i+20]))for i in range(0,len(b),20))+'\n};\n}\n'

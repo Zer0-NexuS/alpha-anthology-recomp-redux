@@ -132,6 +132,9 @@ def check_soundtrack(audio):
 
 
 def check_install(install, readobj, no_hyper_audio=False, no_music=False):
+    from verify_release_inventory import CONTRACT, verify_players
+    if CONTRACT.is_file():
+        verify_players(install)
     for relative, digest in ART.items():
         need(sha(install / relative) == digest, f'Approved artwork differs in {relative}')
     if no_music:
@@ -542,6 +545,9 @@ def package_staged(args, receipts, groups):
 
 
 def main():
+    if sys.argv[1:2] == ['--rc123-developer']:
+        from package_rc123_developer import main as package_rc123
+        return package_rc123(sys.argv[2:])
     if sys.argv[1:2] == ['--disc-edition']:
         from package_disc_edition import main as package_discs
         return package_discs(sys.argv[2:])

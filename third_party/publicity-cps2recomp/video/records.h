@@ -77,6 +77,13 @@ namespace native_video {
         void Describe(const Layers &other, FILE *out) const;
     };
 
+    // PUBLICITY's super KO locks scroll 3 to the origin and puts its
+    // 384-dot effect plate directly behind the objects, over both stage layers.
+    inline bool SuperFinishBackdrop(const Layers &layers) {
+        return layers.layerControl == 0x0D8E && layers.maps[2] == 0x9100 &&
+               layers.scroll[2][0] == 0 && layers.scroll[2][1] == 0;
+    }
+
     // What a game's sources set on the picture (Video's members of the same names, video.h: a wider picture, its
     // screens and objects moved, tiles beyond the board's columns, holes filled, objects hidden or changed, marks, the
     // layers drawn), which the picture drawn from the records follows as video.cpp does

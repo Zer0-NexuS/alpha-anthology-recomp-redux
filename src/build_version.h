@@ -1,7 +1,7 @@
 #pragma once
 #ifdef ALPHA_COLLECTION_SFZ3MIX
-#define ALPHA_BETA_LABEL "RC1.2"
-#define ALPHA_BUILD_ID "Alpha-Anthology-RC1.2"
+#define ALPHA_BETA_LABEL "RC1.2.3"
+#define ALPHA_BUILD_ID "Alpha-Anthology-RC1.2.3"
 #else
 #define ALPHA_BETA_LABEL "RC1.1"
 #define ALPHA_BUILD_ID "Alpha-Anthology-RC1.1"

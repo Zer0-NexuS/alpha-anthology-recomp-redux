@@ -1,6 +1,10 @@
-# Street Fighter Alpha Anthology RC 1.2
+# Street Fighter Alpha Anthology RC 1.2.3
 
 A Windows x64 fan project with the Alpha series, Super Gem Fighter Mini Mix and HYPER Street Fighter Alpha MAX. Pick widescreen or classic 4:3 on supported games and play compatible peer-to-peer matches with rollback.
+
+## RC 1.2.3 hotfix
+
+Alpha 3 and MIX startup crashes, the Saturn gradient-meter component and the Publicity super KO effect are covered in the [RC 1.2.3 notes and verification](docs/rc1.2.3/README.md). The complete developer package carries the current component contract and file inventory.
 
 ## Gem Fighter Battle Update
 
@@ -51,5 +55,5 @@ See [credits](credit.md), the [fan project disclaimer](DISCLAIMER.md) and the [c
 
 ```sh
 python -m pip install cryptography
-python tools/verify_source_provenance.py . --fingerprint a1bd007b47587a4c3e9277ac5ab63d954d66d5d15a3ef47c9b77f06969a1c646
+python tools/verify_source_provenance.py . --fingerprint 0f1eec2d13dc509867212bedb6457d463ff46a42cf884e1a7ddeb9e4e78b5164
 ```
