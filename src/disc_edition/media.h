@@ -11,6 +11,7 @@ namespace alpha::discs {
 namespace fs = std::filesystem;
 
 enum class Media : unsigned { PS2, PSP, Saturn, Dreamcast, Naomi, Changer, GBC, GBA, SNES };
+enum class ImportMode { Prepare, Verify };
 
 struct Source {
     std::string_view key, name, revision, filename, alternate, extensions;
@@ -62,11 +63,14 @@ struct Imported {
     fs::path image;
     fs::path assets;
     std::string region;
+    fs::path play_image;
 };
 
 fs::path named_image(const fs::path& root, Media media);
 bool ps2_player_data_ready(const fs::path& data, std::string_view key);
-Imported imported(const fs::path& root, Media media);
-Imported import_image(const fs::path& root, Media media, const fs::path& image, const Progress& progress);
+Imported imported(const fs::path& root, Media media, ImportMode mode = ImportMode::Prepare);
+Imported import_image(const fs::path& root, Media media, const fs::path& image, const Progress& progress,
+                      ImportMode mode = ImportMode::Prepare);
+Imported scan_media(const fs::path& root, Media media, const Progress& progress);
 std::string utf8(const fs::path& path);
 }

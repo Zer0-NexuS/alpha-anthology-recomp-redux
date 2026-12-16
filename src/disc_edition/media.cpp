@@ -6,11 +6,14 @@
 #include <sodium.h>
 #include <algorithm>
 #include <chrono>
+#include <cctype>
 #include <cstdio>
 #include <cstring>
 #include <fstream>
+#include <limits>
 #include <memory>
 #include <span>
+#include <sstream>
 #include <stdexcept>
 #include <vector>
 
@@ -19,6 +22,7 @@ namespace {
 using Bytes = std::vector<unsigned char>;
 constexpr uint64_t sector_bytes = 2048;
 constexpr std::string_view ps2_bank_sha = "a13519d4b957460ecd0bb004ee7ff040c1c3901609fa82dc27d390245eda9a00";
+constexpr std::string_view ps2_boot_sha = "45023320e27d6b1bfa2c1f4ebbb66aa93e5b9117650fe78d87667dbcfbf469be";
 constexpr std::string_view psp_iso_sha = "e962cca46c958535aab9cd5126070cab92bee1b79c83ed9eab98bc86bbcd919f";
 constexpr std::string_view naomi_sha = "270668c7d28ab3cc0bbf04aa4b13a58313b8bda9f1bff960f65dd806877bd9a2";
 
@@ -48,11 +52,21 @@ bool same_size(const fs::path& file, uint64_t bytes) {
     return fs::file_size(file, error) == bytes && !error;
 }
 
+bool same_name(std::string_view lhs, std::string_view rhs) {
+    return std::ranges::equal(lhs, rhs, [](unsigned char a, unsigned char b) {
+        return std::toupper(a) == std::toupper(b);
+    });
+}
+
 int64_t time_key(fs::file_time_type time) {
     return std::chrono::duration_cast<std::chrono::microseconds>(time.time_since_epoch()).count();
 }
 
 struct FileCloser { void operator()(FILE* file) const { std::fclose(file); } };
+
+uint32_t u32(const unsigned char* p) {
+    return uint32_t(p[0]) | uint32_t(p[1]) << 8 | uint32_t(p[2]) << 16 | uint32_t(p[3]) << 24;
+}
 
 class Image {
     std::ifstream plain_;
@@ -61,6 +75,60 @@ class Image {
     uint64_t size_ = 0;
     Bytes hunk_;
     uint32_t hunk_index_ = UINT32_MAX;
+    std::vector<uint32_t> cso_index_;
+    unsigned cso_alignment_ = 0;
+
+    void read_plain(uint64_t offset, std::span<unsigned char> destination) {
+        plain_.clear();
+        plain_.seekg(static_cast<std::streamoff>(offset));
+        plain_.read(reinterpret_cast<char*>(destination.data()), destination.size());
+        require(bool(plain_), "Disc file read failed.");
+    }
+
+    void open_cso() {
+        std::array<unsigned char, 24> header{};
+        read_plain(0, header);
+        const auto header_size = u32(header.data() + 4);
+        const uint64_t logical_size = u32(header.data() + 8) | uint64_t(u32(header.data() + 12)) << 32;
+        cso_alignment_ = header[21];
+        require(header_size >= header.size() && header[20] == 1 && cso_alignment_ <= 11 &&
+                u32(header.data() + 16) == sector_bytes && logical_size > 16 * sector_bytes &&
+                logical_size <= 2ull * 1024 * 1024 * 1024 && logical_size % sector_bytes == 0,
+                "Select a valid PSP CSO v1 image with 2048-byte sectors.");
+        const auto count = static_cast<size_t>(logical_size / sector_bytes + 1);
+        Bytes table(count * 4);
+        require(header_size <= size_ && table.size() <= size_ - header_size, "Truncated PSP CSO index.");
+        read_plain(header_size, table);
+        uint64_t end = header_size + table.size();
+        cso_index_.reserve(count);
+        for (size_t i = 0; i < count; ++i) {
+            const auto entry = u32(table.data() + i * 4);
+            const auto position = cso_offset(entry);
+            require(position >= end && position <= size_, "Invalid PSP CSO sector offset.");
+            end = position;
+            cso_index_.push_back(entry);
+        }
+        size_ = logical_size;
+        hunk_.resize(sector_bytes);
+    }
+
+    uint64_t cso_offset(uint32_t entry) const { return uint64_t(entry & 0x7fffffff) << cso_alignment_; }
+
+    void read_cso_sector(uint32_t index) {
+        const auto entry = cso_index_[index];
+        const auto offset = cso_offset(entry);
+        const auto length = cso_offset(cso_index_[index + 1]) - offset;
+        require(length && length <= sector_bytes + 4096, "Invalid PSP CSO sector size.");
+        if (entry & 0x80000000) {
+            require(length >= sector_bytes, "Truncated PSP CSO sector.");
+            read_plain(offset, hunk_);
+        } else {
+            std::array<unsigned char, sector_bytes + 4096> compressed{};
+            read_plain(offset, std::span(compressed).first(length));
+            require(tinfl_decompress_mem_to_mem(hunk_.data(), hunk_.size(), compressed.data(), length, 0) == hunk_.size(),
+                    "Could not decode a PSP CSO sector.");
+        }
+    }
 public:
     explicit Image(const fs::path& path) {
         plain_.open(path, std::ios::binary | std::ios::ate);
@@ -70,6 +138,10 @@ public:
         std::array<char, 8> magic{};
         plain_.seekg(0);
         plain_.read(magic.data(), magic.size());
+        if (std::string_view(magic.data(), 4) == "CISO") {
+            open_cso();
+            return;
+        }
         if (std::string_view(magic.data(), magic.size()) != "MComprHD") return;
         plain_.close();
 #ifdef _WIN32
@@ -90,21 +162,19 @@ public:
     }
     uint64_t size() const { return size_; }
     unsigned unit() const { return chd_ ? chd_get_header(chd_.get())->unitbytes : sector_bytes; }
-    bool compressed() const { return bool(chd_); }
+    bool compressed() const { return bool(chd_) || !cso_index_.empty(); }
 
     void read(uint64_t offset, std::span<unsigned char> destination) {
         require(offset <= size_ && destination.size() <= size_ - offset, "Read exceeds the image size.");
-        if (!chd_) {
-            plain_.clear();
-            plain_.seekg(static_cast<std::streamoff>(offset));
-            plain_.read(reinterpret_cast<char*>(destination.data()), destination.size());
-            require(bool(plain_), "Disc file read failed.");
+        if (!compressed()) {
+            read_plain(offset, destination);
             return;
         }
         while (!destination.empty()) {
             const auto index = static_cast<uint32_t>(offset / hunk_.size());
             if (index != hunk_index_) {
-                require(chd_read(chd_.get(), index, hunk_.data()) == CHDERR_NONE, "CHD sector read failed.");
+                if (chd_) require(chd_read(chd_.get(), index, hunk_.data()) == CHDERR_NONE, "CHD sector read failed.");
+                else read_cso_sector(index);
                 hunk_index_ = index;
             }
             const auto local = static_cast<size_t>(offset % hunk_.size());
@@ -135,10 +205,6 @@ struct FileEntry {
     std::string path;
     uint64_t lba, length;
 };
-
-unsigned u32(const unsigned char* p) {
-    return unsigned(p[0]) | unsigned(p[1]) << 8 | unsigned(p[2]) << 16 | unsigned(p[3]) << 24;
-}
 
 class Volume {
     Image& image_;
@@ -219,9 +285,10 @@ public:
         }
     }
     const FileEntry& entry(std::string_view wanted) const {
-        const auto found = std::find_if(files_.begin(), files_.end(),
-                                       [&](const auto& file) { return file.path == wanted; });
+        const auto matches = [&](const auto& file) { return same_name(file.path, wanted); };
+        const auto found = std::find_if(files_.begin(), files_.end(), matches);
         require(found != files_.end(), "Missing disc file " + std::string(wanted) + ".");
+        require(std::find_if(found + 1, files_.end(), matches) == files_.end(), "Ambiguous disc file name.");
         return *found;
     }
     const std::vector<FileEntry>& files() const { return files_; }
@@ -376,11 +443,22 @@ void ps2_assets(Image& image, const fs::path& target, const Progress& progress) 
     require(entry.length <= 4096, "Invalid PS2 boot configuration.");
     Bytes system(static_cast<size_t>(entry.length));
     iso.read(entry.lba * sector_bytes, system);
-    require(std::string_view(reinterpret_cast<const char*>(system.data()), system.size()).find("SLUS_213.17") != std::string_view::npos,
+    std::string boot_config(system.begin(), system.end());
+    std::ranges::transform(boot_config, boot_config.begin(), [](unsigned char c) { return std::toupper(c); });
+    require(boot_config.find("SLUS_213.17") != std::string::npos,
             "Select the USA PlayStation 2 Anthology disc, SLUS-21317.");
     const auto& bank = iso.entry("X_DATA.BIN");
     require(bank.length == 200214528 && iso.entry("SLUS_213.17").length == 572352,
             "The PS2 source bank belongs to a different revision.");
+    if (target.empty()) {
+        const auto& boot = iso.entry("SLUS_213.17");
+        require(transfer(iso, boot.lba * sector_bytes, boot.length, {}, {}, 0, 0, {}) == ps2_boot_sha,
+                "The PS2 boot file does not match SLUS-21317.");
+        require(transfer(iso, bank.lba * sector_bytes, bank.length, {}, progress, 10, 95,
+                         "Verifying the PS2 data bank") == ps2_bank_sha,
+                "The PS2 source bank checksum does not match the supported disc.");
+        return;
+    }
     if (fs::exists(target)) {
         Image existing(target / "X_DATA.BIN");
         require(existing.size() == bank.length &&
@@ -393,7 +471,7 @@ void ps2_assets(Image& image, const fs::path& target, const Progress& progress) 
         return;
     }
     StagedFolder folder(target);
-    require(transfer(iso, bank.lba * sector_bytes, bank.length, folder.path() / bank.path,
+    require(transfer(iso, bank.lba * sector_bytes, bank.length, folder.path() / "X_DATA.BIN",
                      progress, 10, 90, "Extracting the PS2 X_DATA.BIN bank") == ps2_bank_sha,
             "The PS2 source bank checksum does not match the supported disc.");
     for (const auto name : {"SYSTEM.CNF", "SLUS_213.17"}) {
@@ -405,6 +483,18 @@ void ps2_assets(Image& image, const fs::path& target, const Progress& progress) 
 }
 
 void psp_assets(Image& image, const fs::path& target, const Progress& progress) {
+    if (target.empty()) {
+        Volume iso(image);
+        const auto& info = iso.entry("PSP_GAME/PARAM.SFO");
+        const auto& boot = iso.entry("PSP_GAME/SYSDIR/EBOOT.BIN");
+        require(info.length == 472 && boot.length == 3693648 &&
+                transfer(iso, info.lba * sector_bytes, info.length, {}, {}, 0, 0, {}) ==
+                    "c6606644d90fabf36d4a88f5a30088fa964c46b0fca68627040c888a17db17a1" &&
+                transfer(iso, boot.lba * sector_bytes, boot.length, {}, progress, 15, 95,
+                         "Verifying the PSP boot file") == "7e569b92999691bafcd638fae8c2e9ca00700e4fa3c524e65a705ad823844357",
+                "Select the USA Alpha 3 MAX PSP disc, ULUS-10062 v1.00.");
+        return;
+    }
     require(!image.compressed() && image.size() == 246808576,
             "Select the uncompressed USA Alpha 3 MAX PSP ISO, ULUS-10062 v1.00.");
     require(transfer(image, 0, image.size(), {}, progress, 5, 45, "Checking the PSP disc") == psp_iso_sha,
@@ -469,13 +559,293 @@ void validate_dreamcast(Image& image) {
     throw std::runtime_error("The CHD has no matching Dreamcast boot header. Use a CHD made from the complete Japanese Zero 3 for Matching Service GD-ROM, T1230M V1.002.");
 }
 
+struct TrackFiles {
+    fs::path descriptor;
+    std::vector<fs::path> files;
+    std::string text;
+    std::string extension;
+};
+
+std::string descriptor_name(std::istream& stream) {
+    stream >> std::ws;
+    std::string name;
+    if (stream.peek() == '"') {
+        stream.get();
+        require(bool(std::getline(stream, name, '"')) && !stream.eof(), "An optical track filename has an unclosed quote.");
+    } else stream >> name;
+    require(!name.empty(), "A track filename is missing.");
+    return name;
+}
+
+std::ifstream descriptor_input(const fs::path& path) {
+    const auto size = fs::file_size(path);
+    require(size > 0 && size <= 128 * 1024, "Choose the small CUE or GDI file that lists the tracks.");
+    std::ifstream stream(path, std::ios::binary);
+    require(bool(stream), "Could not open the track descriptor.");
+    std::array<unsigned char, 3> mark{};
+    stream.read(reinterpret_cast<char*>(mark.data()), mark.size());
+    if (mark != std::array<unsigned char, 3>{0xef, 0xbb, 0xbf}) {
+        stream.clear();
+        stream.seekg(0);
+    }
+    return stream;
+}
+
+fs::path track_path(const fs::path& descriptor, std::string name) {
+    std::replace(name.begin(), name.end(), '\\', '/');
+    const auto entry = fs::path(std::u8string(name.begin(), name.end()));
+    const auto directory = descriptor.parent_path();
+    auto candidate = directory / entry;
+    if (entry.has_root_path() || std::ranges::any_of(entry, [](const auto& component) { return component == ".."; }))
+        candidate = directory / entry.filename();
+    if (!file_exists(candidate)) {
+        std::error_code error;
+        for (const auto& file : fs::directory_iterator(candidate.parent_path(), error)) {
+            if (same_name(utf8(file.path().filename()), utf8(candidate.filename())) && file_exists(file.path())) {
+                candidate = file.path();
+                break;
+            }
+        }
+    }
+    require(file_exists(candidate), "The disc image is missing track file " + name + ". Keep the tracks beside the descriptor.");
+    return fs::canonical(candidate);
+}
+
+std::string quoted_track(const fs::path& path) {
+    const auto name = utf8(path);
+    require(name.find_first_of("\"\r\n") == name.npos, "A track path contains an unsupported character.");
+    return '"' + name + '"';
+}
+
+TrackFiles gdi_tracks(const fs::path& descriptor) {
+    auto stream = descriptor_input(descriptor);
+    unsigned count = 0;
+    require(bool(stream >> count) && count >= 3 && count <= 99, "Select a GDI with its complete Dreamcast track set.");
+    stream.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    TrackFiles result{descriptor, {}, {}, ".gdi"};
+    std::ostringstream output;
+    output << count << '\n';
+    uint64_t previous_end = 0;
+    bool boot = false;
+    for (unsigned i = 1; i <= count; ++i) {
+        std::string line;
+        do { require(bool(std::getline(stream, line)), "The GDI is missing one or more track records."); }
+        while (line.find_first_not_of(" \t\r") == line.npos);
+        std::istringstream fields(line);
+        unsigned number = 0, lba = 0, type = 0, sector = 0;
+        uint64_t offset = 0;
+        require(bool(fields >> number >> lba >> type >> sector) && number == i && lba >= previous_end &&
+                (type == 4 || type == 0) && (sector == 2352 || (type == 4 && sector == 2048)), "Invalid GDI track layout.");
+        const auto track = track_path(descriptor, descriptor_name(fields));
+        fields >> std::ws;
+        if (!fields.eof()) require(bool(fields >> offset), "Invalid GDI track offset.");
+        const auto size = fs::file_size(track);
+        require(offset < size && (size - offset) % sector == 0 && (size - offset) / sector <= 750000,
+                "A GDI track is truncated or uses the wrong sector size.");
+        previous_end = uint64_t(lba) + (size - offset) / sector;
+        if (lba == 45000 && type == 4) {
+            Image image(track);
+            std::array<unsigned char, 128> bytes{};
+            image.read(offset + (sector == 2352 ? 16 : 0), bytes);
+            const std::string_view header(reinterpret_cast<const char*>(bytes.data()), bytes.size());
+            boot = header.starts_with("SEGA SEGAKATANA ") && header.substr(0x40, 10).starts_with("T1230M") &&
+                   header.substr(0x4a, 6) == "V1.002";
+        }
+        output << number << ' ' << lba << ' ' << type << ' ' << sector << ' ' << quoted_track(track) << ' ' << offset << '\n';
+        result.files.push_back(track);
+    }
+    require(boot, "Use the complete Japanese Zero 3 for Matching Service GD-ROM, T1230M V1.002.");
+    result.text = output.str();
+    return result;
+}
+
+TrackFiles cue_tracks(const fs::path& descriptor) {
+    auto stream = descriptor_input(descriptor);
+    TrackFiles result{descriptor, {}, {}, ".cue"};
+    std::ostringstream output;
+    std::string line;
+    fs::path track;
+    unsigned tracks = 0, audio = 0, sector = 0, file_sector = 0;
+    bool indexed = true;
+    uint64_t file_size = 0, last_index = 0;
+    while (std::getline(stream, line)) {
+        std::istringstream fields(line);
+        std::string key;
+        fields >> key;
+        if (same_name(key, "FILE")) {
+            require(indexed, "A CUE track is missing INDEX 01.");
+            auto name = descriptor_name(fields);
+            std::string type;
+            require(bool(fields >> type) && same_name(type, "BINARY"), "Use a BIN/CUE set with binary audio tracks.");
+            track = track_path(descriptor, name);
+            file_size = fs::file_size(track);
+            file_sector = 0;
+            last_index = 0;
+            result.files.push_back(track);
+            output << "FILE " << quoted_track(track) << " BINARY\n";
+        } else if (same_name(key, "TRACK")) {
+            unsigned number = 0;
+            std::string type;
+            require(indexed && !track.empty() && bool(fields >> number >> type) && number == ++tracks && tracks <= 99,
+                    "Invalid CUE track order.");
+            std::ranges::transform(type, type.begin(), [](unsigned char c) { return std::toupper(c); });
+            require(type == "MODE1/2352" || type == "MODE1/2048" || type == "AUDIO", "Unsupported Saturn CUE track format.");
+            sector = type == "MODE1/2048" ? 2048 : 2352;
+            require(file_size && file_size % sector == 0 && (!file_sector || file_sector == sector), "Invalid CUE track file size.");
+            file_sector = sector;
+            indexed = false;
+            if (type == "AUDIO") ++audio;
+            if (number == 1) {
+                require(type != "AUDIO", "The Saturn image must start with a data track.");
+                Image image(track);
+                std::array<unsigned char, 256> bytes{};
+                image.read(sector == 2352 ? 16 : 0, bytes);
+                const std::string_view header(reinterpret_cast<const char*>(bytes.data()), bytes.size());
+                require(header.starts_with("SEGA SEGASATURN ") && header.substr(0x20, 10).starts_with("T-1246G") &&
+                        header.substr(0x2a, 6) == "V1.002", "Select Street Fighter Zero 3 Japan, T-1246G V1.002.");
+            }
+            output << "  TRACK " << number << ' ' << type << '\n';
+        } else if (same_name(key, "INDEX") || same_name(key, "PREGAP")) {
+            const bool index = same_name(key, "INDEX");
+            unsigned which = 0, minutes = 0, seconds = 0, frames = 0;
+            char first = 0, second = 0;
+            require(tracks && (!index || bool(fields >> which)) && bool(fields >> minutes >> first >> seconds >> second >> frames) &&
+                    first == ':' && second == ':' && minutes <= 180 && seconds < 60 && frames < 75, "Invalid CUE track time.");
+            if (index && which == 1) {
+                const auto position = (minutes * 60 + seconds) * 75 + frames;
+                require(!indexed && position >= last_index && position < file_size / sector, "CUE track offset is outside the BIN.");
+                last_index = position;
+                indexed = true;
+            }
+            output << (index ? "    INDEX " + std::to_string(which) + " " : "    PREGAP ")
+                   << minutes << ':' << seconds << ':' << frames << '\n';
+        }
+    }
+    require(indexed && tracks >= 2 && audio, "Keep the full Saturn BIN/CUE set with its original audio tracks.");
+    result.text = output.str();
+    return result;
+}
+
+TrackFiles saturn_tracks(const fs::path& selected) {
+    std::array<char, 128> prefix{};
+    std::ifstream input(selected, std::ios::binary);
+    input.read(prefix.data(), prefix.size());
+    const std::string_view start(prefix.data(), static_cast<size_t>(input.gcount()));
+    if (same_name(utf8(selected.extension()), ".cue") ||
+        (fs::file_size(selected) <= 128 * 1024 && start.find('\0') == start.npos && !start.starts_with("SEGA SEGASATURN ")))
+        return cue_tracks(selected);
+    for (const auto& entry : fs::directory_iterator(selected.parent_path())) {
+        if (!same_name(utf8(entry.path().extension()), ".cue") || !file_exists(entry.path())) continue;
+        try {
+            auto set = cue_tracks(fs::canonical(entry.path()));
+            if (std::ranges::find(set.files, selected) != set.files.end()) return set;
+        } catch (const std::runtime_error&) {
+            // This descriptor can belong to another game in the same directory.
+        }
+    }
+    throw std::runtime_error("Select the CUE that lists this BIN and its audio tracks, or select the complete Saturn CHD.");
+}
+
 const HandheldProfile& handheld(Media media) {
     if (media == Media::GBA) return gbaAlpha3;
     if (media == Media::GBC) return gbcAlpha;
     return snesAlpha2;
 }
 
-fs::path receipt(const fs::path& root, Media media) { return root / "imports" / (std::string(profile(media).key) + ".path"); }
+fs::path receipt(const fs::path& root, Media media, ImportMode mode) {
+    return root / "imports" / (std::string(profile(media).key) + (mode == ImportMode::Verify ? ".verified" : ".path"));
+}
+
+fs::path cartridge_path(const fs::path& root, Media media) {
+    const auto& game = handheld(media);
+    return root / "imports/cartridges" / (std::string(game.key) + "." + game.extension);
+}
+
+fs::path optical_path(const fs::path& root, Media media, std::string_view extension) {
+    return root / "imports" / (std::string(profile(media).key) + std::string(extension));
+}
+
+size_t cartridge_offset(const HandheldProfile& game, Media media, uint64_t size) {
+    if (size == game.bytes) return 0;
+    if (media == Media::SNES && size == game.bytes + 512) return 512;
+    return SIZE_MAX;
+}
+
+bool matches_cartridge(std::span<const unsigned char> bytes, const HandheldProfile& game) {
+    crypto_hash_sha256_state hash;
+    crypto_hash_sha256_init(&hash);
+    crypto_hash_sha256_update(&hash, bytes.data(), bytes.size());
+    return digest(hash) == game.sha;
+}
+
+Bytes verified_cartridge(Image& image, Media media) {
+    require(!image.compressed() && image.size() >= 4, "Select a cartridge file or ZIP containing it.");
+    const auto& game = handheld(media);
+    std::array<unsigned char, 4> magic{};
+    image.read(0, magic);
+    if (!std::memcmp(magic.data(), "PK\3\4", 4)) {
+        require(image.size() <= 64 * 1024 * 1024, "The cartridge ZIP is too large. Select the cartridge directly.");
+        Bytes archive(static_cast<size_t>(image.size()));
+        image.read(0, archive);
+        mz_zip_archive zip{};
+        require(mz_zip_reader_init_mem(&zip, archive.data(), archive.size(), 0), "Could not read the cartridge ZIP.");
+        struct CloseZip { mz_zip_archive& zip; ~CloseZip() { mz_zip_reader_end(&zip); } } close{zip};
+        const auto members = mz_zip_reader_get_num_files(&zip);
+        require(members <= 128, "Select a ZIP containing the game or select the cartridge directly.");
+        for (unsigned i = 0; i < members; ++i) {
+            mz_zip_archive_file_stat info{};
+            if (!mz_zip_reader_file_stat(&zip, i, &info) || info.m_is_directory) continue;
+            const auto offset = cartridge_offset(game, media, info.m_uncomp_size);
+            if (offset == SIZE_MAX) continue;
+            Bytes contents(static_cast<size_t>(info.m_uncomp_size));
+            if (mz_zip_reader_extract_to_mem(&zip, i, contents.data(), contents.size(), 0) &&
+                matches_cartridge(std::span(contents).subspan(offset), game)) {
+                contents.erase(contents.begin(), contents.begin() + offset);
+                return contents;
+            }
+        }
+        throw std::runtime_error("The ZIP does not contain the supported cartridge release.");
+    }
+    const auto offset = cartridge_offset(game, media, image.size());
+    require(offset != SIZE_MAX, "The cartridge file size does not match the supported release.");
+    Bytes contents(game.bytes);
+    image.read(offset, contents);
+    require(matches_cartridge(contents, game), "The cartridge contents do not match the supported release.");
+    return contents;
+}
+
+void write_verified_file(const fs::path& path, std::span<const char> contents) {
+    fs::create_directories(path.parent_path());
+    auto temporary = path;
+    temporary += ".tmp-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count());
+    try {
+        std::ofstream output(temporary, std::ios::binary);
+        output.write(contents.data(), contents.size());
+        output.close();
+        require(bool(output), "Could not save the verified game-file information.");
+        fs::rename(temporary, path);
+    } catch (...) {
+        std::error_code error;
+        fs::remove(temporary, error);
+        throw;
+    }
+}
+
+void verified_chd_alias(const fs::path& source, const fs::path& alias) {
+    fs::create_directories(alias.parent_path());
+    auto temporary = alias;
+    temporary += ".tmp-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count());
+    try {
+        std::error_code error;
+        fs::create_hard_link(source, temporary, error);
+        if (error) fs::copy_file(source, temporary);
+        fs::rename(temporary, alias);
+    } catch (...) {
+        std::error_code error;
+        fs::remove(temporary, error);
+        throw;
+    }
+}
 
 fs::path asset_path(const fs::path& root, Media media) {
     if (media == Media::PS2) return root / "cache/anthology";
@@ -514,8 +884,8 @@ bool ps2_player_data_ready(const fs::path& data, std::string_view key) {
     return key == "hyper" || file_exists(board/"sound_program.bin");
 }
 
-Imported imported(const fs::path& root, Media media) {
-    std::ifstream input(receipt(root, media), std::ios::binary);
+Imported imported(const fs::path& root, Media media, ImportMode mode) {
+    std::ifstream input(receipt(root, media, mode), std::ios::binary);
     std::string name;
     if (!std::getline(input, name) || name.empty() || name.size() > 65535) return {};
     std::error_code error;
@@ -525,22 +895,50 @@ Imported imported(const fs::path& root, Media media) {
     int64_t modified = 0;
     if (!(input >> bytes >> modified) || !same_size(image, bytes) ||
         time_key(fs::last_write_time(image, error)) != modified || error) return {};
+    input.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     std::string region;
-    if (media == Media::Changer && (!(input >> region) || (region != "japan" && region != "usa"))) return {};
-    const auto assets = asset_path(root, media);
-    if (!file_exists(image) || (media == Media::PS2 && !file_exists(assets / "X_DATA.BIN")) ||
-        (media == Media::PSP && !file_exists(assets / "PSP_GAME/PARAM.SFO"))) return {};
-    return {image, assets, region};
+    if (!std::getline(input, region) || (media == Media::Changer && region != "japan" && region != "usa")) return {};
+    if (!file_exists(image)) return {};
+    const auto assets = mode == ImportMode::Prepare ? asset_path(root, media) : fs::path{};
+    if (!assets.empty() && !file_exists(assets / (media == Media::PS2 ? "X_DATA.BIN" : "PSP_GAME/PARAM.SFO"))) return {};
+    fs::path play_image;
+    if (mode == ImportMode::Verify) {
+        std::string extension;
+        if (!std::getline(input, extension)) return {};
+        if (cartridge(media)) {
+            play_image = cartridge_path(root, media);
+            if (!same_size(play_image, handheld(media).bytes)) return {};
+        } else if (!extension.empty()) {
+            if (!(media == Media::Saturn && extension == ".cue") &&
+                !(media == Media::Dreamcast && (extension == ".gdi" || extension == ".chd"))) return {};
+            play_image = optical_path(root, media, extension);
+            if (!file_exists(play_image)) return {};
+        }
+        unsigned tracks = 0;
+        if (!(input >> tracks) || tracks > 99) return {};
+        input.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        for (unsigned i = 0; i < tracks; ++i) {
+            std::string path;
+            if (!std::getline(input, path) || path.empty() || path.size() > 65535) return {};
+            const auto track = fs::path(std::u8string(path.begin(), path.end()));
+            if (!(input >> bytes >> modified) || !same_size(track, bytes) ||
+                time_key(fs::last_write_time(track, error)) != modified || error) return {};
+            input.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        }
+    }
+    return {image, assets, region, play_image};
 }
 
-Imported import_image(const fs::path& root, Media media, const fs::path& path, const Progress& progress) {
+Imported import_image(const fs::path& root, Media media, const fs::path& path, const Progress& progress, ImportMode mode) {
     require(sodium_init() >= 0, "Could not initialize checksum verification.");
-    const auto image_path = fs::canonical(path);
-    const auto bytes = fs::file_size(image_path);
-    const auto modified = fs::last_write_time(image_path);
+    auto image_path = fs::canonical(path);
+    auto bytes = fs::file_size(image_path);
+    auto modified = fs::last_write_time(image_path);
     report(progress, 2, "Checking the selected game file");
-    const auto assets = asset_path(root, media);
+    const auto assets = mode == ImportMode::Prepare ? asset_path(root, media) : fs::path{};
     std::string region;
+    Bytes cartridge_payload;
+    TrackFiles optical;
     if (media == Media::Changer) {
         try {
             (void)alpha::publicity::load(image_path, true);
@@ -554,8 +952,17 @@ Imported import_image(const fs::path& root, Media media, const fs::path& path, c
         switch (media) {
         case Media::PS2: ps2_assets(image, assets, progress); break;
         case Media::PSP: psp_assets(image, assets, progress); break;
-        case Media::Saturn: validate_saturn(image); break;
-        case Media::Dreamcast: validate_dreamcast(image); break;
+        case Media::Saturn:
+            if (mode == ImportMode::Verify && !image.compressed()) optical = saturn_tracks(image_path);
+            else validate_saturn(image);
+            break;
+        case Media::Dreamcast:
+            if (mode == ImportMode::Verify && !image.compressed()) optical = gdi_tracks(image_path);
+            else {
+                validate_dreamcast(image);
+                if (mode == ImportMode::Verify && !same_name(utf8(image_path.extension()), ".chd")) optical.extension = ".chd";
+            }
+            break;
         case Media::Naomi: {
             require(!image.compressed() && image.size() == 180355072,
                     "Select the extracted 180,355,072-byte sfz3ugd.bin game image. The selected file contains " +
@@ -566,6 +973,10 @@ Imported import_image(const fs::path& root, Media media, const fs::path& path, c
             break;
         }
         case Media::GBC: case Media::GBA: case Media::SNES: {
+            if (mode == ImportMode::Verify) {
+                cartridge_payload = verified_cartridge(image, media);
+                break;
+            }
             const auto& game = handheld(media);
             require(!image.compressed() && image.size() == game.bytes &&
                     transfer(image, 0, image.size(), {}, progress, 10, 95, "Checking the cartridge dump") == game.sha,
@@ -577,19 +988,58 @@ Imported import_image(const fs::path& root, Media media, const fs::path& path, c
     }
     require(same_size(image_path, bytes) && fs::last_write_time(image_path) == modified,
             "The selected game file changed during import.");
-    const auto record = receipt(root, media);
-    fs::create_directories(record.parent_path());
+    report(progress, 98, "Saving the verified game file location");
+    fs::path play_image;
+    if (!cartridge_payload.empty()) {
+        play_image = cartridge_path(root, media);
+        write_verified_file(play_image, {reinterpret_cast<const char*>(cartridge_payload.data()), cartridge_payload.size()});
+    }
+    if (!optical.extension.empty()) {
+        play_image = optical_path(root, media, optical.extension);
+        if (optical.extension == ".chd") verified_chd_alias(image_path, play_image);
+        else {
+            image_path = optical.descriptor;
+            bytes = fs::file_size(image_path);
+            modified = fs::last_write_time(image_path);
+            write_verified_file(play_image, optical.text);
+        }
+    }
     std::error_code error;
     const auto relative = fs::relative(image_path, root, error);
     const auto stored = !error && !relative.empty() && *relative.begin() != ".." ? relative : image_path;
-    auto temporary = record;
-    temporary += ".tmp-" + std::to_string(std::chrono::steady_clock::now().time_since_epoch().count());
-    std::ofstream output(temporary, std::ios::binary);
-    output << utf8(stored) << '\n' << bytes << '\n' << time_key(modified) << '\n' << region << '\n';
-    output.close();
-    require(bool(output), "The import could not save its game-file location.");
-    fs::rename(temporary, record);
+    std::ostringstream contents;
+    contents << utf8(stored) << '\n' << bytes << '\n' << time_key(modified) << '\n' << region << '\n';
+    if (mode == ImportMode::Verify) {
+        contents << optical.extension << '\n' << optical.files.size() << '\n';
+        for (const auto& track : optical.files)
+            contents << utf8(track) << '\n' << fs::file_size(track) << '\n' << time_key(fs::last_write_time(track)) << '\n';
+    }
+    write_verified_file(receipt(root, media, mode), contents.str());
     report(progress, 100, "Import complete");
-    return {image_path, assets, region};
+    return {image_path, assets, region, play_image};
+}
+
+Imported scan_media(const fs::path& root, Media media, const Progress& progress) {
+    const auto folder = root / "media";
+    std::error_code error;
+    std::vector<fs::path> candidates;
+    for (const auto& entry : fs::directory_iterator(folder, error)) {
+        if (file_exists(entry.path()) && entry.path().filename() != "PUT_YOUR_GAME_FILES_HERE.txt")
+            candidates.push_back(entry.path());
+    }
+    std::ranges::sort(candidates);
+    for (size_t i = 0; i < candidates.size(); ++i) {
+        bool verified = false;
+        try {
+            return import_image(root, media, candidates[i], [&](unsigned percent, std::string_view message) {
+                verified |= percent >= 98;
+                report(progress, static_cast<unsigned>((100 * i + percent) / candidates.size()), message);
+            }, ImportMode::Verify);
+        } catch (const std::runtime_error&) {
+            if (verified) throw;
+            // Unrelated files can share the folder. Try the next candidate.
+        }
+    }
+    throw std::runtime_error("No matching game file in the Media folder. Expected " + std::string(profile(media).revision) + ".");
 }
 }

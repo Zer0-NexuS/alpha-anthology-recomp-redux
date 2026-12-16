@@ -2,11 +2,11 @@
   "statement": {
     "format": "alpha-anthology-source-checkout-v2",
     "project": "Street Fighter Alpha Anthology",
-    "release": "RC 1.2 Gem Fighter chest and VS music source checkpoint",
+    "release": "RC 1.2 Ready-to-Play Edition source checkpoint",
     "credit": "Jayde SheLion (Alpha Anthology Dev)",
-    "sha256": "cbc45c66b2266ae6c3d0a8e97b6f4fe2de83ed8fd77736c08ee8a94a9dc2d1fc",
-    "file_count": 5893
+    "sha256": "4d070e5bcde33884598262cd328ea09696c4806ef482d4b3ccdf675f8d333275",
+    "file_count": 5895
   },
-  "ed25519_public_key": "11adf1a332bf69b26a7ce7cd99826f1491754357e1699855a8ad54006529b955",
-  "ed25519_signature": "54208c4617b3a3203bb732ab4cefa9d4230424428b70edbfd6a581496ecc48ae064837723b1f0fe3fece6c7a2e1e26af9985e1911112ed5e7b082c5de9bde601"
+  "ed25519_public_key": "3e2581cbeb3e2cde3d41c12372c772cc0792f606aea173f3c68e9b8823958c6b",
+  "ed25519_signature": "40ac3e7029789ae4e9fdcc48205d1f0dab74e25cdf5076d25300c39a386de527ee7aa668d858fee9a5c99ed4acf257f5ec63a5dbea2f04239249bcebb6a7c707"
 }

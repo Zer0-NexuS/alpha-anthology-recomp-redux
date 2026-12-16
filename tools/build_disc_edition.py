@@ -17,6 +17,7 @@ def main():
     parser.add_argument('--compiler', type=Path, required=True)
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=4)
+    parser.add_argument('--ready-edition', action='store_true', help='Build the verification-only launcher for prebuilt players')
     args = parser.parse_args()
     cc = args.compiler.absolute()
     cxx = cc.with_name(cc.name + '++')
@@ -46,6 +47,8 @@ def main():
             compiler = cxx
             options = ['-std=c++20', '-DSODIUM_STATIC', '-DMINIZ_NO_ZLIB_COMPATIBLE_NAMES',
                        '-I'+str(vendor/'include')]
+            if args.ready_edition and source.name == 'launcher.cpp':
+                options.append('-DALPHA_READY_EDITION')
         before = file_records([source, compiler])
         key = hashlib.sha256(identities[compiler] + repr(common + options).encode()).hexdigest()
         subprocess.run([str(compiler), *common, *options, '-MMD', '-MF', str(depfile),

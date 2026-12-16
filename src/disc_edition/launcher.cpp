@@ -20,7 +20,13 @@ namespace {
 using namespace alpha::discs;
 constexpr wchar_t title[] = L"Street Fighter Alpha Anthology (RC1.2)";
 constexpr UINT progress_message = WM_APP + 21, done_message = WM_APP + 22;
-constexpr int browse_id = 100, play_id = 101, media_id = 102, guide_id = 103, list_id = 104;
+constexpr int browse_id = 100, play_id = 101, media_id = 102, guide_id = 103, list_id = 104, scan_id = 105;
+#ifdef ALPHA_READY_EDITION
+constexpr bool ready_edition = true;
+#else
+constexpr bool ready_edition = false;
+#endif
+constexpr ImportMode import_mode = ready_edition ? ImportMode::Verify : ImportMode::Prepare;
 
 std::wstring wide(std::string_view text) {
     const auto* bytes = reinterpret_cast<const char8_t*>(text.data());
@@ -39,28 +45,31 @@ struct Player {
 };
 
 Player player_for(const fs::path& root, const Game& game, const Imported& input) {
-    const auto data = root / "data";
+    const auto players = ready_edition ? root / "runtime" : root;
+    const auto data = players / "data";
     const auto save = root / "saves" / game.key;
     switch (game.media) {
     case Media::Saturn:
-        return {root / "AlphaSaturn.exe", {L"--game", input.image.wstring(), L"--language", L"japanese",
+        return {players / "AlphaSaturn.exe", {L"--game", (input.play_image.empty() ? input.image : input.play_image).wstring(), L"--language", L"japanese",
                                          L"--preferences", save.wstring()}, true};
     case Media::Dreamcast:
-        return {root / "AlphaDreamcast.exe", {L"--game", input.image.wstring(), L"--language", L"japanese",
+        return {players / "AlphaDreamcast.exe", {L"--game", (input.play_image.empty() ? input.image : input.play_image).wstring(), L"--language", L"japanese",
                                             L"--preferences", save.wstring()}, true};
     case Media::Naomi:
-        return {root / "AlphaNaomi.exe", {L"--game", input.image.wstring(), L"--language", L"japanese",
+        return {players / "AlphaNaomi.exe", {L"--game", input.image.wstring(), L"--language", L"japanese",
                                         L"--preferences", save.wstring()}, true};
     case Media::Changer:
-        return {root / "AlphaPublicity.exe", {L"--game", input.image.wstring(), L"--preferences", save.wstring(),
+        return {players / "AlphaPublicity.exe", {L"--game", input.image.wstring(), L"--preferences", save.wstring(),
                                             L"--region", wide(input.region)}, true};
     case Media::PSP:
-        return {root / "AlphaMax.exe", {L"--data", (data / "max").wstring()},
+        return {players / "AlphaMax.exe", {L"--data", (data / "max").wstring()},
                 regular(data / "max/image.bin") && fs::is_directory(data / "max/files/flash/font")};
     case Media::PS2: {
-        const auto board = data / game.key;
-        return {root / "AlphaAnthology.exe", {L"--launch-game", wide(game.key), L"--data", board.wstring()},
-                ps2_player_data_ready(data, game.key)};
+        const auto collection = ready_edition ? players / "collection" : players;
+        const auto games_data = collection / "data";
+        return {collection / "AlphaAnthology.exe",
+                {L"--launch-game", wide(game.key), L"--data", (games_data / game.key).wstring()},
+                ps2_player_data_ready(games_data, game.key)};
     }
     case Media::GBC: case Media::GBA: case Media::SNES: {
         const auto* profile = alpha::handheldProfile(game.key);
@@ -98,7 +107,7 @@ void configure_handheld(Player& player, const fs::path& root, HWND window,
     player.args.insert(player.args.end(), {L"--config", (preferences / "retroarch.cfg").wstring()});
     if (profile.lcd)
         player.args.insert(player.args.end(), {L"--set-shader", (runtime / "shaders/handheld/lcd3x.glslp").wstring()});
-    player.args.push_back(input.image.wstring());
+    player.args.push_back((input.play_image.empty() ? input.image : input.play_image).wstring());
 }
 
 std::wstring quote(std::wstring_view value) {
@@ -133,7 +142,7 @@ void start(const Player& player) {
 
 class App {
     fs::path root_;
-    HWND window_{}, list_{}, heading_{}, input_{}, state_{}, browse_{}, play_{}, media_{}, guide_{}, progress_{};
+    HWND window_{}, list_{}, heading_{}, input_{}, state_{}, browse_{}, play_{}, scan_{}, media_{}, guide_{}, progress_{};
     HBRUSH paper_ = CreateSolidBrush(RGB(243,246,250));
     HBRUSH header_ = CreateSolidBrush(RGB(22,31,45));
     HFONT normal_{}, display_{}, small_{};
@@ -182,8 +191,9 @@ class App {
         SendMessageW(heading_, WM_SETFONT, reinterpret_cast<WPARAM>(display_), 0);
         input_ = control(L"STATIC", L"", SS_LEFT);
         state_ = control(L"STATIC", L"", SS_LEFT);
-        browse_ = control(L"BUTTON", L"Import Game File", BS_DEFPUSHBUTTON | WS_TABSTOP, browse_id);
+        browse_ = control(L"BUTTON", ready_edition ? L"Verify Game File" : L"Import Game File", BS_DEFPUSHBUTTON | WS_TABSTOP, browse_id);
         play_ = control(L"BUTTON", L"Play", BS_PUSHBUTTON | WS_TABSTOP, play_id);
+        if (ready_edition) scan_ = control(L"BUTTON", L"Scan Media Folder", BS_PUSHBUTTON | WS_TABSTOP, scan_id);
         media_ = control(L"BUTTON", L"Open Media Folder", BS_PUSHBUTTON | WS_TABSTOP, media_id);
         guide_ = control(L"BUTTON", L"Open Setup Guide", BS_PUSHBUTTON | WS_TABSTOP, guide_id);
         progress_ = control(PROGRESS_CLASSW, L"", PBS_SMOOTH);
@@ -210,6 +220,7 @@ class App {
         place(progress_, right, 395, panel, 14);
         place(browse_, right, 428, 164, 42);
         place(play_, right + 176, 428, 95, 42);
+        if (scan_) place(scan_, right, 479, 164, 36);
         place(media_, right, dimensions.bottom - 67, 164, 36);
         place(guide_, right + 176, dimensions.bottom - 67, 146, 36);
     }
@@ -218,17 +229,18 @@ class App {
         if (!guide_) return;
         for (unsigned index = 0; index < games.size(); ++index) {
             const auto& game = games[index];
-            const auto input = imported(root_, game.media);
+            const auto input = imported(root_, game.media, import_mode);
             const auto player = player_for(root_, game, input);
             std::wstring status = L"Media required";
-            if (!input.image.empty()) status = player.ready && regular(player.executable) ? L"Ready to play" : L"Local build required";
+            if (!input.image.empty()) status = player.ready && regular(player.executable) ? L"Ready to play" :
+                ready_edition ? L"Check installation" : L"Local build required";
             else if (!named_image(root_, game.media).empty())
                 status = cartridge(game.media) && player.ready && regular(player.executable) ? L"Game file found" : L"Ready to import";
             ListView_SetItemText(list_, index, 1, status.data());
         }
         const auto& game = games[selected_];
         const auto& source = profile(game.media);
-        const auto input = imported(root_, game.media);
+        const auto input = imported(root_, game.media, import_mode);
         const auto player = player_for(root_, game, input);
         SetWindowTextW(heading_, wide(game.name).c_str());
         std::wstring details = wide(source.name) + L"\r\n" + wide(source.revision) +
@@ -239,33 +251,40 @@ class App {
                       (fs::path("data") / profile->key / (std::string("game.") + profile->extension)).wstring();
         }
         if (!source.alternate.empty()) details += L"  or  " + wide(source.alternate);
+        if (ready_edition) {
+            details = wide(source.name) + L"\r\n" + wide(source.revision);
+            if (!input.image.empty()) details += L"\r\n\r\nVerified file: " + input.image.filename().wstring();
+        }
         SetWindowTextW(input_, details.c_str());
-        const bool dropped_rom = cartridge(game.media) && !named_image(root_, game.media).empty();
+        const bool dropped_rom = !ready_edition && cartridge(game.media) && !named_image(root_, game.media).empty();
         const bool ready = (!input.image.empty() || dropped_rom) && player.ready && regular(player.executable);
-        std::wstring status = L"Choose your game image or place the named file in the media folder.";
+        std::wstring status = ready_edition ? L"Choose your game file or scan the Media folder." :
+            L"Choose your game image or place the named file in the media folder.";
         if (!input.image.empty()) {
             if (ready) status = L"Ready to play.";
+            else if (ready_edition) status = L"Game file verified. Extract every numbered ZIP into the same folder.";
             else if (!regular(player.executable)) status = L"Media verified. Install " + player.executable.filename().wstring() +
                 L" and its matching data beside this launcher. Open Setup Guide for the build steps.";
             else status = L"Media verified. The player needs its prepared data. Open Setup Guide for the expected folders.";
         }
         else if (dropped_rom && ready) status = L"Game file found. Choose Play to verify it and open RetroArch.";
-        else if (!named_image(root_, game.media).empty()) status = L"Game file found. Choose Import Game File to verify and prepare it.";
+        else if (!ready_edition && !named_image(root_, game.media).empty()) status = L"Game file found. Choose Import Game File to verify and prepare it.";
         SetWindowTextW(state_, status.c_str());
         EnableWindow(play_, ready && !working_);
         EnableWindow(browse_, !working_);
+        if (scan_) EnableWindow(scan_, !working_);
         EnableWindow(list_, !working_);
     }
 
-    void browse() {
+    void browse(bool scan = false) {
         if (working_) return;
         const auto kind = games[selected_].media;
-        fs::path path = named_image(root_, kind);
-        if (path.empty() || !imported(root_, kind).image.empty()) {
+        fs::path path = ready_edition ? fs::path{} : named_image(root_, kind);
+        if (!scan && (path.empty() || !imported(root_, kind, import_mode).image.empty())) {
             std::array<wchar_t, 32768> filename{};
-            std::wstring filters = L"Supported game files";
+            std::wstring filters = ready_edition ? L"All files" : L"Supported game files";
             filters.push_back(L'\0');
-            filters += wide(profile(kind).extensions);
+            filters += ready_edition ? L"*.*" : wide(profile(kind).extensions);
             filters.append(2, L'\0');
             const auto initial = root_ / "media";
             OPENFILENAMEW dialog{};
@@ -281,14 +300,15 @@ class App {
         }
         working_ = true;
         refresh();
-        SetWindowTextW(state_, L"Verifying game file...");
+        SetWindowTextW(state_, scan ? L"Scanning the Media folder..." : L"Verifying game file...");
         SendMessageW(progress_, PBM_SETPOS, 0, 0);
         ShowWindow(progress_, SW_SHOW);
-        importer_ = std::thread([this, kind, path] {
+        importer_ = std::thread([this, kind, path, scan] {
             try {
-                const auto imported_files = import_image(root_, kind, path, [this](unsigned percent, std::string_view) {
+                const auto progress = [this](unsigned percent, std::string_view) {
                     PostMessageW(window_, progress_message, percent, 0);
-                });
+                };
+                const auto imported_files = scan ? scan_media(root_, kind, progress) : import_image(root_, kind, path, progress, import_mode);
                 result_ = imported_files.assets.empty() ? L"Game file verified." : L"Disc assets prepared successfully.";
             } catch (const std::exception& error) {
                 failure_ = wide(error.what());
@@ -299,8 +319,8 @@ class App {
 
     void play() const {
         const auto& game = games[selected_];
-        auto input = imported(root_, game.media);
-        if (input.image.empty() && cartridge(game.media)) {
+        auto input = imported(root_, game.media, import_mode);
+        if (!ready_edition && input.image.empty() && cartridge(game.media)) {
             const auto path = named_image(root_, game.media);
             if (!path.empty()) input = import_image(root_, game.media, path, {});
         }
@@ -324,9 +344,9 @@ class App {
         SelectObject(device, display_);
         TextOutW(device,24,15,title,std::size(title)-1);
         SelectObject(device,small_);
-        const wchar_t label[] = L"DISC EDITION";
+        constexpr std::wstring_view label = ready_edition ? L"READY-TO-PLAY EDITION" : L"DISC EDITION";
         SetTextColor(device, RGB(244,181,103));
-        TextOutW(device,25,49,label,std::size(label)-1);
+        TextOutW(device,25,49,label.data(),int(label.size()));
         EndPaint(window_, &paint);
     }
 public:
@@ -371,6 +391,7 @@ public:
             try {
                 switch (LOWORD(wparam)) {
                 case browse_id: browse(); break;
+                case scan_id: browse(true); break;
                 case play_id: play(); break;
                 case media_id: {
                     const auto folder = root_ / "media";

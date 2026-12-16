@@ -551,6 +551,9 @@ def main():
     if sys.argv[1:2] == ['--rc12-developer']:
         from package_rc12_developer import main as package_rc12
         return package_rc12(sys.argv[2:])
+    if sys.argv[1:2] == ['--rc12-ready']:
+        from package_rc12_ready import main as package_ready
+        return package_ready(sys.argv[2:])
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('install', 'inputs', 'work', 'output', 'readobj', 'replay', 'sdk', 'sodium', 'retail-audit'):
         parser.add_argument('--'+name, required=True, type=lambda value: Path(value).resolve())
