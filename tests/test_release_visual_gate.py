@@ -10,9 +10,31 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tools'))
 from verify_release_visuals import verify_visuals, target_gpu, required_layouts, capture_context
 from package_rc123_developer import evidence_group, PREFIX
+from collection_launcher import PLAYERS, launcher_bytes, verify_launcher
 
 
 class ReleaseVisualGate(unittest.TestCase):
+    def test_launcher_checks_every_current_player_and_keeps_media_restore(self):
+        template = (b'@echo off\r\ncall :restore "game.chd" "disc-hash" "parts"\r\n'
+                    b'call :digest "AlphaAnthology.exe" "' + b'0'*64 + b'"\r\n'
+                    b'if errorlevel 1 goto incomplete\r\nstart "" "%~dp0AlphaAnthology.exe"\r\n')
+        players = {name: format(index+1, '064x') for index, name in enumerate(PLAYERS)}
+        result = launcher_bytes(template, players)
+        verify_launcher(result, players)
+        self.assertIn(b'call :restore "game.chd" "disc-hash" "parts"', result)
+        self.assertIn(b'call :digest "AlphaMax.exe"', result)
+        self.assertNotIn(b'0'*64, result)
+
+    def test_launcher_rejects_old_or_duplicated_checks(self):
+        players = {name: '1'*64 for name in PLAYERS}
+        stale = b'call :digest "AlphaAnthology.exe" "'+b'0'*64+b'"\r\n'
+        with self.assertRaisesRegex(ValueError, 'stale, missing or duplicated'):
+            verify_launcher(stale, players)
+
+    def test_max_is_an_explicit_current_replacement_component(self):
+        from package_rc123_developer import REPLACED
+        self.assertIn('AlphaMax.exe', REPLACED)
+
     def test_capture_cannot_be_relabelled_for_another_scenario(self):
         expected = ('max-psp', 'stage/13', '16:9', 'right', 'current-player', 'current-tree')
         fields = ('edition', 'scenario', 'aspect', 'position', 'player_sha256', 'source_tree')

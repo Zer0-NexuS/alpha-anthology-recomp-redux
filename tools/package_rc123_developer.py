@@ -13,9 +13,10 @@ from zoneinfo import ZoneInfo
 from package_full_anthology import check_install, need
 from verify_release_inventory import checked_paths, sha, verify_install, verify_players
 from verify_release_visuals import verify_labels, verify_visuals
+from collection_launcher import verify_launcher
 
 PREFIX = 'Alpha_Anthology_RC1.2.3_Full_Developer_Windows_x64'
-REPLACED = {'AlphaAnthology.exe', 'AlphaPublicity.exe', 'AlphaSaturn.exe',
+REPLACED = {'AlphaAnthology.exe', 'AlphaPublicity.exe', 'AlphaSaturn.exe', 'AlphaMax.exe',
             'README.md', 'Start_Alpha_Anthology.cmd'}
 STORED = {'.aop', '.at3', '.jpg', '.jpeg', '.mp3', '.part', '.png', '.zip', '.mp4'}
 
@@ -65,6 +66,7 @@ def main(argv=None):
     # This includes unchanged carried-forward components and both aspect modes.
     target_visuals = verify_visuals(install, proof, args.verification, args.source_tree)
     verify_labels(install)
+    verify_launcher((install/'Start_Alpha_Anthology.cmd').read_bytes(), contract['players'])
     need(proof.get('corresponding_source_sha256') == sha(args.source),
          'The verified source archive differs from the source being packaged')
     need(proof['players'] == contract['players'], 'Regression proof identifies another player set')

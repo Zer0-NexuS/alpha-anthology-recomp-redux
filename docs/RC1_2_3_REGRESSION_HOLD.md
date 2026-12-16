@@ -50,7 +50,7 @@ Windows GPU gate open. It now rejects it. Production packaging requires:
 Gem Fighter and MIX are included. NAOMI and Dreamcast retain their existing 4:3
 scope. Named PNG capture plans now work on Windows, and --capture retains the
 production Direct3D11 path instead of silently selecting SDL software rendering.
-The new release gate has 11 passing focused tests. The production packager also
+The new release gate has 14 passing focused tests. The production packager also
 rejects the actual prior Linux-only RC1.2.3 verification record before archiving.
 
 ## Rebuild and backup integrity
@@ -71,3 +71,10 @@ The original RC1.2.3 installation and archives remain the rollback. Existing
 Alpha 3/MIX crash fixes, Gem Fighter chest/VS audio fixes and Saturn MAX meter
 support remain in source. Neither this source checkpoint nor successful
 compilation closes the user's collection-wide Windows regression report.
+
+The retained launcher pinned the previous main/Publicity/Saturn hashes and did
+not verify MAX. Its component checks now cover all eight current EXE/DLL entries
+while retaining the original media assembly. Production packaging rejects a
+stale, missing or duplicated launcher digest; MAX is an explicit replacement
+component. The original release contract remains the rollback inventory until
+target Windows acceptance permits promotion of a new release contract.
