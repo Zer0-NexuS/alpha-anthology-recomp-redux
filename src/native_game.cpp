@@ -110,7 +110,7 @@ void loadMix(Assets &assets,const std::filesystem::path &directory) {
         std::array<uint8_t,32> hash{},expected{};
         crypto_hash_sha256(hash.data(),bytes.data(),bytes.size());
         if(bytes.size()!=file.bytes || sodium_hex2bin(expected.data(),expected.size(),file.digest,64,nullptr,nullptr,nullptr) || hash!=expected)
-            throw std::runtime_error(std::string("Wrong MIX v0.31 data in ")+file.name);
+            throw std::runtime_error(std::string("Wrong MIX v0.32 data in ")+file.name);
         crypto_hash_sha256_update(&identity,hash.data(),hash.size());
         return bytes;
     };

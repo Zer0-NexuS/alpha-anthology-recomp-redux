@@ -27,6 +27,7 @@
 #include "online_menu.h"
 #include "scene_composition.h"
 #include "mix_media.h"
+#include "mix_training.h"
 #include "sound_preview.h"
 #include "state_with_frame.h"
 #include "audio_output.h"
@@ -140,6 +141,12 @@ class App {
     unsigned scanlines=35,windowWidth=1920,windowHeight=1080,maskHeight=0,maskStrength=101;
     bool vsync=true,vsyncSupported=false,bezel=true;
     unsigned mixServiceFrames=0;
+    struct MixPractice {
+        rhk::net::Bytes arcade,round;
+        std::vector<uint32_t> arcadeFrame,roundFrame;
+        alpha::mix_training::Dummy dummy=alpha::mix_training::Dummy::Idle;
+        bool active() const { return !arcade.empty(); }
+    } mixPractice;
     unsigned volume=100,soundId=9;std::unique_ptr<alpha::SoundPreview> preview;uint64_t previewEpoch=0,previewTicks=0;
     std::optional<alpha::GameRecords> records,recordDefaults;
     std::unique_ptr<alpha::native_options::OriginalMenuResources> originalMenuResources;
@@ -702,6 +709,37 @@ class App {
         mixServiceFrames=0;
         sceneReady=false;sceneFrame=~uint64_t(0);lastTickPads={};blockActionButtons=true;updateOriginalAudio();restartClock();
     }
+    void startMixTraining(){
+        if(online->info().busy())throw std::runtime_error("Leave the online lobby before starting Training");
+        if(!mixPractice.active()){
+            MixPractice session;
+            session.arcade=game.save();
+            session.arcadeFrame=displayedFrame();
+            resetGame();
+            mixPractice=std::move(session);
+        }else{
+            resetGame();
+            mixPractice.round.clear();
+            mixPractice.roundFrame.clear();
+        }
+        launched=true;
+        menu.close(true);
+    }
+    void restoreMixPracticeState(const rhk::net::Bytes &state,const std::vector<uint32_t> &frame){
+        game.load(state);
+        restoredFrame=frame;
+        sceneReady=false;
+        sceneFrame=~uint64_t(0);
+        lastTickPads={};
+        blockActionButtons=true;
+        feedback.stop();
+        restartClock();
+    }
+    void leaveMixTraining(){
+        restoreMixPracticeState(mixPractice.arcade,mixPractice.arcadeFrame);
+        mixPractice={};
+        gameFaulted=false;
+    }
     void requestExit(bool application=false){
         if(menu.is_open()&&menu.page()==alpha::exitGamePageId)return;
         exitApplication=application;
@@ -709,7 +747,10 @@ class App {
         alpha::requestGameExit(menu);
     }
     void closeGame(){
-        try{if(launched)resetGame();}
+        try{
+            if(mixPractice.active())leaveMixTraining();
+            if(launched)resetGame();
+        }
         catch(const std::exception &error){menu.notice(error.what());return;}
         if(online->info().busy())online->disconnect();
         launched=false;
@@ -1005,6 +1046,7 @@ class App {
         if(std::string_view(card.id)=="max"){launchMax(maxLaunchArguments);return;}
         if(std::string_view(card.id)=="saturn-zero3"){menu.navigate("saturn-disc");return;}
         if(const auto *p=alpha::handheldProfile(card.id)){launchHandheld(*p);return;}
+        if(mixPractice.active())leaveMixTraining();
         selectNativeCard(card);
         if(gameFaulted){resetGame();gameFaulted=false;}
         if(assets->mix)menu.select(alpha::alpha3CardIndex);
@@ -1076,7 +1118,12 @@ class App {
                 menu.navigate(std::string_view(alpha::collectionCards[slot].id)=="publicity"?"publicity-options":"options");
             }));
             p.rows.push_back(action("quit","QUIT",[this]{requestExit(true);}));
-            p.rows.push_back(action("training","TRAINING",[this]{menu.notice("TRAINING MODE IS NOT YET CONNECTED");}));
+            p.rows.push_back(action("training","TRAINING",[this]{
+                if(carousel.selectedCard()==alpha::alpha3CardIndex&&carousel.mixSelected()){
+                    launchCard(alpha::mixCard);
+                    startMixTraining();
+                }else menu.notice("TRAINING MODE IS NOT YET CONNECTED");
+            }));
             p.rows.push_back(action("controllers","CONTROLLER SETTINGS",[this]{menu.navigate("controls");}));
             p.rows.push_back(action("start","START GAME",[this]{menu.select(carousel.selectedCard());menu.key(Key::Accept);}));
             for(unsigned i=alpha::collectionCards.size();i<p.rows.size();++i)p.rows[i].adjust=[this](int direction){
@@ -1113,9 +1160,40 @@ class App {
                 action("online","ONLINE PLAY",[this]{openOnline();}),
                 action("save","SAVE GAME STATE",[this]{saveState();}),action("load","LOAD GAME STATE",[this]{loadState();}),
                 action("reset","RESTART GAME",[this]{resetGame();}),action("games","GAME SELECT",[this]{requestExit();}),action("quit","QUIT",[this]{requestExit(true);})};
+            if(assets->mix&&mixPractice.active()){
+                p.description="STREET FIGHTER ZERO 3 MIX - TRAINING";
+                p.rows.erase(p.rows.begin()+2,p.rows.begin()+6);
+                p.rows.insert(p.rows.begin()+1,action("training","TRAINING SETTINGS",[this]{menu.navigate("mix-training");}));
+            }else if(assets->mix){
+                auto train=action("training","TRAINING",[this]{startMixTraining();});
+                train.enabled=[this]{return !online->info().busy();};
+                p.rows.insert(p.rows.begin()+2,std::move(train));
+            }
             for(auto& row:p.rows)if(row.id=="save"||row.id=="load"||row.id=="reset"){
                 row.enabled=[this]{return !online->info().busy();};row.help="LEAVE THE ONLINE LOBBY BEFORE CHANGING LOCAL GAME STATE";
             }
+        } else if(id=="mix-training"&&assets->mix&&mixPractice.active()){
+            p.title="MIX TRAINING";
+            p.description="Hold P1 Start to select for P2. The timer stays at 99 and both fighters recover health.";
+            Row dummy;
+            dummy.id="dummy";
+            dummy.label="P2 DUMMY";
+            dummy.kind=Kind::Choice;
+            dummy.value=[this]{return alpha::mix_training::dummyNames[unsigned(mixPractice.dummy)];};
+            dummy.adjust=[this](int direction){
+                const unsigned count=alpha::mix_training::dummyNames.size();
+                mixPractice.dummy=alpha::mix_training::Dummy((unsigned(mixPractice.dummy)+(direction<0?count-1:1))%count);
+            };
+            dummy.activate=[adjust=dummy.adjust]{adjust(1);};
+            p.rows.push_back(std::move(dummy));
+            auto reset=action("round","RESET PRACTICE ROUND",[this]{
+                restoreMixPracticeState(mixPractice.round,mixPractice.roundFrame);
+                menu.close(true);
+            });
+            reset.enabled=[this]{return !mixPractice.round.empty();};
+            p.rows.push_back(std::move(reset));
+            p.rows.push_back(action("fighters","CHOOSE FIGHTERS",[this]{startMixTraining();}));
+            p.rows.push_back(action("arcade","RETURN TO ARCADE",[this]{leaveMixTraining();menu.close(true);}));
         } else if(id=="options") {
             p.title="OPTIONS";
             p.rows.push_back(action("video","VIDEO OPTIONS",[this]{menu.navigate("video");}));
@@ -1123,6 +1201,7 @@ class App {
             p.rows.push_back(action("rules","GAME OPTIONS",[this]{menu.navigate("rules");}));
             if(assets->mix){
                 p.rows.back()=action("rules","ARCADE SETTINGS AND RECORDS",[this]{menu.navigate("mix-settings");});
+                if(mixPractice.active())p.rows.pop_back();
                 p.rows.push_back(action("help","MIX CONTROLS",[this]{menu.navigate("mix-controls");}));
             } else p.rows.push_back(action("extras","EXTRA OPTIONS",[this]{menu.navigate("extras");}));
             if(!assets->mix&&!assets->hasOptionOverlay())for(unsigned row:{2,3}){
@@ -1296,9 +1375,16 @@ class App {
             gamePads.p1=originalControls->map(originalSaveImage,0,pads.p1);
             gamePads.p2=originalControls->map(originalSaveImage,1,pads.p2);
         }
-        if(assets->mix)game.machine().testSwitch=mixServiceFrames>0;
+        if(assets->mix){
+            game.machine().testSwitch=mixServiceFrames>0;
+            if(mixPractice.active())gamePads=alpha::mix_training::prepare(game.machine(),gamePads,mixPractice.dummy);
+        }
         auto out=wideScene.step(game,gamePads);restoredFrame.clear();restoredWideFrame.clear();sceneReady=true;sceneFrame=game.machine().frame;
         if(mixServiceFrames)--mixServiceFrames;
+        if(mixPractice.active()&&mixPractice.round.empty()&&alpha::mix_training::fighting(game.machine())){
+            mixPractice.round=game.save();
+            mixPractice.roundFrame=alpha::ReadMixFrame(game);
+        }
         if(assets->mix&&game.machine().eeprom.changed){
             auto &eeprom=game.machine().eeprom;
             std::vector<uint8_t> bytes;
@@ -1307,7 +1393,7 @@ class App {
                 bytes.push_back(static_cast<uint8_t>(word>>8));
                 bytes.push_back(static_cast<uint8_t>(word));
             }
-            saveBinary(gameFile("-board.dat"),bytes);
+            if(!mixPractice.active())saveBinary(gameFile("-board.dat"),bytes);
             eeprom.changed=false;
         }
         if(game.takeOriginalOptionRequest())beginOriginalOptions();
@@ -1567,16 +1653,102 @@ public:
         std::cout<<"Anthology carousel: "<<checked<<"/"<<expected<<" navigation/launch cases; keyboard/controller/mouse routes, "<<count<<" direct cards, "<<(count-playable)<<" unfinished launch blocks, active state unchanged.\n";
         need(checked==expected,"Carousel test count differs");
     }
+    static void requireMix(bool ok,const char *message){
+        if(!ok)throw std::runtime_error(message);
+    }
+    void captureMix(const std::filesystem::path &path){
+        render();
+        std::unique_ptr<SDL_Surface,decltype(&SDL_DestroySurface)> surface(
+            SDL_RenderReadPixels(renderer,nullptr),SDL_DestroySurface);
+        const auto filename=path.string();
+        requireMix(surface&&(path.extension()==".png"?SDL_SavePNG(surface.get(),filename.c_str()):
+                   SDL_SaveBMP(surface.get(),filename.c_str())),"MIX screenshot failed");
+    }
+    void checkMixStages(const std::filesystem::path &output){
+        // The v0.32 two-player selector's stage table at 0x3B478C.
+        constexpr std::array stages{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,20,21,22,24,25,26,27,28,29};
+        constexpr uint32_t stageDispatch=0x9270,stageId=0xff8100;
+        constexpr uint32_t cameraX=0xff8290,leftLimit=0xff82c4,rightLimit=0xff82c6;
+        constexpr std::array sampleFields{715u,1039u,1560u};
+        constexpr std::array sampleNames{"Center","Left","Right"};
+        std::filesystem::create_directories(output);
+        resetGame();
+        for(unsigned n=0;n<1900;++n){
+            uint16_t p1=0,p2=0;
+            for(unsigned start:{1340u,1380u}){
+                if(n>=start&&n<start+4)p2=0x400;
+            }
+            if(n>=1340&&n<1344)p1=0x400;
+            for(unsigned confirm:{1400u,1440u,1480u,1600u,1780u,1860u}){
+                if(n>=confirm&&n<confirm+6)p1=p2=0x10;
+            }
+            if(n>=1720&&n<1752){p1=cps2recomp::kRight;p2=cps2recomp::kLeft;}
+            if(n>=1800&&n<1824){p1=cps2recomp::kLeft;p2=cps2recomp::kRight;}
+            game.machine().drawing=false;
+            requireMix(advance({p1,p2},false),"MIX stage route opened a menu");
+        }
+        requireMix(alpha::mix_training::selecting(game.machine()),"MIX stage selector checkpoint differs");
+        const auto selectState=game.save();
+        std::vector<uint8_t> hooks(stageDispatch/2+1);
+        hooks.back()=1;
+        for(const int stage:stages){
+            game.load(selectState);
+            auto &board=game.machine();
+            board.cpu.ownHooked=hooks.data();
+            board.cpu.ownHookedSize=stageDispatch+2;
+            board.cpu.ownContext=&stage;
+            board.cpu.ownHook=[](cps2recomp::M68K &cpu,uint32_t){
+                cpu.Write(stageId,1,*static_cast<const int*>(cpu.ownContext)*2);
+                return false;
+            };
+            struct RemoveHook{
+                cps2recomp::M68K &cpu;
+                ~RemoveHook(){cpu.ownHooked=nullptr;cpu.ownHookedSize=0;cpu.ownContext=nullptr;cpu.ownHook=nullptr;}
+            } removeHook{board.cpu};
+            const auto folder=output/std::to_string(stage);
+            std::filesystem::create_directories(folder);
+            std::ofstream report(folder/"Camera.tsv"),clip(folder/"Motion.rgba",std::ios::binary);
+            requireMix(bool(report)&&bool(clip),"Cannot open MIX stage evidence");
+            report<<"field\tcamera_x\tleft_limit\tright_limit\tp1_x\tp2_x\tmotion_field\n";
+            for(unsigned n=0;n<1640;++n){
+                const uint16_t walking=n>=725&&n<1030?cps2recomp::kLeft:n>=1100&&n<1550?cps2recomp::kRight:0;
+                uint16_t p1=walking;
+                if(n==1050||n==1570)p1|=cps2recomp::kUp;
+                if(n==1070||n==1180||n==1590)p1|=cps2recomp::kPunch3;
+                if(n==1380)p1|=cps2recomp::kKick3;
+                const bool motion=(n>=694&&n<725)||(n>=759&&n<799)||(n>=1039&&n<1091)||
+                                  (n>=1160&&n<1200)||(n>=1560&&n<1612);
+                board.drawing=motion;
+                requireMix(advance({p1,walking},false),"MIX stage entered the pause menu");
+                if(!motion)continue;
+                requireMix(alpha::mix_training::fighting(board)&&board.Read16(stageId)==stage*2,"MIX stage did not reach its selected native fight");
+                const unsigned x=board.Read16(cameraX),left=board.Read16(leftLimit),right=board.Read16(rightLimit);
+                report<<n<<'\t'<<x<<'\t'<<left<<'\t'<<right<<'\t'<<board.Read16(0xff8410)<<'\t'<<board.Read16(0xff8810)<<'\t'<<motion<<'\n';
+                const auto picture=alpha::ReadMixFrame(game);
+                clip.write(reinterpret_cast<const char*>(picture.data()),picture.size()*sizeof(uint32_t));
+                for(unsigned i=0;i<sampleFields.size();++i){
+                    if(n!=sampleFields[i])continue;
+                    requireMix(left<right&&(i==0?(x>left&&x<right):x==(i==1?left:right)),"MIX stage camera missed an endpoint");
+                    displayMode(alpha::DisplayMode::Wide);
+                    captureMix(folder/(std::string(sampleNames[i])+"-16x9.png"));
+                    displayMode(alpha::DisplayMode::Authentic);
+                    captureMix(folder/(std::string(sampleNames[i])+"-4x3.png"));
+                }
+            }
+            requireMix(clip.good()&&report.good(),"Incomplete MIX stage evidence");
+            requireMix(!board.cpu.interpreted&&!board.soundCpu.interpreted,"MIX stage used the interpreter");
+            std::cout<<"MIX stage "<<stage<<" camera endpoints and 215 consecutive-window motion fields captured."<<std::endl;
+        }
+        std::cout<<"MIX stage audit: "<<stages.size()<<"/"<<stages.size()<<" stages in 4:3 fit and 16:9.\n";
+    }
     void checkMix(const std::filesystem::path &output) {
-        auto require=[](bool ok,const char *message){if(!ok)throw std::runtime_error(message);};
+        const auto require=requireMix;
         require(assets->isAlpha3()&&carousel.mixAvailable(),"Use the collection startup with verified MIX data and its logo");
         std::filesystem::create_directories(output);
-        auto capture=[&](const char *name){
-            render();
-            std::unique_ptr<SDL_Surface,decltype(&SDL_DestroySurface)> surface(
-                SDL_RenderReadPixels(renderer,nullptr),SDL_DestroySurface);
-            require(surface&&SDL_SaveBMP(surface.get(),(output/name).string().c_str()),"MIX screenshot failed");
-        };
+        int width=0,height=0;
+        require(SDL_GetRenderOutputSize(renderer,&width,&height),"Cannot read MIX capture resolution");
+        std::cout<<"MIX capture renderer "<<SDL_GetRendererName(renderer)<<", "<<width<<"x"<<height<<std::endl;
+        auto capture=[&](const char *name){captureMix(output/name);};
         menu.open(true,"root");
         menu.select(alpha::alpha3CardIndex);
         carousel.update(1.,menu.selection());
@@ -1621,6 +1793,7 @@ public:
             if(frame>=1720&&frame<1752)p1=1;
             if(frame>=1800&&frame<1824)p1=2;
             require(advance({p1,0},true),"MIX unexpectedly opened a menu");
+            if(frame==180)capture("00-MIX-Version.bmp");
             if(frame==1315)capture("05-MIX-Title.bmp");
             if(frame==1500)capture("06-MIX-Select.bmp");
             if(frame==2280)capture("07-MIX-Versus.bmp");
@@ -1629,6 +1802,10 @@ public:
         require(!game.machine().cpu.interpreted&&!game.machine().soundCpu.interpreted,"MIX ran an interpreted instruction");
         require(game.machine().Read16(0xff8000)==2&&game.machine().Read16(0xff8004)==4,"MIX replay did not reach a fight");
         require(std::any_of(pcm.begin(),pcm.end(),[](int16_t sample){return sample!=0;}),"MIX replay produced no audio");
+        std::ofstream sound(output/"MIX-Arcade.s16",std::ios::binary);
+        sound.write(reinterpret_cast<const char*>(pcm.data()),pcm.size()*sizeof(int16_t));
+        sound.close();
+        require(sound.good(),"MIX audio capture failed");
         capture("08-MIX-Fight-16x9.bmp");
         const auto state=game.save();
         const auto picture=displayedFrame();
@@ -1644,6 +1821,47 @@ public:
         require(game.save()==state&&displayedFrame()==picture,"MIX save-state round trip differs");
         std::cout<<"MIX reveal, arcade launch, audio, three display modes and save round trip passed. "
                  <<game.machine().frame<<" native frames; zero interpreted 68000 or Z80 instructions.\n";
+
+        menu.open(true,"pause");
+        menu.select(2);
+        menu.key(Key::Accept);
+        require(mixPractice.active()&&!menu.is_open(),"MIX Training did not launch from Pause");
+        displayMode(alpha::DisplayMode::Wide);
+        for(unsigned n=0;n<3150&&mixPractice.round.empty();++n){
+            uint64_t p1=0;
+            if(n>=1720&&n<1752)p1=cps2recomp::kRight;
+            if(n>=1752&&n<1776)p1=0x400|cps2recomp::kLeft;
+            for(unsigned press:{1400u,1440u,1480u,1600u,1780u,1860u,1950u}){
+                if(n>=press&&n<press+4)p1=0x10;
+                if(n>=press+8&&n<press+12)p1=0x410;
+            }
+            require(advance({p1,0},false),"MIX Training opened a menu");
+        }
+        require(!mixPractice.round.empty(),"MIX Training solo controls did not start a practice round");
+        capture("11-MIX-Training.bmp");
+        for(unsigned n=0;n<128;++n)require(advance({},false),"MIX Training did not keep the practice fight");
+        require(game.machine().Read8(alpha::mix_training::clock)==99&&alpha::mix_training::fighting(game.machine()),
+                "MIX Training clock ran down or the round ended");
+        require(!game.machine().cpu.interpreted&&!game.machine().soundCpu.interpreted,"MIX Training used the interpreter");
+        menu.open(true,"pause");
+        menu.select(1);
+        menu.key(Key::Accept);
+        require(menu.page()=="mix-training","MIX Training settings failed to open");
+        capture("12-MIX-Training-Settings.bmp");
+        menu.key(Key::Accept);
+        require(mixPractice.dummy==alpha::mix_training::Dummy::Guard,"MIX Training dummy choice failed");
+        menu.select(1);
+        menu.key(Key::Accept);
+        require(!menu.is_open()&&game.save()==mixPractice.round,"MIX Training reset did not restore the same round");
+        menu.open(true,"pause");
+        menu.select(1);
+        menu.key(Key::Accept);
+        menu.select(3);
+        menu.key(Key::Accept);
+        require(!menu.is_open()&&!mixPractice.active()&&game.save()==state&&displayedFrame()==picture,
+                "MIX Training affected the previous Arcade session");
+        std::cout<<"MIX Training: solo character select, frozen timer, dummy option, round reset and Arcade restoration passed.\n";
+        checkMixStages(output/"Stages");
     }
     App(SDL_Window *w,SDL_Renderer *r,std::shared_ptr<const alpha::Assets> a,bool keepSize=false):window(w),renderer(r),assets(std::move(a)),game(assets),brand(r,assets->tables.parent_path().parent_path()/"menu"),overlay(r),carousel(r,assets->tables.parent_path().parent_path()/"menu",alpha::MixMediaPresent(assets->tables.parent_path().parent_path()/"sfz3mix")),menu([this](auto id){return page(id);},theme()),menuMusic(assets->tables.parent_path().parent_path()/"menu/menu-music.mp3") {
         overlay.set_brand(brand.texture());
