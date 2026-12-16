@@ -4,6 +4,7 @@
 #include <filesystem>
 
 namespace alpha {
+inline constexpr char mixVersionLabel[] = "MIX v0.32";
 struct MixRom { const char *name; uint64_t bytes; const char *digest; };
 inline constexpr std::array mixRoms{
 #define MIX_ROM(name, bytes, digest) MixRom{name,bytes,digest},

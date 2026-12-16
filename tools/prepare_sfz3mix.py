@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare the owner's MIX v0.32 files and build native code from them."""
+"""Prepare the owner's supported MIX files and build native code from them."""
 import argparse
 import hashlib
 import json
@@ -14,8 +14,12 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 TRANSLATORS = ROOT / 'third_party/cps2recomp/tools'
 ROM_CONTRACT = ROOT / 'src/mix_media.inc'
+VERSION_SOURCE = ROOT / 'src/mix_media.h'
 ENTRIES = ROOT / 'reference/sfz3mix'
-VERSION = '0.32'
+version = re.search(r'mixVersionLabel\[\] = "MIX v(\d+\.\d+)";', VERSION_SOURCE.read_text())
+if version is None:
+    raise ValueError('Missing MIX version label')
+VERSION = version[1]
 ART_SHA = 'a1737cf0f69833d0f8a221fbdea6360df90e9ea535145f29ef03fc57f9943d04'
 SOUND_TABLES = ((0x062D,8),(0x0B30,16),(0x1290,32),(0x12D0,4),(0x194F,3),(0x1A96,6))
 
@@ -57,10 +61,10 @@ def match_files(source, contract):
                     with archive.open(member) as stream:
                         match(member.file_size, stream)
     else:
-        raise ValueError('Choose an extracted MIX v0.32 folder or ZIP. Extract a 7z archive before using this tool.')
+        raise ValueError(f'Choose an extracted MIX v{VERSION} folder or ZIP. Extract a 7z archive before using this tool.')
     missing = contract.keys() - matches.keys()
     if missing:
-        raise ValueError('MIX v0.32 input fingerprints missing: ' + ', '.join(sorted(missing)))
+        raise ValueError(f'MIX v{VERSION} input fingerprints missing: ' + ', '.join(sorted(missing)))
     return matches
 
 
@@ -91,7 +95,7 @@ def save_logo(icon, folder):
 
 
 def tracked_sources():
-    return [Path(__file__).resolve(), ROM_CONTRACT, ENTRIES/'main.txt', ENTRIES/'sound.txt', ENTRIES/'hooks.txt',
+    return [Path(__file__).resolve(), ROM_CONTRACT, VERSION_SOURCE, ENTRIES/'main.txt', ENTRIES/'sound.txt', ENTRIES/'hooks.txt',
             *(TRANSLATORS/name for name in ('recomp.py','recompz80.py','m68k.py','z80.py','guess.py'))]
 
 
@@ -167,7 +171,7 @@ def verify_aot(main, sound):
     if (receipt.get('version') != VERSION or receipt.get('roms') != media or receipt.get('generators') != actual
             or receipt.get('output') != generated_records(main.parent)
             or not (main/'native_table.cpp').is_file() or not (sound/'z80_table.cpp').is_file()):
-        raise ValueError('MIX AOT output is stale or incomplete. Regenerate it from the verified v0.32 files.')
+        raise ValueError(f'MIX AOT output is stale or incomplete. Regenerate it from the verified v{VERSION} files.')
     return main.parent/'mix-aot.json'
 
 
@@ -184,7 +188,7 @@ def main():
         save_logo(args.icon,args.runtime_data/'menu')
     if args.native_out:
         make_native(media,args.native_out)
-    print('Verified and installed the five MIX v0.32 files by SHA-256.')
+    print(f'Verified and installed the five MIX v{VERSION} files by SHA-256.')
 
 
 if __name__ == '__main__':

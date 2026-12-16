@@ -1,4 +1,5 @@
 #pragma once
+#include "mix_media.h"
 #include "mix_reveal.h"
 #include "../third_party/RecompHostKit/include/recomp_hostkit/overlay_sdl.hpp"
 #include <SDL3/SDL.h>
@@ -343,7 +344,7 @@ public:
             label(p,">",cx+718,top+699,0xffffc44b,80);
             label(p,key=="saturn-zero3"?"Language":"Game Version",cx-676,top+792,0xffffffff,420);
             const std::string_view id=card.id;
-            label(p,id=="publicity"?"USA (Capcom Power System Changer) / JAPAN":id=="upper"?"PlayStation 2 / NAOMI / Dreamcast":id=="saturn-zero3"?(saturnEnglish?"English":"Japanese"):id=="hyper-max"?"MAX Fan Edition":id=="sfz3mix"?"MIX v0.31":id=="zero2alpha"?"Japanese Version":id=="gbc-alpha"?"Game Boy Color - USA":id=="gba-alpha3"?"Game Boy Advance - USA":"English Version",cx-120,top+792,0xffeeeaf7,930);
+            label(p,id=="publicity"?"USA (Capcom Power System Changer) / JAPAN":id=="upper"?"PlayStation 2 / NAOMI / Dreamcast":id=="saturn-zero3"?(saturnEnglish?"English":"Japanese"):id=="hyper-max"?"MAX Fan Edition":id=="sfz3mix"?mixVersionLabel:id=="zero2alpha"?"Japanese Version":id=="gbc-alpha"?"Game Boy Color - USA":id=="gba-alpha3"?"Game Boy Advance - USA":"English Version",cx-120,top+792,0xffeeeaf7,930);
             if(id=="upper"||id=="saturn-zero3")label(p,">",cx+718,top+790,0xffffc44b,80);
             label(p,"Player",cx-676,top+868,0xffffffff,420);label(p,"P1",cx-120,top+868,0xffeeeaf7,930);
             if(!notice.empty())label(p,notice,cx,top+917,0xffffc878,1600,true);

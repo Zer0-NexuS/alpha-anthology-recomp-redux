@@ -11,6 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from build_cache_guard import sha, verify_link
 from package_full_anthology import need, windows_imports
 from package_rc12_ready import copy_member
+from prepare_sfz3mix import VERSION
 
 
 PLAYER = 'runtime/collection/AlphaAnthology.exe'
@@ -34,7 +35,7 @@ def main(argv=None):
     proof = json.loads(a.proof.read_text())
     receipt = verify_link(a.collection)
     executable = receipt['artifact_sha256']
-    need(executable == proof['windows_executable_sha256'] and proof['mix_version'] == '0.32' and
+    need(executable == proof['windows_executable_sha256'] and proof['mix_version'] == VERSION and
          proof['development_stage_count'] == 28 and proof['gem_fighter_exact_match'] is True,
          'MIX candidate proof is incomplete or refers to another build.')
     parts = baseline['archives']

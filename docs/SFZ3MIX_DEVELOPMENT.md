@@ -22,7 +22,7 @@ python tools/rebuild_rc12_collection.py --compiler /path/to/x86_64-w64-mingw32-c
 
 For a player that already contains MIX and its logo, supply the media by running the first command with `--media` and `--runtime-data`. The five verified files can also be placed directly in `data/sfz3mix` under their original names. The Ready Edition stores the collection’s data in `runtime/collection/data`.
 
-The build validates both generated CPU outputs against their receipt and checks every pinned RC 1.2 generated input. Keep user media, prepared graphics and generated native code in private build storage. The public tree carries the preparation code, input fingerprints, stage audit hook address, and entry points.
+The carousel uses the same version label as the media preparation tool and its generated-code receipt. The build validates both generated CPU outputs against that receipt and checks every pinned RC 1.2 generated input. Keep user media, prepared graphics and generated native code in private build storage. The public tree carries the preparation code, input fingerprints, stage audit hook address, and entry points.
 
 ## Visual verification
 
