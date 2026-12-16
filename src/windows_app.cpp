@@ -3173,7 +3173,13 @@ public:
                      <<" main="<<game.machine().Read16(0xff8000)
                      <<" step="<<game.machine().Read16(0xff8004)
                      <<" part="<<game.machine().Read16(0xff8008)
-                     <<" original="<<(original||originalIntro())<<"\n";
+                     <<" original="<<(original||originalIntro())
+                     <<" stage_word="<<game.machine().Read16(assets->alpha1?0xffae00:0xff8100)
+                     <<" camera="<<game.machine().Read16(0xff82a2)
+                     <<" left_limit="<<game.machine().Read16(0xff82c4)
+                     <<" right_limit="<<game.machine().Read16(0xff82c6)
+                     <<" renderer="<<SDL_GetRendererName(renderer)
+                     <<" window_title="<<SDL_GetWindowTitle(window)<<"\n";
         };
         unsigned completed=0;for(unsigned n=0;n<frames;++n){if(auto i=inputs.find(n);i!=inputs.end())pads=i->second;auto start=std::chrono::steady_clock::now();auto cpuStart=threadMilliseconds();if(!advance(pads,false))break;++completed;auto cpuEnd=threadMilliseconds();auto end=std::chrono::steady_clock::now();
             checkpointPicture(n);

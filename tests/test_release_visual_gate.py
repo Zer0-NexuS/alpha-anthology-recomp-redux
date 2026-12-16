@@ -3,14 +3,60 @@
 import json
 from pathlib import Path
 import sys
+import shutil
+import subprocess
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tools'))
-from verify_release_visuals import verify_visuals
+from verify_release_visuals import verify_visuals, target_gpu, required_layouts, capture_context
 from package_rc123_developer import evidence_group, PREFIX
 
 
 class ReleaseVisualGate(unittest.TestCase):
+    def test_capture_cannot_be_relabelled_for_another_scenario(self):
+        expected = ('max-psp', 'stage/13', '16:9', 'right', 'current-player', 'current-tree')
+        fields = ('edition', 'scenario', 'aspect', 'position', 'player_sha256', 'source_tree')
+        record = {'context': dict(zip(fields, expected)), 'frame': 6500}
+        self.assertEqual(capture_context(record, *expected), expected)
+        for field in fields:
+            with self.subTest(field=field):
+                old = {'context': {**record['context'], field: 'stale'}, 'frame': 6500}
+                with self.assertRaisesRegex(ValueError, 'another player, source, stage, screen or aspect'):
+                    capture_context(old, *expected)
+
+    def test_capture_requires_a_real_runtime_frame(self):
+        expected = ('gemfighter', 'stage/2', '4:3', 'left', 'current-player', 'current-tree')
+        fields = ('edition', 'scenario', 'aspect', 'position', 'player_sha256', 'source_tree')
+        for frame in (None, True, -1, '1200'):
+            with self.subTest(frame=frame):
+                with self.assertRaisesRegex(ValueError, 'actual runtime frame'):
+                    capture_context({'context': dict(zip(fields, expected)), 'frame': frame}, *expected)
+
+    def test_prior_alignment_fixes_are_in_the_required_scope(self):
+        self.assertIn('arcade-map', required_layouts('alpha3'))
+        self.assertTrue({'arcade-map', 'profile'} <= required_layouts('saturn-english'))
+        self.assertIn('grass-transition', required_layouts('zero2alpha'))
+        self.assertIn('versus', required_layouts('gemfighter'))
+
+    @unittest.skipUnless(shutil.which('g++'), 'A C++ preprocessor is required')
+    def test_main_and_publicity_labels_match_with_and_without_mix(self):
+        root = Path(__file__).resolve().parents[1]
+        for header, label in [('src/build_version.h', 'ALPHA_BETA_LABEL'),
+                              ('src/publicity/build_version.h', 'ALPHA_PUBLICITY_LABEL')]:
+            for macros in ([], ['-DALPHA_COLLECTION_SFZ3MIX']):
+                with self.subTest(header=header, macros=macros):
+                    output = subprocess.check_output(['g++', '-E', '-P', '-x', 'c++', *macros,
+                        '-include', str(root/header), '-'], input=label+'\n', text=True)
+                    self.assertEqual(output.strip(), '"RC1.2.3"')
+
+    def test_target_backend_matches_each_actual_player(self):
+        self.assertTrue(target_gpu({'platform': 'Windows', 'renderer': 'Vulkan',
+                                    'hardware_gpu': True}, 'AlphaPublicity.exe'))
+        self.assertFalse(target_gpu({'platform': 'Windows', 'renderer': 'Direct3D11',
+                                     'hardware_gpu': True}, 'AlphaPublicity.exe'))
+        self.assertFalse(target_gpu({'platform': 'Windows', 'renderer': 'software',
+                                     'hardware_gpu': False}, 'AlphaAnthology.exe'))
+
     def check_rejected(self, proof, message):
         with self.assertRaisesRegex(ValueError, message):
             verify_visuals(Path('/missing-install'), proof, Path('/missing-proof/checks.json'), 'tree')

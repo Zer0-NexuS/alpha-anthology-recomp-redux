@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build the separate original-code interpreter oracle with direct CHD input."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -80,6 +81,10 @@ static inline void alpha_reference_viewport_after(sh2 *c,uint32_t pc,uint16_t wo
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--prepare-only', action='store_true',
+                        help='Prepare the original platform sources and headers for a fresh Windows rebuild')
+    args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     include = OUT / 'include'
     include.mkdir(exist_ok=True)
@@ -221,6 +226,12 @@ def main():
     if text.count(anchor)!=1:raise ValueError('CD report pacing boundary changed')
     text=text.replace(anchor,'    if (now - cd->last_peri_cy < alpha_saturn_loading_period(s,interval)) return;\n')
     cdblock.write_text(text)
+    if args.prepare_only:
+        print(json.dumps(dict(prepared_sources=True, compiled=False,
+            output=str(OUT), files={str(p.relative_to(OUT)):sha(p)
+                for p in [include/'disc.h',saturn_header,bus,boot,interpreter,
+                          sound_cpu,smpc,disc,cdblock]}),indent=2))
+        return
     sources = [SOURCE/'runner/src'/f'{name}.c' for name in
                ['scu_dsp','bios','vdp1','debugview','vdp2',
                 'm68k_bus','scsp','scsp_dsp','sound','png']]

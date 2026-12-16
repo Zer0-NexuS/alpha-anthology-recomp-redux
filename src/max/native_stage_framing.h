@@ -153,3 +153,22 @@ static void stage_frame_end(gaddr st, StageFraming saved) {
     *W(st + GRID_LINE) += (uint32_t)(column_delta * 4);
 }
 
+
+/* Retained Source191 Sakura truck underlay; original tile texels only. */
+static void stage_truck_shadow(Cpu *c, gaddr st, int top, int bottom,
+                               int tex_v, uint32_t flip, float depth) {
+    if(!rt_widescreen || S16(FIGHT)!=0x0D || S16(st+GRID_KIND)!=0xAD ||
+       *W(st+GRID_ROW)!=10 || flip || bottom-top!=16 ||
+       !alpha_max_scene_stage(*W(0x08AD8FECu),S16(GAME),S16(GAME+2),S16(GAME+4)))return;
+    const uint32_t word=*W(*W(st+GRID_TILE));
+    if(word!=0xC000026Fu && word!=0xC0000325u && word!=0xC0000326u)return;
+    const int height=5;
+    SET16(QUAD_XY+10,top+height);SET16(QUAD_XY+14,top+height);
+    SET16(QUAD_UV+2,tex_v+height);SET16(QUAD_UV+6,tex_v+height);
+    SET16(QUAD_UV+10,tex_v+2*height);SET16(QUAD_UV+14,tex_v+2*height);
+    CALL3(f_089E1618,QUAD,4,0x80000060u);
+    SET16(QUAD_XY+10,bottom);SET16(QUAD_XY+14,bottom);
+    SET16(QUAD_UV+2,tex_v);SET16(QUAD_UV+6,tex_v);
+    SET16(QUAD_UV+10,tex_v+16);SET16(QUAD_UV+14,tex_v+16);
+    memcpy(&c->f[12],&depth,4);
+}

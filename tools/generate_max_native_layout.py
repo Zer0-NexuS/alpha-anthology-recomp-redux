@@ -99,7 +99,7 @@ static int trace_stage_pixel(gaddr st, const Grid *g, unsigned *px, unsigned *py
     unsigned trace_x=0,trace_y=0;int traced=trace_stage_pixel(st,g,&trace_x,&trace_y);
     uint16_t before=traced?psp_read16(0x04088000u+(trace_y*512+trace_x)*2):0;
 #endif
-'''+anchor+'''
+'''+'    stage_truck_shadow(c,st,t,b,v,flip,z);\n'+anchor+'''
 #ifndef _WIN32
     if(traced)fprintf(stderr,"MAX_STAGE_WRITE %04X/%04X uv=%d,%d flip=%08X\\n",before,psp_read16(0x04088000u+(trace_y*512+trace_x)*2),u,v,flip);
 #endif''')
@@ -317,7 +317,7 @@ void psp_func_0881E320(void) {
   if address=='0881E320':continue
   if address in prop_wrappers:
    wrappers += [f'void psp_original_{address}(void);',
-    f'void psp_func_{address}(void){{psp_original_{address}();}}']
+    f'void psp_func_{address}(void){{gaddr object=psp_cpu.r[PSP_REG_A0];int slot=stage_prop_slot(object,stage_prop_pool);if(slot>=0&&!psp_read8(object+7))stage_prop_active&=(uint16_t)~(1u<<slot);psp_original_{address}();if(slot>=0)stage_prop_draw(object,slot);}}']
   elif address in ['08819498','0881C0C8']:
    wrappers += [f'void psp_original_{address}(void);',f'void psp_func_{address}(void){{rt_widescreen=alpha_max_native_layout_wide();uint32_t saved=alpha_max_picture_offset(psp_cpu.r[4]);psp_original_{address}();psp_write32(0x08E75A04u,saved);}}']
   elif address=='0881C354':
