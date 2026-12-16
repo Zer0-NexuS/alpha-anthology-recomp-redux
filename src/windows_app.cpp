@@ -3135,8 +3135,7 @@ public:
         while(std::getline(f,line)){if(line.empty()||line[0]=='#')continue;std::istringstream row(line);unsigned n;uint64_t p1,p2;if(row>>n>>std::hex>>p1>>p2)inputs[n]={p1,p2};}
         launched=true;menu.close(true);rhk::net::Pads pads;std::vector<double> combatTimes,cpuTimes;
         auto timingPath=output;timingPath.replace_extension(".timing.csv");std::ofstream timing(timingPath);timing<<"tick,wall_ms,thread_cpu_ms\n";
-#ifndef _WIN32
-        // Developer-only capture plan using the same viewport and renderer as
+        // Developer capture plan using the same viewport and renderer as
         // the normal frontend. Write named frames without restarting the game.
         std::map<unsigned,std::string> capturePlan;
         if(const char *plan=std::getenv("ALPHA_SCREEN_CAP_LIST")){
@@ -3167,8 +3166,8 @@ public:
                 if(!videoDump)throw std::runtime_error("Could not write the capture stream");
             }
             if(found==capturePlan.end())return;
-            const auto path=output.parent_path()/(std::to_string(field)+"-"+found->second+".bmp");
-            const bool written=SDL_SaveBMP(surface.get(),path.string().c_str());
+            const auto path=output.parent_path()/(std::to_string(field)+"-"+found->second+".png");
+            const bool written=SDL_SavePNG(surface.get(),path.string().c_str());
             if(!written)throw std::runtime_error(SDL_GetError());
             std::cout<<"Opening screenshot "<<field<<" "<<found->second
                      <<" main="<<game.machine().Read16(0xff8000)
@@ -3176,11 +3175,8 @@ public:
                      <<" part="<<game.machine().Read16(0xff8008)
                      <<" original="<<(original||originalIntro())<<"\n";
         };
-#endif
         unsigned completed=0;for(unsigned n=0;n<frames;++n){if(auto i=inputs.find(n);i!=inputs.end())pads=i->second;auto start=std::chrono::steady_clock::now();auto cpuStart=threadMilliseconds();if(!advance(pads,false))break;++completed;auto cpuEnd=threadMilliseconds();auto end=std::chrono::steady_clock::now();
-#ifndef _WIN32
             checkpointPicture(n);
-#endif
             if(alpha::ReadFeedbackState(game.machine(),assets->alpha2Family(),assets->alpha1,assets->gemfighter).fighting){auto wall=std::chrono::duration<double,std::milli>(end-start).count();combatTimes.push_back(wall);cpuTimes.push_back(cpuEnd-cpuStart);timing<<n<<","<<wall<<","<<cpuEnd-cpuStart<<"\n";}}
         if(!combatTimes.empty()){std::sort(combatTimes.begin(),combatTimes.end());std::cout<<"Combat simulation/composition milliseconds: samples="<<combatTimes.size()<<" p50="<<combatTimes[combatTimes.size()/2]<<" p99="<<combatTimes[(combatTimes.size()-1)*99/100]<<" max="<<combatTimes.back()<<"; timing excludes presentation.\n";}
         if(!cpuTimes.empty()){std::sort(cpuTimes.begin(),cpuTimes.end());std::cout<<"Combat thread CPU milliseconds: samples="<<cpuTimes.size()<<" p50="<<cpuTimes[cpuTimes.size()/2]<<" p99="<<cpuTimes[(cpuTimes.size()-1)*99/100]<<" max="<<cpuTimes.back()<<"; CPU cost only, not presentation.\n";}
@@ -3193,7 +3189,8 @@ public:
         if(showMenu||!menuPage.empty())menu.open(true,menuPage.empty()?"root":std::string(menuPage));else menu.close(true);
         if(menuSelection>=0)menu.select(menuSelection);carousel.update(1.,menu.selection());render();
         auto surface=SDL_RenderReadPixels(renderer,nullptr);if(!surface)throw std::runtime_error(SDL_GetError());
-        if(!SDL_SaveBMP(surface,output.string().c_str())){SDL_DestroySurface(surface);throw std::runtime_error(SDL_GetError());}SDL_DestroySurface(surface);
+        const bool saved=output.extension()==".png"?SDL_SavePNG(surface,output.string().c_str()):SDL_SaveBMP(surface,output.string().c_str());
+        if(!saved){SDL_DestroySurface(surface);throw std::runtime_error(SDL_GetError());}SDL_DestroySurface(surface);
         auto bytes=game.save();const auto savedFrame=displayedFrame(),savedOriginal=originalFrame(),savedWide=wideFrame();saveState();game.step({});loadState();
         if(game.save()!=bytes||displayedFrame()!=savedFrame)throw std::runtime_error("Frontend state/picture file round trip differs");
         alpha::NativeGame cold(assets);cold.load(bytes);if(cold.save()!=bytes)throw std::runtime_error("Cold save restore differs");
@@ -3312,7 +3309,7 @@ int main(int argc,char **argv) try {
     auto window=SDL_CreateWindow(ALPHA_COLLECTION_TITLE,width,height,SDL_WINDOW_RESIZABLE);if(!window)throw std::runtime_error(SDL_GetError());SDL_SetWindowMinimumSize(window,640,360);
     const char* rendererName=output.empty()&&verifyMix.empty()?nullptr:"software";
 #ifdef _WIN32
-    if(output.empty())rendererName="direct3d11";
+    rendererName="direct3d11";
 #endif
     auto renderer=SDL_CreateRenderer(window,rendererName);if(!renderer)throw std::runtime_error(SDL_GetError());SDL_SetRenderVSync(renderer,1);
     std::unique_ptr<alpha::StartupSequence> startup;

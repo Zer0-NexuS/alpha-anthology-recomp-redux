@@ -2,11 +2,13 @@
   "statement": {
     "format": "alpha-anthology-source-checkout-v2",
     "project": "Street Fighter Alpha Anthology",
-    "release": "RC 1.2.3 Full Developer source checkpoint",
+    "release": "RC 1.2.3 regression repair candidate; Windows visual gate open",
     "credit": "Jayde SheLion (Alpha Anthology Dev)",
-    "sha256": "4d6e854223c89fe163ff307f96ef72e8b5a6599f3038296b9d43f86ce768fcd8",
-    "file_count": 5920
+    "sha256": "99133fe40903d26c29470d27313e553fa1552d295da1e989c43bb822a8ed7e74",
+    "file_count": 5923,
+    "prior_source_public_key_sha256": "0f1eec2d13dc509867212bedb6457d463ff46a42cf884e1a7ddeb9e4e78b5164",
+    "scope": "Development source checkpoint. Does not approve a Windows release."
   },
-  "ed25519_public_key": "bbe9e1c07dcaa3911fe6234b60d5a68920643e1a80ccfc880001cd75756200ec",
-  "ed25519_signature": "bd7f4368ca7505e99e07af151191885a341ce12bd4372590f82c895f49d6c0230b55fa397dfc7e38bffa760b0251f94f47bdec1baf9d9a1e0bbdd1183eb1190c"
+  "ed25519_public_key": "8b649e28b66274fcdac4c03249eb8b88a1bcf89792a87f71ae4dd3b742c2c802",
+  "ed25519_signature": "0c4d7a836b1b14169d803526f46214b624f95694a8f51da97d94c464e615972252dbcb17b81f6166720d39dfa8ce232cccf619bf07fd5fd6efccbfe2f30c530d"
 }

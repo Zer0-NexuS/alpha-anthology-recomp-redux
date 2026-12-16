@@ -57,3 +57,9 @@ See [credits](credit.md), the [fan project disclaimer](DISCLAIMER.md) and the [c
 python -m pip install cryptography
 python tools/verify_source_provenance.py . --fingerprint 0f1eec2d13dc509867212bedb6457d463ff46a42cf884e1a7ddeb9e4e78b5164
 ```
+# RC 1.2.3 regression review
+
+This development branch contains version-label and release-verification repairs.
+The reported widescreen background failures remain open. Read
+[the regression hold](docs/RC1_2_3_REGRESSION_HOLD.md) before building or distributing it.
+

@@ -12,11 +12,26 @@ from zoneinfo import ZoneInfo
 
 from package_full_anthology import check_install, need
 from verify_release_inventory import checked_paths, sha, verify_install, verify_players
+from verify_release_visuals import verify_labels, verify_visuals
 
 PREFIX = 'Alpha_Anthology_RC1.2.3_Full_Developer_Windows_x64'
 REPLACED = {'AlphaAnthology.exe', 'AlphaPublicity.exe', 'AlphaSaturn.exe',
             'README.md', 'Start_Alpha_Anthology.cmd'}
 STORED = {'.aop', '.at3', '.jpg', '.jpeg', '.mp3', '.part', '.png', '.zip', '.mp4'}
+
+
+def evidence_group(groups, remaining, weight):
+    need(0 < weight <= 103_000_000, 'Split the oversized verification clip before packaging')
+    group = next((key for key in reversed(groups) if remaining[key] >= weight), None)
+    if group is None:
+        index = 1
+        while f'{PREFIX}_Verification_{index:02d}.zip' in groups:
+            index += 1
+        group = f'{PREFIX}_Verification_{index:02d}.zip'
+        groups[group] = []
+        remaining[group] = 103_000_000
+    remaining[group] -= weight
+    return group
 
 
 def baseline_name(name):
@@ -46,12 +61,16 @@ def main(argv=None):
     old = checked_paths(baseline['files'])
     contract = verify_players(install)
     proof = json.loads(args.verification.read_text())
+    # Inventory and native-host checks alone never authorize a Windows release.
+    # This includes unchanged carried-forward components and both aspect modes.
+    target_visuals = verify_visuals(install, proof, args.verification, args.source_tree)
+    verify_labels(install)
+    need(proof.get('corresponding_source_sha256') == sha(args.source),
+         'The verified source archive differs from the source being packaged')
     need(proof['players'] == contract['players'], 'Regression proof identifies another player set')
     required = {'alpha3_super_finish', 'mix_title_attract', 'publicity_super_finish', 'saturn_meter_restore'}
     need(set(proof['checks']) >= required and all(proof['checks'][key]['passed'] for key in required),
          'A reported RC 1.2.3 regression remains open')
-    need(proof['development_host'] == 'Linux' and proof['windows_gpu_execution'] is False,
-         'Development verification platform is mislabeled')
     expected = {}
     for name, row in old.items():
         current = baseline_name(name)
@@ -83,9 +102,7 @@ def main(argv=None):
             archive = expected[name]['archive']
         else:
             weight = path.stat().st_size + 256
-            archive = next((key for key in reversed(groups) if remaining[key] >= weight), None)
-            need(archive is not None, 'Verification needs another upload volume ' + name)
-            remaining[archive] -= weight
+            archive = evidence_group(groups, remaining, weight)
         groups[archive].append({'path': name, 'bytes': path.stat().st_size, 'sha256': sha(path)})
     checked_paths([row for rows in groups.values() for row in rows])
     args.output.mkdir(parents=True, exist_ok=True)
@@ -122,7 +139,8 @@ def main(argv=None):
                 'assembled_media': baseline['assembled_media'], 'original_media_required_from_user': [],
                 'verification': {'install_checks': install_checks, 'regressions': proof,
                                  'baseline_files_preserved_by_content': len(old)-len(REPLACED),
-                                 'windows_direct3d_playthrough': 'pending'}}
+                                 'windows_direct3d_playthrough': 'passed',
+                                 'target_visuals': target_visuals}}
     manifest_path = args.output/(PREFIX+'_Manifest.json')
     manifest_path.write_text(json.dumps(manifest, indent=2)+'\n')
     clean = args.output.parent/'clean-install'
