@@ -17,13 +17,30 @@ from prepare_sfz3mix import VERSION
 PLAYER = 'runtime/collection/AlphaAnthology.exe'
 CARD = 'runtime/collection/data/menu/sfz3mix-logo.rgba'
 MANIFEST = 'READY_BUILD_MANIFEST.json'
-CHECKS = 'Verification/MIX_v032_Verification.json'
-RECEIPT = 'Verification/MIX_v032_Windows.build.json'
+TAG = 'v' + VERSION.replace('.', '')
+CHECKS = f'Verification/MIX_{TAG}_Verification.json'
+RECEIPT = f'Verification/MIX_{TAG}_Windows.build.json'
 START = 'MIX_Start_Here.txt'
-FIRST = 'Alpha_Anthology_RC1.2_MIX_v032_Ready_Candidate_1_of_6.zip'
+FIRST = f'Alpha_Anthology_RC1.2_MIX_{TAG}_Ready_Candidate_1_of_6.zip'
 SOURCE = 'Corresponding_Source.txt'
 REPLACED_PROOF = 'Verification/Release_Checks.json'
 EXTRA = {MANIFEST, SOURCE, START, 'Start_Alpha_Anthology.cmd', 'media/PUT_YOUR_GAME_FILES_HERE.txt'}
+
+
+def verified_images(proof_file, proof):
+    captured = {row['file']: row for row in proof['screenshots']}
+    for stage in proof['stages']:
+        captured.update((row['file'], row) for row in stage['screenshots'])
+    wanted = ('04-MIX-Revealed.png', '12-MIX-Training-Settings.png',
+              'Stages/18/Left-16x9.png', 'Stages/18/Left-4x3.png')
+    images = {}
+    for name in wanted:
+        path = proof_file.parent/'proof'/name
+        row = captured.get(name)
+        need(row and path.stat().st_size == row['bytes'] and sha(path) == row['sha256'],
+             'Missing or stale MIX screenshot: ' + name)
+        images[f'Verification/MIX_{TAG}/{name}'] = path
+    return images
 
 
 def main(argv=None):
@@ -54,7 +71,8 @@ def main(argv=None):
         need(original['source_commit'] == baseline['source_commit'], 'Ready Edition source differs.')
         rows = original['files']
         need(rows[PLAYER]['sha256'] == original['base_collection_exe_sha256'], 'Ready Edition player differs.')
-        changes = {PLAYER: a.collection, CARD: a.card, CHECKS: a.proof, RECEIPT: a.collection.with_suffix('.build.json')}
+        changes = {PLAYER: a.collection, CARD: a.card, CHECKS: a.proof, RECEIPT: a.collection.with_suffix('.build.json'),
+                   **verified_images(a.proof, proof)}
         removed = rows.pop(REPLACED_PROOF)
         need(removed['archive'] == inputs[0].name, 'Unexpected Ready Edition verification location.')
         for name, path in changes.items():
@@ -116,7 +134,7 @@ def main(argv=None):
             'windows_d3d11_verified': proof['windows_d3d11_verified'],
             'archives': [dict(name=path.name, size=path.stat().st_size, sha256=sha(path)) for path in all_parts],
         }
-        report_name = 'MIX_v032_Ready_Archive_Checks.json'
+        report_name = f'MIX_{TAG}_Ready_Archive_Checks.json'
         with TemporaryDirectory(dir=a.output, prefix='mix-output-') as staging:
             staged = Path(staging)
             with candidate.open('rb') as original_file, (staged/FIRST).open('xb') as destination:
