@@ -97,7 +97,7 @@ bool Alpha3TitleReveal(unsigned cue,unsigned flags) {
 
 bool UsesAuthenticIntro(const NativeGame &game) {
     const auto &data=game.data();
-    if(data.hyper)return false;
+    if(data.hyper||data.mix)return false;
     const auto &ram=game.machine().ram;
     const auto sceneWord=[&](unsigned offset){return (unsigned(ram[offset])<<8)|ram[offset+1];};
     const unsigned main=sceneWord(0x8000),sub=sceneWord(0x8004);
@@ -1152,6 +1152,17 @@ void WideScene::line(NativeGame &game,int row) {
     }
 }
 rhk::net::Output WideScene::step(NativeGame &game,rhk::net::Pads pads,const std::function<void(int)> &review) {
+    if(game.data().mix) {
+        auto &machine=game.machine();
+        if(machine.pictureLine)throw std::runtime_error("A picture observer is already attached");
+        struct Detach {
+            cps2recomp::Machine &machine;
+            ~Detach(){machine.pictureLine={};}
+        } detach{machine};
+        machine.pictureLine=review;
+        authenticIntro=false;
+        return game.step(pads);
+    }
     std::fill(frame.pixels.begin(),frame.pixels.end(),0x000F0D0A);
     std::fill(panel.begin(),panel.end(),0);
     if(game.data().hyperMax)authenticHealth.fill(0);
@@ -1193,6 +1204,14 @@ rhk::net::Output WideScene::step(NativeGame &game,rhk::net::Pads pads,const std:
     }else if(!authenticIntro&&!composedCombat&&!nativeMenuLines)
         ExpandFlatBackdrop(frame.pixels,wideWidth,wideHeight,wideSide,0,384,224);
     return out;
+}
+
+std::vector<uint32_t> ReadMixFrame(const NativeGame &game) {
+    const auto &machine=game.machine();
+    constexpr int pixels=cps2recomp::Video::kTurboWidth*cps2recomp::Video::kTurboHeight;
+    std::vector<uint32_t> picture(machine.Picture(),machine.Picture()+pixels);
+    for(auto &pixel:picture)pixel|=0xff000000u;
+    return picture;
 }
 
 std::vector<uint32_t> ReadAuthenticFrame(const NativeGame &game, const WideScene *scene) {

@@ -209,6 +209,13 @@ def directly(insn, mem, nxt):
     if op & 0xF1F8 == 0x81C0:  # DIVS.W Dn,Dm
         source, destination = op & 7, (op >> 9) & 7
         return [f"c.DivideSignedRegister({source}, {destination}, 0x{nxt:X}u);"]
+    if op & 0xF0C0 == 0x80C0:  # DIVU.W or DIVS.W <ea>,Dn
+        mode, reg, dest = (op >> 3) & 7, op & 7, (op >> 9) & 7
+        ea = m68k.Decoder(mem, insn.addr).ea(mode, reg, 1)
+        cycles = m68k.OPERAND_CYCLES[0][m68k.mode_index(mode, reg)]
+        signed = 'true' if op & 0x0100 else 'false'
+        return ea.pre + [f"const uint16_t divisor = {ea.load()};",
+                         f"c.NativeDivideWord({dest}, divisor, {signed}, 0x{nxt:X}u, {cycles});"]
     if op == 0x4E73:  # rte
         return ["c.ReturnFromException();", "c.cycles += 20;"]
     if op & 0xFFF0 == 0x4E40:  # trap #n

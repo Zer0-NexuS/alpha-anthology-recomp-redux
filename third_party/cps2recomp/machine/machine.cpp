@@ -41,11 +41,15 @@ Machine::Machine(const RomSet &roms)
     , ram(0x10000)
     , videoRam(0x30000)
     , objectRam(0x4000)
-    , extraRam(0x4000)
+    , extraRam(roms.board.cps2Turbo ? 0x4002 : 0x4000)
     , m_roms(roms)
-    , m_picture(static_cast<size_t>(Video::kMaxWidth) * Video::kHeight)
+    , m_picture(roms.board.cps2Turbo ? Video::kTurboWidth * Video::kTurboHeight
+                                    : Video::kMaxWidth * Video::kHeight)
     , m_cps1(roms.board.cps1)
-    , m_cyclesPerLine(roms.board.cps1 ? kCps1CpuCyclesPerLine * roms.board.cpuClock / 12 : kCpuCyclesPerLine) {
+    , m_cyclesPerLine(roms.board.cps1 ? kCps1CpuCyclesPerLine * roms.board.cpuClock / 12
+                                     : kCpuCyclesPerLine * (roms.board.cps2Turbo ? 2 : 1))
+    , m_soundCyclesPerLine(kSoundCyclesPerLine * (roms.board.cps2Turbo ? 2 : 1))
+    , m_objectRegisterBase(roms.board.cps2Turbo ? 0x665000 : 0x400000) {
     // (the board's bus waits: what is outside them, by the board's PAL; M68K::WaitedFor)
     if (roms.board.cps1) {
         cpu.unwaitedLow = roms.board.qsound ? 0xF00000 : 0x400000;
@@ -142,9 +146,10 @@ void Machine::Reset() {
     m_soundRunning = false;
     m_soundBank = 0;
     m_soundTime = 0;
-    m_soundInterruptAt = kSoundInterruptPeriod;
+    const auto soundMultiplier = m_soundCyclesPerLine / kSoundCyclesPerLine;
+    m_soundInterruptAt = kSoundInterruptPeriod * soundMultiplier;
     m_sampleCount = 0;
-    m_sampleAt = kSoundClock / QSound::kSampleRate;
+    m_sampleAt = kSoundClock * soundMultiplier / QSound::kSampleRate;
     soundCpu.cycles = 0;
     frame = 0;
     audio.clear();
@@ -212,9 +217,10 @@ void Machine::RunFrame() {
         m_unpanelled.assign(m_picture.size(), 0);
         m_panelPixels.assign(m_picture.size(), 0);
     }
+    const int endOfPicture = video.FirstLine() + video.Height();
     do {
         RunLine();
-    } while (m_line != kBlankingLine);
+    } while (m_line != endOfPicture);
     m_panelDrawn = m_panelDrawing;
     soundtrack.Frame();
     frame++;
@@ -308,18 +314,18 @@ void Machine::RunLine() {
     }
     cpu.Run(m_lineStart, cpuMode);
 
-    RunSound(kSoundCyclesPerLine);
+    RunSound(m_soundCyclesPerLine);
 
-    if (m_line == Video::kFirstLine && resourceVideoBegin) resourceVideoBegin();
+    const int row = m_line - video.FirstLine();
+    if (!row && resourceVideoBegin) resourceVideoBegin();
 
-    if (nativeVideo.checking && m_line >= Video::kFirstLine && m_line < Video::kFirstLine + Video::kHeight) {
+    if (nativeVideo.checking && row >= 0 && row < video.Height()) {
         // (the registers the line is drawn with, as the game's side has them: --video check)
         nativeVideo.frame = frame;
         nativeVideo.BoardLayers(native_video::DecodeLayers(cpsA, cpsB, objectRegs, m_roms.board.layerControl, nativeVideo.cps1Masks),
-                                m_line - Video::kFirstLine);
+                                row);
     }
-    if (drawing && m_line >= Video::kFirstLine && m_line < Video::kFirstLine + Video::kHeight) {
-        const int row = m_line - Video::kFirstLine;
+    if (drawing && row >= 0 && row < video.Height()) {
         uint32_t *out = &m_picture[static_cast<size_t>(row) * m_pictureWidth];
         // (--video native: the line drawn from the game's side's records, with no model of the board's video chips; but
         // before the game's first object list, and for a tool that probes the layers: video.cpp)
@@ -380,6 +386,7 @@ void Machine::RunSound(int cycles) {
         RunClassicSound(cycles);
         return;
     }
+    const auto soundMultiplier = m_soundCyclesPerLine / kSoundCyclesPerLine;
     m_soundTime += static_cast<uint64_t>(cycles);
     while (soundCpu.cycles < m_soundTime) {
         const uint64_t next = std::min({m_soundTime, m_soundInterruptAt, m_sampleAt});
@@ -392,7 +399,7 @@ void Machine::RunSound(int cycles) {
         }
         soundCpu.cycles = std::max(soundCpu.cycles, next); // (held in reset or halted: time passes all the same)
         while (m_soundInterruptAt <= soundCpu.cycles) {
-            m_soundInterruptAt += kSoundInterruptPeriod;
+            m_soundInterruptAt += kSoundInterruptPeriod * soundMultiplier;
             if (m_soundRunning) {
                 if (soundSide != SoundSide::Driver) {
                     soundCpu.RaiseInterrupt();
@@ -429,7 +436,7 @@ void Machine::RunSound(int cycles) {
             audio.push_back(sample[0]);
             audio.push_back(sample[1]);
             m_sampleCount++;
-            m_sampleAt = (m_sampleCount + 1) * kSoundClock / QSound::kSampleRate;
+            m_sampleAt = (m_sampleCount + 1) * kSoundClock * soundMultiplier / QSound::kSampleRate;
         }
     }
     if (soundSide == SoundSide::Check) {
@@ -695,13 +702,13 @@ uint16_t Machine::ReadRegister(uint32_t address) {
     if (m_cps1) {
         return ReadCps1(address);
     }
-    if (address >= 0x400000 && address < 0x40000C) {
-        return objectRegs[(address - 0x400000) / 2];
+    if (address >= m_objectRegisterBase && address - m_objectRegisterBase < sizeof(objectRegs)) {
+        return objectRegs[(address - m_objectRegisterBase) / 2];
     }
     if (address >= 0x618000 && address < 0x61A000) {
         return static_cast<uint16_t>(0xFF00 | soundRam[(address - 0x618000) / 2]);
     }
-    if (address >= 0x660000 && address < 0x664000) {
+    if (address >= 0x660000 && address - 0x660000 < extraRam.size()) {
         return Word(&extraRam[address - 0x660000]);
     }
     if (address >= 0x708000 && address < 0x710000) {
@@ -751,8 +758,8 @@ void Machine::WriteRegister(uint32_t address, uint16_t value, uint16_t mask) {
             p[1] = static_cast<uint8_t>(value);
         }
     };
-    if (address >= 0x400000 && address < 0x40000C) {
-        combine(objectRegs[(address - 0x400000) / 2]);
+    if (address >= m_objectRegisterBase && address - m_objectRegisterBase < sizeof(objectRegs)) {
+        combine(objectRegs[(address - m_objectRegisterBase) / 2]);
         return;
     }
     if (address >= 0x618000 && address < 0x61A000) {
@@ -768,7 +775,7 @@ void Machine::WriteRegister(uint32_t address, uint16_t value, uint16_t mask) {
         }
         return;
     }
-    if (address >= 0x660000 && address < 0x664000) {
+    if (address >= 0x660000 && address - 0x660000 < extraRam.size()) {
         combineBytes(&extraRam[address - 0x660000]);
         return;
     }
@@ -993,7 +1000,9 @@ uint8_t Machine::Read(uint16_t address) {
         return m_roms.soundProgram[address];
     }
     if (address < 0xC000) {
-        const size_t at = 0x8000 + static_cast<size_t>(m_soundBank) * 0x4000 + (address - 0x8000);
+        // MIX's expanded image retains its 32 KiB hole before the first bank.
+        const size_t at = (m_roms.board.cps2Turbo ? 0x10000 : 0x8000)
+            + static_cast<size_t>(m_soundBank) * 0x4000 + (address - 0x8000);
         return at < m_roms.soundProgram.size() ? m_roms.soundProgram[at] : 0xFF;
     }
     if (address < 0xD000) {

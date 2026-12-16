@@ -25,6 +25,7 @@ class Archive;
 class Video {
 public:
     static constexpr int kWidth = 384, kHeight = 224;
+    static constexpr int kTurboWidth = 416, kTurboHeight = 234, kTurboFirstLine = 12;
     // Of the 512 x 262 raster, the picture starts here
     static constexpr int kFirstColumn = 64, kFirstLine = 16;
 
@@ -164,8 +165,10 @@ public:
         std::span<const uint32_t> (*ribbon)(uint32_t tile, uint16_t attributes, int screenY) = nullptr;
     } wide;
     int Width() const {
-        return kWidth + 2 * wide.side;
+        return m_src.board.cps2Turbo ? kTurboWidth : kWidth + 2 * wide.side;
     }
+    int FirstLine() const { return m_src.board.cps2Turbo ? kTurboFirstLine : kFirstLine; }
+    int Height() const { return m_src.board.cps2Turbo ? kTurboHeight : kHeight; }
     // What the game's sources have set on the picture, for the picture drawn from the native records (native_render.h)
     native_video::PictureOptions Options() const {
         native_video::PictureOptions o;

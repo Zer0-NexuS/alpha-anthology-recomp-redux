@@ -51,6 +51,7 @@ struct Board {
     // and C (game.cfg's dip; a bit 1: the switch off)
     int cpuClock = 12;
     uint8_t dip[3] = {0xFF, 0xFF, 0xFF};
+    bool cps2Turbo = false; // Zero 3 MIX's expanded arcade board.
 };
 // The graphics mapper as a table, for drawing a tile at a time (the picture from the records, video/native_render.cpp,
 // and the GPU's, video/shaders/layers.frag; video.cpp reads Board::gfxMap itself): for each kind (0 the objects, 1-3

@@ -422,6 +422,7 @@ private:
     uint16_t Pop16();
     void Exception(unsigned vector, uint32_t returnAddress, int level);
     void SignedDivideWord(unsigned destination, int16_t divisor);
+    unsigned DivideWord(unsigned destination, uint16_t divisor, bool isSigned);
     void Execute(uint16_t op);
     void Illegal(uint16_t op, uint32_t address);
     bool TakeInterrupt();
@@ -429,6 +430,7 @@ private:
 public:
     // Signed register division emitted by the native translator.
     void DivideSignedRegister(unsigned source, unsigned destination, uint32_t next);
+    void NativeDivideWord(unsigned destination, uint16_t divisor, bool isSigned, uint32_t next, unsigned operandCycles);
 
     // For translated code: the instructions that have to do with exceptions and the status register, done as
     // the interpreter does them (the time they take is added by the caller)

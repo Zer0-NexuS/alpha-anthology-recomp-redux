@@ -116,7 +116,7 @@ public:
     void RunFrame();
     // Standalone sound-test playback: advance the native sound side without
     // executing the main program or drawing another gameplay frame.
-    void RunAudioFrame() { RunSound(kSoundCyclesPerLine * kLines); }
+    void RunAudioFrame() { RunSound(m_soundCyclesPerLine * kLines); }
 
     const uint32_t *Picture() const {
         return m_picture.data();
@@ -126,6 +126,7 @@ public:
     int PictureWidth() const {
         return m_pictureWidth;
     }
+    int PictureHeight() const { return video.Height(); }
     // For a game's own sources that put the picture together themselves (two stages side by side, say): the
     // picture the frame made, to change before it is shown
     uint32_t *Picture() {
@@ -337,6 +338,8 @@ private:
     int LineCycles() const;
     const bool m_cps1;          // (RomSet::board)
     const int m_cyclesPerLine;  // the 68000's
+    const int m_soundCyclesPerLine;
+    const uint32_t m_objectRegisterBase;
     uint16_t ReadCps1(uint32_t address);
     void WriteCps1(uint32_t address, uint16_t value, uint16_t mask);
     uint32_t LineDma();

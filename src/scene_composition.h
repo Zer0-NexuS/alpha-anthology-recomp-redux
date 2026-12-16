@@ -35,4 +35,5 @@ public:
     bool shiftedMenuRow(unsigned row) const { return row<sourceHeight&&shiftedMenuRows[row]; }
 };
 std::vector<uint32_t> ReadAuthenticFrame(const NativeGame &, const WideScene *scene = nullptr);
+std::vector<uint32_t> ReadMixFrame(const NativeGame &);
 }

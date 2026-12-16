@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Prepare the owner's MIX v0.31 files and build native code from them."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import struct
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+TRANSLATORS = ROOT / 'third_party/cps2recomp/tools'
+ROM_CONTRACT = ROOT / 'src/mix_media.inc'
+ENTRIES = ROOT / 'reference/sfz3mix'
+ART_SHA = 'a1737cf0f69833d0f8a221fbdea6360df90e9ea535145f29ef03fc57f9943d04'
+SOUND_TABLES = ((0x062D,8),(0x0B30,16),(0x1290,32),(0x12D0,4),(0x194F,3),(0x1A96,6))
+
+
+def sha(path):
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def inputs():
+    rows = re.findall(r'MIX_ROM\("([^"]+)", (0x[0-9a-fA-F]+), "([0-9a-f]{64})"\)', ROM_CONTRACT.read_text())
+    if len(rows) != 5:
+        raise ValueError('MIX ROM contract is incomplete')
+    return {name: (int(length, 16), digest) for name, length, digest in rows}
+
+
+def match_files(source, contract):
+    candidates = {(length, digest): name for name, (length, digest) in contract.items()}
+    sizes = {length for length, _ in candidates}
+    matches = {}
+
+    def match(length, stream):
+        payload = stream.read(length + 1)
+        if len(payload) != length:
+            return
+        name = candidates.get((length, hashlib.sha256(payload).hexdigest()))
+        if name is not None:
+            matches[name] = payload
+
+    if source.is_dir():
+        for path in sorted(source.rglob('*')):
+            if path.is_file() and not path.is_symlink() and path.stat().st_size in sizes:
+                with path.open('rb') as stream:
+                    match(path.stat().st_size, stream)
+    elif zipfile.is_zipfile(source):
+        with zipfile.ZipFile(source) as archive:
+            for member in archive.infolist():
+                if not member.is_dir() and member.file_size in sizes:
+                    with archive.open(member) as stream:
+                        match(member.file_size, stream)
+    else:
+        raise ValueError('Choose an extracted MIX v0.31 folder or ZIP. Extract a 7z archive before using this tool.')
+    missing = contract.keys() - matches.keys()
+    if missing:
+        raise ValueError('MIX v0.31 input fingerprints missing: ' + ', '.join(sorted(missing)))
+    return matches
+
+
+def copy_roms(source, destination, contract):
+    matches = match_files(source, contract)
+    destination.mkdir(parents=True, exist_ok=True)
+    # Validate all members before replacing any installed bytes.
+    with TemporaryDirectory(dir=destination.parent, prefix='mix-import-') as temp:
+        stage = Path(temp)
+        for name, payload in matches.items():
+            (stage / name).write_bytes(payload)
+        for name in matches:
+            (stage / name).replace(destination / name)
+    return [destination / name for name in contract]
+
+
+def save_logo(icon, folder):
+    from PIL import Image
+
+    if sha(icon) != ART_SHA:
+        raise ValueError('MIX logo differs from the supplied artwork')
+    with Image.open(icon) as source:
+        image = source.convert('RGBA')
+    if image.size != (361, 156) or not image.getbbox():
+        raise ValueError('Invalid MIX logo size or alpha channel')
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / 'sfz3mix-logo.rgba').write_bytes(b'AAMENU1\0' + struct.pack('<II', *image.size) + image.tobytes())
+
+
+def tracked_sources():
+    return [Path(__file__).resolve(), ROM_CONTRACT, ENTRIES/'main.txt', ENTRIES/'sound.txt',
+            *(TRANSLATORS/name for name in ('recomp.py','recompz80.py','m68k.py','z80.py','guess.py'))]
+
+
+def generated_records(output):
+    return {path.relative_to(output).as_posix(): sha(path)
+            for cpu in ('main', 'sound') for path in sorted((output/cpu).iterdir())
+            if path.suffix in ('.cpp', '.h')}
+
+
+def make_native(media, output):
+    contract = inputs()
+    for name, (length, digest) in contract.items():
+        path = media/name
+        if path.stat().st_size != length or sha(path) != digest:
+            raise ValueError('MIX AOT input differs: ' + name)
+    before = {path.relative_to(ROOT).as_posix(): sha(path) for path in tracked_sources()}
+    output.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output, prefix='mix-aot-') as temp:
+        work = Path(temp)
+        for cpu, program, translator, flags, symbol in (
+            ('main', 'sz3mx.03', 'recomp.py', ['--no-tables'], 'NativeCode'),
+            ('sound', 'sz3mx.01', 'recompz80.py', ['--strict-native'], 'Z80Code'),
+        ):
+            generated = work/cpu
+            entries = ENTRIES/f'{cpu}.txt'
+            if cpu == 'sound':
+                program_bytes = (media/program).read_bytes()
+                targets = {entry for offset, count in SOUND_TABLES
+                           for entry in struct.unpack_from(f'<{count}H',program_bytes,offset)}
+                targets.update(int(line,16) for line in entries.read_text().splitlines() if line)
+                entries = work/'sound-entries.txt'
+                entries.write_text(''.join(f'{entry:04x}\n' for entry in sorted(targets)))
+            subprocess.run([sys.executable, str(TRANSLATORS/translator), '--program', str(media/program),
+                            '--entries', str(entries), '--out', str(generated), *flags], check=True)
+            for unit in generated.iterdir():
+                code = unit.read_text()
+                # The 68000's deliberately invalid animation branch can only
+                # run on a malformed stream. Trap it as a native build error.
+                if cpu == 'main':
+                    code = code.replace('c.Interpret(0x379B0u);',
+                                        'throw std::runtime_error("Invalid MIX animation stream");')
+                    if 'std::runtime_error' in code:
+                        code = '#include <stdexcept>\n' + code
+                if 'c.Interpret(' in code:
+                    raise ValueError('MIX generated unit calls the interpreter: ' + unit.name)
+                code = re.sub(r'\b(z?fn_[0-9A-F]+)\b', r'sfz3mix_\1', code)
+                code = code.replace(f'const {symbol} k{symbol}', f'extern const {symbol} k_sfz3mix_{symbol}')
+                unit.write_text(code)
+        if before != {path.relative_to(ROOT).as_posix(): sha(path) for path in tracked_sources()}:
+            raise ValueError('MIX generator changed during translation')
+        for name, (_, digest) in contract.items():
+            if sha(media/name) != digest:
+                raise ValueError('MIX input changed during translation: ' + name)
+        for cpu in ('main', 'sound'):
+            target = output/cpu
+            target.mkdir(exist_ok=True)
+            expected = {p.name for p in (work/cpu).iterdir()}
+            stale = [p for p in target.iterdir() if p.name not in expected]
+            if stale:
+                raise ValueError('Use a fresh MIX AOT output directory. Stale inputs: ' + ', '.join(p.name for p in stale))
+            for unit in (work/cpu).iterdir():
+                (target/unit.name).write_bytes(unit.read_bytes())
+    receipt = {'version': '0.31', 'roms': contract, 'generators': before, 'output': generated_records(output)}
+    (output/'mix-aot.json').write_text(json.dumps(receipt,indent=2,sort_keys=True)+'\n')
+    verify_aot(output/'main',output/'sound')
+
+
+def verify_aot(main, sound):
+    if main.name != 'main' or sound != main.parent/'sound':
+        raise ValueError('MIX AOT directories must be from the same native build')
+    receipt = json.loads((main.parent/'mix-aot.json').read_text())
+    actual = {path.relative_to(ROOT).as_posix(): sha(path) for path in tracked_sources()}
+    media = {name:list(row) for name,row in inputs().items()}
+    if (receipt.get('version') != '0.31' or receipt.get('roms') != media or receipt.get('generators') != actual
+            or receipt.get('output') != generated_records(main.parent)
+            or not (main/'native_table.cpp').is_file() or not (sound/'z80_table.cpp').is_file()):
+        raise ValueError('MIX AOT output is stale or incomplete. Regenerate it from the verified v0.31 files.')
+    return main.parent/'mix-aot.json'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--media', type=Path, required=True)
+    parser.add_argument('--runtime-data', type=Path, required=True)
+    parser.add_argument('--icon', type=Path)
+    parser.add_argument('--native-out', type=Path)
+    args = parser.parse_args()
+    media = args.runtime_data/'sfz3mix'
+    copy_roms(args.media, media, inputs())
+    if args.icon:
+        save_logo(args.icon,args.runtime_data/'menu')
+    if args.native_out:
+        make_native(media,args.native_out)
+    print('Verified and installed the five MIX v0.31 files by SHA-256.')
+
+
+if __name__ == '__main__':
+    main()

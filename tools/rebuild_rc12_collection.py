@@ -14,6 +14,7 @@ def main():
     parser.add_argument('--compiler', type=Path, required=True)
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=4)
+    parser.add_argument('--mix-aot', type=Path)
     args = parser.parse_args()
     sdk = ROOT/'third_party/RecompHostKit/vendor/windows'
     parameters = [
@@ -28,6 +29,9 @@ def main():
                         ('zero2alpha', False), ('gemfighter', True), ('hyper_max', False)]:
         parameters += ['--linked-game', game, f'cache/aot/{game}_linked',
                        f'cache/aot/{game}_sound_linked' if sound else '-']
+    if args.mix_aot:
+        mix=args.mix_aot.resolve()
+        parameters += ['--linked-game','sfz3mix',str(mix/'main'),str(mix/'sound')]
     subprocess.run([sys.executable, str(ROOT/'tools/build_board_check.py'), *parameters], cwd=ROOT, check=True)
 
 

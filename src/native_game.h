@@ -15,19 +15,19 @@ struct Assets {
     std::filesystem::path hyperAudioDirectory;
     std::vector<uint8_t> hyperMaxVoices;
     std::array<uint16_t, 3> transparentTiles{};
-    bool upper=false,gold=false,hyper=false,hyperMax=false,alpha1=false,alpha2=false,zero2alpha=false,gemfighter=false;
-    bool isAlpha3()const{return !upper&&!gold&&!hyper&&!alpha1&&!alpha2&&!zero2alpha&&!gemfighter;}
-    const char *key() const {return gemfighter?"gemfighter":alpha1?"alpha":alpha2?"alpha2":zero2alpha?"zero2alpha":hyperMax?"hyper-max":hyper?"hyper":gold?"alpha2gold":upper?"upper":"alpha3";}
-    const char *title() const {return gemfighter?"SUPER GEM FIGHTER MINI MIX":alpha1?"STREET FIGHTER ALPHA":alpha2?"STREET FIGHTER ALPHA 2":zero2alpha?"STREET FIGHTER ZERO 2 ALPHA":hyperMax?"HYPER STREET FIGHTER ALPHA MAX":hyper?"HYPER STREET FIGHTER ALPHA":gold?"ALPHA 2 GOLD":upper?"ALPHA 3 UPPER":"ALPHA 3";}
-    bool hasOptionOverlay() const {return !gemfighter&&!alpha1&&!zero2alpha;}
+    bool upper=false,gold=false,hyper=false,hyperMax=false,alpha1=false,alpha2=false,zero2alpha=false,gemfighter=false,mix=false;
+    bool isAlpha3()const{return !upper&&!gold&&!hyper&&!alpha1&&!alpha2&&!zero2alpha&&!gemfighter&&!mix;}
+    const char *key() const {return mix?"sfz3mix":gemfighter?"gemfighter":alpha1?"alpha":alpha2?"alpha2":zero2alpha?"zero2alpha":hyperMax?"hyper-max":hyper?"hyper":gold?"alpha2gold":upper?"upper":"alpha3";}
+    const char *title() const {return mix?"STREET FIGHTER ZERO 3 MIX":gemfighter?"SUPER GEM FIGHTER MINI MIX":alpha1?"STREET FIGHTER ALPHA":alpha2?"STREET FIGHTER ALPHA 2":zero2alpha?"STREET FIGHTER ZERO 2 ALPHA":hyperMax?"HYPER STREET FIGHTER ALPHA MAX":hyper?"HYPER STREET FIGHTER ALPHA":gold?"ALPHA 2 GOLD":upper?"ALPHA 3 UPPER":"ALPHA 3";}
+    bool hasOptionOverlay() const {return !gemfighter&&!alpha1&&!zero2alpha&&!mix;}
     bool hasRecordOverlay() const {return (hasOptionOverlay()||zero2alpha||alpha1||gemfighter)&&!hyper;}
     bool compactRecords()const{return gold||alpha2||zero2alpha;}
     bool hasNativeOptions()const{return gemfighter||hyper||upper||gold||alpha2||zero2alpha||alpha1||isAlpha3();}
-    bool hasArenaHooks() const {return !gemfighter;}
+    bool hasArenaHooks() const {return !gemfighter&&!mix;}
     bool alpha2Family() const {return gold||alpha2||zero2alpha;}
     bool alpha2Audio() const {return alpha2Family();}
-    bool hasExtraProgram() const {return !gemfighter&&!alpha1&&!alpha2&&!zero2alpha;}
-    uint32_t modeCursor() const {return gemfighter?0xFF5331:alpha1?0xFF4801:alpha2||zero2alpha||gold?0xFF5601:upper||hyper?0xFF4201:0xFF4001;}
+    bool hasExtraProgram() const {return !gemfighter&&!alpha1&&!alpha2&&!zero2alpha&&!mix;}
+    uint32_t modeCursor() const {return mix?0:gemfighter?0xFF5331:alpha1?0xFF4801:alpha2||zero2alpha||gold?0xFF5601:upper||hyper?0xFF4201:0xFF4001;}
     uint32_t externalBase() const {return hyperMax?0x410000:hyper?0x940000:0xA00000;}
     explicit Assets(const std::filesystem::path &directory);
     bool matchesSavedIdentity(std::span<const uint8_t, 32> saved) const;

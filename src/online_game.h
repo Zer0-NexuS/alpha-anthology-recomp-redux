@@ -38,6 +38,7 @@ public:
     bool pictureReady()const{return pictureReady_;}
     bool originalIntro()const{return pictureReady_?scene_.originalIntro():UsesAuthenticIntro(game_);}
     std::vector<std::uint32_t> picture(bool original)const{
+        if(game_.data().mix)return ReadMixFrame(game_);
         if(!pictureReady_)return std::vector<std::uint32_t>((original?384:wideWidth)*224,0xff000000);
         if(!original){auto p=scene_.picture().pixels;for(auto& c:p)c|=0xff000000;return p;}
         if(game_.data().hyperMax)return ReadAuthenticFrame(game_,&scene_);
@@ -52,7 +53,7 @@ inline rhk::net::Factory onlineFactory(std::shared_ptr<const Assets> assets,Onli
     return [assets=std::move(assets),rules]{return std::make_unique<OnlineGame>(assets,rules);};
 }
 inline rhk::net::Digest onlineIdentity(const Assets& assets,const OnlineRules& rules){
-    rhk::net::Identity id;id.game_id=assets.key();id.snapshot_schema=assets.gold?"ALPHAST1-v10":assets.alpha2?"ALPHAST1-v11":assets.zero2alpha?"ALPHAST1-v12":assets.alpha1?"ALPHAST1-v13":assets.isAlpha3()?"ALPHAST1-v14":"ALPHAST1-v6";
+    rhk::net::Identity id;id.game_id=assets.key();id.snapshot_schema=assets.mix?"ALPHAST1-v19":assets.gold?"ALPHAST1-v10":assets.alpha2?"ALPHAST1-v11":assets.zero2alpha?"ALPHAST1-v12":assets.alpha1?"ALPHAST1-v13":assets.isAlpha3()?"ALPHAST1-v14":"ALPHAST1-v6";
     id.input_schema="P1-P2-12bit-v1";id.code=onlineBuildId;id.data=assets.identity;
     const auto bytes=rules.encode();crypto_hash_sha256(id.rules.data(),reinterpret_cast<const unsigned char*>(bytes.data()),bytes.size());
     id.tick_numerator=gameRateNumerator;id.tick_denominator=gameRateDenominator;

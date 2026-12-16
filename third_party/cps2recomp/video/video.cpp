@@ -186,7 +186,8 @@ void Video::DrawScroll(int which, int rasterLine, uint16_t *pens, uint8_t *prior
     const uint32_t y = (sourceLine + scrollY) & mapMask;
     const uint32_t row = y >> shift;
     const bool rowScroll = which == 1 && (a[kVideoControl] & 1);
-    const int ownLeft = kWide ? wide.side + wide.scroll[which] - inset + (rowScroll && wide.rows ? wide.rows[(rasterLine + a[kRowScrollOffset]) & 0x3FF] : 0) : 0;
+    const int ownLeft = kWide ? (m_src.board.cps2Turbo ? (kTurboWidth - kWidth) / 2 : wide.side)
+        + wide.scroll[which] - inset + (rowScroll && wide.rows ? wide.rows[(rasterLine + a[kRowScrollOffset]) & 0x3FF] : 0) : 0;
     const int ownRight = ownLeft + kWidth; // the board's own columns
     const uint32_t firstX = static_cast<uint32_t>(kFirstColumn - ownLeft + static_cast<int>(scrollX)) & mapMask;
     if (layerProbe) {
@@ -310,7 +311,8 @@ void Video::DrawObjects(int rasterLine, uint16_t *pens, uint8_t *priority, const
         int x = m_objects[i];
         int y = m_objects[i + 1];
         const unsigned level = (x >> 13) & 7;
-        const uint32_t code = m_objects[i + 2] + ((y & 0x6000u) << 3) +
+        const auto bank = ((y & 0x6000u) << 3) + (m_src.board.cps2Turbo && (y & 0x1000u) ? 0x40000u : 0u);
+        const uint32_t code = m_objects[i + 2] + bank +
                               (anthology ? ((x & 0x0C00u) << 8) : 0);
         const uint16_t attr = m_objects[i + 3];
         if (hideObject && hideObject(code, attr)) {
@@ -342,7 +344,7 @@ void Video::DrawObjects(int rasterLine, uint16_t *pens, uint8_t *priority, const
         // (where the first column drawn is in the object's own count across, which wraps at 1024)
         const bool cover = kWide && wide.coverObject && wide.coverObject(code, attr);
         const int objectWidth = cover ? kWidth : width;
-        const int side = cover ? 0 : wide.side;
+        const int side = cover ? 0 : (m_src.board.cps2Turbo ? (kTurboWidth - kWidth) / 2 : wide.side);
         const int first = kWide ? kFirstColumn - side - (wide.object ? wide.object(code, attr, i / 4) : 0) - 16 : 0;
         const auto project = [&](int sample) {
             return cover ? (sample * width + kWidth - 1) / kWidth : sample;
@@ -571,7 +573,7 @@ void Video::RenderLine(int line, uint32_t *out) {
         RenderLineCps1(line, out);
         return;
     }
-    if (wide.side || wide.scroll[0] || wide.scroll[1] || wide.scroll[2] || wide.rows || wide.object || wide.tile) {
+    if (m_src.board.cps2Turbo || wide.side || wide.scroll[0] || wide.scroll[1] || wide.scroll[2] || wide.rows || wide.object || wide.tile) {
         RenderLineAs<true>(line, out);
     } else {
         RenderLineAs<false>(line, out);
@@ -610,7 +612,7 @@ void Video::FillHoles(uint16_t *pens, int width) const {
 
 template <bool kWide>
 void Video::RenderLineAs(int line, uint32_t *out) {
-    const int rasterLine = line + kFirstLine;
+    const int rasterLine = line + FirstLine();
     const int width = kWide ? Width() : +kWidth;
     uint16_t pens[kMaxWidth];
     uint8_t priority[kMaxWidth];

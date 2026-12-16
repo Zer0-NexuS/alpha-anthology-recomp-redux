@@ -1,4 +1,5 @@
 #pragma once
+#include "mix_reveal.h"
 #include "../third_party/RecompHostKit/include/recomp_hostkit/overlay_sdl.hpp"
 #include <SDL3/SDL.h>
 #include <algorithm>
@@ -30,6 +31,7 @@ inline constexpr std::array collectionCards{
     CollectionCard{"saturn-zero3","STREET FIGHTER ZERO 3 - SEGA SATURN","saturn-zero3",0,true}
 };
 inline constexpr unsigned alpha3CardIndex=5;
+inline constexpr CollectionCard mixCard{"sfz3mix","STREET FIGHTER ZERO 3 MIX","sfz3mix",0,true};
 inline constexpr unsigned menuSettings=collectionCards.size(),menuQuit=menuSettings+1,
     menuTraining=menuSettings+2,menuControllers=menuSettings+3,menuStart=menuSettings+4;
 inline constexpr std::array<unsigned,5> menuActions{menuTraining,menuSettings,menuControllers,menuStart,menuQuit};
@@ -45,8 +47,10 @@ inline constexpr std::array carouselFooter{
 class AnthologyCarousel {
     SDL_Renderer *renderer;
     static constexpr unsigned hyperMaxTitleCard = 32;
-    std::array<SDL_Texture*,hyperMaxTitleCard+1> textures{};
-    std::array<SDL_FRect,hyperMaxTitleCard+1> content{};
+    static constexpr unsigned mixTitleCard = hyperMaxTitleCard + 1;
+    std::array<SDL_Texture*,mixTitleCard+1> textures{};
+    std::array<SDL_FRect,mixTitleCard+1> content{};
+    MixReveal mixReveal;
     std::array<std::string,3> saturnDescription;
     unsigned lastCard=alpha3CardIndex;
     double position=alpha3CardIndex;
@@ -68,7 +72,8 @@ class AnthologyCarousel {
         }
         std::sort(out.begin(),out.end(),[](auto a,auto b){return a.depth<b.depth;});return out;
     }
-    static unsigned logoIndex(unsigned card){
+    unsigned logoIndex(unsigned card) const {
+        if(card==alpha3CardIndex&&mixReveal.mixFace())return mixTitleCard;
         constexpr std::array<unsigned,collectionCards.size()> indices{31,22,23,15,24,25,9,13,11,hyperMaxTitleCard,26,16,17,27,29};return indices[card];
     }
     void vertical(float x,float y,float w,float h,float factor,Uint32 upper,Uint32 lower){
@@ -186,7 +191,7 @@ class AnthologyCarousel {
         line(art==16?"COLOR":"ADVANCE",305);
     }
 public:
-    AnthologyCarousel(SDL_Renderer *r,const std::filesystem::path &folder):renderer(r){
+    AnthologyCarousel(SDL_Renderer *r,const std::filesystem::path &folder,bool mixInstalled=false):renderer(r){
         content[hyperMaxTitleCard]={0,0,356,180};
         constexpr std::array names{"heading","left","right","alpha","alpha2","alpha2gold","alpha3","gemfighter","upper-art","upper-logo","hyper-art","hyper-logo","max-art","max-logo","zero2alpha-art","zero2alpha-logo","gbc-alpha-art","gba-alpha3-art","upper-ps2-disc","upper-naomi-disc","menu-background","menu-spotlight","alpha-logo","alpha2-logo","alpha2gold-logo","alpha3-logo","gemfighter-logo","snes-alpha2-art","saturn-zero3-disc","saturn-zero3-cover","upper-dreamcast-disc","publicity-cartridge"};
         try{
@@ -196,6 +201,14 @@ public:
                 textures[hyperMaxTitleCard]=load(hyperMaxLogo,content[hyperMaxTitleCard]);
             } catch(const std::exception &error) {
                 SDL_LogWarn(SDL_LOG_CATEGORY_APPLICATION,"%s",error.what());
+            }
+            if(mixInstalled){
+                try {
+                    textures[mixTitleCard]=load(folder/"sfz3mix-logo.rgba",content[mixTitleCard]);
+                    SDL_SetTextureScaleMode(textures[mixTitleCard],SDL_SCALEMODE_NEAREST);
+                } catch(const std::exception &error) {
+                    SDL_LogWarn(SDL_LOG_CATEGORY_APPLICATION,"%s",error.what());
+                }
             }
             std::ifstream file(folder/"saturn-description.txt",std::ios::binary);if(!file)throw std::runtime_error("Missing Saturn description");
             std::string text((std::istreambuf_iterator<char>(file)),{});if(text.size()>4096)throw std::runtime_error("Saturn description exceeds its limit");
@@ -209,7 +222,16 @@ public:
     }
     ~AnthologyCarousel(){for(auto t:textures)SDL_DestroyTexture(t);}
     AnthologyCarousel(const AnthologyCarousel&)=delete;
+    bool mixSelected() const { return mixReveal.mixSelected(); }
+    bool mixFlipping() const { return mixReveal.flipping(); }
+    bool mixAvailable() const { return textures[mixTitleCard]!=nullptr; }
+    void cancelMixTaps() { mixReveal.cancelTaps(); }
+    void mixStart(uint64_t source,uint64_t now) {
+        if (mixAvailable()) mixReveal.startTap(source,now);
+    }
     void update(double dt,unsigned selection){
+        mixReveal.update(dt);
+        if(selection!=alpha3CardIndex)cancelMixTaps();
         if(selection>=collectionCards.size())return;
         if(!positioned){lastCard=selection;position=selection;positioned=true;return;}
         lastCard=selection;double delta=double(selection)-position;
@@ -288,7 +310,8 @@ public:
             const auto extent=p.extent();int outputW=0,outputH=0;SDL_GetRenderOutputSize(renderer,&outputW,&outputH);
             const float factor=outputW/extent.w,cx=extent.w/2,top=(extent.h-1080)/2;
             backdrop(p,factor,cx,top,"Select Game",0xffffffff);
-            const auto &card=collectionCards[lastCard];const std::string_view key=card.id;
+            const auto &card=lastCard==alpha3CardIndex&&mixReveal.mixFace()?mixCard:collectionCards[lastCard];
+            const std::string_view key=card.id;
             const bool installed=key=="max"?maxInstalled:key=="gba-alpha3"?gbaInstalled:key=="gbc-alpha"?gbcInstalled:key=="snes-alpha2"?snesInstalled:key=="saturn-zero3"?saturnInstalled:key=="hyper-max"?hyperMaxInstalled:true;
             bool ready=card.playable&&installed;
             label(p,ready?"Ready to Play":"In Development",cx-821,top+139,ready?0xffedc185:0xffc1bbc9,500);
@@ -304,7 +327,8 @@ public:
                     label(p,"HYPER",place.x+place.w/2,place.y+place.h*.22f,0xffbcecdf,place.w-26,true);
                     label(p,"ALPHA MAX",place.x+place.w/2,place.y+place.h*.56f,0xfff5d6a0,place.w-26,true);
                 } else {
-                    picture(textures[index],place.x,place.y,place.w,place.h,factor,shade,&source);
+                    const float width=place.w*(place.card==alpha3CardIndex?mixReveal.horizontalScale():1.f);
+                    if(width>.25f)picture(textures[index],place.x+(place.w-width)/2,place.y,width,place.h,factor,shade,&source);
                 }
             }
             p.rect(cx-873,top+662,1746,2,0xffe28726);
@@ -319,7 +343,7 @@ public:
             label(p,">",cx+718,top+699,0xffffc44b,80);
             label(p,key=="saturn-zero3"?"Language":"Game Version",cx-676,top+792,0xffffffff,420);
             const std::string_view id=card.id;
-            label(p,id=="publicity"?"USA (Capcom Power System Changer) / JAPAN":id=="upper"?"PlayStation 2 / NAOMI / Dreamcast":id=="saturn-zero3"?(saturnEnglish?"English":"Japanese"):id=="hyper-max"?"MAX Fan Edition":id=="zero2alpha"?"Japanese Version":id=="gbc-alpha"?"Game Boy Color - USA":id=="gba-alpha3"?"Game Boy Advance - USA":"English Version",cx-120,top+792,0xffeeeaf7,930);
+            label(p,id=="publicity"?"USA (Capcom Power System Changer) / JAPAN":id=="upper"?"PlayStation 2 / NAOMI / Dreamcast":id=="saturn-zero3"?(saturnEnglish?"English":"Japanese"):id=="hyper-max"?"MAX Fan Edition":id=="sfz3mix"?"MIX v0.31":id=="zero2alpha"?"Japanese Version":id=="gbc-alpha"?"Game Boy Color - USA":id=="gba-alpha3"?"Game Boy Advance - USA":"English Version",cx-120,top+792,0xffeeeaf7,930);
             if(id=="upper"||id=="saturn-zero3")label(p,">",cx+718,top+790,0xffffc44b,80);
             label(p,"Player",cx-676,top+868,0xffffffff,420);label(p,"P1",cx-120,top+868,0xffeeeaf7,930);
             if(!notice.empty())label(p,notice,cx,top+917,0xffffc878,1600,true);
@@ -333,6 +357,15 @@ public:
             label(p,"EXIT",cx+799,top+73,selection==menuQuit?0xffffd284:0xff402212,68,true);
             label(p,"LEFT / RIGHT  Select game     ENTER / A  Confirm     UP / DOWN  Navigation     ESC / B  Settings",cx,top+1031,0xffe0d4da,1750,true);
         });
+    }
+    bool overMixSlot(float x,float y,float width,float height)const{
+        if(!mixAvailable()||width<=0||height<=0)return false;
+        const float scale=std::min(width/1920.f,height/1080.f),cx=width/(2*scale),top=(height/scale-1080)/2;
+        x/=scale;y/=scale;
+        auto places=logoPlaces(cx,top);
+        for(auto i=places.rbegin();i!=places.rend();++i)
+            if(x>=i->x&&x<=i->x+i->w&&y>=i->y&&y<=i->y+i->h)return i->card==alpha3CardIndex;
+        return false;
     }
     int hit(float x,float y,float width,float height)const{
         const float scale=std::min(width/1920.f,height/1080.f),cx=width/(2*scale),top=(height/scale-1080)/2;

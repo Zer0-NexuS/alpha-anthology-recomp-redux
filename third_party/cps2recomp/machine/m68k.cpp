@@ -304,16 +304,35 @@ void M68K::SignedDivideWord(unsigned destination, int16_t divisor) {
 }
 
 void M68K::DivideSignedRegister(unsigned source, unsigned destination, uint32_t next) {
+    NativeDivideWord(destination, static_cast<uint16_t>(d[source]), true, next, 0);
+}
+
+void M68K::NativeDivideWord(unsigned destination, uint16_t divisor, bool isSigned, uint32_t next, unsigned operandCycles) {
     pc = next;
-    const auto divisor = static_cast<int16_t>(d[source]);
+    cycles += DivideWord(destination, divisor, isSigned) + (divisor ? operandCycles : 0);
+}
+
+unsigned M68K::DivideWord(unsigned destination, uint16_t divisor, bool isSigned) {
     if (!divisor) {
         Exception(5, pc, -1);
         flagN = flagZ = flagV = flagC = false;
-        cycles += 42;
-        return;
+        return 42;
     }
-    SignedDivideWord(destination, divisor);
-    cycles += 158;
+    flagZ = flagC = false;
+    if (isSigned) {
+        SignedDivideWord(destination, static_cast<int16_t>(divisor));
+        return 158;
+    }
+    const uint32_t quotient = d[destination] / divisor, remainder = d[destination] % divisor;
+    flagZ = quotient == 0;
+    flagV = quotient > 0xFFFF;
+    if (flagV) {
+        flagN = true;
+    } else {
+        d[destination] = quotient | (remainder << 16);
+        flagN = quotient & 0x8000;
+    }
+    return 140;
 }
 
 void M68K::Illegal(uint16_t op, uint32_t address) {
@@ -833,29 +852,7 @@ void M68K::Execute(uint16_t op) {
                 m_cycles += operandCycles(1);
                 return;
             }
-            if (source == 0) {
-                Exception(5, pc, -1);
-                flagN = flagZ = flagV = flagC = false;
-                m_cycles += 42;
-                return;
-            }
-            flagZ = flagC = false;
-            if (isSigned) {
-                SignedDivideWord(reg2, static_cast<int16_t>(source));
-                m_cycles += 158;
-            } else {
-                const uint32_t quotient = d[reg2] / source, remainder = d[reg2] % source;
-                flagZ = quotient == 0;
-                flagV = quotient > 0xFFFF;
-                if (flagV) {
-                    flagN = true;
-                } else {
-                    d[reg2] = quotient | (remainder << 16);
-                    flagN = quotient & 0x8000;
-                }
-                m_cycles += 140;
-            }
-            m_cycles += operandCycles(1);
+            m_cycles += DivideWord(reg2, static_cast<uint16_t>(source), isSigned) + (source ? operandCycles(1) : 0);
             return;
         }
         if ((op & 0x01F0) == 0x0100) { // SBCD / ABCD

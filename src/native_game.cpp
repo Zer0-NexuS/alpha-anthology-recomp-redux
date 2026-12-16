@@ -6,6 +6,7 @@
 #include "alpha2_program.h"
 #include "zero2alpha_program.h"
 #include "gemfighter_program.h"
+#include "mix_media.h"
 #include "wide_rules.h"
 #include "wide_hyper_max_sites.h"
 #include "hyper_max_identity.h"
@@ -22,6 +23,9 @@
 #include <stdexcept>
 
 namespace cps2recomp { Game &TheGame() { static Game game; return game; } }
+#ifdef ALPHA_COLLECTION_SFZ3MIX
+namespace cps2recomp { extern const NativeCode k_sfz3mix_NativeCode; extern const Z80Code k_sfz3mix_Z80Code; }
+#endif
 #ifdef ALPHA_COLLECTION_UPPER
 namespace cps2recomp { extern const NativeCode k_upper_NativeCode;extern const Z80Code k_upper_Z80Code; }
 #endif
@@ -96,11 +100,57 @@ std::vector<uint8_t> read(const std::filesystem::path &path, size_t limit) {
 }
 void put32(uint8_t *p, uint32_t n) { for (unsigned i=0;i<4;++i) p[i]=n>>(i*8); }
 uint32_t get32(const uint8_t *p) { return uint32_t(p[0])|(uint32_t(p[1])<<8)|(uint32_t(p[2])<<16)|(uint32_t(p[3])<<24); }
+#ifdef ALPHA_COLLECTION_SFZ3MIX
+void loadMix(Assets &assets,const std::filesystem::path &directory) {
+    auto &rom=assets.rom;
+    crypto_hash_sha256_state identity;
+    crypto_hash_sha256_init(&identity);
+    auto load=[&](const MixRom &file) {
+        auto bytes=read(directory/file.name,file.bytes);
+        std::array<uint8_t,32> hash{},expected{};
+        crypto_hash_sha256(hash.data(),bytes.data(),bytes.size());
+        if(bytes.size()!=file.bytes || sodium_hex2bin(expected.data(),expected.size(),file.digest,64,nullptr,nullptr,nullptr) || hash!=expected)
+            throw std::runtime_error(std::string("Wrong MIX v0.31 data in ")+file.name);
+        crypto_hash_sha256_update(&identity,hash.data(),hash.size());
+        return bytes;
+    };
+    rom.program=load(mixRoms[0]);
+    rom.opcodes=rom.program;
+    rom.soundProgram=load(mixRoms[1]);
+    rom.samples=load(mixRoms[2]);
+    rom.graphics.resize(mixRoms[3].bytes+mixRoms[4].bytes);
+    // Each 2 MiB bank advances one address bit across the eight-byte lanes.
+    constexpr size_t bankWords=0x200000/8;
+    auto *output=rom.graphics.data();
+    for (const auto &file:std::span(mixRoms).subspan<3>()) {
+        const auto bytes=load(file);
+        for(size_t base=0;base<bytes.size();base+=8*bankWords) {
+            for(size_t word=0;word<bankWords;++word) {
+                const size_t input=((word*2)&(bankWords-1))+(word/(bankWords/2));
+                std::memcpy(output+8*word,bytes.data()+base+8*input,8);
+            }
+            output+=8*bankWords;
+        }
+    }
+    crypto_hash_sha256_final(&identity,assets.identity.data());
+    rom.board.cps2Turbo=true;
+    assets.tables=directory/"tables";
+    assets.mix=true;
+}
+#endif
 }
 Assets::Assets(const std::filesystem::path &sourceDirectory) {
     // Deferred music opens and game switches must retain the original data
     // root even if the host's current directory changes after construction.
     const auto directory=std::filesystem::absolute(sourceDirectory).lexically_normal();
+    if(directory.filename()=="sfz3mix") {
+#ifdef ALPHA_COLLECTION_SFZ3MIX
+        loadMix(*this,directory);
+        return;
+#else
+        throw std::runtime_error("This executable does not include the compiled MIX program");
+#endif
+    }
     rom.program=read(directory/"program.bin",0x400000); rom.opcodes=rom.program;
     if (rom.program.size()!=0x400000) throw std::runtime_error("Invalid native program size");
     std::array<uint8_t,32> programHash{}, expected{};
@@ -255,6 +305,13 @@ void NativeGame::create() {
     }
     board->cpuMode=cps2recomp::M68K::Mode::Native;
     board->soundMode=cps2recomp::Z80::Mode::Native;
+#ifdef ALPHA_COLLECTION_SFZ3MIX
+    if(assets->mix) {
+        board->cpu.nativeCode=&cps2recomp::k_sfz3mix_NativeCode;
+        board->soundCpu.nativeCode=&cps2recomp::k_sfz3mix_Z80Code;
+        return;
+    }
+#endif
     board->cpu.nativeCode=&cps2recomp::kNativeCode;
 #ifdef ALPHA_COLLECTION_UPPER
     if(assets->upper){board->cpu.nativeCode=&cps2recomp::k_upper_NativeCode;board->soundCpu.nativeCode=&cps2recomp::k_upper_Z80Code;}
@@ -305,6 +362,7 @@ void NativeGame::create() {
     gemfighterRecordsReady=0;hyperSettingsReady=0;upperRecordsReady=0;goldRecordsReady=0;alphaRecordsReady=0;alpha2RecordsReady=0;zero2alphaRecordsReady=0;alpha3RecordsReady=0;originalOptionRequested=false;originalOptionExit=false;bindServices();
 }
 void NativeGame::bindServices(){
+    if(assets->mix)return;
     if(!assets->hasArenaHooks()&&!assets->gemfighter){
         serviceMap.clear();board->cpu.ownHooked=nullptr;board->cpu.ownHookedSize=0;
         board->cpu.ownHook=nullptr;board->cpu.ownContext=nullptr;return;
@@ -737,6 +795,12 @@ void NativeGame::previewAudioFrame(){
 }
 rhk::net::Output NativeGame::step(rhk::net::Pads pads) {
     board->players[0]=pads.p1&0xFFF; board->players[1]=pads.p2&0xFFF;
+    if(assets->mix&&board->Read16(0xFF8000)==0x10&&!board->Read8(0xFF809C)){
+        // MIX's title uses these three fields for its free-play setting.
+        board->Write8(0xFF809C,1);
+        board->Write16(0xFF8072,0x0101);
+        board->Write16(0xFF807A,0x0101);
+    }
     if (assets->hyperMax) {
         if (board->Read16(0xFF8000) == 4) {
             hyperSettings.apply(*board);
@@ -757,13 +821,13 @@ rhk::net::Output NativeGame::step(rhk::net::Pads pads) {
             introStripe=15; // The original purple plate repeats every sixteen 32-dot cells.
     }
     board->RunFrame();
-    resources->AudioFrame();
+    if(resources)resources->AudioFrame();
     if(assets->hasOptionOverlay()&&!assets->gold&&!assets->alpha2&&!assets->isAlpha3()&&!assets->upper&&!assets->hyper)settings.applyAtMenu(*board,assets->upper,assets->hyper);
     rhk::net::Output out; out.audio=std::move(board->audio); board->audio.clear(); return out;
 }
 rhk::net::Bytes NativeGame::save() const {
     std::vector<uint8_t> payload; cps2recomp::Archive ar(payload,true);
-    board->Serialize(ar); resources->Serialize(ar);
+    board->Serialize(ar); if(resources)resources->Serialize(ar);
     auto optionBytes=settings.values; ar.Pod(optionBytes);
     if(assets->gemfighter){auto value=gemfighterSettings;auto ready=gemfighterRecordsReady;
         ar.Pod(value.values);ar.Pod(value.extra);ar.Pod(value.versus);ar.Pod(value.playerWords);ar.Pod(value.nativeMode);ar.Pod(ready);}
@@ -801,14 +865,14 @@ rhk::net::Bytes NativeGame::save() const {
         auto secret=alphaSettings.secret;auto bgm=alphaSettings.bgmVersion;ar.Pod(secret);ar.Pod(bgm);}
     if (!ar.Ok() || payload.size()>8*1024*1024) throw std::runtime_error("Snapshot size invalid");
     rhk::net::Bytes out(80+payload.size());
-    std::memcpy(out.data(),"ALPHAST1",8); put32(out.data()+8,assets->gold?10:assets->alpha2?11:assets->zero2alpha?12:assets->alpha1?13:assets->isAlpha3()?14:assets->upper?15:assets->hyper?16:assets->gemfighter?18:6); put32(out.data()+12,payload.size());
+    std::memcpy(out.data(),"ALPHAST1",8); put32(out.data()+8,assets->mix?19:assets->gold?10:assets->alpha2?11:assets->zero2alpha?12:assets->alpha1?13:assets->isAlpha3()?14:assets->upper?15:assets->hyper?16:assets->gemfighter?18:6); put32(out.data()+12,payload.size());
     std::copy(assets->identity.begin(),assets->identity.end(),out.begin()+16);
     crypto_hash_sha256(out.data()+48,payload.data(),payload.size());
     std::copy(payload.begin(),payload.end(),out.begin()+80); return out;
 }
 void NativeGame::load(std::span<const uint8_t> incoming) {
     const auto version=incoming.size()>=12?get32(incoming.data()+8):0;
-    const bool compatible=version>=1&&version<=3||version==6
+    const bool compatible=assets->mix?version==19:version>=1&&version<=3||version==6
         ||assets->gold&&(version==4||version==5||version==8||version==9||version==10)
         ||assets->alpha2&&(version==7||version==11)
         ||assets->zero2alpha&&version==12
@@ -829,7 +893,8 @@ void NativeGame::load(std::span<const uint8_t> incoming) {
     // Decode transactionally so a rejected file cannot damage the current match.
     NativeGame replacement(assets);
     cps2recomp::Archive ar(payload,false);
-    replacement.board->Serialize(ar); replacement.resources->Serialize(ar,get32(incoming.data()+8)>=3);
+    replacement.board->Serialize(ar);
+    if(replacement.resources)replacement.resources->Serialize(ar,get32(incoming.data()+8)>=3);
     if(get32(incoming.data()+8)>=2)ar.Pod(replacement.settings.values);
     if(assets->gemfighter){
         auto& value=replacement.gemfighterSettings;
@@ -1003,7 +1068,7 @@ void NativeGame::load(std::span<const uint8_t> incoming) {
     }
     if (!ar.Ok() || !ar.AtEnd() || replacement.board->ram.size()!=0x10000 ||
         replacement.board->videoRam.size()!=0x30000 || replacement.board->objectRam.size()!=0x4000 ||
-        replacement.board->extraRam.size()!=0x4000 || !replacement.settings.valid() || !replacement.gemfighterSettings.valid() || !replacement.hyperSettings.valid() || !replacement.upperSettings.valid() || !replacement.alpha3Settings.valid() || !replacement.goldSettings.valid() || !replacement.alpha2Settings.valid() || !replacement.zero2alphaSettings.valid() || !replacement.alphaSettings.valid() || replacement.gemfighterRecordsReady>1 || replacement.hyperSettingsReady>1 || replacement.upperRecordsReady>1 || replacement.alpha3RecordsReady>1 || replacement.alphaRecordsReady>1 || replacement.alpha2RecordsReady>1 || replacement.zero2alphaRecordsReady>1 || replacement.goldRecordsReady>1 || replacement.wideArena>1) throw std::runtime_error("Invalid save-state layout");
+        replacement.board->extraRam.size()!=(assets->mix?0x4002u:0x4000u) || !replacement.settings.valid() || !replacement.gemfighterSettings.valid() || !replacement.hyperSettings.valid() || !replacement.upperSettings.valid() || !replacement.alpha3Settings.valid() || !replacement.goldSettings.valid() || !replacement.alpha2Settings.valid() || !replacement.zero2alphaSettings.valid() || !replacement.alphaSettings.valid() || replacement.gemfighterRecordsReady>1 || replacement.hyperSettingsReady>1 || replacement.upperRecordsReady>1 || replacement.alpha3RecordsReady>1 || replacement.alphaRecordsReady>1 || replacement.alpha2RecordsReady>1 || replacement.zero2alphaRecordsReady>1 || replacement.goldRecordsReady>1 || replacement.wideArena>1) throw std::runtime_error("Invalid save-state layout");
     board.swap(replacement.board); resources.swap(replacement.resources);
     settings=replacement.settings;
     gemfighterSettings=replacement.gemfighterSettings;gemfighterPaletteData.swap(replacement.gemfighterPaletteData);gemfighterRecordsReady=replacement.gemfighterRecordsReady;

@@ -26,6 +26,7 @@
 #include "online_game.h"
 #include "online_menu.h"
 #include "scene_composition.h"
+#include "mix_media.h"
 #include "sound_preview.h"
 #include "state_with_frame.h"
 #include "audio_output.h"
@@ -138,6 +139,7 @@ class App {
     alpha::VideoFilter filter=alpha::VideoFilter::Normal2x;
     unsigned scanlines=35,windowWidth=1920,windowHeight=1080,maskHeight=0,maskStrength=101;
     bool vsync=true,vsyncSupported=false,bezel=true;
+    unsigned mixServiceFrames=0;
     unsigned volume=100,soundId=9;std::unique_ptr<alpha::SoundPreview> preview;uint64_t previewEpoch=0,previewTicks=0;
     std::optional<alpha::GameRecords> records,recordDefaults;
     std::unique_ptr<alpha::native_options::OriginalMenuResources> originalMenuResources;
@@ -198,7 +200,7 @@ class App {
     void loadTitlePresentation(bool keepSize=false){
         if (assets->hyperMax) std::filesystem::create_directories(alpha::hyperMaxSaveDirectory(preferences));
         alpha::PresentationOptions p;
-        auto path=presentationSavePath();if(!std::filesystem::exists(path)&&!assets->hyperMax&&alpha::isolatedSaveTitle(assets->key()))path=preferences/"settings.ini";
+        auto path=presentationSavePath();if(!std::filesystem::exists(path)&&!assets->hyperMax&&!assets->mix&&alpha::isolatedSaveTitle(assets->key()))path=preferences/"settings.ini";
         std::ifstream f(path,std::ios::binary|std::ios::ate);
         if(f){try{auto count=f.tellg();if(count<0||count>4096)throw std::runtime_error("Invalid settings size");std::string text(size_t(count),'\0');f.seekg(0);f.read(text.data(),text.size());p=alpha::PresentationOptions::decode(text);}catch(const std::exception&){menu.notice("INVALID SAVED SETTINGS - DEFAULTS LOADED");}}
         original=p.original;integerPixels=p.integerPixels;muted=p.muted;mono=p.mono;volume=p.volume;fullscreen=p.fullscreen;vibration=p.vibration;filter=p.filter;scanlines=p.scanlines;vsync=p.vsync;windowWidth=p.windowWidth;windowHeight=p.windowHeight;
@@ -208,7 +210,7 @@ class App {
         if(!SDL_SetWindowFullscreen(window,fullscreen)){fullscreen=false;menu.notice(SDL_GetError());}
     }
     void loadTitleControls(){
-        input.reset();auto path=controllerSavePath();const bool legacy=!assets->hyperMax&&alpha::isolatedSaveTitle(assets->key())&&!std::filesystem::exists(path);
+        input.reset();auto path=controllerSavePath();const bool legacy=!assets->hyperMax&&!assets->mix&&alpha::isolatedSaveTitle(assets->key())&&!std::filesystem::exists(path);
         if(legacy)path=preferences/"controllers.ini";std::string error;
         if(!alpha::loadCollectionControls(input,path,error,!legacy)&&std::filesystem::exists(path))menu.notice(error);
     }
@@ -219,7 +221,7 @@ class App {
     }
     void openOnline(){
         if(!online->info().busy()){
-            alpha::OnlineRules rules{game.options(),game.goldOptions(),!original};
+            alpha::OnlineRules rules{game.options(),game.goldOptions(),!assets->mix&&!original};
             online->bind(alpha::onlineFactory(assets,rules),alpha::onlineIdentity(*assets,rules));
         }
         stopPreview();feedback.stop();menu.navigate("online");
@@ -603,6 +605,7 @@ class App {
     std::vector<uint32_t> displayedFrame()const{
         const bool narrow=original||originalIntro();
         if(const auto* g=networkGame())return g->picture(narrow);
+        if(assets->mix)return restoredFrame.size()==alpha::mixPicturePixels?restoredFrame:alpha::ReadMixFrame(game);
         return narrow?originalFrame():wideFrame();
     }
     std::vector<uint8_t> originalFileState()const{
@@ -617,6 +620,11 @@ class App {
         return alpha::native_options::encodeOriginalAppState(state);
     }
     void saveState(){
+        if(assets->mix){
+            saveBinary(gameFile(".state"),alpha::EncodeStateWithFrame(game.save(),displayedFrame()));
+            menu.notice("GAME STATE SAVED");
+            return;
+        }
         const auto state=game.save();const auto frame=originalFrame();const auto wide=wideFrame();const auto native=originalFileState();
         saveBinary(gameFile(".state"),alpha::EncodeStateWithFrame(state,frame,wide,native));menu.notice("GAME STATE SAVED");
     }
@@ -625,6 +633,8 @@ class App {
         if(!f||f.tellg()<80||f.tellg()>alpha::stateFileLimit)throw std::runtime_error("Save file is missing or invalid");
         std::vector<uint8_t> bytes(static_cast<size_t>(f.tellg()));f.seekg(0);f.read(reinterpret_cast<char*>(bytes.data()),bytes.size());
         if(!f)throw std::runtime_error("Save read failed");auto decoded=alpha::DecodeStateWithFrame(bytes);
+        if(!decoded.frame.empty()&&(decoded.frame.size()==alpha::mixPicturePixels)!=assets->mix)
+            throw std::runtime_error("Saved picture belongs to a different edition");
         std::optional<alpha::native_options::OriginalAppState> native;
         std::unique_ptr<alpha::native_options::OriginalGoldMenu> nextMenu;
         std::deque<std::array<uint8_t,16>> nextRequests;
@@ -643,6 +653,7 @@ class App {
         }
         // All menu/file validation precedes the transactional game decoder.
         game.load(decoded.state);originalMenu=std::move(nextMenu);originalSoundRequests=std::move(nextRequests);
+        mixServiceFrames=0;
         if(native){
             originalSaveImage=std::move(native->saveImage);originalHeld=native->held;originalRepeat=native->repeat;
             originalControls->phase(native->rapid);originalExitQueued=native->exitQueued;blockActionButtons=native->blockActions;
@@ -685,7 +696,10 @@ class App {
         if(recordsInstalled&&!gameFaulted)updateRecords();feedback.stop();stopPreview();
         originalMenu.reset();originalSoundRequests.clear();originalHeld={};originalRepeat={};originalExitQueued=false;
         if(originalControls)originalControls->reset();if(originalMenuAudio)originalMenuAudio->reset();if(audio)SDL_ClearAudioStream(audio);
+        const auto eeprom=game.machine().eeprom;
         game.reset(0);gameFaulted=false;restoredFrame.clear();restoredWideFrame.clear();recordsInstalled=false;
+        if(assets->mix)std::copy(std::begin(eeprom.words),std::end(eeprom.words),std::begin(game.machine().eeprom.words));
+        mixServiceFrames=0;
         sceneReady=false;sceneFrame=~uint64_t(0);lastTickPads={};blockActionButtons=true;updateOriginalAudio();restartClock();
     }
     void requestExit(bool application=false){
@@ -716,6 +730,18 @@ class App {
     void loadGamePreferences(){
         soundId=assets->hyper?0x41:assets->alpha2Audio()?1:9;
         records.reset();recordDefaults.reset();recordsInstalled=false;recordsFileInvalid=false;
+        mixServiceFrames=0;
+        if(assets->mix){
+            auto &eeprom=game.machine().eeprom;
+            std::array<unsigned char,sizeof(eeprom.words)> encoded{};
+            std::ifstream file(gameFile("-board.dat"),std::ios::binary|std::ios::ate);
+            if(file&&file.tellg()==encoded.size()){
+                file.seekg(0);
+                if(file.read(reinterpret_cast<char*>(encoded.data()),encoded.size()))
+                    for(size_t word=0;word<encoded.size()/2;++word)
+                        eeprom.words[word]=uint16_t(encoded[2*word]<<8)|encoded[2*word+1];
+            }
+        }
         std::ifstream rulesFile(gameFileForRead("-options.ini"),std::ios::binary);
         bool migrateGoldSettings=false,preserveLegacyUpperChoice=false;
         if(rulesFile&&(assets->hasOptionOverlay()||assets->hasNativeOptions())){
@@ -957,13 +983,8 @@ class App {
         if(*status)menu.notice("DREAMCAST CLOSED WITH ERROR "+std::to_string(*status)+" - SEE logs/AlphaDreamcast.log");
         blockActionButtons=true;restartClock();return status;
     }
-    void launchCard(const alpha::CollectionCard &card){
+    void selectNativeCard(const alpha::CollectionCard &card){
         if(online->info().busy())throw std::runtime_error("Leave the online lobby before changing games");
-        alpha::crash::select(card.id,"launch card");
-        if(std::string_view(card.id)=="publicity"){menu.navigate("publicity-versions");return;}
-        if(std::string_view(card.id)=="max"){launchMax(maxLaunchArguments);return;}
-        if(std::string_view(card.id)=="saturn-zero3"){menu.navigate("saturn-disc");return;}
-        if(const auto *p=alpha::handheldProfile(card.id)){launchHandheld(*p);return;}
         if(std::string_view(card.id)!=assets->key()){
             auto next=std::make_shared<alpha::Assets>(assets->tables.parent_path().parent_path()/card.id);
             if (next->hyperMax) std::filesystem::create_directories(alpha::hyperMaxSaveDirectory(preferences));
@@ -976,7 +997,18 @@ class App {
             loadGamePreferences();
             configureAudio();
         }
+    }
+    void launchCard(const alpha::CollectionCard &card){
+        if(online->info().busy())throw std::runtime_error("Leave the online lobby before changing games");
+        alpha::crash::select(card.id,"launch card");
+        if(std::string_view(card.id)=="publicity"){menu.navigate("publicity-versions");return;}
+        if(std::string_view(card.id)=="max"){launchMax(maxLaunchArguments);return;}
+        if(std::string_view(card.id)=="saturn-zero3"){menu.navigate("saturn-disc");return;}
+        if(const auto *p=alpha::handheldProfile(card.id)){launchHandheld(*p);return;}
+        selectNativeCard(card);
         if(gameFaulted){resetGame();gameFaulted=false;}
+        if(assets->mix)menu.select(alpha::alpha3CardIndex);
+        carousel.cancelMixTaps();
         launched=true;menuMusic.update(false,0);menu.close(true);restartClock();
     }
     Page page(std::string_view id) {
@@ -1011,6 +1043,10 @@ class App {
             p.title=ALPHA_COLLECTION_TITLE;p.cards=true;
             for(const auto &card:alpha::collectionCards){
                 auto row=action(card.id,card.title,[this,card]{
+                    if(std::string_view(card.id)=="alpha3"){
+                        if(carousel.mixFlipping())return;
+                        if(carousel.mixSelected()){launchCard(alpha::mixCard);return;}
+                    }
                     if(std::string_view(card.id)=="upper"){menu.navigate("upper-versions");return;}
                     if(std::string_view(card.id)=="saturn-zero3"){menu.navigate("saturn-disc");return;}
 #ifdef ALPHA_COLLECTION_HYPER_MAX
@@ -1030,7 +1066,15 @@ class App {
                 row.adjust=[this](int direction){int count=int(alpha::collectionCards.size());menu.select((menu.selection()+count+(direction<0?-1:1))%count);menu.clear_notice();};
                 p.rows.push_back(std::move(row));
             }
-            p.rows.push_back(action("options","OPTIONS",[this]{menu.navigate(std::string_view(alpha::collectionCards[carousel.selectedCard()].id)=="publicity"?"publicity-options":"options");}));
+            p.rows.push_back(action("options","OPTIONS",[this]{
+                const auto slot=carousel.selectedCard();
+                if(slot==alpha::alpha3CardIndex){
+                    if(carousel.mixFlipping())return;
+                    if(carousel.mixSelected())selectNativeCard(alpha::mixCard);
+                    else if(assets->mix)selectNativeCard(alpha::collectionCards[slot]);
+                }
+                menu.navigate(std::string_view(alpha::collectionCards[slot].id)=="publicity"?"publicity-options":"options");
+            }));
             p.rows.push_back(action("quit","QUIT",[this]{requestExit(true);}));
             p.rows.push_back(action("training","TRAINING",[this]{menu.notice("TRAINING MODE IS NOT YET CONNECTED");}));
             p.rows.push_back(action("controllers","CONTROLLER SETTINGS",[this]{menu.navigate("controls");}));
@@ -1077,8 +1121,11 @@ class App {
             p.rows.push_back(action("video","VIDEO OPTIONS",[this]{menu.navigate("video");}));
             p.rows.push_back(action("sound","SOUND OPTIONS",[this]{menu.navigate("sound");}));
             p.rows.push_back(action("rules","GAME OPTIONS",[this]{menu.navigate("rules");}));
-            p.rows.push_back(action("extras","EXTRA OPTIONS",[this]{menu.navigate("extras");}));
-            if(!assets->hasOptionOverlay())for(unsigned row:{2,3}){
+            if(assets->mix){
+                p.rows.back()=action("rules","ARCADE SETTINGS AND RECORDS",[this]{menu.navigate("mix-settings");});
+                p.rows.push_back(action("help","MIX CONTROLS",[this]{menu.navigate("mix-controls");}));
+            } else p.rows.push_back(action("extras","EXTRA OPTIONS",[this]{menu.navigate("extras");}));
+            if(!assets->mix&&!assets->hasOptionOverlay())for(unsigned row:{2,3}){
                 p.rows[row].enabled=[] {return false;};
                 p.rows[row].help=std::string(assets->title())+" GAME OPTIONS ARE NOT YET CONNECTED";
             }
@@ -1090,9 +1137,24 @@ class App {
             }
             if(assets->hasRecordOverlay())p.rows.push_back(action("records","GAME RECORDS",[this]{menu.navigate("records");}));
             auto mute=action("mute","MUTE AUDIO",[this]{muted=!muted;if(audio)SDL_ClearAudioStream(audio);saveSettings();});mute.kind=Kind::Toggle;mute.adjust=[fn=mute.activate](int){fn();};mute.value=[this]{return muted?"ON":"OFF";};p.rows.push_back(mute);
+        } else if(id=="mix-settings"&&assets->mix) {
+            p.title="MIX ARCADE SETTINGS";
+            p.description="The arcade test menu contains Configuration, Game Data and Sound & Voice. Use P1 Up / Down and Light Punch.";
+            auto enter=action("board","RESTART INTO ARCADE SETTINGS",[this]{
+                if(online->info().busy())throw std::runtime_error("Leave the online lobby before opening arcade settings");
+                resetGame();
+                mixServiceFrames=80;
+                launched=true;
+                menu.close(true);
+            });
+            p.rows.push_back(std::move(enter));
+        } else if(id=="mix-controls"&&assets->mix) {
+            p.title="MIX CONTROLS";
+            p.description="MIX uses Start for game actions. Use Home, Guide or Esc to open the collection pause menu.";
+            p.rows.push_back(action("map","CONTROLLER SETTINGS",[this]{menu.navigate("controls");}));
         } else if(id=="video") {
             p.title="VIDEO OPTIONS";p.description="59.637405 HZ GAME / 60 HZ PRESENTATION";
-            auto aspect=action("aspect","DISPLAY MODE",[this]{adjustDisplay(1);});aspect.kind=Kind::Choice;aspect.value=[this]{return !original?"16:9":integerPixels?"INTEGER PIXELS":"AUTHENTIC 4:3";};aspect.adjust=[this](int d){try{adjustDisplay(d);}catch(const std::exception&e){menu.notice(e.what());}};p.rows.push_back(aspect);
+            auto aspect=action("aspect","DISPLAY MODE",[this]{adjustDisplay(1);});aspect.kind=Kind::Choice;aspect.value=[this]{return !original?"16:9":integerPixels?"INTEGER PIXELS":assets->mix?"4:3 FIT":"AUTHENTIC 4:3";};aspect.adjust=[this](int d){try{adjustDisplay(d);}catch(const std::exception&e){menu.notice(e.what());}};p.rows.push_back(aspect);
             auto full=action("fullscreen","FULLSCREEN",[this]{toggleFullscreen();});full.kind=Kind::Toggle;full.value=[this]{return fullscreen?"ON":"OFF";};full.adjust=[fn=full.activate](int){fn();};p.rows.push_back(full);
             auto size=action("size","WINDOW SIZE",[this]{adjustWindowSize(1);});size.kind=Kind::Choice;size.value=[this]{return std::to_string(windowWidth)+" x "+std::to_string(windowHeight);};size.enabled=[this]{return !fullscreen;};size.help="FULLSCREEN USES YOUR MONITOR'S DESKTOP RESOLUTION";size.adjust=[this](int d){try{adjustWindowSize(d);}catch(const std::exception&e){menu.notice(e.what());}};p.rows.push_back(size);
             auto sync=action("vsync","VSYNC",[this]{toggleVsync();});sync.kind=Kind::Toggle;sync.enabled=[this]{return vsyncSupported;};sync.value=[this]{return vsyncSupported?(vsync?"ON":"OFF"):"UNAVAILABLE";};sync.help="PRESENTATION REMAINS CAPPED AT 60 HZ WHEN VSYNC IS OFF";sync.adjust=[fn=sync.activate](int){fn();};p.rows.push_back(sync);
@@ -1211,7 +1273,7 @@ class App {
         if(blockActionButtons){if(!((pads.p1|pads.p2)&0x3FF0))blockActionButtons=false;else {pads.p1&=~0x3FF0ull;pads.p2&=~0x3FF0ull;}}
         auto pressed1=pads.p1&~lastTickPads.p1,pressed2=pads.p2&~lastTickPads.p2;auto pressed=pressed1|pressed2;lastTickPads=pads;
         const auto feedbackState=alpha::ReadFeedbackState(game.machine(),assets->alpha2Family(),assets->alpha1,assets->gemfighter);
-        if(feedbackState.fighting&&((pressed1&0x400)||((pressed2&0x400)&&feedbackState.human[1]))){
+        if(!assets->mix&&feedbackState.fighting&&((pressed1&0x400)||((pressed2&0x400)&&feedbackState.human[1]))){
             feedback.stop();menu.open(true,"pause");restartClock();return false;
         }
         if(assets->modeCursor()&&game.machine().Read16(0xFF8000)==4&&(pressed&0x7F0)){
@@ -1224,7 +1286,7 @@ class App {
         // the next simulation tick. Wide play uses the native 512-column
         // limits; authentic/integer modes use the original 384-column rules.
         // MAX has its own component; handheld cards never enter this path.
-        game.wideGameplay(!original);
+        game.wideGameplay(!assets->mix&&!original);
         game.machine().video.wide.side=0;
         auto gamePads=pads;
         // The original selector builds confirmation/cancel from fixed raw
@@ -1234,7 +1296,20 @@ class App {
             gamePads.p1=originalControls->map(originalSaveImage,0,pads.p1);
             gamePads.p2=originalControls->map(originalSaveImage,1,pads.p2);
         }
+        if(assets->mix)game.machine().testSwitch=mixServiceFrames>0;
         auto out=wideScene.step(game,gamePads);restoredFrame.clear();restoredWideFrame.clear();sceneReady=true;sceneFrame=game.machine().frame;
+        if(mixServiceFrames)--mixServiceFrames;
+        if(assets->mix&&game.machine().eeprom.changed){
+            auto &eeprom=game.machine().eeprom;
+            std::vector<uint8_t> bytes;
+            bytes.reserve(sizeof(eeprom.words));
+            for(auto word:eeprom.words){
+                bytes.push_back(static_cast<uint8_t>(word>>8));
+                bytes.push_back(static_cast<uint8_t>(word));
+            }
+            saveBinary(gameFile("-board.dat"),bytes);
+            eeprom.changed=false;
+        }
         if(game.takeOriginalOptionRequest())beginOriginalOptions();
         try{updateRecords();}catch(const std::exception &e){feedback.stop();menu.open(true,"pause");menu.notice(e.what());restartClock();return false;}
         auto nativeVibration=vibration;
@@ -1262,6 +1337,10 @@ class App {
         if(calibration)originalDisplayVideo->begin(w,h);
         if(launched||networkGame()){
             int nativeWidth=sceneMode==alpha::DisplayMode::Wide?alpha::wideWidth:alpha::sourceWidth,nativeHeight=224;pixels=displayedFrame();
+            if(assets->mix){
+                nativeWidth=cps2recomp::Video::kTurboWidth;
+                nativeHeight=cps2recomp::Video::kTurboHeight;
+            }
             const auto textureFilter=calibration&&calibration->linear?alpha::VideoFilter::Bilinear:filter;
             unsigned multiplier=alpha::FilterPixels(pixels,nativeWidth,nativeHeight,textureFilter,filteredPixels);
             int uploadWidth=nativeWidth*multiplier,uploadHeight=nativeHeight*multiplier;
@@ -1271,6 +1350,11 @@ class App {
             auto viewport=alpha::VideoViewport(w,h,nativeWidth,nativeHeight,sceneMode);
             if(calibration)viewport=calibration->scene(viewport);
             if(original&&bezel)bezelArt.draw(renderer,w,h,viewport);
+            if(assets->mix&&sceneMode==alpha::DisplayMode::Authentic){
+                const double imageHeight=viewport.width*nativeHeight/nativeWidth;
+                viewport.y+=(viewport.height-imageHeight)/2;
+                viewport.height=imageHeight;
+            }
             SDL_FRect dest{float(viewport.x),float(viewport.y),float(viewport.width),float(viewport.height)};SDL_RenderTexture(renderer,texture,nullptr,&dest);
             if (!networkGame() && assets->hyperMax) {
                 hyperMaxTitleBadge.draw(renderer, assets->tables.parent_path(), dest, nativeWidth,
@@ -1309,10 +1393,34 @@ class App {
             if(hit>=0){menu.select(hit);menu.clear_notice();if(event.type==SDL_EVENT_MOUSE_BUTTON_DOWN&&event.button.button==SDL_BUTTON_LEFT)menu.key(Key::Accept);}
             return true;
         }
-        if(!menu.is_open()||menu.page()!="root")return false;
+        if(!menu.is_open()||menu.page()!="root"){
+            carousel.cancelMixTaps();
+            return false;
+        }
+        if(menu.selection()!=int(alpha::alpha3CardIndex))carousel.cancelMixTaps();
+        else if(carousel.mixAvailable()){
+            if(event.type==SDL_EVENT_GAMEPAD_BUTTON_DOWN&&event.gbutton.button==SDL_GAMEPAD_BUTTON_START){
+                carousel.mixStart(event.gbutton.which,event.gbutton.timestamp);
+                return true;
+            }
+            if(event.type==SDL_EVENT_KEY_DOWN){
+                const auto key=event.key.scancode;
+                const auto mappedStart=input.key(0,10);
+                const bool keyboardStart=key==SDL_SCANCODE_TAB ||
+                    (key==SDL_SCANCODE_RETURN&&(event.key.mod&SDL_KMOD_SHIFT)) ||
+                    (key==mappedStart&&key!=SDL_SCANCODE_RETURN&&key!=SDL_SCANCODE_KP_ENTER);
+                if(keyboardStart){
+                    if(!event.key.repeat)carousel.mixStart(0,event.key.timestamp);
+                    return true;
+                }
+            }
+        }
         bool up=false,down=false,back=false;
         if(event.type==SDL_EVENT_KEY_DOWN){up=event.key.scancode==SDL_SCANCODE_UP;down=event.key.scancode==SDL_SCANCODE_DOWN;back=event.key.scancode==SDL_SCANCODE_ESCAPE;}
         if(event.type==SDL_EVENT_GAMEPAD_BUTTON_DOWN){up=event.gbutton.button==SDL_GAMEPAD_BUTTON_DPAD_UP;down=event.gbutton.button==SDL_GAMEPAD_BUTTON_DPAD_DOWN;back=event.gbutton.button==SDL_GAMEPAD_BUTTON_EAST;}
+        if(event.type==SDL_EVENT_KEY_DOWN||event.type==SDL_EVENT_GAMEPAD_BUTTON_DOWN||
+           event.type==SDL_EVENT_MOUSE_WHEEL||event.type==SDL_EVENT_MOUSE_BUTTON_DOWN)
+            carousel.cancelMixTaps();
         if(back){menu.navigate("options");return true;}
         if(up||down){bool card=menu.selection()<int(alpha::collectionCards.size());if(card)carousel.update(0.,menu.selection());menu.select(card?int(alpha::collectionCards.size()+(up?1:0)):int(carousel.selectedCard()));return true;}
         if(event.type==SDL_EVENT_MOUSE_WHEEL){int count=alpha::collectionCards.size();menu.select((int(carousel.selectedCard())+count+(event.wheel.y>0?-1:1))%count);menu.clear_notice();return true;}
@@ -1320,6 +1428,12 @@ class App {
             int w=0,h=0;SDL_GetWindowSize(window,&w,&h);
             float x=event.type==SDL_EVENT_MOUSE_MOTION?event.motion.x:event.button.x,y=event.type==SDL_EVENT_MOUSE_MOTION?event.motion.y:event.button.y;
             int hit=carousel.hit(x,y,float(w),float(h));
+            if(event.type==SDL_EVENT_MOUSE_MOTION){
+                if(carousel.overMixSlot(x,y,float(w),float(h))&&menu.selection()!=int(alpha::alpha3CardIndex)){
+                    menu.select(alpha::alpha3CardIndex);
+                    menu.clear_notice();
+                }else if(hit>=0&&hit!=int(alpha::alpha3CardIndex))carousel.cancelMixTaps();
+            }
             if(event.type==SDL_EVENT_MOUSE_BUTTON_DOWN&&event.button.button==SDL_BUTTON_LEFT&&hit>=0){bool activate=hit==int(carousel.selectedCard())||hit>=int(alpha::collectionCards.size());menu.select(hit);menu.clear_notice();if(activate)menu.key(Key::Accept);}
             return true;
         }
@@ -1453,7 +1567,85 @@ public:
         std::cout<<"Anthology carousel: "<<checked<<"/"<<expected<<" navigation/launch cases; keyboard/controller/mouse routes, "<<count<<" direct cards, "<<(count-playable)<<" unfinished launch blocks, active state unchanged.\n";
         need(checked==expected,"Carousel test count differs");
     }
-    App(SDL_Window *w,SDL_Renderer *r,std::shared_ptr<const alpha::Assets> a,bool keepSize=false):window(w),renderer(r),assets(std::move(a)),game(assets),brand(r,assets->tables.parent_path().parent_path()/"menu"),overlay(r),carousel(r,assets->tables.parent_path().parent_path()/"menu"),menu([this](auto id){return page(id);},theme()),menuMusic(assets->tables.parent_path().parent_path()/"menu/menu-music.mp3") {
+    void checkMix(const std::filesystem::path &output) {
+        auto require=[](bool ok,const char *message){if(!ok)throw std::runtime_error(message);};
+        require(assets->isAlpha3()&&carousel.mixAvailable(),"Use the collection startup with verified MIX data and its logo");
+        std::filesystem::create_directories(output);
+        auto capture=[&](const char *name){
+            render();
+            std::unique_ptr<SDL_Surface,decltype(&SDL_DestroySurface)> surface(
+                SDL_RenderReadPixels(renderer,nullptr),SDL_DestroySurface);
+            require(surface&&SDL_SaveBMP(surface.get(),(output/name).string().c_str()),"MIX screenshot failed");
+        };
+        menu.open(true,"root");
+        menu.select(alpha::alpha3CardIndex);
+        carousel.update(1.,menu.selection());
+        const auto vanilla=game.save();
+        capture("01-Alpha-3.bmp");
+        auto start=[&](uint64_t when, SDL_JoystickID device=1){
+            SDL_Event event{};
+            event.type=SDL_EVENT_GAMEPAD_BUTTON_DOWN;
+            event.gbutton.timestamp=when;
+            event.gbutton.which=device;
+            event.gbutton.button=SDL_GAMEPAD_BUTTON_START;
+            require(carouselEvent(event),"Carousel ignored MIX Start");
+        };
+        start(100'000'000);
+        start(200'000'000);
+        require(!carousel.mixFlipping(),"Two Start presses revealed MIX");
+        start(300'000'000,2);
+        start(2'000'000'000);
+        start(2'080'000'000);
+        require(!carousel.mixFlipping(),"MIX taps crossed devices or the time limit");
+        start(2'160'000'000);
+        require(carousel.mixFlipping(),"Three Start presses failed to flip Alpha 3");
+        menu.key(Key::Accept);
+        require(game.save()==vanilla&&menu.is_open(),"The flip launched a game during animation");
+        carousel.update(.14,menu.selection());
+        capture("02-Alpha-3-Flipping.bmp");
+        carousel.update(.12,menu.selection());
+        capture("03-MIX-Flipping.bmp");
+        carousel.update(.20,menu.selection());
+        capture("04-MIX-Revealed.bmp");
+        require(carousel.mixSelected(),"MIX remained unavailable after the flip");
+        menu.key(Key::Accept);
+        require(launched&&!menu.is_open()&&assets->mix,"MIX did not launch from the flipped card");
+
+        displayMode(alpha::DisplayMode::Wide);
+        const std::array<unsigned,7> punchFrames{1400,1440,1480,1600,1780,1860,2460};
+        std::vector<int16_t> pcm;
+        audioProbe=&pcm;
+        for(unsigned frame=0;frame<2680;++frame){
+            uint64_t p1=frame>=1340&&frame<1344?0x400:0;
+            for(auto at:punchFrames)if(frame>=at&&frame<at+6)p1=0x10;
+            if(frame>=1720&&frame<1752)p1=1;
+            if(frame>=1800&&frame<1824)p1=2;
+            require(advance({p1,0},true),"MIX unexpectedly opened a menu");
+            if(frame==1315)capture("05-MIX-Title.bmp");
+            if(frame==1500)capture("06-MIX-Select.bmp");
+            if(frame==2280)capture("07-MIX-Versus.bmp");
+        }
+        audioProbe=nullptr;
+        require(!game.machine().cpu.interpreted&&!game.machine().soundCpu.interpreted,"MIX ran an interpreted instruction");
+        require(game.machine().Read16(0xff8000)==2&&game.machine().Read16(0xff8004)==4,"MIX replay did not reach a fight");
+        require(std::any_of(pcm.begin(),pcm.end(),[](int16_t sample){return sample!=0;}),"MIX replay produced no audio");
+        capture("08-MIX-Fight-16x9.bmp");
+        const auto state=game.save();
+        const auto picture=displayedFrame();
+        displayMode(alpha::DisplayMode::Authentic);
+        capture("09-MIX-Fight-4x3.bmp");
+        displayMode(alpha::DisplayMode::IntegerPixels);
+        capture("10-MIX-Fight-Integer.bmp");
+        require(game.save()==state&&displayedFrame()==picture,"Display changes modified the MIX simulation");
+        const auto saved=alpha::DecodeStateWithFrame(alpha::EncodeStateWithFrame(state,picture));
+        game.step({});
+        game.load(saved.state);
+        restoredFrame=saved.frame;
+        require(game.save()==state&&displayedFrame()==picture,"MIX save-state round trip differs");
+        std::cout<<"MIX reveal, arcade launch, audio, three display modes and save round trip passed. "
+                 <<game.machine().frame<<" native frames; zero interpreted 68000 or Z80 instructions.\n";
+    }
+    App(SDL_Window *w,SDL_Renderer *r,std::shared_ptr<const alpha::Assets> a,bool keepSize=false):window(w),renderer(r),assets(std::move(a)),game(assets),brand(r,assets->tables.parent_path().parent_path()/"menu"),overlay(r),carousel(r,assets->tables.parent_path().parent_path()/"menu",alpha::MixMediaPresent(assets->tables.parent_path().parent_path()/"sfz3mix")),menu([this](auto id){return page(id);},theme()),menuMusic(assets->tables.parent_path().parent_path()/"menu/menu-music.mp3") {
         overlay.set_brand(brand.texture());
         char *path=SDL_GetPrefPath("NativeRecomp","AlphaAnthology");if(!path)throw std::runtime_error(SDL_GetError());preferences=std::filesystem::path(reinterpret_cast<const char8_t *>(path));SDL_free(path);
         std::ifstream savedVolume(preferences/"menu-music-volume.ini");
@@ -2826,7 +3018,7 @@ public:
                 if(event.type==SDL_EVENT_QUIT){requestExit(!launched&&!online->info().in_match());continue;}
                 if(maxReturnInput.consume(event))continue;
                 if(event.type==SDL_EVENT_WINDOW_RESIZED&&!fullscreen){int w=0,h=0;SDL_GetWindowSize(window,&w,&h);if(w>=640&&w<=8192&&h>=360&&h<=8192){windowWidth=w;windowHeight=h;saveSettings();}}
-                if(event.type==SDL_EVENT_WINDOW_FOCUS_LOST){feedback.stop();if(!menu.is_open()&&(launched||online->info().in_match()))menu.open(false,"pause");continue;}
+                if(event.type==SDL_EVENT_WINDOW_FOCUS_LOST){carousel.cancelMixTaps();feedback.stop();if(!menu.is_open()&&(launched||online->info().in_match()))menu.open(false,"pause");continue;}
                 if(startup&&startup->selectorEvent(event))continue;
                 auto mapped=input.event(event);
                 if(mapped==InputEvent::Changed){std::string error;menu.notice(input.save(controllerSavePath(),error)?"BINDING SAVED":error);continue;}
@@ -2880,10 +3072,10 @@ int main(int argc,char **argv) try {
     const char *base=SDL_GetBasePath();
     if(!base)throw std::runtime_error("Cannot locate the application folder");
     const auto defaultData=std::filesystem::path(reinterpret_cast<const char8_t*>(base))/"data";
-    std::filesystem::path data=defaultData/"alpha3",script,output;std::string menuPage;unsigned frames=0;bool menu=false,original=false,forceAspect=false,exerciseOptions=false,exerciseAudio=false,exerciseRecords=false,exerciseFeedback=false,exercisePause=false,exerciseCarousel=false,exerciseVideo=false,forceSize=false,forceFilter=false;int menuSelection=-1,width=1920,height=1080;alpha::DisplayMode requestedMode=alpha::DisplayMode::Wide;alpha::VideoFilter requestedFilter=alpha::VideoFilter::Normal2x;
+    std::filesystem::path data=defaultData/"alpha3",script,output,verifyMix;std::string menuPage;unsigned frames=0;bool menu=false,original=false,forceAspect=false,exerciseOptions=false,exerciseAudio=false,exerciseRecords=false,exerciseFeedback=false,exercisePause=false,exerciseCarousel=false,exerciseVideo=false,forceSize=false,forceFilter=false;int menuSelection=-1,width=1920,height=1080;alpha::DisplayMode requestedMode=alpha::DisplayMode::Wide;alpha::VideoFilter requestedFilter=alpha::VideoFilter::Normal2x;
     bool exerciseSaveIsolation=false,exerciseSaveIsolationCold=false;
     bool exerciseNativeGoldOptions=false,exerciseNativeGoldCold=false;bool exerciseMax=false,exerciseHyperMax=false,exerciseRecovery=false;std::string exerciseHandheld,launchKey;
-    for(int i=1;i<argc;++i){std::string a=argv[i];if(a=="--check-alpha3-upper-save-isolation"||a=="--check-alpha3-upper-save-isolation-cold"){exerciseSaveIsolation=true;exerciseSaveIsolationCold=a.ends_with("-cold");continue;}if((a=="--check-native-alpha-options-cold"||a=="--check-native-gold-options-cold"||a=="--check-native-alpha2-options-cold"||a=="--check-native-zero2alpha-options-cold"||a=="--check-native-alpha3-options-cold"||a=="--check-native-upper-options-cold"||a=="--check-native-hyper-options-cold"||a=="--check-native-gemfighter-options-cold")){exerciseNativeGoldOptions=true;exerciseNativeGoldCold=true;continue;}if((a=="--check-native-alpha-options"||a=="--check-native-gold-options"||a=="--check-native-alpha2-options"||a=="--check-native-zero2alpha-options"||a=="--check-native-alpha3-options"||a=="--check-native-upper-options"||a=="--check-native-hyper-options"||a=="--check-native-gemfighter-options")){exerciseNativeGoldOptions=true;continue;}if(a=="--check-game-recovery"){exerciseRecovery=true;continue;}if(a=="--launch-game"&&i+1<argc){launchKey=argv[++i];continue;}if(a=="--check-handheld-launch"&&i+1<argc){exerciseHandheld=argv[++i];continue;}if(a=="--check-max-launch"){exerciseMax=true;continue;}if(a=="--check-hyper-max-launch"){exerciseHyperMax=true;continue;}if(a=="--data"&&i+1<argc)data=argv[++i];else if(a=="--capture"&&i+1<argc)output=argv[++i];else if(a=="--frames"&&i+1<argc)frames=std::stoul(argv[++i]);else if(a=="--script"&&i+1<argc)script=argv[++i];else if(a=="--menu")menu=true;else if(a=="--check-video-controls")exerciseVideo=true;else if(a=="--filter"&&i+1<argc){std::string name=argv[++i];constexpr std::array names{"nearest","normal2x","bilinear","sharp","crt"};auto at=std::find(names.begin(),names.end(),name);if(at==names.end())throw std::runtime_error("Unknown video filter");requestedFilter=alpha::VideoFilter(at-names.begin());forceFilter=true;}else if(a=="--check-carousel-controls")exerciseCarousel=true;else if(a=="--check-option-controls")exerciseOptions=true;else if(a=="--check-audio-controls")exerciseAudio=true;else if(a=="--check-record-controls")exerciseRecords=true;else if(a=="--check-feedback-controls")exerciseFeedback=true;else if(a=="--check-pause-controls")exercisePause=true;else if(a=="--menu-select"&&i+1<argc)menuSelection=std::stoi(argv[++i]);else if(a=="--menu-page"&&i+1<argc)menuPage=argv[++i];else if(a=="--size"&&i+2<argc){forceSize=true;width=std::stoi(argv[++i]);height=std::stoi(argv[++i]);if(width<640||height<360||width>8192||height>8192)throw std::runtime_error("Invalid output size");}else if(a=="--original"||a=="--wide"||a=="--integer"){requestedMode=a=="--wide"?alpha::DisplayMode::Wide:a=="--integer"?alpha::DisplayMode::IntegerPixels:alpha::DisplayMode::Authentic;forceAspect=true;}else throw std::runtime_error("Invalid command-line option");}
+    for(int i=1;i<argc;++i){std::string a=argv[i];if(a=="--verify-mix"&&i+1<argc){verifyMix=argv[++i];continue;}if(a=="--check-alpha3-upper-save-isolation"||a=="--check-alpha3-upper-save-isolation-cold"){exerciseSaveIsolation=true;exerciseSaveIsolationCold=a.ends_with("-cold");continue;}if((a=="--check-native-alpha-options-cold"||a=="--check-native-gold-options-cold"||a=="--check-native-alpha2-options-cold"||a=="--check-native-zero2alpha-options-cold"||a=="--check-native-alpha3-options-cold"||a=="--check-native-upper-options-cold"||a=="--check-native-hyper-options-cold"||a=="--check-native-gemfighter-options-cold")){exerciseNativeGoldOptions=true;exerciseNativeGoldCold=true;continue;}if((a=="--check-native-alpha-options"||a=="--check-native-gold-options"||a=="--check-native-alpha2-options"||a=="--check-native-zero2alpha-options"||a=="--check-native-alpha3-options"||a=="--check-native-upper-options"||a=="--check-native-hyper-options"||a=="--check-native-gemfighter-options")){exerciseNativeGoldOptions=true;continue;}if(a=="--check-game-recovery"){exerciseRecovery=true;continue;}if(a=="--launch-game"&&i+1<argc){launchKey=argv[++i];continue;}if(a=="--check-handheld-launch"&&i+1<argc){exerciseHandheld=argv[++i];continue;}if(a=="--check-max-launch"){exerciseMax=true;continue;}if(a=="--check-hyper-max-launch"){exerciseHyperMax=true;continue;}if(a=="--data"&&i+1<argc)data=argv[++i];else if(a=="--capture"&&i+1<argc)output=argv[++i];else if(a=="--frames"&&i+1<argc)frames=std::stoul(argv[++i]);else if(a=="--script"&&i+1<argc)script=argv[++i];else if(a=="--menu")menu=true;else if(a=="--check-video-controls")exerciseVideo=true;else if(a=="--filter"&&i+1<argc){std::string name=argv[++i];constexpr std::array names{"nearest","normal2x","bilinear","sharp","crt"};auto at=std::find(names.begin(),names.end(),name);if(at==names.end())throw std::runtime_error("Unknown video filter");requestedFilter=alpha::VideoFilter(at-names.begin());forceFilter=true;}else if(a=="--check-carousel-controls")exerciseCarousel=true;else if(a=="--check-option-controls")exerciseOptions=true;else if(a=="--check-audio-controls")exerciseAudio=true;else if(a=="--check-record-controls")exerciseRecords=true;else if(a=="--check-feedback-controls")exerciseFeedback=true;else if(a=="--check-pause-controls")exercisePause=true;else if(a=="--menu-select"&&i+1<argc)menuSelection=std::stoi(argv[++i]);else if(a=="--menu-page"&&i+1<argc)menuPage=argv[++i];else if(a=="--size"&&i+2<argc){forceSize=true;width=std::stoi(argv[++i]);height=std::stoi(argv[++i]);if(width<640||height<360||width>8192||height>8192)throw std::runtime_error("Invalid output size");}else if(a=="--original"||a=="--wide"||a=="--integer"){requestedMode=a=="--wide"?alpha::DisplayMode::Wide:a=="--integer"?alpha::DisplayMode::IntegerPixels:alpha::DisplayMode::Authentic;forceAspect=true;}else throw std::runtime_error("Invalid command-line option");}
 #ifdef ALPHA_COLLECTION_HYPER_MAX
     const auto portableMax=defaultData/"hyper-max";
     std::error_code dataError;
@@ -2900,16 +3092,16 @@ int main(int argc,char **argv) try {
     SDL_SetMainReady();
     if(!SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO|SDL_INIT_GAMEPAD))throw std::runtime_error(SDL_GetError());
     auto window=SDL_CreateWindow(ALPHA_COLLECTION_TITLE,width,height,SDL_WINDOW_RESIZABLE);if(!window)throw std::runtime_error(SDL_GetError());SDL_SetWindowMinimumSize(window,640,360);
-    const char* rendererName=output.empty()?nullptr:"software";
+    const char* rendererName=output.empty()&&verifyMix.empty()?nullptr:"software";
 #ifdef _WIN32
     if(output.empty())rendererName="direct3d11";
 #endif
     auto renderer=SDL_CreateRenderer(window,rendererName);if(!renderer)throw std::runtime_error(SDL_GetError());SDL_SetRenderVSync(renderer,1);
     std::unique_ptr<alpha::StartupSequence> startup;
-    const bool normalStartup=!exerciseSaveIsolation&&!exerciseNativeGoldOptions&&output.empty()&&launchKey.empty()&&!exerciseRecovery&&!exerciseMax&&!exerciseHyperMax&&exerciseHandheld.empty()&&!exerciseCarousel&&!exerciseVideo;
+    const bool normalStartup=verifyMix.empty()&&!exerciseSaveIsolation&&!exerciseNativeGoldOptions&&output.empty()&&launchKey.empty()&&!exerciseRecovery&&!exerciseMax&&!exerciseHyperMax&&exerciseHandheld.empty()&&!exerciseCarousel&&!exerciseVideo;
     bool continueStartup=true;
     if(normalStartup){startup=std::make_unique<alpha::StartupSequence>(renderer,data.parent_path()/"menu");continueStartup=startup->run();}
-    if(continueStartup){App app(window,renderer,std::make_shared<alpha::Assets>(data),forceSize);if(!launchKey.empty())app.launchGame(launchKey);if(exerciseNativeGoldOptions)app.checkNativeOptions(output,exerciseNativeGoldCold);if(exerciseSaveIsolation)app.checkAlpha3UpperSaveIsolation182(output,exerciseSaveIsolationCold);if(exerciseRecovery)app.checkGameRecovery();if(forceAspect)app.displayMode(requestedMode);if(forceFilter)app.videoFilter(requestedFilter);if(exerciseMax){app.checkMaxLaunch(script,output.empty()?std::filesystem::path("MAX_Desktop_Integrated.bmp"):output.parent_path()/"MAX_Desktop_Integrated.bmp");script.clear();}if(!exerciseHandheld.empty())app.checkHandheldLaunch(exerciseHandheld);if(exerciseCarousel)app.checkCarouselControls();if(exerciseHyperMax)app.checkHyperMaxLaunch();if(exerciseVideo&&output.empty())app.checkVideoControls();if(exerciseNativeGoldOptions||exerciseSaveIsolation||(exerciseHyperMax&&output.empty())){}else if(output.empty())app.run(startup.get());else app.capture(frames,script,output,menu,menuPage,exerciseOptions,exerciseAudio,exerciseRecords,exerciseFeedback,exercisePause,menuSelection,exerciseVideo);}
+    if(continueStartup){App app(window,renderer,std::make_shared<alpha::Assets>(data),forceSize);if(!launchKey.empty())app.launchGame(launchKey);if(exerciseNativeGoldOptions)app.checkNativeOptions(output,exerciseNativeGoldCold);if(exerciseSaveIsolation)app.checkAlpha3UpperSaveIsolation182(output,exerciseSaveIsolationCold);if(exerciseRecovery)app.checkGameRecovery();if(forceAspect)app.displayMode(requestedMode);if(forceFilter)app.videoFilter(requestedFilter);if(exerciseMax){app.checkMaxLaunch(script,output.empty()?std::filesystem::path("MAX_Desktop_Integrated.bmp"):output.parent_path()/"MAX_Desktop_Integrated.bmp");script.clear();}if(!exerciseHandheld.empty())app.checkHandheldLaunch(exerciseHandheld);if(exerciseCarousel)app.checkCarouselControls();if(exerciseHyperMax)app.checkHyperMaxLaunch();if(exerciseVideo&&output.empty())app.checkVideoControls();if(!verifyMix.empty())app.checkMix(verifyMix);else if(exerciseNativeGoldOptions||exerciseSaveIsolation||(exerciseHyperMax&&output.empty())){}else if(output.empty())app.run(startup.get());else app.capture(frames,script,output,menu,menuPage,exerciseOptions,exerciseAudio,exerciseRecords,exerciseFeedback,exercisePause,menuSelection,exerciseVideo);}
     startup.reset();
     SDL_DestroyRenderer(renderer);SDL_DestroyWindow(window);SDL_Quit();alpha::crash::finish();return 0;
 } catch(const std::exception &e){alpha::crash::report(e.what());std::cerr<<e.what()<<"\n";

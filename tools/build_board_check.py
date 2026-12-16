@@ -89,6 +89,11 @@ def main():
         if name == 'hyper_max':
             from hyper_max_stage_entries import verify_native_stage_entries
             verify_native_stage_entries(Path(main))
+    mix_receipt=None
+    for name, main, sound in a.linked_game:
+        if name == 'sfz3mix':
+            from prepare_sfz3mix import verify_aot
+            mix_receipt=verify_aot(Path(main).resolve(),Path(sound).resolve())
     if not restored_sources and any(name=='gemfighter'for name,_,_ in a.linked_game):
         subprocess.run(['python3',str(ROOT/'tools/generate_gemfighter_native184.py'),'--check'],check=True)
         subprocess.run(['python3',str(ROOT/'tools/generate_gemfighter_sound184.py'),'--check'],check=True)
@@ -122,7 +127,9 @@ def main():
     if a.app:
         if not all([a.vendor,a.sdl_library,a.sodium_library]): raise ValueError('Provide the SDL3/libsodium SDK and libraries')
         subprocess.run(['python3',str(ROOT/'third_party/RecompHostKit/tools/fingerprint.py')],check=True)
-        subprocess.run(['python3',str(ROOT/'tools/fingerprint_online.py')],check=True)
+        online=['python3',str(ROOT/'tools/fingerprint_online.py')]
+        if mix_receipt:online+=['--mix-aot-receipt',str(mix_receipt)]
+        subprocess.run(online,check=True)
         sources.remove(ROOT/'tests/ro3_board.cpp')
         sources += [ROOT/'src/native_game.cpp',ROOT/'src/game_options.cpp',ROOT/'src/game_records.cpp',ROOT/'src/scene_composition.cpp',
                     ROOT/'src/audio_output.cpp',ROOT/'src/presentation_options.cpp',ROOT/'src/sound_preview.cpp',ROOT/'src/menu_music.cpp',ROOT/'src/controller_feedback.cpp',ROOT/'src/windows_app.cpp']
@@ -232,7 +239,7 @@ def main():
     if a.app: flags += ['-DSODIUM_STATIC','-I'+str(a.vendor/'include'),'-I'+str(ROOT/'third_party/RecompHostKit/include')]
     if a.additional_generated:flags+=['-DALPHA_COLLECTION_UPPER']
     for name in linked_sources:
-        if name not in {'alpha2','zero2alpha','gemfighter'}:flags+=['-DALPHA_COLLECTION_'+name.upper()]
+        if name not in {'alpha2','zero2alpha','gemfighter','sfz3mix'}:flags+=['-DALPHA_COLLECTION_'+name.upper()]
     # Dependencies come from the compiler, so changing a transitive header invalidates its object.
     compiler = compiler_identity(a.compiler)
     if a.frontend_compiler and windows:raise ValueError('The private frontend compiler is not a Windows player option')
@@ -240,6 +247,7 @@ def main():
         # A newly linked board's selection guard belongs only to NativeGame.
         # Keep the already validated shared CPU/video objects reusable.
         source_flags=flags+(['-DALPHA_COLLECTION_'+name.upper() for name in linked_sources if name in {'alpha2','zero2alpha','gemfighter'}] if source.name=='native_game.cpp' else [])
+        if mix_receipt and source.name in {'native_game.cpp','windows_app.cpp'}:source_flags+=['-DALPHA_COLLECTION_SFZ3MIX']
         if source in original_options or (a.test_source and source==a.test_source.resolve()):
             source_flags+=['-I'+str(ROOT/'src'),'-I'+str(ROOT/'cache/aot/native_options_gold')]
         if source.parent==ROOT/'cache/aot/native_options_alpha2' or source.name=='original_alpha2.cpp':
@@ -312,7 +320,12 @@ def main():
     if windows and a.app: link_flags += ['-mwindows','-lws2_32','-liphlpapi','-lwinhttp','-lbcrypt','-ladvapi32']
     link_command=[a.compiler,*map(str,objects),*link_flags,'-o',str(target)]
     # record_link performs the single link under complete before/after checks.
-    record_link(target,a.compiler,link_command,objects,[a.sdl_library,a.sodium_library]if a.app else [])
+    library_inputs=[a.sdl_library,a.sodium_library]if a.app else []
+    if mix_receipt:
+        from prepare_sfz3mix import verify_aot
+        verify_aot(mix_receipt.parent/'main',mix_receipt.parent/'sound')
+        library_inputs.append(mix_receipt)
+    record_link(target,a.compiler,link_command,objects,library_inputs)
     print(target)
 
 if __name__ == '__main__': main()
