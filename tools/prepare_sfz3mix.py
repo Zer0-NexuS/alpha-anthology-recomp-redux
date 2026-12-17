@@ -23,6 +23,18 @@ VERSION = version[1]
 ART_SHA = 'a1737cf0f69833d0f8a221fbdea6360df90e9ea535145f29ef03fc57f9943d04'
 SOUND_TABLES = ((0x062D,8),(0x0B30,16),(0x1290,32),(0x12D0,4),(0x194F,3),(0x1A96,6))
 MAIN_STATE_TABLES = ((0x03B528,5),)
+# These are original, bounded tables consumed by the native object/effect
+# dispatchers. Their long pointers are separate from the compiler's relative
+# switch tables. Leaving them to recorded entry discovery misses special moves.
+# Bounds come from the next original routine, not the first non-code slot:
+# 038572..038602 includes six reserved 00000C slots followed by nine handlers.
+MAIN_ABSOLUTE_TABLES = ((0x0125E2,8),(0x026864,9),(0x037F42,38),
+                        (0x03834E,121),(0x038572,36),(0x03863C,34),
+                        (0x0386FC,5),(0x03874A,16),(0x0387AA,2),
+                        (0x0880C6,9),(0x0B7932,6)) + tuple((base,32) for base in (
+                            0x0D23F6,0x0D2476,0x0D24F6,0x0D2576,0x0D25F6,
+                            0x0D2676,0x0D26F6,0x0D2776,0x0D27F6,0x0D29F6,
+                            0x0D2AF6,0x0D2B76,0x0D2BF6,0x0D5476))
 
 
 def sha(path):
@@ -96,7 +108,7 @@ def save_logo(icon, folder):
 
 
 def tracked_sources():
-    return [Path(__file__).resolve(), ROM_CONTRACT, VERSION_SOURCE, ENTRIES/'main.txt', ENTRIES/'sound.txt', ENTRIES/'hooks.txt',
+    return [Path(__file__).resolve(), ROOT/'tools/audit_sfz3mix_native_tables.py', ROM_CONTRACT, VERSION_SOURCE, ENTRIES/'main.txt', ENTRIES/'sound.txt', ENTRIES/'hooks.txt',
             ENTRIES/'native_callback_tables.json',
             *(TRANSLATORS/name for name in ('recomp.py','recompz80.py','m68k.py','z80.py','guess.py'))]
 
@@ -106,6 +118,18 @@ def verify_main_callbacks(folder):
     contract=inputs()['sz3mx.03'][1]
     if expected['program_sha256']!=contract:
         raise ValueError('MIX callback coverage belongs to a different original program')
+    descriptors=expected.get('absolute_tables',[])
+    if {(int(row['address'],16),row['count']) for row in descriptors}!=set(MAIN_ABSOLUTE_TABLES):
+        raise ValueError('MIX original object/effect dispatch table coverage is incomplete')
+    absolute={int(pc,16) for row in descriptors for pc in row['targets'] if int(pc,16)>=0x100}
+    if any(int(pc,16)<0x100 and int(pc,16)!=0x0c for row in descriptors for pc in row['targets']):
+        raise ValueError('MIX reserved object/effect slots differ')
+    if any(row.get('stride')!=4 or len(row['targets'])!=row['count'] or
+           hashlib.sha256(struct.pack('>'+str(row['count'])+'I',*(int(pc,16) for pc in row['targets']))).hexdigest()!=row['table_sha256']
+           for row in descriptors):
+        raise ValueError('MIX object/effect table fingerprint differs')
+    if not absolute.issubset({int(pc,16) for pc in expected['targets']}):
+        raise ValueError('MIX object/effect handler is missing from pinned native coverage')
     table=(folder/'native_table.cpp').read_text()
     actual={int(pc,16) for pc in re.findall(r'\{0x([0-9A-Fa-f]+),\s*(?:sfz3mix_)?fn_',table)}
     missing={int(pc,16) for pc in expected['targets']}-actual
@@ -140,12 +164,22 @@ def make_native(media, output):
                 program_bytes = (media/program).read_bytes()
                 targets = {base + relative for base, count in MAIN_STATE_TABLES
                            for relative in struct.unpack_from(f'>{count}h',program_bytes,base)}
+                targets.update(pc for base,count in MAIN_ABSOLUTE_TABLES
+                               for pc in struct.unpack_from(f'>{count}I',program_bytes,base) if pc>=0x100)
                 # The raw table finder also encounters embedded animation data.
                 # Keep its recursively validated native paths explicit and
                 # source-bound; the coverage guard rejects a dropped callback.
                 coverage=json.loads((ENTRIES/'native_callback_tables.json').read_text())
                 if coverage['program_sha256']!=hashlib.sha256(program_bytes).hexdigest():
                     raise ValueError('MIX callback table program fingerprint differs')
+                for row in coverage.get('absolute_tables',[]):
+                    base=int(row['address'],16)
+                    if hashlib.sha256(program_bytes[base:base+row['count']*4]).hexdigest()!=row['table_sha256']:
+                        raise ValueError('Original MIX object/effect table changed: '+row['address'])
+                from audit_sfz3mix_native_tables import audit
+                required,_,_=audit(program_bytes,coverage)
+                if required!={int(pc,16) for pc in coverage['targets']}:
+                    raise ValueError('MIX computed-switch block boundaries are incomplete. Run the native-table audit.')
                 targets.update(int(pc,16) for pc in coverage['targets'])
                 targets.update(int(line,16) for line in entries.read_text().splitlines() if line)
                 entries = work/'main-entries.txt'

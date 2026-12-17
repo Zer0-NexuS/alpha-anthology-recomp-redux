@@ -1,3 +1,5 @@
+> The later MIX gameplay crash is corrected in [the gameplay hotfix record](QA_2026_12_16_MIX_GAMEPLAY_HOTFIX.md). This earlier record describes the preceding candidate.
+
 # RC 1.2.3 MIX and HYPER MAX regression candidate
 
 This candidate follows Git commit `2ed9d10f5cdee225133b1ec5a20a7941c60b584d`.

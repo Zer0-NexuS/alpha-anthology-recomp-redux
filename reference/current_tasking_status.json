@@ -2,30 +2,31 @@
   "schema": 2,
   "as_of_client_date": "2026-12-16",
   "project": "ALPHA ANTHOLOGY DEV",
-  "current_candidate": "RC 1.2.3 / MIX v0.32",
-  "baseline_git_commit": "2ed9d10f5cdee225133b1ec5a20a7941c60b584d",
-  "native_core_sha256": "a1ffe24d3818220716e3d435bed2c27fa951ba105ab495d952c0115114a551e8",
-  "windows_main_sha256": "8473999b2034aff6f58f0c2557eb3b83152a9516ead239b543624aa0738c4c9a",
+  "current_candidate": "RC 1.2.3 / MIX v0.32 gameplay crash hotfix",
+  "baseline_git_commit": "c29b91c602f76ec5fa5fd18fc307411da0e67e0c",
+  "native_core_sha256": "23efc24391ee81279bf6684822aa3ded6651f114be25bc9592b1d3d1cf13a9de",
+  "windows_main_sha256": "a5e60de329d17addfd6b27742da7ead4029ede114e456b8d0f02896f5f9992fb",
   "implementation": [
-    "MIX original callback table and recursively verified native target coverage bound to current AOT receipt. Original program bytes unchanged.",
+    "MIX: all 25 original typed dispatch tables, including 14 tables of 32 character entries; 9057 native targets; signed backward/shared switch states; source-bound complete AOT receipt. Original media unchanged.",
     "HYPER MAX native VS records include Eagle/Maki/Yun/Ingrid; Yun/Ingrid use two free entries inside each original forty-slot record bank.",
     "HYPER MAX fighter palettes stay in the world pass at upper corners; shared ROUND/KO palette-30 aliases retain their panel placement.",
     "HYPER MAX object-row candidate index is invalidated on latches, reset, Y-register change and state load; derived index is not serialized."
   ],
   "verified": [
-    "MIX: both missing callbacks execute; 12000 cold/title/attract fields; all 28 retained stages, five poses each; 150 actual frames.",
+    "MIX: exact reported 07E3A8 crash reproduced before repair; 120000 cold/attract fields and 12000 interactive fields in each aspect pass with all four discovered crash handlers exercised natively. All 28 stages and 150 captures match the preceding audited pixels.",
     "HYPER MAX: 108 native counter and save/load checks; sixteen actual native result cases; four added rows visually checked.",
     "HYPER MAX: sixteen paired P1/P2, 4:3/16:9 routes preserve pixels, audio/effects and saved state with and without the row index.",
     "HYPER MAX: all 37 names preserve their native ink; eight KO/timeout human-win/loss routes retain correct cues and active music.",
     "Alpha 3: lethal super KO in both aspects, no native fallback.",
-    "Collection: 132 retained stages, 396 fresh views exactly match the prior audited pixels."
+    "Collection: 132 retained stages, 396 fresh views exactly match the prior audited pixels.",
+    "Current rebuild: Alpha 3 lethal supers in both aspects; all 37 HYPER MAX names; sixteen native VS result cases; eight KO/timeout audio cases; 132 shared stages; all eight Gem Fighter stages in both aspects and both VS music routes."
   ],
   "additional_reports": [
-    "The reported HYPER MAX single line near native row 78 has not been independently isolated in the current replay routes; do not claim it fixed by inference.",
-    "Saturn STG02: eight Ryu/Gouki/Dark Ryu combinations across both aspects captured; reported missing right tiles or delayed left string has not been reproduced. No speculative Saturn production patch.",
-    "Saturn intermittent music dropout did not reproduce across sixteen prior postbattle transitions."
+    "HYPER MAX single horizontal line near native row 78 remains under investigation; do not declare it repaired by the MIX changes.",
+    "Saturn STG02 edge tiles and delayed left string remain under investigation. The user confirmed character selection does not affect the defect.",
+    "The earlier intermittent Saturn music report remains in its separate validation record."
   ],
   "windows_target_gpu_accepted": false,
   "release_promoted": false,
-  "delivery_status": "Use the external dated delivery manifest for publication and saved-file versions. This file records implementation and verification status; it does not authorize stale package reuse."
+  "delivery_status": "Use the matching external delivery manifest for current source, executable and saved-file revisions. Windows target GPU acceptance and release promotion remain separate."
 }

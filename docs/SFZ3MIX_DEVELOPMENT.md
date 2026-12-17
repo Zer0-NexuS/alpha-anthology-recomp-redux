@@ -2,7 +2,7 @@
 
 MIX occupies the reverse face of Alpha 3 in the carousel. Focus the Alpha 3 logo and tap a controller’s Start button three times within 1.5 seconds. On a keyboard, Tab or Shift+Enter works in the same slot. After the flip, use the existing Confirm action. The same gesture flips the card back. MIX is available when the optional native program, the five matching media files and the supplied logo are installed.
 
-The supplied v0.31 media uses CPS2Turbo. Both guest CPUs compile ahead of time. The arcade board’s native raster is 416×234. The 4:3 option fits that raster inside a 4:3 viewport and keeps the complete HUD and artwork. Integer scaling and the collection’s filters use the same raster. The board keeps original Start button actions during the game. Home, Esc and Guide open the collection pause menu.
+The supplied v0.32 media uses CPS2Turbo. Both guest CPUs compile ahead of time. The arcade board’s native raster is 416×234. The 4:3 option fits that raster inside a 4:3 viewport and keeps the complete HUD and artwork. Integer scaling and the collection’s filters use the same raster. The board keeps original Start button actions during the game. Home, Esc and Guide open the collection pause menu.
 
 MIX keeps its own display settings, controller bindings, states and arcade EEPROM. Arcade Settings and Records opens the original test menu for configuration, game data, and its sound and voice test. In the test menu, use P1 Up or Down to move and Light Punch to select. The project’s default Free Play setting applies at the title screen.
 

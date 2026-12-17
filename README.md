@@ -59,7 +59,7 @@ See [credits](credit.md), the [fan project disclaimer](DISCLAIMER.md) and the [c
 
 ```sh
 python -m pip install cryptography
-python tools/verify_source_provenance.py . --fingerprint 0f1eec2d13dc509867212bedb6457d463ff46a42cf884e1a7ddeb9e4e78b5164
+python tools/verify_source_provenance.py . --fingerprint c731c3942dcaeca825e1eac7f05dac7d5cac145c78ad6641db7423669fd1f441
 ```
 # RC 1.2.3 regression review
 
@@ -67,3 +67,7 @@ This development branch contains version-label and release-verification repairs.
 The reported widescreen background failures remain open. Read
 [the regression hold](docs/RC1_2_3_REGRESSION_HOLD.md) before building or distributing it.
 
+
+## Current MIX gameplay correction
+
+The [MIX gameplay hotfix record](docs/QA_2026_12_16_MIX_GAMEPLAY_HOTFIX.md) covers the reported mid-match crash, complete object/character callback coverage, signed shared-state switches and the 120,000-field regression run. Use the matching dated delivery manifest for the current Windows candidate and source/cache.
