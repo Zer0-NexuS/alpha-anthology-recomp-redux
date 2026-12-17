@@ -2,15 +2,15 @@
   "statement": {
     "format": "alpha-anthology-source-checkout-v2",
     "project": "Street Fighter Alpha Anthology",
-    "release": "RC 1.2.3 HUD/audio and 16:9 stage QA candidate; Windows target gate retained",
+    "release": "RC 1.2.3 MIX crash and HYPER MAX regression candidate; target Windows gate retained",
     "credit": "Jayde SheLion (Alpha Anthology Dev)",
-    "sha256": "0d2a197d4684f303fb357c5dd080051f423b52bc43fbca6dfeaad658d566898f",
-    "file_count": 5945,
-    "parent_git_commit": "e32b1ef80547086d2a223fd0dd81971879cf0912",
-    "prior_source_public_key_sha256": "20ab2ea8d97d423da4a4e17ffca0117aaf0010f26563d2d6793421affba66148",
-    "prior_source_record_sha256": "557cf97a746569eefe29008e5c53bc0eba8af7d0bd80de6d7b895056372b3885",
-    "scope": "Current public development source. Fresh signing key; no prior-key endorsement or target Windows release approval is implied."
+    "sha256": "7f7dcb1b148f4970340e52145e2bad80bd8b2b659d5ee256a0427a2e20ea9b6c",
+    "file_count": 5959,
+    "parent_git_commit": "2ed9d10f5cdee225133b1ec5a20a7941c60b584d",
+    "prior_source_public_key_sha256": "c731c3942dcaeca825e1eac7f05dac7d5cac145c78ad6641db7423669fd1f441",
+    "prior_source_record_sha256": "2e8b87029acbc713164355af2d1a97fc1140dff137bcbdbe9e9fa72def400ba3",
+    "scope": "Current public development source and regression tests. No target Windows release promotion is implied."
   },
   "ed25519_public_key": "3db268baa31a70de722e0b9d159171174e7559734544b88913396b03a5145888",
-  "ed25519_signature": "6fcd3c703de9da29c5a6d2d942b76d360df0a28ac332ec791d987bbe2a55d811aaf78890c0b419c1f34641387272f7457e1fbb2e923436475b8b8dd236cb5b05"
+  "ed25519_signature": "53fcd225b392171e0da3a9a984c7a9b03da7cf511233f16c53c14e2b396c3ee1967f1cfd2485e132079f05e5e3ca9092d871073f8986c8a15516f8eecb897601"
 }

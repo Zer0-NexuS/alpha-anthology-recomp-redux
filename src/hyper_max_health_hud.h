@@ -18,6 +18,21 @@ inline constexpr int portraitWidth = 32;
 inline constexpr int leftTimer = 176;
 inline constexpr int lifeWidth = leftTimer - portraitWidth;
 
+inline bool fighterArt(uint32_t tile) {
+    // The pinned base/legacy fighter atlas ends below 68000. The four MAX
+    // actors occupy A8000..BBDFF; their shared portraits start at BBE00.
+    // Neither an actor's palette nor its airborne screen position makes it HUD.
+    return tile < 0x68000u || (tile >= 0xa8000u && tile < 0xbbe00u);
+}
+
+inline bool fighterObject(uint32_t tile, uint16_t attr) {
+    // The base atlas also supplies ROUND/KO mattes in palette 30. Preserve
+    // their original panel placement; only fighter palettes use it as art.
+    const unsigned palette = attr & 31u;
+    return (tile < 0x68000u && (palette < 0x15u || palette == 0x16u)) ||
+        (tile >= 0xa8000u && tile < 0xbbe00u);
+}
+
 // Pixel boundaries. Only the space between each badge and the timer grows.
 inline int wideBoundary(int x) {
     const bool right = x > sourceWidth / 2;

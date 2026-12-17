@@ -21,4 +21,7 @@ def prepare(sources,directory):
         if not target.exists() or target.read_text()!=text:target.write_text(text)
         result.append(target);inputs[target]=[source,Path(__file__).resolve(),pins]
     if not found:raise ValueError('HYPER MAX cloud updater absent')
+    from prepare_hyper_max_results import prepare as prepare_results
+    result,result_inputs=prepare_results(result,directory)
+    inputs.update(result_inputs)
     return result,inputs

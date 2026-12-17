@@ -1,0 +1,66 @@
+{
+  "program_sha256": "fdfbc649449808864e1fa3f9d4192691a2510c5f35490b9873b3559bc1fd828c",
+  "units": {
+    "native_001.cpp": "4828995f6ec2b7767b1910732ca9d9aac6cf5f56136480bea0ad26d9bf4ad81c",
+    "native_008.cpp": "583c21fa9f2199e22d27ab7282bf6609c9305ce71ad36ad0e19c54f50a053a60",
+    "native_015.cpp": "925e5c5003319098bc33b926ca1bf0738a6ca811836c08f89d87cf16bdc4c818"
+  },
+  "instructions": [
+    {
+      "unit": "native_001.cpp",
+      "pc": "008DBA",
+      "opcode": "7C1F",
+      "before": "c.d[6] = 0x1Fu;",
+      "after": "c.d[6] = 0x23u;\n        c.a[1] += 16;\n        Set8(c.d[5],alpha::hyper_max_results::recordId(c.d[5] & 0xff));"
+    },
+    {
+      "unit": "native_001.cpp",
+      "pc": "008DC0",
+      "opcode": "41F9 000C 3B70",
+      "before": "const uint32_t ea1 = 0xC3B70u;",
+      "after": "const uint32_t ea1 = alpha::hyper_max_results::orderAddress;"
+    },
+    {
+      "unit": "native_001.cpp",
+      "pc": "008A62",
+      "opcode": "43F9 0190 26A4",
+      "before": "const uint32_t ea1 = 0x19026A4u;",
+      "after": "const uint32_t ea1 = 0x19026B4u;"
+    },
+    {
+      "unit": "native_001.cpp",
+      "pc": "008A70",
+      "opcode": "43F9 0190 3024",
+      "before": "const uint32_t ea1 = 0x1903024u;",
+      "after": "const uint32_t ea1 = 0x1903034u;"
+    },
+    {
+      "unit": "native_001.cpp",
+      "pc": "008ABE",
+      "opcode": "0C6D 0080 0024",
+      "before": "c.Sub(target, 0x80u, 1, false, false, false);",
+      "after": "c.Sub(target, 0x60u, 1, false, false, false);"
+    },
+    {
+      "unit": "native_001.cpp",
+      "pc": "008AFE",
+      "opcode": "0C6D 0080 0024",
+      "before": "c.Sub(target, 0x80u, 1, false, false, false);",
+      "after": "c.Sub(target, 0x60u, 1, false, false, false);"
+    },
+    {
+      "unit": "native_001.cpp",
+      "pc": "008AC6",
+      "opcode": "3B7C 0080 0024",
+      "before": "const uint32_t value = 0x80u;",
+      "after": "const uint32_t value = 0x60u;"
+    },
+    {
+      "unit": "native_015.cpp",
+      "pc": "0185E2",
+      "opcode": "D6C0",
+      "before": "c.a[3] += S16((c.d[0] & 0xFFFF));",
+      "after": "c.a[3] += S16(alpha::hyper_max_results::recordId(c.d[0] & 0xff));"
+    }
+  ]
+}

@@ -92,6 +92,9 @@ public:
     std::function<bool(uint32_t, uint16_t, int &, int &)> placeObject;
     // Enables a visibility check before the callback when placement keeps Y.
     bool placeObjectKeepsY = false;
+    // Derived per-raster candidates for the single-row Anthology lists.
+    // Configuration only; disabled for every title unless explicitly enabled.
+    bool indexObjectRows = false;
     std::function<bool(int,int,int,int,uint16_t&,uint16_t&)> tileOverride;
     // Alpha 2 tags the opening's sweep and flame packets at publication.
     bool anthologyMontageLighting = false;
@@ -213,6 +216,10 @@ private:
     size_t m_extraGraphicsSize = 0;
     uint16_t m_priorityControl = 0;
     int m_lastObject = -4;
+    std::array<std::vector<uint16_t>,1024> m_objectRows;
+    bool m_objectRowsValid = false, m_objectRowsEligible = false;
+    int m_objectRowsYOffset = 0;
+    bool IndexObjectRows(int yOffset);
 
     // (each in two forms: the board's own picture, with its width known to the compiler and nothing asked
     // about; and a wider or moved one. The first is as fast as it was before there was a second.)

@@ -262,9 +262,10 @@ static void DrawSceneLine(NativeGame &game,SceneFrame &frame,std::vector<uint32_
     int regX=machine.objectRegs[4],regY=machine.objectRegs[5];
     const bool hyperMax=game.data().hyperMax;
     auto isHud=[=](uint32_t tile,uint16_t attr,int x,int y){
-        // MAX fighter banks precede the shared portraits and HUD graphics.
-        // Airborne fighter tiles can reach the same coordinates as the HUD faces.
-        if(hyperMax&&tile>=0xA8000&&tile<0xBBE00)return false;
+        // All fighter banks can reach the portrait band during a wall jump.
+        // Keep fighter palettes and the added actors in the world pass.
+        // Shared ROUND/KO matte tiles keep their original HUD classification.
+        if(hyperMax&&hyper_max_hud::fighterObject(tile,attr))return false;
         if(alpha1){const unsigned set=attr&31;return set>=0x1a&&!(set==31&&tile>=0x1b7a0&&tile<0x1b7b0);}
         // Gold uses fixed sprite banks. Its HUD is in e529/slot 1, local
         // 1400..186F, mapped at68000. From1870 onward are native scenery

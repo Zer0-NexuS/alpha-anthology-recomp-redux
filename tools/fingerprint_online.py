@@ -10,7 +10,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--mix-aot-receipt',type=Path)
     args=parser.parse_args()
-    sources={ROOT/'tools/prepare_gemfighter_widescreen.py'}
+    sources={ROOT/'tools/prepare_gemfighter_widescreen.py',
+             ROOT/'tools/prepare_hyper_max_stage_data.py',ROOT/'tools/prepare_hyper_max_results.py'}
     for directory in ['src','third_party/cps2recomp','third_party/RecompHostKit/src','third_party/RecompHostKit/include']:
         sources.update(p for p in (ROOT/directory).rglob('*') if p.suffix in {'.h','.hpp','.cpp','.c'} and p.name!='online_build_id.h')
     for directory in (ROOT/'cache/aot').iterdir():

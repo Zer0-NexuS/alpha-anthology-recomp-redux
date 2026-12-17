@@ -2,6 +2,10 @@
 
 A Windows x64 fan project with the Alpha series, Super Gem Fighter Mini Mix and HYPER Street Fighter Alpha MAX. Pick widescreen or classic 4:3 on supported games and play compatible peer-to-peer matches with rollback.
 
+## Current regression candidate
+
+The logged MIX native-callback crash is repaired. HYPER MAX now includes Eagle, Maki, Yun and Ingrid in its native versus results, protects airborne fighter sprites from HUD placement, and indexes object rows without changing rendered pixels, audio or saved state. See the [current repair and verification record](docs/QA_2026_12_16_MIX_HMAX_FOLLOWUP.md) for exact build identities, tests and unresolved reports. Use the matching source/cache and Windows candidate together.
+
 ## RC 1.2.3 hotfix
 
 Alpha 3 and MIX startup crashes, the Saturn gradient-meter component and the Publicity super KO effect are covered in the [RC 1.2.3 notes and verification](docs/rc1.2.3/README.md). The complete developer package carries the current component contract and file inventory.

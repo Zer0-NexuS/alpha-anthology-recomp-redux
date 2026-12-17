@@ -22,6 +22,7 @@ if version is None:
 VERSION = version[1]
 ART_SHA = 'a1737cf0f69833d0f8a221fbdea6360df90e9ea535145f29ef03fc57f9943d04'
 SOUND_TABLES = ((0x062D,8),(0x0B30,16),(0x1290,32),(0x12D0,4),(0x194F,3),(0x1A96,6))
+MAIN_STATE_TABLES = ((0x03B528,5),)
 
 
 def sha(path):
@@ -96,7 +97,21 @@ def save_logo(icon, folder):
 
 def tracked_sources():
     return [Path(__file__).resolve(), ROM_CONTRACT, VERSION_SOURCE, ENTRIES/'main.txt', ENTRIES/'sound.txt', ENTRIES/'hooks.txt',
+            ENTRIES/'native_callback_tables.json',
             *(TRANSLATORS/name for name in ('recomp.py','recompz80.py','m68k.py','z80.py','guess.py'))]
+
+
+def verify_main_callbacks(folder):
+    expected=json.loads((ENTRIES/'native_callback_tables.json').read_text())
+    contract=inputs()['sz3mx.03'][1]
+    if expected['program_sha256']!=contract:
+        raise ValueError('MIX callback coverage belongs to a different original program')
+    table=(folder/'native_table.cpp').read_text()
+    actual={int(pc,16) for pc in re.findall(r'\{0x([0-9A-Fa-f]+),\s*(?:sfz3mix_)?fn_',table)}
+    missing={int(pc,16) for pc in expected['targets']}-actual
+    if missing:
+        raise ValueError('MIX native callbacks are missing: '+', '.join(f'{pc:06X}' for pc in sorted(missing)[:40]))
+    return len(expected['targets'])
 
 
 def generated_records(output):
@@ -121,6 +136,20 @@ def make_native(media, output):
         ):
             generated = work/cpu
             entries = ENTRIES/f'{cpu}.txt'
+            if cpu == 'main':
+                program_bytes = (media/program).read_bytes()
+                targets = {base + relative for base, count in MAIN_STATE_TABLES
+                           for relative in struct.unpack_from(f'>{count}h',program_bytes,base)}
+                # The raw table finder also encounters embedded animation data.
+                # Keep its recursively validated native paths explicit and
+                # source-bound; the coverage guard rejects a dropped callback.
+                coverage=json.loads((ENTRIES/'native_callback_tables.json').read_text())
+                if coverage['program_sha256']!=hashlib.sha256(program_bytes).hexdigest():
+                    raise ValueError('MIX callback table program fingerprint differs')
+                targets.update(int(pc,16) for pc in coverage['targets'])
+                targets.update(int(line,16) for line in entries.read_text().splitlines() if line)
+                entries = work/'main-entries.txt'
+                entries.write_text(''.join(f'{entry:06X}\n' for entry in sorted(targets)))
             if cpu == 'sound':
                 program_bytes = (media/program).read_bytes()
                 targets = {entry for offset, count in SOUND_TABLES
@@ -130,6 +159,8 @@ def make_native(media, output):
                 entries.write_text(''.join(f'{entry:04x}\n' for entry in sorted(targets)))
             subprocess.run([sys.executable, str(TRANSLATORS/translator), '--program', str(media/program),
                             '--entries', str(entries), '--out', str(generated), *flags], check=True)
+            if cpu=='main':
+                verify_main_callbacks(generated)
             for unit in generated.iterdir():
                 code = unit.read_text()
                 if cpu == 'main' and 'c.Interpret(0x37B02u);' in code:
@@ -172,6 +203,7 @@ def verify_aot(main, sound):
             or receipt.get('output') != generated_records(main.parent)
             or not (main/'native_table.cpp').is_file() or not (sound/'z80_table.cpp').is_file()):
         raise ValueError(f'MIX AOT output is stale or incomplete. Regenerate it from the verified v{VERSION} files.')
+    verify_main_callbacks(main)
     return main.parent/'mix-aot.json'
 
 

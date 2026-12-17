@@ -12,6 +12,7 @@
 #include "hyper_max_identity.h"
 #include "hyper_max_versus.h"
 #include "hyper_max_frame_guard.h"
+#include "hyper_max_results.h"
 #include "gold_dispatch_native.h"
 #include "../third_party/cps2recomp/runtime/native.h"
 #include "../third_party/cps2recomp/runtime/native_z80.h"
@@ -337,7 +338,8 @@ void NativeGame::create() {
 #ifdef ALPHA_COLLECTION_GEMFIGHTER
     if(assets->gemfighter){board->cpu.nativeCode=&cps2recomp::k_gemfighter_NativeCode;board->soundCpu.nativeCode=&cps2recomp::k_gemfighter_Z80Code;}
 #endif
-    board->Reset(); resources=std::make_unique<Ro3Resources>(*board,assets->tables,assets->gemfighter?ResourceProfile::GemFighter():assets->alpha1?ResourceProfile::Alpha():assets->alpha2||assets->zero2alpha?ResourceProfile::Alpha2():assets->hyperMax?ResourceProfile::HyperMax():assets->hyper?ResourceProfile::Hyper():assets->gold?ResourceProfile::Gold():assets->upper?ResourceProfile::Upper():ResourceProfile{},assets->hyperAudioDirectory,assets->hyperMaxVoices);
+    board->Reset(); board->video.indexObjectRows=assets->hyperMax;
+    resources=std::make_unique<Ro3Resources>(*board,assets->tables,assets->gemfighter?ResourceProfile::GemFighter():assets->alpha1?ResourceProfile::Alpha():assets->alpha2||assets->zero2alpha?ResourceProfile::Alpha2():assets->hyperMax?ResourceProfile::HyperMax():assets->hyper?ResourceProfile::Hyper():assets->gold?ResourceProfile::Gold():assets->upper?ResourceProfile::Upper():ResourceProfile{},assets->hyperAudioDirectory,assets->hyperMaxVoices);
     if(assets->gemfighter&&!gemfighterPaletteData.empty())board->SetProgramData(0x172680,gemfighterPaletteData);
     if(assets->hyper&&!assets->hyperMax&&!hyperPaletteData.empty())board->SetProgramData(0x12b3a0,hyperPaletteData);
     if(assets->upper&&!upperPaletteData.empty())board->SetProgramData(0x18ce70,upperPaletteData);
@@ -357,7 +359,10 @@ void NativeGame::create() {
         // Skip the Arcade entry in both directions, retaining Training, Option and Exit.
         navigation[nextFromExit] = hyperMaxVersusMode;
         navigation[previousFromVersus] = 6;
-        board->SetProgramData(navigationBase,navigation);
+        auto program=assets->rom.program;
+        std::copy(navigation.begin(),navigation.end(),program.begin()+navigationBase);
+        hyper_max_results::install(program);
+        board->SetProgramData(0,program);
     }
     gemfighterRecordsReady=0;hyperSettingsReady=0;upperRecordsReady=0;goldRecordsReady=0;alphaRecordsReady=0;alpha2RecordsReady=0;zero2alphaRecordsReady=0;alpha3RecordsReady=0;originalOptionRequested=false;originalOptionExit=false;bindServices();
 }

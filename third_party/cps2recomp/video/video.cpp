@@ -55,6 +55,7 @@ void Video::Reset() {
     memset(m_objects, 0, sizeof(m_objects));
     m_priorityControl = 0;
     m_lastObject = -4;
+    m_objectRowsValid = false;
     m_montageLight = false;
     m_flameLastRow = -1;
 }
@@ -92,6 +93,7 @@ void Video::SetObjectPalette(unsigned slot, const std::array<uint16_t, 15> &colo
 }
 
 void Video::LatchObjects(const uint8_t *objectRam, const uint8_t *fromExtra) {
+    m_objectRowsValid = false;
     m_priorityControl = m_src.objectRegs[kObjPriority];
     for (int n = 0; n < 0x1000; n++) {
         m_objects[n] = Word(&objectRam[n * 2]);
@@ -297,6 +299,22 @@ void Video::DrawScroll(int which, int rasterLine, uint16_t *pens, uint8_t *prior
     }
 }
 
+bool Video::IndexObjectRows(int yOffset) {
+    if (m_objectRowsValid && m_objectRowsYOffset == yOffset) return m_objectRowsEligible;
+    m_objectRowsValid = true; m_objectRowsYOffset = yOffset; m_objectRowsEligible = true;
+    for (int i=m_lastObject;i>=0;i-=4)
+        if (m_objects[i+3]&0xf000) { m_objectRowsEligible=false; return false; }
+    for (auto& row:m_objectRows) row.clear();
+    const int registerY = 16-yOffset;
+    // The original list is drawn in descending order. Keep that exact order
+    // and the original non-wrapping sixteen-row visibility test at row 1023.
+    for (int i=m_lastObject;i>=0;i-=4) {
+        const int top=(m_objects[i+1]+((m_objects[i+3]&0x80)?registerY:0)+yOffset)&0x3ff;
+        for (int row=top;row<std::min(top+16,1024);++row) m_objectRows[row].push_back(uint16_t(i));
+    }
+    return true;
+}
+
 // The objects on a raster line. Each entry: x, y, tile, attributes; an entry can be a block of up to
 // 16 x 16 tiles. An object's priority (0-7) against the scroll screens is in its x word; among objects,
 // later entries of the list are in front. Drawn back to front here would need the scroll screens' marks
@@ -307,7 +325,13 @@ void Video::DrawObjects(int rasterLine, uint16_t *pens, uint8_t *priority, const
     const int yOffset = 16 - m_src.objectRegs[kObjYOffset];
     const int width = kWide ? Width() : +kWidth;
     uint32_t continuedRibbons = 0;
-    for (int i = m_lastObject; i >= 0; i -= 4) {
+    const bool indexed = indexObjectRows && anthology && !hideObject &&
+        (!placeObject || placeObjectKeepsY) && rasterLine >= 0 && rasterLine < 1024 &&
+        IndexObjectRows(yOffset);
+    const auto candidates = indexed ? std::span<const uint16_t>(m_objectRows[rasterLine]) : std::span<const uint16_t>{};
+    const int count = indexed ? int(candidates.size()) : (m_lastObject + 4) / 4;
+    for (int entry = 0; entry < count; ++entry) {
+        const int i = indexed ? candidates[entry] : m_lastObject - 4*entry;
         int x = m_objects[i];
         int y = m_objects[i + 1];
         const unsigned level = (x >> 13) & 7;
@@ -423,6 +447,7 @@ void Video::DrawObjects(int rasterLine, uint16_t *pens, uint8_t *priority, const
 }
 
 void Video::LatchObjectsCps1() {
+    m_objectRowsValid = false;
     m_priorityControl = 0;
     const uint32_t base = (static_cast<uint32_t>(m_src.cpsA[0]) * 256) & ~0x7FFu & 0x3FFFF;
     std::fill(std::begin(m_objects), std::end(m_objects), 0);
@@ -768,7 +793,7 @@ void Video::Serialize(Archive &ar) {
     if (m_extraGraphics) {
         ar.Pod(m_objectsFromExtra);
     }
-    if (!ar.Saving()) ReadOpeningObjects();
+    if (!ar.Saving()) { m_objectRowsValid = false; ReadOpeningObjects(); }
 }
 
 } // namespace cps2recomp
