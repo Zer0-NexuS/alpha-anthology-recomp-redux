@@ -2,16 +2,14 @@
   "statement": {
     "format": "alpha-anthology-source-checkout-v2",
     "project": "Street Fighter Alpha Anthology",
-    "release": "RC1.2.3 MIX service-menu correction candidate; target Windows gate retained",
+    "release": "RC1.2.3 Gold widescreen Z wipe correction candidate",
     "credit": "Jayde SheLion (Alpha Anthology Dev)",
-    "sha256": "a0b80fc22d258486a0616cf20ca521a8d978651ed0e808c5e51f875771989e0a",
-    "file_count": 5969,
-    "parent_git_commit": "19b30f5c4ed5f2c5de9740a5594e0bcbe787d2c5",
-    "prior_source_public_key_sha256": "c731c3942dcaeca825e1eac7f05dac7d5cac145c78ad6641db7423669fd1f441",
-    "prior_source_record_sha256": "e2a0d3757b719d34e40c646f5f9db957b6ddcf1fb06b738bae4f4effb69c19d5",
-    "signer_rotation": "New workspace key after prior private key was not persisted; repository history and explicit new fingerprint identify this revision. No old-key cryptographic authorization is claimed.",
-    "scope": "Current public source and regression tests; original private generated cache and game media excluded; no target Windows release promotion."
+    "sha256": "0f66f66edd0aad2c739dc82f8802620f2660a0fea5d832996aae0a5c7cbdca5f",
+    "file_count": 5970,
+    "parent_git_commit": "578c073e81040465442d2d71f89cf273a37f071c",
+    "prior_source_record_sha256": "37a3886e6eea8ae70fc6e85f9b16ea45e269ea34daad8c08e348160ae3ee1604",
+    "scope": "Gold native Z mask correction, phase-gated to preserve incoming world-map text and portrait shadows. Original private generated cache and media excluded. Windows target release promotion remains gated separately."
   },
   "ed25519_public_key": "b39c18a6b3c4a740618e2427936e4bfb3a70bf96d398f22266b38567d2fcc2da",
-  "ed25519_signature": "81fcc6ecae15f11ef1b78342d0942c585370207d2f1e9385e6b8d3090029ae186530160b26bc74d3e1dbd9333b1cdafe37dc783107ca315b355260d621b84c0d"
+  "ed25519_signature": "7b6ad3c42caa9451081921ad15d3b5b3e58abb90a4c1439aae870f32fb669d73b74aac90bfdc08f95c9a3bf3740f85b01699076c45f90c8cb7ad511867d89200"
 }

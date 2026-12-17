@@ -719,6 +719,12 @@ static bool DrawGoldMenuLine(NativeGame &game,SceneFrame &frame,int row) {
         }
         return fire&&plane==1;
     };
+    // Gold's Z wipe is a set of palette27 object cells, including its
+    // diagonal edges. Project that complete mask across the wide viewport;
+    // the separately banked portrait shadows keep their own native scale.
+    if(versus&&m.Read16(0xff800c)>=2)v.wide.coverObject=+[](uint32_t tile,uint16_t attr){
+        return (attr&31u)==27u&&!(tile>=0x6a3aau&&tile<=0x6a3efu);
+    };
     bool shifted=false;const int regX=m.objectRegs[4];
     v.placeObjectKeepsY=true;
     v.placeObject=[&](uint32_t tile,uint16_t attr,int &x,int &){
