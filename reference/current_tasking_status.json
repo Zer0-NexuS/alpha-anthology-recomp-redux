@@ -1,13 +1,13 @@
 {
   "schema": 2,
-  "as_of_client_date": "2026-12-16",
+  "as_of_client_date": "2026-12-17",
   "project": "ALPHA ANTHOLOGY DEV",
-  "current_candidate": "RC 1.2.3 / MIX v0.32 gameplay crash hotfix",
-  "baseline_git_commit": "c29b91c602f76ec5fa5fd18fc307411da0e67e0c",
-  "native_core_sha256": "23efc24391ee81279bf6684822aa3ded6651f114be25bc9592b1d3d1cf13a9de",
-  "windows_main_sha256": "a5e60de329d17addfd6b27742da7ead4029ede114e456b8d0f02896f5f9992fb",
+  "current_candidate": "RC1.2.3 / MIX v0.32 service-menu correction",
+  "baseline_git_commit": "19b30f5c4ed5f2c5de9740a5594e0bcbe787d2c5",
+  "native_core_sha256": "0dfa820a57b6121120abbcd5159b2d34b90e0476aa22650d57c731613b1c807a",
+  "windows_main_sha256": "545622bdd58d9706f5315d8c76f360db879250fa69ca96802fff89c4a94a12cf",
   "implementation": [
-    "MIX: all 25 original typed dispatch tables, including 14 tables of 32 character entries; 9057 native targets; signed backward/shared switch states; source-bound complete AOT receipt. Original media unchanged.",
+    "MIX:25 original object/character pointer tables, four bounded relative service/state tables and the original47-entry reset/exception block;9073 pinned targets and35744 native entries; original media unchanged.",
     "HYPER MAX native VS records include Eagle/Maki/Yun/Ingrid; Yun/Ingrid use two free entries inside each original forty-slot record bank.",
     "HYPER MAX fighter palettes stay in the world pass at upper corners; shared ROUND/KO palette-30 aliases retain their panel placement.",
     "HYPER MAX object-row candidate index is invalidated on latches, reset, Y-register change and state load; derived index is not serialized."
@@ -19,7 +19,10 @@
     "HYPER MAX: all 37 names preserve their native ink; eight KO/timeout human-win/loss routes retain correct cues and active music.",
     "Alpha 3: lethal super KO in both aspects, no native fallback.",
     "Collection: 132 retained stages, 396 fresh views exactly match the prior audited pixels.",
-    "Current rebuild: Alpha 3 lethal supers in both aspects; all 37 HYPER MAX names; sixteen native VS result cases; eight KO/timeout audio cases; 132 shared stages; all eight Gem Fighter stages in both aspects and both VS music routes."
+    "Current rebuild: Alpha 3 lethal supers in both aspects; all 37 HYPER MAX names; sixteen native VS result cases; eight KO/timeout audio cases; 132 shared stages; all eight Gem Fighter stages in both aspects and both VS music routes.",
+    "Current service correction: exact0104CC failure reproduced;13 service routes pass;001440 Memory Check/SaveExit regression found and corrected. Both original handlers execute natively.",
+    "Current MIX correction:120000 attract fields,12000 gameplay fields per aspect, all28 stages/five poses;150 stage/startup frames pixel-identical;8400 targeted VS fields/320 calls to041E86.",
+    "Current Windows build:1189 linked object files match the prior candidate; changed objects are MIX generation and the frontend embedding the updated online build identity."
   ],
   "additional_reports": [
     "HYPER MAX single horizontal line near native row 78 remains under investigation; do not declare it repaired by the MIX changes.",
@@ -28,5 +31,6 @@
   ],
   "windows_target_gpu_accepted": false,
   "release_promoted": false,
-  "delivery_status": "Use the matching external delivery manifest for current source, executable and saved-file revisions. Windows target GPU acceptance and release promotion remain separate."
+  "delivery_status": "Use the matching external delivery manifest for current source, executable and saved-file revisions. Windows target GPU acceptance and release promotion remain separate.",
+  "native_core_description": "Combined native service/gameplay regression producer"
 }

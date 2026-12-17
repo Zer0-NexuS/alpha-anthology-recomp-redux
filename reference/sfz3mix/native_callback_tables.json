@@ -1,7 +1,30 @@
 {
   "program_sha256": "b5f7a1598e4f91a5113c506505b482b2cd1a19e366fe31471740e45dbd204691",
-  "method": "Original bounded object/effect tables and all 14 original 32-character function dispatch tables, plus recursively validated compiler switches; no arbitrary data or after-code entry guessing",
+  "method": "Original reset/exception vector block and bounded service/state offset tables; bounded object/effect and all14 character pointer tables; recursively validated compiler switches",
   "targets": [
+    "0000C0",
+    "0000D0",
+    "0000DE",
+    "0000EC",
+    "0000FA",
+    "000108",
+    "000116",
+    "000124",
+    "000132",
+    "000140",
+    "00014E",
+    "000226",
+    "000292",
+    "000976",
+    "0011DE",
+    "00134A",
+    "00136A",
+    "00138E",
+    "0013C0",
+    "0013EA",
+    "001410",
+    "00142C",
+    "001440",
     "002574",
     "002582",
     "002590",
@@ -423,23 +446,16 @@
     "00F812",
     "00F866",
     "00F8F4",
-    "00FEEC",
-    "00FEF6",
     "00FEFE",
-    "00FF06",
-    "00FF08",
     "00FF18",
-    "0104BA",
-    "010506",
+    "0104CC",
     "010528",
     "010594",
     "0105E2",
     "01066E",
     "010738",
-    "010780",
-    "010806",
+    "010790",
     "010818",
-    "010834",
     "010846",
     "0108D2",
     "0109BE",
@@ -10082,104 +10098,8 @@
       "reason": "middle-of-instruction"
     },
     {
-      "target": "00FEDC",
-      "reason": "unsupported:00FEE6"
-    },
-    {
-      "target": "00FEEE",
-      "reason": "middle-of-instruction"
-    },
-    {
       "target": "010400",
       "reason": "unsupported:010410"
-    },
-    {
-      "target": "0104AA",
-      "reason": "unsupported:0104AE"
-    },
-    {
-      "target": "0104BC",
-      "reason": "middle-of-instruction"
-    },
-    {
-      "target": "0104CC",
-      "reason": "middle-of-instruction"
-    },
-    {
-      "target": "010516",
-      "reason": "middle-of-instruction"
-    },
-    {
-      "target": "010518",
-      "reason": "unsupported:010518"
-    },
-    {
-      "target": "010572",
-      "reason": "middle-of-instruction"
-    },
-    {
-      "target": "010582",
-      "reason": "unsupported:010584"
-    },
-    {
-      "target": "010584",
-      "reason": "unsupported:010584"
-    },
-    {
-      "target": "0105C0",
-      "reason": "middle-of-instruction"
-    },
-    {
-      "target": "0105D0",
-      "reason": "middle-of-instruction"
-    },
-    {
-      "target": "0105D2",
-      "reason": "middle-of-instruction"
-    },
-    {
-      "target": "01064C",
-      "reason": "unsupported:010650"
-    },
-    {
-      "target": "01065C",
-      "reason": "unsupported:010662"
-    },
-    {
-      "target": "01065E",
-      "reason": "unsupported:010662"
-    },
-    {
-      "target": "010716",
-      "reason": "unsupported:01071A"
-    },
-    {
-      "target": "010726",
-      "reason": "unsupported:01072A"
-    },
-    {
-      "target": "010728",
-      "reason": "unsupported:01072A"
-    },
-    {
-      "target": "010790",
-      "reason": "middle-of-instruction"
-    },
-    {
-      "target": "0107F6",
-      "reason": "unsupported:0107FA"
-    },
-    {
-      "target": "010824",
-      "reason": "middle-of-instruction"
-    },
-    {
-      "target": "0108B0",
-      "reason": "unsupported:0108B4"
-    },
-    {
-      "target": "0108C0",
-      "reason": "unsupported:0108C4"
     },
     {
       "target": "011686",
@@ -10562,7 +10482,143 @@
       "reason": "middle-of-instruction"
     }
   ],
-  "known_instruction_count": 134093,
+  "known_instruction_count": 134455,
   "reserved_absolute_slots": 6,
-  "relative_switch_offsets": "signed 16-bit; backward and all-backward shared states included"
+  "relative_switch_offsets": "signed 16-bit; backward and all-backward shared states included",
+  "relative_tables": [
+    {
+      "address": "00F7CA",
+      "count": 8,
+      "stride": 2,
+      "table_sha256": "bd8417ceedd606de1c0731c93c775f306b1f343143afd1e68ed653489acd0dfa",
+      "targets": [
+        "00FF18",
+        "0104CC",
+        "010528",
+        "010594",
+        "0105E2",
+        "01066E",
+        "010738",
+        "00FEFE"
+      ]
+    },
+    {
+      "address": "00F7DA",
+      "count": 9,
+      "stride": 2,
+      "table_sha256": "332c704bae1a8af25a0b27fa92fa7ed7feff9d3bc45916e5d03de5b033242096",
+      "targets": [
+        "00FF18",
+        "0104CC",
+        "010528",
+        "010594",
+        "0105E2",
+        "01066E",
+        "010738",
+        "010790",
+        "00FEFE"
+      ]
+    },
+    {
+      "address": "00F7EC",
+      "count": 11,
+      "stride": 2,
+      "table_sha256": "81ee70f40b97852596e349de679c7407ea0cc1f06b854f90baa994fc454806dc",
+      "targets": [
+        "00FF18",
+        "0104CC",
+        "010528",
+        "010594",
+        "0105E2",
+        "01066E",
+        "010738",
+        "010818",
+        "010846",
+        "0108D2",
+        "00FEFE"
+      ]
+    },
+    {
+      "address": "03B528",
+      "count": 5,
+      "stride": 2,
+      "table_sha256": "e6b4cd680682784935971f0403dc9148c83b7c508e16ad1e389af97699063345",
+      "targets": [
+        "03B532",
+        "03B546",
+        "03B5BA",
+        "03B5C8",
+        "03B5E8"
+      ]
+    }
+  ],
+  "discarded_unbounded_service_candidates": [
+    "00FEEC",
+    "00FEF6",
+    "00FF06",
+    "00FF08",
+    "0104BA",
+    "010506",
+    "010780",
+    "010806",
+    "010834"
+  ],
+  "service_table_bounds": "F7CA:8 entries, F7DA:9 entries, F7EC:11 entries; the tables are adjacent and end at the next table or F802 routine",
+  "vector_tables": [
+    {
+      "address": "000004",
+      "count": 47,
+      "stride": 4,
+      "table_sha256": "6e242cc454f0c1f2bdc860ba376187633885c54a878e359b88370fbf833df46b",
+      "targets": [
+        "000976",
+        "0000C0",
+        "0000D0",
+        "0000DE",
+        "0000EC",
+        "0000FA",
+        "000108",
+        "000116",
+        "000124",
+        "000132",
+        "000140",
+        "000000",
+        "000000",
+        "000000",
+        "000000",
+        "000000",
+        "000000",
+        "000000",
+        "000000",
+        "000000",
+        "000000",
+        "000000",
+        "000000",
+        "00014E",
+        "00014E",
+        "0011DE",
+        "00014E",
+        "00014E",
+        "00014E",
+        "00014E",
+        "00014E",
+        "00134A",
+        "00136A",
+        "00138E",
+        "0013C0",
+        "0013EA",
+        "001410",
+        "00142C",
+        "001440",
+        "00014E",
+        "00014E",
+        "00014E",
+        "00014E",
+        "00014E",
+        "00014E",
+        "00014E",
+        "00014E"
+      ]
+    }
+  ]
 }

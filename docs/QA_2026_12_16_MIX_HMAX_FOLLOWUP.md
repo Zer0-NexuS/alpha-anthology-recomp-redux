@@ -1,3 +1,5 @@
+> The current service-menu correction and build identities are in [the 17 December verification record](QA_2026_12_17_MIX_SERVICE_MENU.md). This document records an earlier candidate.
+
 > The later MIX gameplay crash is corrected in [the gameplay hotfix record](QA_2026_12_16_MIX_GAMEPLAY_HOTFIX.md). This earlier record describes the preceding candidate.
 
 # RC 1.2.3 MIX and HYPER MAX regression candidate

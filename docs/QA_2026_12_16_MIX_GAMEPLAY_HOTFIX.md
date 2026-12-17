@@ -1,3 +1,5 @@
+> The current service-menu correction and build identities are in [the 17 December verification record](QA_2026_12_17_MIX_SERVICE_MENU.md). This document records an earlier candidate.
+
 # MIX gameplay crash correction — RC 1.2.3 candidate
 
 The new gameplay log stopped at `07E3A8` (`102E`) at field 5248. The earlier title/state callback repair did not cover this route. Ordinary Ryu/Ken quarter-circle punch inputs reproduced the exact missing handler before the correction.

@@ -4,7 +4,7 @@ A Windows x64 fan project with the Alpha series, Super Gem Fighter Mini Mix and 
 
 ## Current regression candidate
 
-The logged MIX native-callback crash is repaired. HYPER MAX now includes Eagle, Maki, Yun and Ingrid in its native versus results, protects airborne fighter sprites from HUD placement, and indexes object rows without changing rendered pixels, audio or saved state. See the [current repair and verification record](docs/QA_2026_12_16_MIX_HMAX_FOLLOWUP.md) for exact build identities, tests and unresolved reports. Use the matching source/cache and Windows candidate together.
+MIX service-menu crashes in System Configuration, Memory Check and Save & Exit are corrected. The [current service-menu verification record](docs/QA_2026_12_17_MIX_SERVICE_MENU.md) identifies the Windows EXE, native menu tests and all 150 matching stage/startup frames. The earlier MIX gameplay and HYPER MAX corrections remain included. Use the matching source/cache and Windows candidate together; the separate HYPER MAX line and Saturn edge/string reports remain under investigation.
 
 ## RC 1.2.3 hotfix
 
@@ -55,11 +55,11 @@ See [credits](credit.md), the [fan project disclaimer](DISCLAIMER.md) and the [c
 
 ## Source provenance
 
-`SOURCE_PROVENANCE.json` authenticates this checkout. The source watermark credits Jayde SheLion (Alpha Anthology Dev) for project integration. This source checkpoint uses a new Ed25519 signing key. The signed RC 1.2 baseline remains at commit `ba6000883145a507a70b692dde93a7a893bbbe78`.
+`SOURCE_PROVENANCE.json` authenticates this checkout. The source watermark credits Jayde SheLion (Alpha Anthology Dev) for project integration. This service-menu source checkpoint uses a new Ed25519 signing key after an execution-environment restart. The prior signed record is retained in [the provenance history](reference/provenance/RC1.2.3_MIX_Gameplay_19b30f5.json); Git history and the new fingerprint identify this revision. The signed RC 1.2 baseline remains at commit `ba6000883145a507a70b692dde93a7a893bbbe78`.
 
 ```sh
 python -m pip install cryptography
-python tools/verify_source_provenance.py . --fingerprint c731c3942dcaeca825e1eac7f05dac7d5cac145c78ad6641db7423669fd1f441
+python tools/verify_source_provenance.py . --fingerprint fd38259f1b8bb06dbbc5d515427a5147096b8ad36ba182b43303b0aa2a7767bf
 ```
 # RC 1.2.3 regression review
 
@@ -68,6 +68,6 @@ The reported widescreen background failures remain open. Read
 [the regression hold](docs/RC1_2_3_REGRESSION_HOLD.md) before building or distributing it.
 
 
-## Current MIX gameplay correction
+## Earlier MIX gameplay correction
 
 The [MIX gameplay hotfix record](docs/QA_2026_12_16_MIX_GAMEPLAY_HOTFIX.md) covers the reported mid-match crash, complete object/character callback coverage, signed shared-state switches and the 120,000-field regression run. Use the matching dated delivery manifest for the current Windows candidate and source/cache.

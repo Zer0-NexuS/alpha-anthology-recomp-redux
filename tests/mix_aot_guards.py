@@ -31,7 +31,7 @@ def main():
     with TemporaryDirectory(prefix='mix-guard-') as directory:
         temp=Path(directory);table=temp/'generated';table.mkdir()
         text=(native/'main/native_table.cpp').read_text()
-        for pc in ('7E3A8','59318'):
+        for pc in ('7E3A8','59318','104CC','10790','1440'):
             missing,count=re.subn(r'^\s*\{0x'+pc+r',\s*sfz3mix_fn_[^\n]+\n','',text,flags=re.M)
             assert count==1
             (table/'native_table.cpp').write_text(missing)
@@ -43,6 +43,9 @@ def main():
                 ('reported handler omitted from pinned coverage',lambda j:j['targets'].remove('07E3A8')),
                 ('reserved-slot effect table truncated',lambda j:next(r for r in j['absolute_tables'] if r['address']=='038572').update(count=21)),
                 ('character move table omitted',lambda j:j['absolute_tables'].remove(next(r for r in j['absolute_tables'] if r['address']=='0D23F6'))),
+                ('bounded service table omitted',lambda j:j['relative_tables'].remove(next(r for r in j['relative_tables'] if r['address']=='00F7CA'))),
+                ('adjacent service table overread',lambda j:next(r for r in j['relative_tables'] if r['address']=='00F7DA').update(count=20)),
+                ('exception vectors omitted',lambda j:j.pop('vector_tables')),
             ]:
                 current=json.loads(json.dumps(coverage));change(current)
                 (temp/'native_callback_tables.json').write_text(json.dumps(current))

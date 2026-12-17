@@ -20,6 +20,25 @@ int main(int argc,char **argv) try {
         missing+=!found;
     }
     if(missing)throw std::runtime_error("Reachable original MIX state callbacks are missing");
+    const auto present=[&](uint32_t pc){
+        const auto *entry=std::lower_bound(code.entries,code.entries+code.entryCount,pc,
+            [](const auto &row,uint32_t at){return row.address<at;});
+        return entry!=code.entries+code.entryCount&&entry->address==pc&&entry->fn;
+    };
+    unsigned vectorSlots=0;
+    for(unsigned n=1;n<48;++n){
+        const uint32_t pc=(uint32_t(m.Read16(4*n))<<16)|m.Read16(4*n+2);
+        if(!pc)continue;
+        if(!present(pc))throw std::runtime_error("Original MIX exception vector is missing");
+        ++vectorSlots;
+    }
+    unsigned serviceSlots=0;
+    for(auto [base,count]:{std::pair{0xf7cau,8u},std::pair{0xf7dau,9u},std::pair{0xf7ecu,11u}})
+        for(unsigned n=0;n<count;++n){
+            if(!present(base+int16_t(m.Read16(base+2*n))))throw std::runtime_error("Original MIX service callback is missing");
+            ++serviceSlots;
+        }
+    std::cout<<"MIX_SERVICE_VECTOR_SLOTS_PASS service="<<serviceSlots<<" nonzero_vectors="<<vectorSlots<<'\n';
     constexpr std::pair<uint32_t,unsigned> absoluteTables[]{
         {0x125e2,8},{0x26864,9},{0x37f42,38},{0x3834e,121},
         {0x38572,36},{0x3863c,34},{0x386fc,5},{0x3874a,16},
@@ -49,4 +68,5 @@ int main(int argc,char **argv) try {
         std::cout<<"MIX_CALLBACK_EXECUTED "<<std::hex<<pc<<" next="<<m.cpu.pc<<" native=true\n";
     }
     std::cout<<"MIX_STATE_CALLBACKS_PASS table=5 executed=2 interpreted=0\n";
+    return 0;
 }catch(const std::exception &error){std::cerr<<error.what()<<'\n';return 1;}

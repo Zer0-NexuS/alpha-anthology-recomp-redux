@@ -1,0 +1,16 @@
+{
+  "statement": {
+    "format": "alpha-anthology-source-checkout-v2",
+    "project": "Street Fighter Alpha Anthology",
+    "release": "RC 1.2.3 MIX gameplay crash correction candidate; target Windows gate retained",
+    "credit": "Jayde SheLion (Alpha Anthology Dev)",
+    "sha256": "bd68b59f1ecf57989a97915031b6443ea2f9de13f75ee1d840e8380ceb87e17c",
+    "file_count": 5964,
+    "parent_git_commit": "c29b91c602f76ec5fa5fd18fc307411da0e67e0c",
+    "prior_source_public_key_sha256": "c731c3942dcaeca825e1eac7f05dac7d5cac145c78ad6641db7423669fd1f441",
+    "prior_source_record_sha256": "95f2cbad0c12facb301a5bcce748e5fd9f98be36adb9c1ad04aa6cbbcf7f7021",
+    "scope": "Current public development source and regression tests. No target Windows release promotion is implied."
+  },
+  "ed25519_public_key": "3db268baa31a70de722e0b9d159171174e7559734544b88913396b03a5145888",
+  "ed25519_signature": "19adcb6fea062847a5dedd6d1b19a37434f1fda4b863f4f4be7269256cd1367f7f4aed2927922befcf9cc7a2a2dc45c124a02ad52bfc9515f75c203f56aad306"
+}

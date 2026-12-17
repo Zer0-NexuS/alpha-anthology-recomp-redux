@@ -22,7 +22,13 @@ if version is None:
 VERSION = version[1]
 ART_SHA = 'a1737cf0f69833d0f8a221fbdea6360df90e9ea535145f29ef03fc57f9943d04'
 SOUND_TABLES = ((0x062D,8),(0x0B30,16),(0x1290,32),(0x12D0,4),(0x194F,3),(0x1A96,6))
-MAIN_STATE_TABLES = ((0x03B528,5),)
+# The three service tables are adjacent. Their first handlers follow inline
+# tile data, so using the first handler as an inferred end reads later tables
+# as offsets and can decode that tile data across a real handler boundary.
+MAIN_STATE_TABLES = ((0x00F7CA,8),(0x00F7DA,9),(0x00F7EC,11),(0x03B528,5))
+# This program's reset/exception vectors end at 0000C0, where code starts.
+# Reserved zero entries are data, while nonzero targets are native roots.
+MAIN_VECTOR_TABLES = ((0x000004,47),)
 # These are original, bounded tables consumed by the native object/effect
 # dispatchers. Their long pointers are separate from the compiler's relative
 # switch tables. Leaving them to recorded entry discovery misses special moves.
@@ -118,6 +124,37 @@ def verify_main_callbacks(folder):
     contract=inputs()['sz3mx.03'][1]
     if expected['program_sha256']!=contract:
         raise ValueError('MIX callback coverage belongs to a different original program')
+    vector_tables=expected.get('vector_tables',[])
+    if {(int(row['address'],16),row['count']) for row in vector_tables}!=set(MAIN_VECTOR_TABLES):
+        raise ValueError('MIX reset/exception vector coverage is incomplete')
+    vectors=set()
+    for row in vector_tables:
+        targets=[int(pc,16) for pc in row['targets']]
+        if row.get('stride')!=4 or len(targets)!=row['count'] or any(pc and (pc<0xc0 or pc>=0x600000 or pc%2) for pc in targets):
+            raise ValueError('MIX reset/exception vector descriptor differs')
+        if hashlib.sha256(struct.pack('>'+str(row['count'])+'I',*targets)).hexdigest()!=row['table_sha256']:
+            raise ValueError('MIX reset/exception vector fingerprint differs')
+        vectors.update(pc for pc in targets if pc)
+    if not vectors.issubset({int(pc,16) for pc in expected['targets']}):
+        raise ValueError('MIX reset/exception handler is missing from pinned native coverage')
+    relative_tables=expected.get('relative_tables',[])
+    if {(int(row['address'],16),row['count']) for row in relative_tables}!=set(MAIN_STATE_TABLES):
+        raise ValueError('MIX bounded service/state table coverage is incomplete')
+    relative=set()
+    for row in relative_tables:
+        base=int(row['address'],16)
+        targets=[int(pc,16) for pc in row['targets']]
+        if row.get('stride')!=2 or len(targets)!=row['count']:
+            raise ValueError('MIX bounded service/state table descriptor differs')
+        try:
+            payload=struct.pack('>'+str(row['count'])+'h',*(pc-base for pc in targets))
+        except struct.error as error:
+            raise ValueError('MIX service/state offset is outside its signed table') from error
+        if hashlib.sha256(payload).hexdigest()!=row['table_sha256']:
+            raise ValueError('MIX bounded service/state table fingerprint differs')
+        relative.update(targets)
+    if not relative.issubset({int(pc,16) for pc in expected['targets']}):
+        raise ValueError('MIX bounded service/state handler is missing from pinned native coverage')
     descriptors=expected.get('absolute_tables',[])
     if {(int(row['address'],16),row['count']) for row in descriptors}!=set(MAIN_ABSOLUTE_TABLES):
         raise ValueError('MIX original object/effect dispatch table coverage is incomplete')
@@ -164,6 +201,8 @@ def make_native(media, output):
                 program_bytes = (media/program).read_bytes()
                 targets = {base + relative for base, count in MAIN_STATE_TABLES
                            for relative in struct.unpack_from(f'>{count}h',program_bytes,base)}
+                targets.update(pc for base,count in MAIN_VECTOR_TABLES
+                               for pc in struct.unpack_from(f'>{count}I',program_bytes,base) if pc)
                 targets.update(pc for base,count in MAIN_ABSOLUTE_TABLES
                                for pc in struct.unpack_from(f'>{count}I',program_bytes,base) if pc>=0x100)
                 # The raw table finder also encounters embedded animation data.
@@ -176,6 +215,14 @@ def make_native(media, output):
                     base=int(row['address'],16)
                     if hashlib.sha256(program_bytes[base:base+row['count']*4]).hexdigest()!=row['table_sha256']:
                         raise ValueError('Original MIX object/effect table changed: '+row['address'])
+                for row in coverage.get('relative_tables',[]):
+                    base=int(row['address'],16)
+                    if hashlib.sha256(program_bytes[base:base+row['count']*2]).hexdigest()!=row['table_sha256']:
+                        raise ValueError('Original MIX bounded service/state table changed: '+row['address'])
+                for row in coverage.get('vector_tables',[]):
+                    base=int(row['address'],16)
+                    if hashlib.sha256(program_bytes[base:base+row['count']*4]).hexdigest()!=row['table_sha256']:
+                        raise ValueError('Original MIX reset/exception vectors changed: '+row['address'])
                 from audit_sfz3mix_native_tables import audit
                 required,_,_=audit(program_bytes,coverage)
                 if required!={int(pc,16) for pc in coverage['targets']}:

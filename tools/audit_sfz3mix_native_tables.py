@@ -16,7 +16,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'third_party/cps2recomp/tools'))
 import m68k
 import recomp
-from prepare_sfz3mix import ENTRIES,MAIN_ABSOLUTE_TABLES,inputs,verify_main_callbacks
+from prepare_sfz3mix import ENTRIES,MAIN_ABSOLUTE_TABLES,MAIN_STATE_TABLES,MAIN_VECTOR_TABLES,inputs,verify_main_callbacks
 
 
 def signed_switch_targets(program,instructions):
@@ -32,6 +32,10 @@ def signed_switch_targets(program,instructions):
         if not jump or previous is None:continue
         base=int(jump[1],16)
         if not re.fullmatch(r'move\.w \$'+jump[1]+r'\(pc,d[0-7]\.w\),d'+jump[2],previous.text):continue
+        if base in dict(MAIN_STATE_TABLES):
+            count=dict(MAIN_STATE_TABLES)[base]
+            found.update(base+offset for offset in struct.unpack_from('>'+str(count)+'h',program,base))
+            continue
         cursor=base;end=min(len(program),base+1024);targets=[]
         while cursor+2<=end:
             offset=struct.unpack_from('>h',program,cursor)[0];target=base+offset
@@ -47,12 +51,27 @@ def signed_switch_targets(program,instructions):
     return found
 
 
+def switch_targets(program,instructions):
+    # Never hand a reviewed bounded table back to the unbounded finder. The
+    # adjacent service tables otherwise contribute offsets from one another.
+    bounded={base for base,_ in MAIN_STATE_TABLES}
+    unbounded={}
+    for address,i in instructions.items():
+        jump=re.fullmatch(r'(?:jmp|jsr) \$([0-9A-F]+)\(pc,d[0-7]\.w\)',i.text)
+        if jump is None or int(jump[1],16) not in bounded:unbounded[address]=i
+    return set(recomp.find_tables(program,unbounded,len(program)))|signed_switch_targets(program,instructions)
+
+
 def audit(program,coverage):
     if hashlib.sha256(program).hexdigest()!=inputs()['sz3mx.03'][1]:
         raise ValueError('Original MIX program fingerprint differs')
     roots={int(pc,16) for pc in coverage['targets']}
     for base,count in MAIN_ABSOLUTE_TABLES:
         roots.update(pc for pc in struct.unpack_from('>'+str(count)+'I',program,base) if pc>=0x100)
+    for base,count in MAIN_STATE_TABLES:
+        roots.update(base+offset for offset in struct.unpack_from('>'+str(count)+'h',program,base))
+    for base,count in MAIN_VECTOR_TABLES:
+        roots.update(pc for pc in struct.unpack_from('>'+str(count)+'I',program,base) if pc)
     entries={int(pc,16) for pc in (ENTRIES/'main.txt').read_text().split()}
     known,_,_=recomp.discover(program,sorted(entries|roots),len(program),tables=False)
     inside={v for a,i in known.items() for v in range(a+2,a+i.length,2)}
@@ -104,7 +123,7 @@ def audit(program,coverage):
     for _ in range(32):
         verify_immediate_dispatches()
         added=[]
-        candidates=set(recomp.find_tables(program,known,len(program)))|signed_switch_targets(program,known)
+        candidates=switch_targets(program,known)
         for pc in sorted(candidates-roots-set(rejected)):
             # A valid instruction already decoded through another route still
             # needs a block boundary when a computed switch can enter it.
@@ -127,9 +146,9 @@ def main():
     path=ENTRIES/'native_callback_tables.json';coverage=json.loads(path.read_text())
     roots,rejected,count=audit(args.program.read_bytes(),coverage)
     expected={int(pc,16) for pc in coverage['targets']}
-    if roots!=expected:
-        if not args.write:
-            raise ValueError('MIX native table coverage is incomplete: '+', '.join(f'{pc:06X}' for pc in sorted(roots-expected)))
+    if roots!=expected and not args.write:
+        raise ValueError('MIX native table coverage is incomplete: '+', '.join(f'{pc:06X}' for pc in sorted(roots-expected)))
+    if args.write:
         coverage['targets']=[f'{pc:06X}' for pc in sorted(roots)]
         coverage['known_instruction_count']=count
         coverage['rejected_unverified_table_like_data']=[dict(target=f'{pc:06X}',reason=reason) for pc,reason in sorted(rejected.items())]
