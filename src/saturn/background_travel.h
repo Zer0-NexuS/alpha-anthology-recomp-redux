@@ -47,11 +47,18 @@ static inline void alpha_saturn_background_stage_params(uint32_t code,uint32_t *
   p[793]=2;
   p[796]=32u|(480u<<16);
   p[797]=62u|(97u<<16);
+ }else if(code==0x543fd016u){
+  // The original NBG0 floor keeps its full 352-dot terrain envelope.
+  // NBG1's finite ceiling and NBG2's distant lava have separate travel.
+  p[793]=10;
+  p[794]=348u|(352u<<16);p[795]=419u|(508u<<16);
+  p[796]=32u|(36u<<16);p[797]=57u|(102u<<16);
  }else if(code==0xd9b3d3d2u){
-  // The original terrain covers the far plane's unused cells at these
-  // measured phases throughout the tightened camera interval.
+  // Register the house and distant canopy in native texels, independently
+  // of the foreground trees and their full camera travel.
   p[793]=4;
-  p[797]=440;
+  p[794]=400u|(404u<<16);p[795]=409u|(517u<<16);
+  p[796]=400u|(404u<<16);p[797]=437u|(490u<<16);
  }else if(code==0x51e035a2u){
   // T. Hawk's original cloud strip has four texels of safe travel once
   // proportionally framed for 512 columns. The arena uses its own limits.

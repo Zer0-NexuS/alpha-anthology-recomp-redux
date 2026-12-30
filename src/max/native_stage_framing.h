@@ -36,16 +36,40 @@ static int stage_motion_begin(gaddr st,const Grid *g) {
     if(rt_widescreen&&alpha_max_scene_stage(*W(0x08AD8FECu),S16(GAME),S16(GAME+2),S16(GAME+4))&&
        S16(st+GRID_KIND)>=0x70&&S16(st+GRID_KIND)<=0xF9&&F(SCALE_X)==1.f){
         int shift=alpha_max_stage_background_shift(S16(FIGHT),S16(0x092E88C2u),S16(0x092E88E4u),S16(0x092E88E6u));
-        SET16(st+GRID_OFS_X,saved-shift+stage_plane_shift(st,g));
+        int projected=saved-shift+stage_plane_shift(st,g);
+        // Guy, 16:9. The A7 lantern has transparent texels at map x=790.
+        // The supporting 0x77 wall ends at 800 (exclusive) in these rows.
+        // Keep that wall within nine pixels of the world plane, using the
+        // original tile grid and the same fitted camera as the foreground.
+        if(S16(FIGHT)==7 && S16(st+GRID_KIND)==0x77 && g->size==16 &&
+           S16(st+GRID_COL_BACK)==64 && S16(st+GRID_LINE_STEP)==64){
+            const int camera=S16(0x092E88C2u)-shift;
+            const int wall=S16(st+GRID_MAP_COL)*16-S16(st+GRID_X0)-projected;
+            const int limit=camera+(800-1-790);
+            const int first=alpha_max_stage_envelopes[7][0][0]+64;
+            const int stop=limit<first?first:limit;
+            if(wall>stop)projected+=wall-stop;
+        }
+        SET16(st+GRID_OFS_X,projected);
     }
     return saved;
 }
 
 static StageFraming stage_frame_begin(gaddr st, const Grid *g) {
     StageFraming saved = {0};
-    if (!rt_widescreen || !alpha_max_scene_stage(*W(0x08AD8FECu),S16(GAME),S16(GAME+2),S16(GAME+4)) ||
-        S16(st + GRID_KIND) < 0x70 || S16(st + GRID_KIND) > 0xF9 ||
+    if (!rt_widescreen || S16(st + GRID_KIND) < 0x70 || S16(st + GRID_KIND) > 0xF9 ||
         scene_mirror || scene_oversize) return saved;
+    const uint32_t task = *W(0x08AD8FECu);
+    if (!alpha_max_scene_stage(task,S16(GAME),S16(GAME+2),S16(GAME+4))) {
+        // The VS wipe reveals the live scenery before the fight task advances
+        // from part 2 to 3. Fit this map on its first draw. Keep the rest of
+        // the presentation (wipe, portraits, props and input) on its own clock.
+        const int id = S16(FIGHT), kind = S16(st + GRID_KIND);
+        if (task != 0x088233ECu || S16(GAME) != 1 || S16(GAME+2) != 2 ||
+            S16(GAME+4) != 2 || id < 0 || id >= 42 ||
+            (kind != 0x70 + id && kind != 0xA0 + id && kind != 0xD0 + id) ||
+            S16(0x092E88E6u) <= S16(0x092E88E4u)) return saved;
+    }
     unsigned column = g->b268 ? (unsigned)S16(st + GRID_DEPTH)
                               : *B(*W(st + GRID_LAYER) + 122);
     if (column > 31 || *H(0x08A03B10u + (column * 2 + 1) * 2) != 5) return saved;
@@ -99,20 +123,58 @@ static StageFraming stage_frame_begin(gaddr st, const Grid *g) {
         }
     }
     int cover_width=0;
-    if(stage==0x0B&&plane==0){
-        // Fit Sagat's distant sky behind the solid statue and its ornaments.
-        int first,last;
-        alpha_max_stage_camera_bounds(stage,left,right,&first,&last);
-        const int progress=alpha_max_stage_camera_x(camera,first,last)-first;
-        if(last>first)corrected=paint_left+wing+8+progress*30/(last-first);
+    // Windows into the far plane. Start and end are unscaled map
+    // coordinates. Keep the existing uniform projection and camera stops.
+    int from=0,to=0,view=0;
+    if(stage==0 && kind==0x70 && g->size==16 && first==0 && last==30){
+        from=75; to=80; view=384;
+    }else if(stage==11 && kind==0x7B && g->size==16 && first==2 && last==29){
+        from=37; to=67; view=407;
+    }else if(stage==25 && kind==0x89 && g->size==16 && first==25 && last==54){
+        from=404; to=420; view=440;
+    }else if((stage==13||stage==41) && kind==0xD0+stage && g->size==32 && first==9 && last==27){
+        from=paint_left; to=400; view=496;
+    }else if(stage==12 && kind==0xDC && g->size==32 && first==12 && last==28){
+        from=399; to=465; view=432;
+    }else if(stage==1 && kind==0x71 && g->size==16 && first==24 && last==60){
+        from=384; to=446; view=480;
+    }else if(stage==17 && kind==0xE1 && g->size==32 && first==8 && last==26){
+        from=364; to=384; view=448;
+    }else if(stage==7 && kind==0xD7 && g->size==32 && first==9 && last==30){
+        from=339; to=464; view=512;
+    }else if(stage==3 && kind==0x73 && g->size==16 && first==20 && last==59){
+        from=334; to=403; view=512;
+    }else if(stage==34 && kind==0x92 && g->size==16 && first==22 && last==57){
+        from=352; to=400; view=410;
+    }
+    if(view && from>=paint_left && to>=from && to+view<=paint_right){
+        int begin,end;
+        alpha_max_stage_camera_bounds(stage,left,right,&begin,&end);
+        const int span=end-begin;
+        const int travel=alpha_max_stage_camera_x(camera,begin,end)-begin;
+        cover_width=view==512?0:view;
+        corrected=from+(view-384)/2+(span>0?(travel*(to-from)+span/2)/span:0);
     }else if(width<384+2*wing){
         corrected=(paint_left+paint_right-384)/2;
+        // Hawk's mountain row has tiles only in [32,448). The sky
+        // above it is longer. Use a uniform view and track the real camera
+        // between the measured endpoints so both rock openings stay painted.
+        if(stage==0x23 && kind==0xF3 && g->size==32 && first==0 && last==15){
+            int begin,end;
+            alpha_max_stage_camera_bounds(stage,left,right,&begin,&end);
+            const int span=end-begin;
+            const int travel=alpha_max_stage_camera_x(camera,begin,end)-begin;
+            cover_width=448;
+            const int drift=width-cover_width;
+            corrected=paint_left+(cover_width-384)/2+
+                      (span>0?(travel*drift+span/2)/span:drift/2);
+        }
         // Cammy's building reaches its authored edge at the camera stop.
         // Fit the sky inside its 480 painted columns so its cache cannot
         // bring unrelated tiles into the openings in the building.
         if(plane==0&&(stage==2||stage==23||stage==36||stage==22))cover_width=width;
-        if(plane==0&&stage==15){
-            // The temple's sky has a narrower painted span than its arena.
+        if(plane==0&&(stage==0||stage==15)){
+            // Ryu's sunset and the temple have less painted sky than the view.
             // Keep the arena's travel and use four pixels of original sky drift.
             const int drift=4;
             int first,last;

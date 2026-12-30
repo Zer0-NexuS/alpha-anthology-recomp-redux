@@ -1,0 +1,9 @@
+{
+  "name": "shin_akuma_cave",
+  "original_stage_number": 36,
+  "module_first_64_fingerprint": "0x543fd016",
+  "route": "Original Ryu/Ken VS input with test-only stage-number selection before the original stage loader. Original stage data and instruction stream unchanged.",
+  "reason": "All Akuma stage palettes must be audited; this red cave was absent from the previous inventory.",
+  "native_current_capture": "saturn-japanese/shin_akuma_cave/16x9/result.json",
+  "Windows_GPU_execution": false
+}

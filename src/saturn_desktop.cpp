@@ -1,3 +1,5 @@
+#include "window_shortcut.h"
+#include "display_prefs.h"
 #include "exit_game_prompt.h"
 #include "saturn/core_budget.h"
 // Native Saturn desktop host. Guest CPU execution stays on its owning worker.
@@ -89,6 +91,7 @@ class Desktop {
     Row choice(std::string id,std::string name,std::function<std::string()> value,std::function<void(int)> fn){auto r=action(std::move(id),std::move(name),[fn]{fn(1);});r.kind=Kind::Choice;r.value=std::move(value);r.adjust=[this,fn](int d){try{fn(d);}catch(const std::exception& e){menu_.notice(e.what());}};return r;}
     void save(){settings_.mono=false;std::string error;if(!atomic_write(preferences_/"saturn-settings.ini",settings_.encode(),error))throw std::runtime_error(error);}
     void gain(){if(audio_&&!SDL_SetAudioStreamGain(audio_,settings_.muted?0:settings_.volume/100.0f))throw std::runtime_error(SDL_GetError());}
+    alpha::shell::FullscreenShortcut fullscreenShortcut_;
     void fullscreen(){const bool value=!settings_.fullscreen;if(!SDL_SetWindowFullscreen(window_,value))throw std::runtime_error(SDL_GetError());settings_.fullscreen=value;save();}
     void screen(){settings_.original=!settings_.original;session_->screen(settings_.original?384:512);save();}
     void powerMeter(){
@@ -100,7 +103,10 @@ class Desktop {
         session_->maxMeter(next);
     }
     void controlsSave(){std::string error;if(!input_.save(preferences_/"controllers.ini",error))throw std::runtime_error(error);}
+    alpha::DisplayPrefs display_;
     Page page(std::string_view id){
+        if(id=="filters")return display_.page(menu_,[this]{settings_.integerPixels=false;if(!settings_.original)screen();else save();},!settings_.original);
+
         if(id==alpha::exitGamePageId)return alpha::exitGamePage(menu_,[this]{stop();});
         Page p;
         if(id=="root"||id=="pause"){
@@ -112,13 +118,14 @@ class Desktop {
             p.rows.push_back(choice("power-meter","POWER METER",[this]{return maxMeter_?"ALPHA 3 MAX":"SATURN";},[this](int){powerMeter();}));
         }else if(id=="video"){
             p.title="VIDEO OPTIONS";p.description="NATIVE CANVAS / USER CONTROLLED FILTERING";
-            p.rows.push_back(choice("screen","SCREEN FORMAT",[this]{return settings_.original?"4:3 / 384 x 224":"16:9 / 512 x 224";},[this](int){screen();}));
-            p.rows.push_back(choice("integer","INTEGER PIXELS",[this]{return settings_.integerPixels?"ON":"OFF";},[this](int){settings_.integerPixels=!settings_.integerPixels;save();}));
-            p.rows.push_back(choice("filter","FILTER",[this]{return alpha::videoFilterNames[unsigned(settings_.filter)];},[this](int d){settings_.filter=alpha::VideoFilter((unsigned(settings_.filter)+(d<0?4:1))%5);save();}));
+            p.rows.push_back(choice("screen","SCREEN FORMAT",[this]{return settings_.original?"4:3 / 384 x 224":"16:9 / 512 x 224";},[this](int){display_.clearFill();screen();}));
+            p.rows.push_back(choice("integer","INTEGER PIXELS",[this]{return settings_.integerPixels?"ON":"OFF";},[this](int){display_.clearFill();settings_.integerPixels=!settings_.integerPixels;save();}));
+            p.rows.push_back(alpha::DisplayPrefs::link(menu_));
             p.rows.push_back(choice("fullscreen","FULLSCREEN",[this]{return settings_.fullscreen?"ON":"OFF";},[this](int){fullscreen();}));
             p.rows.push_back(choice("fps","FPS COUNTER / F10",[this]{return showFps_?"ON":"OFF";},[this](int){showFps_=!showFps_;}));
             auto sync=choice("vsync","VSYNC",[this]{return sync_?(settings_.vsync?"ON":"OFF"):"UNAVAILABLE";},[this](int){if(!SDL_SetRenderVSync(renderer_,!settings_.vsync))throw std::runtime_error(SDL_GetError());settings_.vsync=!settings_.vsync;save();});sync.enabled=[this]{return sync_;};p.rows.push_back(sync);
             p.rows.push_back(choice("bezel","BEZEL ART",[this]{return settings_.bezel?"ON":"OFF";},[this](int){settings_.bezel=!settings_.bezel;save();}));
+            alpha::DisplayPrefs::guard(p.rows.back(),display_.allowArt(!settings_.original));
         }else if(id=="audio"){
             p.title="AUDIO OPTIONS";p.description=audio_?"44.1 KHZ / STEREO":"NO AUDIO OUTPUT DEVICE";
             p.rows.push_back(choice("volume","MASTER VOLUME",[this]{return std::to_string(settings_.volume)+"%";},[this](int d){settings_.volume=std::clamp(int(settings_.volume)+(d<0?-5:5),0,100);gain();save();}));
@@ -139,6 +146,7 @@ class Desktop {
     void events(double dt){
         bool before=menu_.is_open();SDL_Event e;
         while(SDL_PollEvent(&e)){
+            if(fullscreenShortcut_.handle(e,[&]{fullscreen();}))continue;
             if(e.type==SDL_EVENT_QUIT){if(!stopping_)alpha::requestGameExit(menu_);continue;}
             auto mapped=input_.event(e);
             if(e.type==SDL_EVENT_WINDOW_FOCUS_LOST){
@@ -177,13 +185,14 @@ class Desktop {
         if(presentation_.rasterIntro()){mode=alpha::DisplayMode::Authentic;effectiveWidth=384;}
 #endif
         auto v=alpha::VideoViewport(w,h,effectiveWidth,frameHeight_,mode);
-        if(frameWidth_==384&&settings_.bezel)bezel_.draw(renderer_,w,h,v);
-        constexpr rhk::FilterFlags filters[]{0,rhk::filter_normal2x,rhk::filter_bilinear,rhk::filter_sharp,rhk::filter_crt};
+        v=display_.view(v,w,h,!settings_.original);
+
 #ifdef ALPHA_SATURN_D3D11
-        presentation_.draw({float(v.x),float(v.y),float(v.width),float(v.height)},filters[unsigned(settings_.filter)]);
+        presentation_.draw({float(v.x),float(v.y),float(v.width),float(v.height)},display_.flags);
 #else
-        presentation_.draw({0,0,float(frameWidth_),float(frameHeight_)},{float(v.x),float(v.y),float(v.width),float(v.height)},filters[unsigned(settings_.filter)]);
+        presentation_.draw({0,0,float(frameWidth_),float(frameHeight_)},{float(v.x),float(v.y),float(v.width),float(v.height)},display_.flags);
 #endif
+        if(settings_.bezel&&!menu_.active()&&display_.allowArt(!settings_.original)&&frameWidth_==384)bezel_.draw(renderer_,w,h,v);
         if(menu_.active())overlay_.draw(menu_);
         if(showFps_&&!menu_.active())overlay_.canvas([this](auto& painter){char label[48];if(measuredFps_>0)std::snprintf(label,sizeof(label),"%.2f FPS",measuredFps_);else std::snprintf(label,sizeof(label),"-- FPS");painter.rect(1740,16,160,40,0x10141cce);painter.text(label,1754,20,0xffffffff,true);});
         if(current_.saving||stopping_)overlay_.canvas([this](auto& painter){if((SDL_GetTicks()/400)%2||stopping_)painter.text("Please do not turn off your system while the save access indicator is blinking.",42,1016,0xffffffff,true);});
@@ -214,6 +223,7 @@ public:
 #endif
         alpha::saturn::startup::mainStage("controller preferences");std::string error;input_.load(preferences_/"controllers.ini",error);
         std::ifstream file(preferences_/"saturn-settings.ini",std::ios::binary|std::ios::ate);
+        display_.load(preferences_,"saturn",settings_.filter);
         if(file){if(file.tellg()<0||file.tellg()>4096)throw std::runtime_error("Invalid Saturn preferences");std::string text(std::size_t(file.tellg()),'\0');file.seekg(0);file.read(text.data(),text.size());if(!file)throw std::runtime_error("Cannot read Saturn preferences");settings_=alpha::PresentationOptions::decode(text);}
         settings_.mono=false;frameWidth_=settings_.original?384:512;
         alpha::saturn::startup::mainStage("window configuration");if(!SDL_SetWindowSize(window_,settings_.windowWidth,settings_.windowHeight))throw std::runtime_error(SDL_GetError());
@@ -330,9 +340,9 @@ int main(int argc,char** argv){
             if(options.disc.empty()){alpha::saturn::startup::mainStage("game file dialog");auto selected=alpha::saturn::files::choose(nullptr,data,options.preferences);if(!selected){alpha::crash::finish();SDL_Quit();return 0;}options.disc=*selected;}
         }
 #ifdef ALPHA_SATURN_DIAGNOSTIC_LABEL
-        window=SDL_CreateWindow((std::string(options.english?"Street Fighter Alpha 3":"Street Fighter Zero 3")+" / Alpha Anthology / " ALPHA_SATURN_DIAGNOSTIC_LABEL).c_str(),1920,1080,SDL_WINDOW_RESIZABLE);
+        window=SDL_CreateWindow(alpha::shell::title,1920,1080,SDL_WINDOW_RESIZABLE);
 #else
-        window=SDL_CreateWindow(options.english?"Street Fighter Alpha 3 / Alpha Anthology":"Street Fighter Zero 3 / Alpha Anthology",1920,1080,SDL_WINDOW_RESIZABLE);
+        window=SDL_CreateWindow(alpha::shell::title,1920,1080,SDL_WINDOW_RESIZABLE);
 #endif
         if(!window)throw std::runtime_error(SDL_GetError());
 #ifdef ALPHA_SATURN_D3D11

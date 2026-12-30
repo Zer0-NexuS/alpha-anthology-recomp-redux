@@ -102,6 +102,10 @@ namespace {
             out[4 + 2 * n] = l.scroll[n][0];
             out[5 + 2 * n] = l.scroll[n][1];
         }
+        // The finishing plate samples 384x168 centered on the original
+        // 384x224 image. The shader already uses x*3/4 on this layer.
+        if (out[31] & 16u)
+            out[9] = static_cast<uint32_t>(int(l.scroll[2][1]) + 28 + int(line)*3/4 - int(line));
         out[3] = l.rows;
         out[10] = l.rowOffset;
         out[11] = l.videoControl;

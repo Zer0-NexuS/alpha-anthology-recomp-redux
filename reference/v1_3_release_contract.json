@@ -1,0 +1,43 @@
+{
+  "version": "Street Fighter Alpha Anthology v1.3",
+  "players": {
+    "AlphaAnthology.exe": "205e80ad88831c0e50f097d92e9ed6bff8c8a567f92e1859b4d2cc49729092ec",
+    "AlphaDreamcast.exe": "9d9da6ef720f6320f77992524a1f831ee810a47a59d78b38f8b4a43e843d9fe5",
+    "AlphaMax.exe": "9e9d65a3a82d7c0751f7f3895dff5d251df94796e1540429bfc8a3bc877d664b",
+    "AlphaNaomi.exe": "3e802d52d86b97553e11f4be34f461d46ef539a85ab60c059292aa673c5ec6ec",
+    "AlphaPublicity.exe": "fe27ea08460501116ca383c9ccc3c79077f6636f80d62cdb6e36e3de48a72ad3",
+    "AlphaSaturn.exe": "c88dd45862b1ae36e654dde705ebcd01b3e3bf03893ef058b4a67d06807d7c21",
+    "data/handheld/retroarch/retroarch.exe": "81c11b6f24932bf7918f05eee8928035bff3887335fd2a081507c75e9d94d06a",
+    "SDL3.dll": "66dd7dd2fdf956c0809f9afc0f325349bfbe80654cf6c46f990b2ecf8cf042fe"
+  },
+  "online_id": "4052a88c4d48a89eb21ff52b9699b6ce5372986d262738c91ecd9d3e92c97c79",
+  "intro_sha256": "3b5c72d6ec6b10b009cebb3f7b9b068c222acb4501015041cde898d5a542a91a",
+  "previous_contract_sha256": "661197c7c212d1e56c4c3f48a5675a9038ccac6a0be58f473efa5075920dc7d0",
+  "regression_scenarios": [
+    "Alpha 3 lethal super KO in 4:3 and 16:9",
+    "MIX cold title, ranking and extended attract playback",
+    "Publicity super KO backdrop in USA and Japan, 4:3 and 16:9",
+    "Saturn Alpha 3 MAX meter component identity",
+    "HYPER MAX 37 names both sides and authentic mode unchanged",
+    "HYPER MAX KO and timeout results for either human side",
+    "HYPER post-KO nonzero music fade keeps looping",
+    "HYPER MAX Upper cloud-stage native library selection",
+    "Original Upper and HYPER MAX stage selector masks",
+    "HYPER MAX four added fighters on the native post-VS record roster, safe forty-slot counter indexing and save/load",
+    "HYPER MAX all four added fighters on P1/P2 in both aspects, full corner jumps, attacks and KO/result transitions",
+    "Palette-aware fighter classification preserves original ROUND/KO matte aliases",
+    "MIX: 25 bounded original object/effect/character dispatch tables, 9073 callback targets and signed shared-state offsets",
+    "MIX: 120000 cold/attract fields, 12000 interactive fields in each aspect, 28 stages and 150 pixel-identical baseline captures",
+    "MIX: missing generated handlers, truncated effect tables, omitted character tables and older AOT caches are rejected",
+    "MIX: bounded adjacent service tables F7CA8/F7DA9/F7EC11 and the original47-entry reset/exception vector block",
+    "MIX:13 complete service-menu routes, including settings changes, Memory Check and Save & Exit; native104CC and1440 execute",
+    "MIX:8400 targeted VS fields/320 calls to041E86;120000 attract fields;12000 gameplay fields per aspect;150 stage/startup frames pixel-identical",
+    "Gold VS Z wipe: all27 mask frames cover512 columns; incoming world-map text and223 surrounding frames unchanged; state/VRAM/audio identical",
+    "Startup preferences, Alt+Enter, skip isolation and Media Foundation audio/video playback",
+    "Per-game filters, bezel lockout, fullscreen and handheld window recreation",
+    "Original 480 and 384x224 Dreamcast dialogue, boot logo and battle stability",
+    "Widescreen stage travel, HUD, KO and finisher backgrounds across supported editions"
+  ],
+  "windows_target_playthrough": "pending",
+  "release_promoted": false
+}

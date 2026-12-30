@@ -1,4 +1,5 @@
 #include "max_runtime.h"
+#include "max_video_output.h"
 #include "max_psp_firmware.h"
 #include <psprecomp/hle.h>
 #include <psprecomp/render.h>
@@ -10,6 +11,8 @@ int alpha_max_runtime_prepare(const uint8_t *image, size_t size, const char *fil
     if (!image || size != 2969492 || !files || !save_root || psp_mem_init()) return -1;
     psp_cpu_reset();
     if (psp_mem_write_block(0x08804000u, image, (uint32_t)size)) return -1;
+    /* Apply the same verified startup labels as the native replay before any guest task reads them. */
+    if (alpha_max_video_patch_labels()) return -1;
     psp_hle_init();
     psp_render_force_nearest(1);
     psp_io_set_root(files);

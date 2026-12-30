@@ -11,12 +11,15 @@ def main():
     parser.add_argument('--mix-aot-receipt',type=Path)
     args=parser.parse_args()
     sources={ROOT/'tools/prepare_gemfighter_widescreen.py',
-             ROOT/'tools/prepare_hyper_max_stage_data.py',ROOT/'tools/prepare_hyper_max_results.py'}
+             ROOT/'tools/prepare_hyper_max_stage_data.py',ROOT/'tools/prepare_hyper_max_results.py',
+             ROOT/'tools/prepare_hyper_max_music.py'}
     for directory in ['src','third_party/cps2recomp','third_party/RecompHostKit/src','third_party/RecompHostKit/include']:
         sources.update(p for p in (ROOT/directory).rglob('*') if p.suffix in {'.h','.hpp','.cpp','.c'} and p.name!='online_build_id.h')
     for directory in (ROOT/'cache/aot').iterdir():
         if directory.name in {'max','naomi','saturn'} or directory.name.endswith('_linked'):continue
         sources.update(p for p in directory.rglob('*') if p.suffix in {'.cpp','.c','.h'})
+    sources.update((ROOT/'PrivateRestore/CurrentNative/upper_finisher_sound').glob('z80_*'))
+    sources.add(ROOT/'tools/generate_max_native_layout.py')
     digest=hashlib.sha256();records=[]
     for p in sorted(sources):
         name=p.relative_to(ROOT).as_posix();data=p.read_bytes();sha=hashlib.sha256(data).digest()

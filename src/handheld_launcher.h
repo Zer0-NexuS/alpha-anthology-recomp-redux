@@ -1,5 +1,6 @@
 #pragma once
-#include "handheld_profile.h"
+#include "handheld_video.h"
+#include "window_shortcut.h"
 #include <SDL3/SDL.h>
 #include <sodium.h>
 #include <array>
@@ -73,6 +74,15 @@ public:
     bool drivesForeground(){
         const HWND window=gameWindow();
         if(!window)return false;
+        // The runtime recreates its top-level window on a mode switch.
+        // Only address the window owned by this launcher’s child process.
+        wchar_t label[192]={};
+        GetWindowTextW(window,label,192);
+        if(std::wstring_view(label)!=shell::titleW){
+            DWORD_PTR result=0;
+            SendMessageTimeoutW(window,WM_SETTEXT,0,reinterpret_cast<LPARAM>(shell::titleW),
+                SMTO_ABORTIFHUNG|SMTO_BLOCK,25,&result);
+        }
         if(controlledWindow_!=window){
             if(const HMENU system=GetSystemMenu(window,FALSE)){
                 EnableMenuItem(system,SC_CLOSE,MF_BYCOMMAND|MF_GRAYED);
@@ -98,10 +108,16 @@ public:
         const auto runtime=data/"retroarch",content=data.parent_path()/p.key/(std::string("game.")+p.extension),prefs=user/"handheld"/p.key;
         validateContent(content,p);
         for(const char *folder:{"saves","states","screenshots","system"})std::filesystem::create_directories(prefs/folder);
-        const auto layout=handheldLayout(p,width,height);
-        write(prefs/"overlay.cfg",handheldOverlayConfig(p,layout,runtime));write(prefs/"retroarch.cfg",handheldConfig(p,layout,runtime,prefs,muted));
+        DisplayPrefs video;
+        video.load(user,p.key,p.lcd?VideoFilter::Nearest:VideoFilter::Normal2x);
+        const auto layout=gameLayout(p,width,height,video);
+        if(video.configured){
+            write(prefs/"x4.glsl",portableFilter(video.flags));
+            write(prefs/"x4.glslp",portablePreset());
+        }
+        write(prefs/"overlay.cfg",handheldOverlayConfig(p,layout,runtime));write(prefs/"retroarch.cfg",portableConfig(p,layout,runtime,prefs,muted,video));
         std::vector<std::string> text{handheldPath(executable(runtime)),"--config",handheldPath(prefs/"retroarch.cfg"),
-            "--set-shader",p.lcd?handheldPath(runtime/"shaders/handheld/lcd3x.glslp"):std::string{},"--verbose","--log-file",handheldPath(prefs/"retroarch.log"),
+            "--set-shader",video.configured?handheldPath(prefs/"x4.glslp"):p.lcd?handheldPath(runtime/"shaders/handheld/lcd3x.glslp"):std::string{},"--verbose","--log-file",handheldPath(prefs/"retroarch.log"),
             "--libretro",handheldPath(core(runtime,p))};
         text.insert(text.end(),extra.begin(),extra.end());text.push_back(handheldPath(content));std::vector<const char *> args;
         for(const auto &s:text)args.push_back(s.c_str());args.push_back(nullptr);

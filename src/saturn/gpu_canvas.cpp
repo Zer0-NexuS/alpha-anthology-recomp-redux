@@ -1,5 +1,8 @@
 // Ordered GPU input capture. This file never decodes a texture or draws pixels.
 #include "gpu_capture.h"
+extern "C" {
+#include "stage_decor_layout.h"
+}
 #include "gpu_frame.h"
 extern "C" {
 #include "viewport.h"
@@ -36,7 +39,7 @@ struct alpha_saturn_canvas {
  std::array<Portrait,2> selectionPortraits;
  Portrait quoteTicker;
  std::vector<std::pair<unsigned,unsigned>> quoteContainers;
- struct Ribbon {unsigned batch,base,count;int grid,phase,lo,hi;bool valid=true;saturn_vk_vdp1_op cell;};
+ struct Ribbon {unsigned batch,base,count;int grid,phase,lo,hi;bool valid=true;saturn_vk_vdp1_op cell;unsigned insert=0;uint64_t occupied=0;};
  std::vector<Ribbon> roundRibbons;
  struct Mask {unsigned batch,target;int lo=99999,hi=-99999,top=99999,bottom=-99999;std::vector<unsigned> commands;};
  std::vector<Mask> transitionMasks;
@@ -75,15 +78,25 @@ void finishLayouts(alpha_saturn_canvas *c){
   commands.insert(commands.end(),extension,extension+count);
  }
  c->quoteContainers.clear();
- for(const auto& row:c->roundRibbons){
-  if(!row.valid||row.hi-row.lo+1<384)continue;
+ // Finish each KNOCK OUT row at its own depth. The source can wrap
+ // either end or omit individual cells. A span alone cannot detect holes.
+ // Insert in reverse order so earlier batch offsets remain valid.
+ for(auto it=c->roundRibbons.rbegin();it!=c->roundRibbons.rend();++it){
+  const auto& row=*it;
+  const bool knockout=row.count==6;
+  if(!row.valid||row.hi-row.lo+1<(knockout?192:384))continue;
+  auto& commands=c->pending.batches[row.batch].native;
+  std::array<saturn_vk_vdp1_op,33> missing;
+  unsigned size=0;
   for(int x=row.grid?row.grid-16:0;x<int(c->width);x+=16){
-   if(x>=row.lo&&x<=row.hi)continue;
-   auto cell=row.cell;int index=((row.phase+(x-row.grid)/16)%int(row.count)+int(row.count))%int(row.count);
+   const int column=(x-row.grid)/16;
+   if(knockout?(row.occupied&(UINT64_C(1)<<(column+1))):(x>=row.lo&&x<=row.hi))continue;
+   auto cell=row.cell;int index=((row.phase+column)%int(row.count)+int(row.count))%int(row.count);
    cell.chr=row.base+unsigned(index)*128u;cell.flip|=12u<<20;
    int delta=x-cell.xy[0];for(unsigned n=0;n<8;n+=2)cell.xy[n]+=delta;
-   c->pending.batches[row.batch].native.push_back(cell);
+   missing[size++]=cell;
   }
+  commands.insert(knockout?commands.begin()+row.insert:commands.end(),missing.begin(),missing.begin()+size);
  }
  c->roundRibbons.clear();
 }
@@ -179,6 +192,8 @@ int enqueue(void *data,const saturn_vk_vdp1_op *input)noexcept{
     mask->lo=std::min(mask->lo,adjusted.xy[0]);mask->hi=std::max(mask->hi,adjusted.xy[2]);mask->top=std::min(mask->top,adjusted.xy[1]);mask->bottom=std::max(mask->bottom,adjusted.xy[5]);mask->commands.push_back(unsigned(batch.native.size()));
    }
    batch.native.push_back(adjusted);
+   saturn_vk_vdp1_op caveLeft[64];unsigned caveLeftCount=alpha_saturn_cave_left_extensions(c->machine,c->width,&adjusted,caveLeft);
+   batch.native.insert(batch.native.end(),caveLeft,caveLeft+caveLeftCount);
    if(map){saturn_vk_vdp1_op extensions[4];const unsigned count=alpha_saturn_map_line_extensions(&adjusted,extensions);batch.native.insert(batch.native.end(),extensions,extensions+count);}
    if(c->roundScene){saturn_vk_vdp1_op extensions[4];unsigned count=alpha_round_backing_extensions(c->machine,&batch.native.back(),extensions);batch.native.insert(batch.native.end(),extensions,extensions+count);}
    if(c->outcomeScene==ALPHA_OUTCOME_QUOTE)c->quoteContainers.emplace_back(unsigned(c->pending.batches.size()-1),unsigned(batch.native.size()-1));
@@ -186,8 +201,15 @@ int enqueue(void *data,const saturn_vk_vdp1_op *input)noexcept{
     unsigned at=unsigned(c->pending.batches.size()-1);int grid=(adjusted.xy[0]%16+16)%16;
     int phase=(int((adjusted.chr-base)/128u)-(adjusted.xy[0]-grid)/16)%int(count);phase=(phase+int(count))%int(count);
     auto row=std::find_if(c->roundRibbons.begin(),c->roundRibbons.end(),[&](const auto& r){return r.batch==at&&r.base==base&&r.cell.target==adjusted.target&&r.cell.colr==adjusted.colr&&r.cell.xy[1]==adjusted.xy[1];});
-    if(row==c->roundRibbons.end())c->roundRibbons.push_back({at,base,count,grid,phase,adjusted.xy[0],adjusted.xy[2],true,adjusted});
-    else {row->valid&=row->grid==grid&&row->phase==phase;row->lo=std::min(row->lo,adjusted.xy[0]);row->hi=std::max(row->hi,adjusted.xy[2]);}
+    if(row==c->roundRibbons.end()){
+     c->roundRibbons.push_back({at,base,count,grid,phase,adjusted.xy[0],adjusted.xy[2],true,adjusted,unsigned(batch.native.size())});
+     row=c->roundRibbons.end()-1;
+    }else{
+     row->valid&=row->grid==grid&&row->phase==phase;
+     row->lo=std::min(row->lo,adjusted.xy[0]);row->hi=std::max(row->hi,adjusted.xy[2]);
+    }
+    const int bit=1+(adjusted.xy[0]-grid)/16;
+    if(bit>=0&&bit<=32)row->occupied|=UINT64_C(1)<<bit;
    }}
    if(c->versusScene){saturn_vk_vdp1_op bars[4];unsigned count=alpha_versus_bar_extensions(&adjusted,bars);batch.native.insert(batch.native.end(),bars,bars+count);}
    if(c->selectionTitlePeriod&&adjusted.chr>=0x2c880u&&adjusted.chr<=0x2e080u){
@@ -215,7 +237,12 @@ void parameters(alpha_saturn_canvas *c,GpuFrame& f){
  // Original 4:3 intro: no shot-specific sprite movement or background zoom.
  f.params[790]=f.params[791]=0;
  f.params[789]=alpha_saturn_scene_layout(s,c->width,f.params[788]!=0);
- alpha_saturn_background_travel_params(s,c->width,f.params.data());
+ if(alpha_saturn_finish_plate(s,c->width)){
+  // The complete 384-column effect replaces the stage's NBG1. Clear
+  // the stage-specific scroll parameters for this presentation only.
+  f.params[790]=1u;
+  for(unsigned i=793;i<800;++i)f.params[i]=0;
+ }else alpha_saturn_background_travel_params(s,c->width,f.params.data());
  unsigned scr=s->vdp2_reg[0x9a/2],cursor=0;f.params[262]=((s->vdp2_reg[0x9c/2]&7u)<<17)|(((s->vdp2_reg[0x9e/2]>>1)&0x7fffu)<<2);
  auto slotHas=[&](unsigned slot,unsigned code){for(unsigned bank=0;bank<4;++bank){unsigned reg=0x10+bank*4+(slot/4)*2;if(((s->vdp2_reg[reg/2]>>((3-(slot%4))*4))&15)==code)return true;}return false;};
  for(unsigned slot=0;slot<8;++slot){if((scr&1)&&slotHas(slot,12)){f.params[264]=cursor|((slot>=3u)<<20)|((slot>=2u)<<21);cursor+=4;}if((scr&0x100)&&slotHas(slot,13)){f.params[265]=cursor|((slot>=3u)<<20);cursor+=4;}}f.params[263]=cursor;

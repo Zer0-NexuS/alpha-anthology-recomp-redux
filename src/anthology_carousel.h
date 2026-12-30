@@ -34,15 +34,16 @@ inline constexpr std::array collectionCards{
 inline constexpr unsigned alpha3CardIndex=5;
 inline constexpr CollectionCard mixCard{"sfz3mix","STREET FIGHTER ZERO 3 MIX","sfz3mix",0,true};
 inline constexpr unsigned menuSettings=collectionCards.size(),menuQuit=menuSettings+1,
-    menuTraining=menuSettings+2,menuControllers=menuSettings+3,menuStart=menuSettings+4;
-inline constexpr std::array<unsigned,5> menuActions{menuTraining,menuSettings,menuControllers,menuStart,menuQuit};
+    menuTraining=menuSettings+2,menuControllers=menuSettings+3,menuStart=menuSettings+4,menuStartup=menuSettings+5;
+inline constexpr std::array<unsigned,6> menuActions{menuTraining,menuSettings,menuControllers,menuStartup,menuStart,menuQuit};
 
 struct CarouselFooterAction { unsigned id; std::string_view name; float center, width; };
 inline constexpr std::array carouselFooter{
-    CarouselFooterAction{menuTraining,"Training",-445,185},
-    CarouselFooterAction{menuSettings,"Game Settings",-135,250},
-    CarouselFooterAction{menuControllers,"Controller Settings",240,330},
-    CarouselFooterAction{menuStart,"Start Game",675,220}
+    CarouselFooterAction{menuTraining,"Training",-471,165},
+    CarouselFooterAction{menuSettings,"Game Settings",-223,240},
+    CarouselFooterAction{menuControllers,"Controller Settings",113,330},
+    CarouselFooterAction{menuStartup,"Startup",420,150},
+    CarouselFooterAction{menuStart,"Start Game",688,220}
 };
 
 class AnthologyCarousel {

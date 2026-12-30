@@ -1,16 +1,16 @@
 {
   "offline_only": true,
-  "compiler_sha256": "14700be3c3508ff46429f5fc4175d7e7117ab6290133791982a6daee67359fe7",
+  "compiler_sha256": "e20a57a4e903d04750243939a6a30a525f3aeb37ed9c9c93bbc16efc48ae4a5b",
   "flags": [
     "-O",
     "-Ithird_party/cps2recomp/video/shaders"
   ],
   "source": "src/publicity/shaders/layers.frag",
-  "source_sha256": "cdfc0d2e3437017427f2550ebb2237d2d79c989d34b63f2e0f7a397b9ef357cb",
+  "source_sha256": "01a9ef9b954addc3b0b6f4313220a4eafd7febfb55006eb8ba7e966121de2005",
   "common_source": "third_party/cps2recomp/video/shaders/common.glsl",
   "common_sha256": "02cd56908baee39a1f289089a8be5c143caa965fa04c352140a3dcb74d6e7154",
-  "spirv_sha256": "429a632be6e69b8e86e297d8253b162f27eed49196554f509a24b2285a1666e4",
-  "bytes": 105496,
-  "embedded_header_sha256": "5a6c991903dc79ccd016ffa20758d9d9ed813ba0dffaa8fd088dd66f13e1cb76",
+  "spirv_sha256": "7bae030d34a91ec63fa00b78f65f553f1a822d3afe1266192e448022afe977ca",
+  "bytes": 156628,
+  "embedded_header_sha256": "8dda8b43a996c97de3c84cd5a23a128118f020d8113928840ee50fb91f6a158e",
   "windows_backend": "SDL GPU / Vulkan"
 }

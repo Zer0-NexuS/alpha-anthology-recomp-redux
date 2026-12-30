@@ -34,13 +34,13 @@ inline BezelSurface LoadBezelSurface() {
 
 class BezelArt {
     std::unique_ptr<SDL_Texture,decltype(&SDL_DestroyTexture)> texture_{nullptr,SDL_DestroyTexture};
-    bool loaded_=false;
+    Uint64 nextAttempt_=0;
 public:
     void draw(SDL_Renderer* renderer,int width,int height,Viewport game) {
         const auto panels=BezelPanels(width,height,game);
         if (panels[0].w<=0) return;
-        if (!loaded_) {
-            loaded_=true;
+        if (!texture_ && SDL_GetTicks()>=nextAttempt_) {
+            nextAttempt_=SDL_GetTicks()+2000;
             if (const auto surface=LoadBezelSurface()) texture_.reset(SDL_CreateTextureFromSurface(renderer,surface.get()));
         }
         if (!texture_) return;

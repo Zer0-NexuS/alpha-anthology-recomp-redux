@@ -1,4 +1,5 @@
 #pragma once
+#include "../display_prefs.h"
 #include "../bezel_art.h"
 #include "../presentation_options.h"
 #include "../video_viewport.h"
@@ -22,13 +23,13 @@ class Presentation {
     SDL_GPUSampler* sampler_=nullptr;
     SDL_GPUTexture* output_=nullptr;
     SDL_GPUTexture* bezel_=nullptr;
-    bool bezelLoaded_=false;
+    Uint64 nextBezelAttempt_=0;
     unsigned width_=0,height_=0;
     bool drawBezel(SDL_GPUCommandBuffer* commands,Viewport view){
         const auto panels=BezelPanels(width_,height_,view);
         if(panels[0].w<1||panels[0].h<1)return false;
-        if(!bezelLoaded_){
-            bezelLoaded_=true;
+        if(!bezel_&&SDL_GetTicks()>=nextBezelAttempt_){
+            nextBezelAttempt_=SDL_GetTicks()+2000;
             const auto image=LoadBezelSurface();
             if(!image)return false;
             BezelSurface surface(SDL_ConvertSurface(image.get(),SDL_PIXELFORMAT_RGBA32),SDL_DestroySurface);
@@ -94,7 +95,7 @@ public:
     ~Presentation(){close();}
     void close(){if(output_)SDL_ReleaseGPUTexture(device_,output_);if(bezel_)SDL_ReleaseGPUTexture(device_,bezel_);if(sampler_)SDL_ReleaseGPUSampler(device_,sampler_);if(pipeline_)SDL_ReleaseGPUGraphicsPipeline(device_,pipeline_);output_=nullptr;bezel_=nullptr;sampler_=nullptr;pipeline_=nullptr;}
     SDL_GPUTexture* draw(SDL_GPUCommandBuffer* commands,SDL_GPUTexture* source,unsigned sourceWidth,unsigned sourceHeight,
-                         unsigned outputWidth,unsigned outputHeight,const PresentationOptions& options){
+                         unsigned outputWidth,unsigned outputHeight,const PresentationOptions& options,const DisplayPrefs* display=nullptr){
         if(!source||!sourceWidth||!sourceHeight||!outputWidth||!outputHeight)throw std::runtime_error("Invalid PUBLICITY presentation dimensions");
         if(width_!=outputWidth||height_!=outputHeight){
             if(output_)SDL_ReleaseGPUTexture(device_,output_);
@@ -104,13 +105,14 @@ public:
             output_=SDL_CreateGPUTexture(device_,&image);if(!output_)throw std::runtime_error(SDL_GetError());
         }
         const auto mode=presentationMode(sourceWidth,options);
-        const auto view=VideoViewport(outputWidth,outputHeight,sourceWidth,sourceHeight,mode);
-        const bool hasBezel=options.original&&options.bezel&&drawBezel(commands,view);
+        auto view=VideoViewport(outputWidth,outputHeight,sourceWidth,sourceHeight,mode);
+        if(display)view=display->view(view,outputWidth,outputHeight,!options.original);
+        const bool hasBezel=options.bezel&&options.original&&(!display||!display->fill)&&drawBezel(commands,view);
         SDL_GPUColorTargetInfo target{};target.texture=output_;target.load_op=hasBezel?SDL_GPU_LOADOP_LOAD:SDL_GPU_LOADOP_CLEAR;target.store_op=SDL_GPU_STOREOP_STORE;target.clear_color={0,0,0,1};
         auto* pass=SDL_BeginGPURenderPass(commands,&target,1,nullptr);if(!pass)throw std::runtime_error(SDL_GetError());
         SDL_GPUViewport viewport{float(view.x),float(view.y),float(view.width),float(view.height),0,1};SDL_SetGPUViewport(pass,&viewport);
         SDL_BindGPUGraphicsPipeline(pass,pipeline_);SDL_GPUTextureSamplerBinding binding{source,sampler_};SDL_BindGPUFragmentSamplers(pass,0,&binding,1);
-        std::array<unsigned,8> constants{sourceWidth,sourceHeight,unsigned(std::lround(view.width)),unsigned(std::lround(view.height)),unsigned(options.filter),options.scanlines,unsigned(std::clamp(std::floor(std::min(view.width/sourceWidth,view.height/sourceHeight)),1.,8.)),0};
+        std::array<unsigned,8> constants{sourceWidth,sourceHeight,unsigned(std::lround(view.width)),unsigned(std::lround(view.height)),display?display->flags:DisplayPrefs::migrate(options.filter),options.scanlines,unsigned(std::clamp(std::floor(std::min(view.width/sourceWidth,view.height/sourceHeight)),1.,8.)),0};
         SDL_PushGPUFragmentUniformData(commands,0,constants.data(),sizeof(constants));SDL_DrawGPUPrimitives(pass,3,1,0,0);SDL_EndGPURenderPass(pass);return output_;
     }
 };

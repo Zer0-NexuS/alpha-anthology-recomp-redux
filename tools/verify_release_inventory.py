@@ -7,7 +7,7 @@ import json
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
-CONTRACT = ROOT/'reference/rc123_release_contract.json'
+CONTRACT = ROOT/'reference/v1_3_release_contract.json'
 
 
 def sha(path):

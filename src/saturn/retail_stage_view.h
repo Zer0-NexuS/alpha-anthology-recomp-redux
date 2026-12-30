@@ -10,13 +10,13 @@ typedef struct {
 static const alpha_saturn_stage_view alpha_saturn_stage_views[] = {
     {0xc13d5745u, 496, 500}, // Ryu
     {0xe95fdf96u, 336, 468}, // E. Honda
-    {0xd9b3d3d2u, 432, 448}, // Blanka
+    {0xd9b3d3d2u, 336, 560}, // Blanka
     {0x2e7bc09du, 396, 504}, // Chun-Li
     {0x1f1cc7cbu, 376, 536}, // Dhalsim
     {0xe0cbcf19u, 344, 532}, // Sagat
     {0x1bfdea7bu, 420, 468}, // Cammy
     {0x71d9ce8fu, 372, 528}, // Charlie
-    {0x543fd016u, 352, 392}, // Akuma and Evil Ryu
+    {0x543fd016u, 336, 560}, // Akuma/Evil Ryu: terrain bounds; distant ceiling moves independently
     {0x1da530b5u, 352, 560}, // Adon
     {0x51db7208u, 336, 400}, // Gen
     {0x67cf3548u, 432, 472}, // Birdie

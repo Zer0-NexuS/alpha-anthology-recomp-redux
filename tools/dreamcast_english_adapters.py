@@ -3,7 +3,7 @@ import hashlib,json,struct
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 EDITS={2348915362: ('c.r[3] = static_cast<std::uint32_t>(static_cast<std::int32_t>(static_cast<std::int16_t>(alpha::naomi::memory::read16(m,c.r[12])))); c.r[12] += 2;',
-              'c.r[3] = alpha::naomi::memory::read8(m,c.r[12]++);'),
+              'c.r[3] = alpha::naomi::memory::read8(m,c.r[12]++); c.r[3] = alpha::dreamcast::english_line_inset(alpha::naomi::memory::read32(m,alpha::naomi::memory::read32(m,c.r[15])+44u),c.r[12],c.r[3]);'),
  2348915428: ('c.r[4] = static_cast<std::uint32_t>(static_cast<std::int32_t>(static_cast<std::int16_t>(alpha::naomi::memory::read16(m,c.r[12])))); c.r[12] += 2;',
               'c.r[4] = alpha::naomi::memory::read8(m,c.r[12]++);'),
  2348915472: ('c.fr[3] += c.fr[15];', 'c.fr[3] += 8.0f;'),
@@ -12,9 +12,9 @@ EDITS={2348915362: ('c.r[3] = static_cast<std::uint32_t>(static_cast<std::int32_
  2348915560: ('c.r[0] &= 240u;', 'c.r[0] = (((c.r[0]-1u)>>5)+5u)*16u;'),
  2348915592: ('c.fr[3] += c.fr[13];', 'c.fr[3] += 0.03125f;'),
  2348915646: ('alpha::naomi::memory::write32(m,c.r[2], c.r[0]);', 'alpha::naomi::memory::write32(m,c.r[2], 1004u);'),
- 2348915700: ('c.fr[1] += c.fr[2];', 'c.fr[1] += 8.0f;'),
+ 2348915700: ('c.fr[1] += c.fr[2];', 'c.fr[1] += alpha::dreamcast::english_advance(alpha::naomi::memory::read32(m,alpha::naomi::memory::read32(m,c.r[15])+44u));'),
  2348915720: ('c.r[3] = static_cast<std::uint32_t>(static_cast<std::int32_t>(static_cast<std::int16_t>(alpha::naomi::memory::read16(m,c.r[12])))); c.r[12] += 2;',
-              'c.r[3] = alpha::naomi::memory::read8(m,c.r[12]++);'),
+              'c.r[3] = alpha::naomi::memory::read8(m,c.r[12]++); c.r[3] = alpha::dreamcast::english_line_inset(alpha::naomi::memory::read32(m,alpha::naomi::memory::read32(m,c.r[15])+44u),c.r[12],c.r[3]);'),
  2349227098: ('c.r[0] += static_cast<std::uint32_t>(16);', 'c.r[0] += static_cast<std::uint32_t>(8);'),
  2349227110: ('c.r[2] = static_cast<std::uint32_t>(static_cast<std::int32_t>(static_cast<std::int16_t>(alpha::naomi::memory::read16(m,c.r[5])))); c.r[5] += 2;',
               'c.r[2] = alpha::naomi::memory::read8(m,c.r[5]++);'),

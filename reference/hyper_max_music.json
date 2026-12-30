@@ -1,0 +1,14 @@
+{
+  "program_sha256": "fdfbc649449808864e1fa3f9d4192691a2510c5f35490b9873b3559bc1fd828c",
+  "original_unit": "native_101.cpp",
+  "original_unit_sha256": "283b8b2b33705da02c24adda7eac84ff1bbd895322a5c98e6180371418a989ea",
+  "lookup_index_pc": "0938A8",
+  "original_opcode": "D041",
+  "added_fighters": [
+    38,
+    39,
+    45,
+    46
+  ],
+  "purpose": "Restrict added-fighter selections to a valid original music bank row. Preserve every existing fighter index and original instruction timing."
+}

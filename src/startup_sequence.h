@@ -1,5 +1,10 @@
 #pragma once
 #include "menu_brand.h"
+#include "window_shortcut.h"
+#include <optional>
+#include "startup_timeline.h"
+#include "startup_movie.h"
+#include <fstream>
 #include "../third_party/RecompHostKit/include/recomp_hostkit/overlay_sdl.hpp"
 #include <algorithm>
 #include <array>
@@ -8,37 +13,19 @@
 #include <utility>
 
 namespace alpha {
-enum class StartupStage { Disclaimer, Capcom, Anthology, Selector };
-
-// Time-based presentation; no game simulation, audio clock or saved setting.
-class StartupTimeline {
-    StartupStage stage_=StartupStage::Disclaimer;
-    std::uint64_t elapsed_=0;
-public:
-    static constexpr std::uint64_t second=1000000000,fade=350000000,menuFade=650000000;
-    StartupStage stage()const{return stage_;}
-    static constexpr std::uint64_t duration(StartupStage s){
-        return s==StartupStage::Selector?menuFade:(s==StartupStage::Disclaimer?5:3)*second+2*fade;
-    }
-    bool intro()const{return stage_!=StartupStage::Selector;}
-    bool ready()const{return !intro()&&elapsed_==menuFade;}
-    void advance(std::uint64_t ns){
-        while(ns){auto left=duration(stage_)-elapsed_;auto step=std::min(ns,left);elapsed_+=step;ns-=step;
-            if(elapsed_!=duration(stage_)||!intro())break;
-            stage_=StartupStage(unsigned(stage_)+1);elapsed_=0;
+class StartupSequence {
+    shell::FullscreenShortcut shortcut_;
+    std::optional<bool> liveFullscreen_;
+    void switchDisplay(){
+        if(auto* window=SDL_GetRenderWindow(renderer_)){
+            bool next=!liveFullscreen_.value_or((SDL_GetWindowFlags(window)&SDL_WINDOW_FULLSCREEN)!=0);
+            if(SDL_SetWindowFullscreen(window,next))liveFullscreen_=next;
         }
     }
-    void skip(){if(intro()){stage_=StartupStage(unsigned(stage_)+1);elapsed_=0;}}
-    void beginSelector(){stage_=StartupStage::Selector;elapsed_=0;}
-    float opacity()const{
-        if(!intro())return 1.f-float(elapsed_)/menuFade;
-        return std::clamp(std::min(float(elapsed_)/fade,float(duration(stage_)-elapsed_)/fade),0.f,1.f);
-    }
-};
-
-class StartupSequence {
     SDL_Renderer* renderer_;
-    MenuBrand capcom_,anthology_;
+    MenuBrand anthology_;
+    std::filesystem::path menu_;
+    std::unique_ptr<StartupMovie> movie_;
     rhk::ui::SdlOverlay painter_;
     StartupTimeline timeline_;
     std::set<SDL_Scancode> heldKeys_;
@@ -79,13 +66,15 @@ class StartupSequence {
         SDL_SetTextureAlphaMod(image.texture(),255);
     }
 public:
-    StartupSequence(SDL_Renderer* renderer,const std::filesystem::path& menu):renderer_(renderer),capcom_(renderer,menu,"capcom-logo.rgba"),anthology_(renderer,menu),painter_(renderer){
+    StartupSequence(SDL_Renderer* renderer,const std::filesystem::path& menu,bool video=true):renderer_(renderer),anthology_(renderer,menu),menu_(menu),painter_(renderer),timeline_(video){
         int count=0;auto* ids=SDL_GetGamepads(&count);for(int n=0;n<count;++n)openController(ids[n]);SDL_free(ids);
     }
     ~StartupSequence(){for(auto* pad:controllers_)SDL_CloseGamepad(pad);}
     StartupTimeline& timeline(){return timeline_;}
     const StartupTimeline& timeline()const{return timeline_;}
+    std::optional<bool> liveFullscreen()const{return liveFullscreen_;}
     bool introEvent(const SDL_Event& e){
+        if(shortcut_.handle(e,[this]{switchDisplay();}))return true;
         if(e.type==SDL_EVENT_GAMEPAD_ADDED)openController(e.gdevice.which);
         released(e);
         bool skip=false;
@@ -104,7 +93,6 @@ public:
     void drawIntro(){
         SDL_SetRenderDrawColor(renderer_,0,0,0,255);SDL_RenderClear(renderer_);
         const auto stage=timeline_.stage();const float opacity=timeline_.opacity();
-        if(stage==StartupStage::Capcom)logo(capcom_,1200,360,510,opacity);
         if(stage==StartupStage::Anthology)logo(anthology_,1430,790,505,opacity);
         painter_.canvas([&](auto& p){const auto extent=p.extent();const float cx=extent.w*.5f,top=(extent.h-1080)*.5f;
             if(stage==StartupStage::Disclaimer){
@@ -118,6 +106,18 @@ public:
                 for(unsigned n=0;n<lines.size();++n)centre(p,lines[n],cx,top+394+n*65,color(0xeae9ef,opacity),true);
                 p.rect(cx-655,top+720,1310,2,color(0xffad39,opacity));
             }
+            if(stage==StartupStage::Credits){
+                p.rect(cx-655,top+290,1310,2,color(0xffad39,opacity));
+                centre(p,"ORIGINAL INTRO CREDITS",cx,top+218,color(0xffbd50,opacity));
+                constexpr std::array lines{
+                    "Original Street Fighter Alpha intro artwork and storyboard",
+                    "for Street Fighter Alpha: Warriors' Dreams (1995)",
+                    "by Naoto Kuroshima a.k.a. Bengus.",
+                    "Music by Team \"Oyaji.\""};
+                for(unsigned n=0;n<lines.size();++n)centre(p,lines[n],cx,top+360+n*65,color(0xeae9ef,opacity),true);
+                centre(p,"The following is a fan recreation.",cx,top+655,color(0xeae9ef,opacity),true);
+                p.rect(cx-655,top+720,1310,2,color(0xffad39,opacity));
+            }
             centre(p,"ENTER / A TO SKIP",cx,top+987,color(0x9699a7,opacity),true);
         });
     }
@@ -129,9 +129,24 @@ public:
         auto previous=SDL_GetTicksNS();
         while(timeline_.intro()){
             auto now=SDL_GetTicksNS();timeline_.advance(now-previous);previous=now;
-            SDL_Event event;while(SDL_PollEvent(&event)){if(event.type==SDL_EVENT_QUIT)return false;introEvent(event);}
+            SDL_Event event;while(SDL_PollEvent(&event)){if(event.type==SDL_EVENT_QUIT){movie_.reset();return false;}introEvent(event);}
             // The selector starts its own fade only after initialization.
             if(!timeline_.intro())break;
+            if(timeline_.stage()==StartupStage::FanIntro){
+                try{
+                    if(!movie_){
+                        SDL_SetRenderDrawColor(renderer_,0,0,0,255);SDL_RenderClear(renderer_);
+                        if(!SDL_RenderPresent(renderer_))throw std::runtime_error(SDL_GetError());
+                        movie_=StartupMovie::open(renderer_,menu_/"SFAA-Intro.mp4");
+                    }
+                    if(movie_->tick()){movie_.reset();timeline_.movieFinished();previous=SDL_GetTicksNS();}
+                    else{SDL_Delay(1);continue;}
+                }catch(const std::exception& error){
+                    movie_.reset();
+                    try{const auto logs=menu_.parent_path().parent_path()/"logs";std::error_code ignored;std::filesystem::create_directories(logs,ignored);std::ofstream(logs/"Startup_Intro.log",std::ios::app)<<error.what()<<'\n';}catch(...){}
+                    timeline_.movieFinished();previous=SDL_GetTicksNS();
+                }
+            }else if(movie_){movie_.reset();previous=SDL_GetTicksNS();}
             drawIntro();if(!SDL_RenderPresent(renderer_))throw std::runtime_error(SDL_GetError());SDL_Delay(1);
         }
         return true;

@@ -13,6 +13,13 @@ static inline int alpha_saturn_battle_scene(const saturn *s,unsigned width){
  return s->wram_h[0x5da75]==8&&s->wram_h[0x5da79]==1&&
         s->wram_h[0x5da7d]==1&&s->wram_h[0x5da81]==0;
 }
+// Super finish selects the alternate NBG1 map pair. A normal finish
+// has the same round phase but leaves the stage pages selected.
+static inline int alpha_saturn_finish_plate(const saturn *s,unsigned width){
+ return alpha_saturn_battle_scene(s,width) && s->wram_h[0x5da81]==4 &&
+        (s->vdp2_reg[0x20/2]&2u) &&
+        s->vdp2_reg[0x44/2]==0x1410u && s->vdp2_reg[0x46/2]==0x1410u;
+}
 static inline unsigned alpha_saturn_far_backdrop(const saturn *s,unsigned width){
  if(!alpha_saturn_battle_scene(s,width))return 0;
  unsigned best=8,mask=0,enabled=0;

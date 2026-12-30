@@ -1,8 +1,16 @@
-# Street Fighter Alpha Anthology RC 1.2.3
+# Street Fighter Alpha Anthology v1.3
 
 A Windows x64 fan project with the Alpha series, Super Gem Fighter Mini Mix and HYPER Street Fighter Alpha MAX. Pick widescreen or classic 4:3 on supported games and play compatible peer-to-peer matches with rollback.
 
-## Current regression candidate
+## Revision 1.3
+
+- Set fullscreen startup and intro playback from the selector. Use **Alt+Enter** in the UI and games.
+- Save Fill and any combination of five video filters per game. Widescreen and Fill automatically hide the bezel.
+- Updated widescreen stage coverage, HUD composition, HYPER MAX presentation, super finishes and Dreamcast English dialogue.
+
+Read the [v1.3 changes, build inputs and test results](docs/V1_3_SOURCE.md). This is a source update. Windows hardware verification and release approval remain open. The [reference hashes](reference/v1_3_release_contract.json) identify the original Windows build.
+
+## Earlier RC 1.2.3 regression candidate
 
 MIX service-menu crashes in System Configuration, Memory Check and Save & Exit are corrected. The [current service-menu verification record](docs/QA_2026_12_17_MIX_SERVICE_MENU.md) identifies the Windows EXE, native menu tests and all 150 matching stage/startup frames. The earlier MIX gameplay and HYPER MAX corrections remain included. Use the matching source/cache and Windows candidate together; the separate HYPER MAX line and Saturn edge/string reports remain under investigation.
 
@@ -26,7 +34,7 @@ This checkout includes the later battle source patch for 4:3 and 16:9 background
 
 [Watch the title transition](docs/rc1.2/gem-fighter-title-transition.mp4?raw=1) · [See all eight stage comparisons](docs/rc1.2/README.md) · [Read the release notes and game list](docs/RC1_2_RELEASE_NOTES.md)
 
-## Build Your Own Edition
+## Build Your Own Edition for RC 1.2
 
 1. Unzip the Windows download.
 2. Open `AlphaAnthologyDisc.exe`.
@@ -55,18 +63,16 @@ See [credits](credit.md), the [fan project disclaimer](DISCLAIMER.md) and the [c
 
 ## Source provenance
 
-`SOURCE_PROVENANCE.json` authenticates this checkout. The source watermark credits Jayde SheLion (Alpha Anthology Dev) for project integration. This service-menu source checkpoint uses a new Ed25519 signing key after an execution-environment restart. The prior signed record is retained in [the provenance history](reference/provenance/RC1.2.3_MIX_Gameplay_19b30f5.json); Git history and the new fingerprint identify this revision. The signed RC 1.2 baseline remains at commit `ba6000883145a507a70b692dde93a7a893bbbe78`.
+The source record credits Jayde SheLion (Alpha Anthology Dev) for project integration. This snapshot uses a fresh, one-time Ed25519 key. The signature verifies the checkout against this fingerprint. The [previous signed record](reference/provenance/RC1.2.3_Gold_103f764.json) is retained for the parent commit. Run these commands on an unmodified checkout before preparing any local files.
 
 ```sh
 python -m pip install cryptography
-python tools/verify_source_provenance.py . --fingerprint fd38259f1b8bb06dbbc5d515427a5147096b8ad36ba182b43303b0aa2a7767bf
+python -B tools/verify_source_provenance.py . --fingerprint 6cd9ad2a51a4391c06a0d293216320c77c0d49af98798c2850dfb92b57252a05
 ```
-# RC 1.2.3 regression review
 
-This development branch contains version-label and release-verification repairs.
-The reported widescreen background failures remain open. Read
-[the regression hold](docs/RC1_2_3_REGRESSION_HOLD.md) before building or distributing it.
+## RC 1.2.3 verification history
 
+See the [original regression review](docs/RC1_2_3_REGRESSION_HOLD.md) and [build verification requirements](docs/BUILD_VERIFICATION.md).
 
 ## Earlier MIX gameplay correction
 

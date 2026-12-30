@@ -12,6 +12,7 @@ import shutil
 import struct
 from PIL import Image
 from recover_menu_assets import source_rgba
+from prepare_startup_intro import prepare as prepare_intro
 
 ROOT=Path(__file__).resolve().parents[1]
 FOLDER=ROOT/'cache/menu'
@@ -34,12 +35,7 @@ def main():
         'source':str(path.relative_to(ROOT)),
         'source_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
         'source_alpha_bounds':bounds,'method':'exact supplied RGBA; transparent outer padding cropped only'}))
-    path=ROOT/'reference/frontend/cap_logo.png'
-    image=source_rgba(path);bounds=image.getbbox()
-    records.append(save('capcom-logo',image.crop(bounds),{
-        'source':str(path.relative_to(ROOT)),
-        'source_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
-        'source_alpha_bounds':bounds,'method':'exact supplied RGBA; transparent outer padding cropped only'}))
+    (FOLDER/'capcom-logo.rgba').unlink(missing_ok=True)
     for source in json.loads((ROOT/'reference/frontend/logos/manifest.json').read_text()):
         path=ROOT/source['file'];raw=path.read_bytes()
         if hashlib.sha256(raw).hexdigest()!=source['source_sha256']:raise ValueError('Logo source fingerprint differs')
@@ -70,6 +66,7 @@ def main():
     shutil.copyfile(music,FOLDER/MENU_MUSIC_NAME)
     records.append({'name':MENU_MUSIC_NAME,'source':str(music.relative_to(ROOT)),
                     'sha256':MENU_MUSIC_SHA256,'method':'original supplied MP3'})
+    records.append({'name':'SFAA-Intro.mp4',**prepare_intro(destination=FOLDER/'SFAA-Intro.mp4')})
     (ROOT/'evidence/frontend_menu_assets.json').write_text(json.dumps({'files':records},indent=2)+'\n')
     runtime=ROOT/'build/runtime/menu';runtime.mkdir(parents=True,exist_ok=True)
     (runtime/'max-picture.rgba').unlink(missing_ok=True)  # obsolete pre-MAX poster texture

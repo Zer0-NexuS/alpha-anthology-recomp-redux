@@ -1,6 +1,9 @@
 // Windows-targeted development frontend. The same code runs in the capture harness.
 #define SDL_MAIN_HANDLED
 #include "build_version.h"
+#include "window_shortcut.h"
+#include <string_view>
+static_assert(std::string_view(ALPHA_COLLECTION_TITLE)==alpha::shell::title);
 #include "native_game.h"
 #include "native_options/original_menu_video.h"
 #include "native_options/original_alpha.h"
@@ -23,6 +26,8 @@
 #include "menu_brand.h"
 #include "bezel_art.h"
 #include "startup_sequence.h"
+#include "collection_startup.h"
+#include "filter_view.h"
 #include "online_game.h"
 #include "online_menu.h"
 #include "scene_composition.h"
@@ -67,6 +72,7 @@
 #ifdef _WIN32
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
+#include "disc_bezel.h"
 #endif
 
 using namespace rhk::ui;
@@ -126,6 +132,9 @@ class App {
     alpha::NativeGame game; alpha::WideScene wideScene; bool sceneReady=false;uint64_t sceneFrame=~uint64_t(0);
     alpha::MenuBrand brand;
     alpha::BezelArt bezelArt;
+#ifdef _WIN32
+    alpha::DiscBezel discBezel;
+#endif
     SdlOverlay overlay; alpha::AnthologyCarousel carousel; InputMapper input{alpha::collectionControlActions()}; Menu menu;
     alpha::MenuMusic menuMusic;
     unsigned menuMusicVolume=70;
@@ -134,6 +143,10 @@ class App {
     bool handheldExitHeld=false,handheldConfirming=false,handheldClosing=false;
 #endif
     std::filesystem::path preferences;
+    alpha::CollectionStartup startupOptions;
+    alpha::DisplayPrefs videoPrefs,publicityVideo,portableVideo;
+    alpha::FilterView filterView;
+    std::optional<bool> savedTitleScreen;
     std::unique_ptr<alpha::OnlineMenu> online;
     bool lastOnlineMatch=false;
     bool running=true, launched=false, original=false, muted=false, mono=false, fullscreen=false,integerPixels=false,gameFaulted=false;
@@ -204,13 +217,20 @@ class App {
         if (assets->hyperMax) return alpha::hyperMaxSaveDirectory(preferences) / "controllers.ini";
         return alpha::titleControllerSavePath(preferences,assets->key());
     }
-    void loadTitlePresentation(bool keepSize=false){
+    void loadTitlePresentation(bool keepSize=false,std::optional<bool> selectorScreen={}){
         if (assets->hyperMax) std::filesystem::create_directories(alpha::hyperMaxSaveDirectory(preferences));
         alpha::PresentationOptions p;
         auto path=presentationSavePath();if(!std::filesystem::exists(path)&&!assets->hyperMax&&!assets->mix&&alpha::isolatedSaveTitle(assets->key()))path=preferences/"settings.ini";
         std::ifstream f(path,std::ios::binary|std::ios::ate);
         if(f){try{auto count=f.tellg();if(count<0||count>4096)throw std::runtime_error("Invalid settings size");std::string text(size_t(count),'\0');f.seekg(0);f.read(text.data(),text.size());p=alpha::PresentationOptions::decode(text);}catch(const std::exception&){menu.notice("INVALID SAVED SETTINGS - DEFAULTS LOADED");}}
         original=p.original;integerPixels=p.integerPixels;muted=p.muted;mono=p.mono;volume=p.volume;fullscreen=p.fullscreen;vibration=p.vibration;filter=p.filter;scanlines=p.scanlines;vsync=p.vsync;windowWidth=p.windowWidth;windowHeight=p.windowHeight;
+        videoPrefs.load(preferences,std::string(assets->key()),filter);
+        if(videoPrefs.fill){original=true;integerPixels=false;}
+        savedTitleScreen.reset();
+        if(selectorScreen){
+            savedTitleScreen=p.fullscreen;
+            fullscreen=*selectorScreen;
+        }
         if(!keepSize&&!SDL_SetWindowSize(window,windowWidth,windowHeight))throw std::runtime_error(SDL_GetError());
         bezel=p.bezel;
         vsyncSupported=SDL_SetRenderVSync(renderer,vsync);
@@ -234,9 +254,10 @@ class App {
         stopPreview();feedback.stop();menu.navigate("online");
     }
     alpha::DisplayMode displayMode()const{return !original?alpha::DisplayMode::Wide:integerPixels?alpha::DisplayMode::IntegerPixels:alpha::DisplayMode::Authentic;}
-    void saveSettings(){alpha::PresentationOptions p{original,muted,mono,fullscreen,volume,vibration,integerPixels,filter,scanlines,vsync,windowWidth,windowHeight,bezel};std::string error;if(!atomic_write(presentationSavePath(),p.encode(),error))throw std::runtime_error(error);}
-    void adjustDisplay(int direction){int mode=(int(displayMode())+(direction<0?2:1))%3;displayMode(alpha::DisplayMode(mode));saveSettings();}
-    void toggleFullscreen(){bool next=!fullscreen;if(!SDL_SetWindowFullscreen(window,next))throw std::runtime_error(SDL_GetError());fullscreen=next;saveSettings();}
+    void saveSettings(){alpha::PresentationOptions p{original,muted,mono,savedTitleScreen.value_or(fullscreen),volume,vibration,integerPixels,filter,scanlines,vsync,windowWidth,windowHeight,bezel};std::string error;if(!atomic_write(presentationSavePath(),p.encode(),error))throw std::runtime_error(error);}
+    void adjustDisplay(int direction){int mode=(int(displayMode())+(direction<0?2:1))%3;displayMode(alpha::DisplayMode(mode));videoPrefs.clearFill();saveSettings();}
+    alpha::shell::FullscreenShortcut fullscreenShortcut_;
+    void toggleFullscreen(){bool next=!fullscreen;if(!SDL_SetWindowFullscreen(window,next))throw std::runtime_error(SDL_GetError());savedTitleScreen.reset();fullscreen=next;saveSettings();}
     void adjustFilter(int direction){filter=alpha::VideoFilter((unsigned(filter)+(direction<0?4:1))%5);saveSettings();}
     void adjustScanlines(int direction){scanlines=std::clamp(int(scanlines)+(direction<0?-5:5),0,100);saveSettings();}
     void toggleVsync(){if(!vsyncSupported)return;if(!SDL_SetRenderVSync(renderer,!vsync))throw std::runtime_error(SDL_GetError());vsync=!vsync;saveSettings();}
@@ -248,6 +269,8 @@ class App {
         windowWidth=next.first;windowHeight=next.second;saveSettings();
     }
     void resetVideo(){
+        videoPrefs.set(false,alpha::DisplayPrefs::normal);
+        savedTitleScreen.reset();
         if(fullscreen)toggleFullscreen();
         if(!SDL_SetWindowSize(window,1920,1080))throw std::runtime_error(SDL_GetError());
         windowWidth=1920;windowHeight=1080;displayMode(alpha::DisplayMode::Wide);filter=alpha::VideoFilter::Normal2x;scanlines=35;bezel=true;
@@ -891,6 +914,7 @@ class App {
     void handleHandheldExit(double dt){
         SDL_Event event;
         while(SDL_PollEvent(&event)){
+            if(fullscreenShortcut_.handle(event,[this]{toggleFullscreen();}))continue;
             input.event(event);
             if(event.type==SDL_EVENT_QUIT)requestHandheldExit();
             else if(handheldConfirming)overlay.event(event,menu);
@@ -961,7 +985,7 @@ class App {
         }
         feedback.stop();stopPreview();if(recordsInstalled)updateRecords();
         alpha::crash::select("naomi","launch native game");
-        std::array<std::string,2> language{"--language",alpha::languageArgument(naomiLanguage)};
+        std::array<std::string,4> language{"--language",alpha::languageArgument(naomiLanguage),"--bezel-default",bezel?"on":"off"};
         naomiLauncher.launch(naomiData(),preferences,language);
         if(audio){SDL_ClearAudioStream(audio);SDL_PauseAudioStreamDevice(audio);}
         if(fullscreen)SDL_SetWindowFullscreen(window,false);
@@ -969,6 +993,9 @@ class App {
     }
     std::optional<int> pollNaomi(){
         auto status=naomiLauncher.poll();if(!status)return {};
+#ifdef _WIN32
+        discBezel.close();
+#endif
         if(fullscreen)SDL_SetWindowFullscreen(window,true);
         SDL_ShowWindow(window);SDL_RaiseWindow(window);
         if(audio)SDL_ResumeAudioStreamDevice(audio);
@@ -1008,7 +1035,7 @@ class App {
         }
         feedback.stop();stopPreview();if(recordsInstalled)updateRecords();
         alpha::crash::select("dreamcast","launch native game");
-        std::array<std::string,2> language{"--language",alpha::languageArgument(dreamcastLanguage)};
+        std::array<std::string,4> language{"--language",alpha::languageArgument(dreamcastLanguage),"--bezel-default",bezel?"on":"off"};
         dreamcastLauncher.launch(dreamcastData(),preferences,language);
         if(audio){SDL_ClearAudioStream(audio);SDL_PauseAudioStreamDevice(audio);}
         if(fullscreen)SDL_SetWindowFullscreen(window,false);
@@ -1016,6 +1043,9 @@ class App {
     }
     std::optional<int> pollDreamcast(){
         auto status=dreamcastLauncher.poll();if(!status)return {};
+#ifdef _WIN32
+        discBezel.close();
+#endif
         if(fullscreen)SDL_SetWindowFullscreen(window,true);
         SDL_ShowWindow(window);SDL_RaiseWindow(window);
         if(audio)SDL_ResumeAudioStreamDevice(audio);
@@ -1048,6 +1078,14 @@ class App {
         if(const auto *p=alpha::handheldProfile(card.id)){launchHandheld(*p);return;}
         if(mixPractice.active())leaveMixTraining();
         selectNativeCard(card);
+        // Same-title launches skip loadTitlePresentation. Restore the game's
+        // own choice when leaving the initial selector in that case as well.
+        if(savedTitleScreen){
+            if(fullscreen!=*savedTitleScreen && !SDL_SetWindowFullscreen(window,*savedTitleScreen))
+                throw std::runtime_error(SDL_GetError());
+            fullscreen=*savedTitleScreen;
+            savedTitleScreen.reset();
+        }
         if(gameFaulted){resetGame();gameFaulted=false;}
         if(assets->mix)menu.select(alpha::alpha3CardIndex);
         carousel.cancelMixTaps();
@@ -1065,13 +1103,20 @@ class App {
         });
         if(online)if(auto p=online->page(id,menu))return *p;
         Page p;
+        if(id=="filters")return videoPrefs.page(menu,[this]{displayMode(alpha::DisplayMode::Authentic);saveSettings();},!original);
+        if(id=="portable-filters")return portableVideo.page(menu,{},false,true);
+        if(id=="publicity-filters")return publicityVideo.page(menu,[this]{
+            auto next=publicitySettings;next.original=true;next.integerPixels=false;
+            std::string error;if(!atomic_write(preferences/"publicity-settings.ini",next.encode(),error))throw std::runtime_error(error);
+            publicitySettings=next;
+        },!publicitySettings.original);
         if(id=="publicity-options"||id=="publicity-video"||id=="publicity-audio"){
             if(!publicitySettingsLoaded){
                 publicitySettings={};std::ifstream f(preferences/"publicity-settings.ini",std::ios::binary|std::ios::ate);
-                if(f){auto bytes=f.tellg();if(bytes<0||bytes>4096)throw std::runtime_error("Invalid Capcom Power System Changer settings size");std::string text(size_t(bytes),'\0');f.seekg(0);f.read(text.data(),text.size());publicitySettings=alpha::PresentationOptions::decode(text);}publicitySettingsLoaded=true;
+                if(f){auto bytes=f.tellg();if(bytes<0||bytes>4096)throw std::runtime_error("Invalid Capcom Power System Changer settings size");std::string text(size_t(bytes),'\0');f.seekg(0);f.read(text.data(),text.size());publicitySettings=alpha::PresentationOptions::decode(text);}publicityVideo.load(preferences,"publicity",publicitySettings.filter);publicitySettingsLoaded=true;
             }
             if(id!="publicity-options"){
-                auto options=alpha::publicity::optionsPage(id=="publicity-video",publicitySettings,[this]{std::string error;if(!atomic_write(preferences/"publicity-settings.ini",publicitySettings.encode(),error))throw std::runtime_error(error);},[this](std::string text){menu.notice(std::move(text));});
+                auto options=alpha::publicity::optionsPage(id=="publicity-video",publicitySettings,[this]{std::string error;if(!atomic_write(preferences/"publicity-settings.ini",publicitySettings.encode(),error))throw std::runtime_error(error);},[this](std::string text){menu.notice(std::move(text));},nullptr,&publicityVideo,&menu);
                 if(id=="publicity-audio")options.rows.push_back(menuMusicRow());
                 return options;
             }
@@ -1081,6 +1126,7 @@ class App {
         if(id=="publicity-versions"){
             return alpha::publicityVersionsPage([this](bool japan){try{launchPublicity(japan);}catch(const std::exception& e){alpha::crash::report(e.what());menu.notice(e.what());}});
         }
+        if(id=="startup")return startupOptions.page(menu,preferences);
         if(id=="root") {
             p.title=ALPHA_COLLECTION_TITLE;p.cards=true;
             for(const auto &card:alpha::collectionCards){
@@ -1110,11 +1156,17 @@ class App {
             }
             p.rows.push_back(action("options","OPTIONS",[this]{
                 const auto slot=carousel.selectedCard();
+                const auto& selected=alpha::collectionCards[slot];
+                if(const auto* profile=alpha::handheldProfile(selected.id)){
+                    portableVideo.load(preferences,profile->key,profile->lcd?alpha::VideoFilter::Nearest:alpha::VideoFilter::Normal2x);
+                    menu.navigate("portable-filters");return;
+                }
                 if(slot==alpha::alpha3CardIndex){
                     if(carousel.mixFlipping())return;
                     if(carousel.mixSelected())selectNativeCard(alpha::mixCard);
-                    else if(assets->mix)selectNativeCard(alpha::collectionCards[slot]);
+                    else if(cardReady(selected))selectNativeCard(selected);
                 }
+                else if(nativeCollectionCard(selected.id)&&cardReady(selected))selectNativeCard(selected);
                 menu.navigate(std::string_view(alpha::collectionCards[slot].id)=="publicity"?"publicity-options":"options");
             }));
             p.rows.push_back(action("quit","QUIT",[this]{requestExit(true);}));
@@ -1126,6 +1178,7 @@ class App {
             }));
             p.rows.push_back(action("controllers","CONTROLLER SETTINGS",[this]{menu.navigate("controls");}));
             p.rows.push_back(action("start","START GAME",[this]{menu.select(carousel.selectedCard());menu.key(Key::Accept);}));
+            p.rows.push_back(action("startup","STARTUP",[this]{menu.navigate("startup");}));
             for(unsigned i=alpha::collectionCards.size();i<p.rows.size();++i)p.rows[i].adjust=[this](int direction){
                 auto at=std::find(alpha::menuActions.begin(),alpha::menuActions.end(),unsigned(menu.selection()));
                 auto index=unsigned(at-alpha::menuActions.begin());menu.select(alpha::menuActions[(index+(direction<0?alpha::menuActions.size()-1:1))%alpha::menuActions.size()]);
@@ -1233,15 +1286,15 @@ class App {
             p.rows.push_back(action("map","CONTROLLER SETTINGS",[this]{menu.navigate("controls");}));
         } else if(id=="video") {
             p.title="VIDEO OPTIONS";p.description="59.637405 HZ GAME / 60 HZ PRESENTATION";
-            auto aspect=action("aspect","DISPLAY MODE",[this]{adjustDisplay(1);});aspect.kind=Kind::Choice;aspect.value=[this]{return !original?"16:9":integerPixels?"INTEGER PIXELS":assets->mix?"4:3 FIT":"AUTHENTIC 4:3";};aspect.adjust=[this](int d){try{adjustDisplay(d);}catch(const std::exception&e){menu.notice(e.what());}};p.rows.push_back(aspect);
+            auto aspect=action("aspect","DISPLAY MODE",[this]{adjustDisplay(1);});aspect.kind=Kind::Choice;aspect.value=[this]{return !original?"16:9":videoPrefs.fill?"FILL":integerPixels?"INTEGER PIXELS":assets->mix?"4:3 FIT":"AUTHENTIC 4:3";};aspect.adjust=[this](int d){try{adjustDisplay(d);}catch(const std::exception&e){menu.notice(e.what());}};p.rows.push_back(aspect);
             auto full=action("fullscreen","FULLSCREEN",[this]{toggleFullscreen();});full.kind=Kind::Toggle;full.value=[this]{return fullscreen?"ON":"OFF";};full.adjust=[fn=full.activate](int){fn();};p.rows.push_back(full);
             auto size=action("size","WINDOW SIZE",[this]{adjustWindowSize(1);});size.kind=Kind::Choice;size.value=[this]{return std::to_string(windowWidth)+" x "+std::to_string(windowHeight);};size.enabled=[this]{return !fullscreen;};size.help="FULLSCREEN USES YOUR MONITOR'S DESKTOP RESOLUTION";size.adjust=[this](int d){try{adjustWindowSize(d);}catch(const std::exception&e){menu.notice(e.what());}};p.rows.push_back(size);
             auto sync=action("vsync","VSYNC",[this]{toggleVsync();});sync.kind=Kind::Toggle;sync.enabled=[this]{return vsyncSupported;};sync.value=[this]{return vsyncSupported?(vsync?"ON":"OFF"):"UNAVAILABLE";};sync.help="PRESENTATION REMAINS CAPPED AT 60 HZ WHEN VSYNC IS OFF";sync.adjust=[fn=sync.activate](int){fn();};p.rows.push_back(sync);
-            auto effect=action("filter","FILTER",[this]{adjustFilter(1);});effect.kind=Kind::Choice;effect.value=[this]{return alpha::videoFilterNames[unsigned(filter)];};effect.help="FILTERS CHANGE PRESENTATION; GAME STATE AND TIMING ARE PRESERVED";effect.adjust=[this](int d){try{adjustFilter(d);}catch(const std::exception&e){menu.notice(e.what());}};p.rows.push_back(effect);
-            auto lines=action("scanlines","CRT SCANLINES",[this]{adjustScanlines(1);});lines.kind=Kind::Choice;lines.enabled=[this]{return filter==alpha::VideoFilter::CRT;};lines.value=[this]{return std::to_string(scanlines)+"%";};lines.help="SELECT THE CRT FILTER TO ADJUST ITS SCANLINE DARKNESS";lines.adjust=[this](int d){try{adjustScanlines(d);}catch(const std::exception&e){menu.notice(e.what());}};p.rows.push_back(lines);
+            p.rows.push_back(alpha::DisplayPrefs::link(menu));
+            auto lines=action("scanlines","CRT SCANLINES",[this]{adjustScanlines(1);});lines.kind=Kind::Choice;lines.enabled=[this]{return bool(videoPrefs.flags&alpha::DisplayPrefs::crt);};lines.value=[this]{return std::to_string(scanlines)+"%";};lines.help="SELECT THE CRT FILTER TO ADJUST ITS SCANLINE DARKNESS";lines.adjust=[this](int d){try{adjustScanlines(d);}catch(const std::exception&e){menu.notice(e.what());}};p.rows.push_back(lines);
             p.rows.push_back(action("defaults","RESTORE VIDEO DEFAULTS",[this]{resetVideo();}));
             auto art=action("bezel","BEZEL ART",[this]{bezel=!bezel;saveSettings();});
-            art.kind=Kind::Toggle;art.value=[this]{return bezel?"ON":"OFF";};art.adjust=[fn=art.activate](int){fn();};p.rows.push_back(art);
+            art.kind=Kind::Toggle;art.value=[this]{return bezel?"ON":"OFF";};art.adjust=[fn=art.activate](int){fn();};alpha::DisplayPrefs::guard(art,videoPrefs.allowArt(!original));p.rows.push_back(art);
         } else if(id=="records") {
             p.title="GAME RECORDS";p.description=recordsFileInvalid?"SAVED FILE IS INVALID - RESET TO REPLACE IT":records?"GAME RECORDS SAVED AUTOMATICALLY":"AUTOMATIC SAVING STARTS WHEN THE GAME IS READY";
             p.rows.push_back(action("reset","RESTORE ORIGINAL RECORDS",[this]{menu.navigate("record-reset");}));
@@ -1427,27 +1480,29 @@ class App {
                 nativeWidth=cps2recomp::Video::kTurboWidth;
                 nativeHeight=cps2recomp::Video::kTurboHeight;
             }
-            const auto textureFilter=calibration&&calibration->linear?alpha::VideoFilter::Bilinear:filter;
+            const unsigned activeFilters=videoPrefs.flags|(!videoPrefs.configured&&calibration&&calibration->linear?alpha::DisplayPrefs::linear:0u);
+            const auto textureFilter=(activeFilters&alpha::DisplayPrefs::normal)?alpha::VideoFilter::Normal2x:alpha::VideoFilter::Nearest;
             unsigned multiplier=alpha::FilterPixels(pixels,nativeWidth,nativeHeight,textureFilter,filteredPixels);
             int uploadWidth=nativeWidth*multiplier,uploadHeight=nativeHeight*multiplier;
             if(!texture||textureWidth!=uploadWidth||textureHeight!=uploadHeight){SDL_DestroyTexture(texture);texture=SDL_CreateTexture(renderer,SDL_PIXELFORMAT_ABGR8888,SDL_TEXTUREACCESS_STREAMING,uploadWidth,uploadHeight);if(!texture)throw std::runtime_error(SDL_GetError());textureWidth=uploadWidth;textureHeight=uploadHeight;SDL_SetTextureBlendMode(texture,SDL_BLENDMODE_NONE);}
-            SDL_SetTextureScaleMode(texture,textureFilter==alpha::VideoFilter::Bilinear||textureFilter==alpha::VideoFilter::Sharp?SDL_SCALEMODE_LINEAR:SDL_SCALEMODE_NEAREST);
+
             SDL_UpdateTexture(texture,nullptr,multiplier==1?pixels.data():filteredPixels.data(),uploadWidth*4);
             auto viewport=alpha::VideoViewport(w,h,nativeWidth,nativeHeight,sceneMode);
             if(calibration)viewport=calibration->scene(viewport);
-            if(original&&bezel)bezelArt.draw(renderer,w,h,viewport);
-            if(assets->mix&&sceneMode==alpha::DisplayMode::Authentic){
+            viewport=videoPrefs.view(viewport,w,h,!original);
+            if(bezel&&!menu.active()&&videoPrefs.allowArt(!original))bezelArt.draw(renderer,w,h,viewport);
+            if(assets->mix&&!videoPrefs.fill&&sceneMode==alpha::DisplayMode::Authentic){
                 const double imageHeight=viewport.width*nativeHeight/nativeWidth;
                 viewport.y+=(viewport.height-imageHeight)/2;
                 viewport.height=imageHeight;
             }
-            SDL_FRect dest{float(viewport.x),float(viewport.y),float(viewport.width),float(viewport.height)};SDL_RenderTexture(renderer,texture,nullptr,&dest);
+            SDL_FRect dest{float(viewport.x),float(viewport.y),float(viewport.width),float(viewport.height)};filterView.draw(renderer,texture,uploadWidth,uploadHeight,dest,activeFilters);
             if (!networkGame() && assets->hyperMax) {
                 hyperMaxTitleBadge.draw(renderer, assets->tables.parent_path(), dest, nativeWidth,
                                        game.machine().Read16(0xFF8000), game.machine().Read16(0xFF8008));
             }
             if(networkGame())overlay.spectators(online->info().spectators,dest);
-            if(filter==alpha::VideoFilter::CRT){
+            if(activeFilters&alpha::DisplayPrefs::crt){
                 if(!crtTexture||maskHeight!=unsigned(nativeHeight)||maskStrength!=scanlines){
                     SDL_DestroyTexture(crtTexture);auto mask=alpha::CRTMask(nativeHeight,scanlines);
                     crtTexture=SDL_CreateTexture(renderer,SDL_PIXELFORMAT_ABGR8888,SDL_TEXTUREACCESS_STATIC,1,nativeHeight*4);
@@ -1612,10 +1667,12 @@ public:
         e.button.x=w/2.f+alpha::carouselFooter[2].center*f;carouselEvent(e);need(menu.page()=="controls"&&game.save()==before,"Controller Settings button failed");menu.key(Key::Back);++checked;
         menu.select(alpha::menuTraining);menu.key(Key::Accept);need(menu.page()=="root"&&!menu.notice().empty()&&game.save()==before,"Unavailable training mode changed the game");++checked;
         menu.select(alpha::menuSettings);
-        for(unsigned expected:{alpha::menuControllers,alpha::menuStart,alpha::menuQuit,alpha::menuTraining,alpha::menuSettings}){
+        for(unsigned expected:{alpha::menuControllers,alpha::menuStartup,alpha::menuStart,alpha::menuQuit,alpha::menuTraining,alpha::menuSettings}){
             menu.key(Key::Right);need(unsigned(menu.selection())==expected,"Footer navigation order failed");++checked;
         }
-        e.button.x=w/2.f+alpha::carouselFooter[3].center*f;carouselEvent(e);need(launched&&!menu.is_open()&&game.save()==before,"Start Game button did not launch the selected game");++checked;
+        e.button.x=w/2.f+alpha::carouselFooter[3].center*f;carouselEvent(e);need(menu.page()=="startup"&&game.save()==before,"Startup settings failed");++checked;
+        menu.key(Key::Back);menu.select(ready);carousel.update(1.,ready);
+        e.button.x=w/2.f+alpha::carouselFooter[4].center*f;carouselEvent(e);need(launched&&!menu.is_open()&&game.save()==before,"Start Game button did not launch the selected game");++checked;
         menu.open(true);menu.select(ready);carousel.update(1.,ready);e={};e.type=SDL_EVENT_GAMEPAD_BUTTON_DOWN;e.gbutton.button=SDL_GAMEPAD_BUTTON_SOUTH;overlay.event(e,menu);
         if(menu.page()=="upper-versions")menu.key(Key::Accept);
         need(launched&&!menu.is_open()&&game.save()==before,"Ready game controller launch failed");++checked;
@@ -1863,7 +1920,7 @@ public:
         std::cout<<"MIX Training: solo character select, frozen timer, dummy option, round reset and Arcade restoration passed.\n";
         checkMixStages(output/"Stages");
     }
-    App(SDL_Window *w,SDL_Renderer *r,std::shared_ptr<const alpha::Assets> a,bool keepSize=false):window(w),renderer(r),assets(std::move(a)),game(assets),brand(r,assets->tables.parent_path().parent_path()/"menu"),overlay(r),carousel(r,assets->tables.parent_path().parent_path()/"menu",alpha::MixMediaPresent(assets->tables.parent_path().parent_path()/"sfz3mix")),menu([this](auto id){return page(id);},theme()),menuMusic(assets->tables.parent_path().parent_path()/"menu/menu-music.mp3") {
+    App(SDL_Window *w,SDL_Renderer *r,std::shared_ptr<const alpha::Assets> a,bool keepSize=false,const alpha::CollectionStartup* startupPrefs=nullptr,std::optional<bool> liveFullscreen=std::nullopt):window(w),renderer(r),assets(std::move(a)),game(assets),brand(r,assets->tables.parent_path().parent_path()/"menu"),overlay(r),carousel(r,assets->tables.parent_path().parent_path()/"menu",alpha::MixMediaPresent(assets->tables.parent_path().parent_path()/"sfz3mix")),menu([this](auto id){return page(id);},theme()),menuMusic(assets->tables.parent_path().parent_path()/"menu/menu-music.mp3") {
         overlay.set_brand(brand.texture());
         char *path=SDL_GetPrefPath("NativeRecomp","AlphaAnthology");if(!path)throw std::runtime_error(SDL_GetError());preferences=std::filesystem::path(reinterpret_cast<const char8_t *>(path));SDL_free(path);
         std::ifstream savedVolume(preferences/"menu-music-volume.ini");
@@ -1872,7 +1929,8 @@ public:
         naomiLanguage=alpha::savedGameLanguage(preferences/"naomi-language.ini");
         dreamcastLanguage=alpha::savedGameLanguage(preferences/"dreamcast-language.ini");
         online=std::make_unique<alpha::OnlineMenu>(preferences);
-        loadTitleControls();loadTitlePresentation(keepSize);
+        startupOptions=startupPrefs?*startupPrefs:alpha::CollectionStartup::read(preferences);
+        loadTitleControls();loadTitlePresentation(keepSize,liveFullscreen?liveFullscreen:startupPrefs?startupOptions.fullscreen:std::nullopt);
         loadGamePreferences();
         configureAudio();
         menu.open(true);menu.select(alpha::alpha3CardIndex);restartClock();
@@ -1903,12 +1961,14 @@ public:
         auto need=[](bool ok,const char *why){if(!ok)throw std::runtime_error(why);};
         auto persisted=[&]{std::ifstream f(presentationSavePath(),std::ios::binary);std::string s((std::istreambuf_iterator<char>(f)),{});need(alpha::PresentationOptions::decode(s)==settings(),"Video preference file differs");};
         menu.open(true,"options");menu.select(0);menu.key(Key::Accept);need(menu.page()=="video","Video page route failed");
+        auto savedVideo=videoPrefs;
         auto initialMode=displayMode();menu.select(0);
         for(unsigned n=1;n<=3;++n){menu.key(Key::Right);need(unsigned(displayMode())==(unsigned(initialMode)+n)%3,"Display choice failed");persisted();++checked;}
-        auto initialFilter=filter;menu.select(4);
-        for(unsigned n=1;n<=5;++n){menu.key(Key::Right);need(unsigned(filter)==(unsigned(initialFilter)+n)%5,"Filter choice failed");persisted();render();++checked;}
+        menu.select(4);menu.key(Key::Accept);need(menu.page()=="filters","Filter menu failed");
+        for(unsigned n=1;n<=5;++n){menu.select(n);unsigned old=videoPrefs.flags;menu.key(Key::Right);need(videoPrefs.flags!=old,"Filter switch failed");render();menu.key(Key::Left);need(videoPrefs.flags==old,"Filter restore failed");++checked;}
+        menu.key(Key::Back);videoPrefs.flags=alpha::DisplayPrefs::nearest;
         filter=alpha::VideoFilter::Nearest;menu.select(5);auto oldLines=scanlines;menu.key(Key::Right);need(scanlines==oldLines,"Inactive CRT control changed setting");++checked;
-        filter=alpha::VideoFilter::CRT;scanlines=35;menu.key(Key::Right);need(scanlines==40,"CRT strength increase failed");persisted();render();++checked;
+        filter=alpha::VideoFilter::CRT;videoPrefs.flags=alpha::DisplayPrefs::crt;scanlines=35;menu.key(Key::Right);need(scanlines==40,"CRT strength increase failed");persisted();render();++checked;
         menu.key(Key::Left);need(scanlines==35,"CRT strength decrease failed");persisted();++checked;
         if(!fullscreen){auto oldW=windowWidth,oldH=windowHeight;menu.select(2);menu.key(Key::Right);int w=0,h=0;SDL_GetWindowSize(window,&w,&h);need(w==int(windowWidth)&&h==int(windowHeight)&&(windowWidth!=oldW||windowHeight!=oldH),"Window size did not apply");persisted();++checked;menu.key(Key::Left);need(windowWidth==oldW&&windowHeight==oldH,"Window size inverse failed");persisted();++checked;}
         auto oldFull=fullscreen;menu.select(1);menu.key(Key::Right);SDL_SyncWindow(window);need(fullscreen!=oldFull&&bool(SDL_GetWindowFlags(window)&SDL_WINDOW_FULLSCREEN)==fullscreen,"Fullscreen toggle failed");persisted();++checked;
@@ -1916,10 +1976,14 @@ public:
         menu.select(3);auto oldSync=vsync;menu.key(Key::Right);
         if(vsyncSupported){int actual=0;need(vsync!=oldSync&&SDL_GetRenderVSync(renderer,&actual)&&bool(actual)==vsync,"VSync did not apply");persisted();++checked;menu.key(Key::Left);need(vsync==oldSync,"VSync inverse failed");persisted();++checked;}
         else{need(vsync==oldSync,"Unavailable VSync control changed setting");++checked;}
-        menu.select(7);auto oldBezel=bezel;menu.key(Key::Right);need(bezel!=oldBezel,"Bezel toggle failed");persisted();++checked;
+        displayMode(alpha::DisplayMode::Wide);menu.select(7);auto blocked=bezel;menu.key(Key::Right);need(bezel==blocked,"Wide bezel lock failed");++checked;
+        displayMode(alpha::DisplayMode::Authentic);menu.select(7);auto oldBezel=bezel;menu.key(Key::Right);need(bezel!=oldBezel,"Bezel toggle failed");persisted();++checked;
         menu.key(Key::Left);need(bezel==oldBezel,"Bezel inverse failed");persisted();++checked;
         menu.select(6);menu.key(Key::Accept);need(!original&&!integerPixels&&filter==alpha::VideoFilter::Normal2x&&scanlines==35&&!fullscreen&&windowWidth==1920&&windowHeight==1080&&bezel,"Video defaults failed");persisted();++checked;
         displayMode(!savedSettings.original?alpha::DisplayMode::Wide:savedSettings.integerPixels?alpha::DisplayMode::IntegerPixels:alpha::DisplayMode::Authentic);
+        if(savedVideo.configured)savedVideo.set(savedVideo.fill,savedVideo.flags);
+        else std::filesystem::remove(savedVideo.path);
+        videoPrefs=savedVideo;
         filter=savedSettings.filter;scanlines=savedSettings.scanlines;windowWidth=savedSettings.windowWidth;windowHeight=savedSettings.windowHeight;bezel=savedSettings.bezel;
         SDL_SetWindowSize(window,windowWidth,windowHeight);if(fullscreen!=savedSettings.fullscreen)toggleFullscreen();
         if(vsyncSupported&&vsync!=savedSettings.vsync)toggleVsync();saveSettings();persisted();
@@ -3228,6 +3292,7 @@ public:
             if(publicityLauncher.active()||maxLauncher.active()||handheldLauncher.active()||saturnLauncher.active()||naomiLauncher.active()||dreamcastLauncher.active()){
                 menuMusic.update(false,0);
 #ifdef _WIN32
+                // Both disc players now own their side art and pause menus.
                 if(handheldLauncher.active())handleHandheldExit(dt);else
 #endif
                 while(SDL_PollEvent(&event)){}
@@ -3236,6 +3301,7 @@ public:
                 SDL_Delay(10);continue;
             }
             while(!(publicityLauncher.active()||maxLauncher.active()||handheldLauncher.active()||saturnLauncher.active()||naomiLauncher.active()||dreamcastLauncher.active())&&SDL_PollEvent(&event)){
+                if(fullscreenShortcut_.handle(event,[this]{toggleFullscreen();}))continue;
                 if(event.type==SDL_EVENT_QUIT){requestExit(!launched&&!online->info().in_match());continue;}
                 if(maxReturnInput.consume(event))continue;
                 if(event.type==SDL_EVENT_WINDOW_RESIZED&&!fullscreen){int w=0,h=0;SDL_GetWindowSize(window,&w,&h);if(w>=640&&w<=8192&&h>=360&&h<=8192){windowWidth=w;windowHeight=h;saveSettings();}}
@@ -3312,17 +3378,29 @@ int main(int argc,char **argv) try {
     alpha::crash::select(data.filename().string().c_str(),"load game data");
     SDL_SetMainReady();
     if(!SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO|SDL_INIT_GAMEPAD))throw std::runtime_error(SDL_GetError());
-    auto window=SDL_CreateWindow(ALPHA_COLLECTION_TITLE,width,height,SDL_WINDOW_RESIZABLE);if(!window)throw std::runtime_error(SDL_GetError());SDL_SetWindowMinimumSize(window,640,360);
+    const bool normalStartup=verifyMix.empty()&&!exerciseSaveIsolation&&!exerciseNativeGoldOptions&&output.empty()&&launchKey.empty()&&!exerciseRecovery&&!exerciseMax&&!exerciseHyperMax&&exerciseHandheld.empty()&&!exerciseCarousel&&!exerciseVideo;
+    alpha::CollectionStartup startupOptions;
+    if(normalStartup){
+        auto path=SDL_GetPrefPath("NativeRecomp","AlphaAnthology");
+        if(!path)throw std::runtime_error(SDL_GetError());
+        const auto dir=std::filesystem::path(reinterpret_cast<const char8_t*>(path));
+        SDL_free(path);
+        startupOptions=alpha::CollectionStartup::read(dir);
+    }
+    auto window=SDL_CreateWindow(ALPHA_COLLECTION_TITLE,width,height,startupOptions.flags(normalStartup&&!forceSize));
+    if(!window&&startupOptions.fullscreen.value_or(false)){
+        window=SDL_CreateWindow(ALPHA_COLLECTION_TITLE,width,height,SDL_WINDOW_RESIZABLE);
+    }
+    if(!window)throw std::runtime_error(SDL_GetError());SDL_SetWindowMinimumSize(window,640,360);
     const char* rendererName=output.empty()&&verifyMix.empty()?nullptr:"software";
 #ifdef _WIN32
     rendererName="direct3d11";
 #endif
     auto renderer=SDL_CreateRenderer(window,rendererName);if(!renderer)throw std::runtime_error(SDL_GetError());SDL_SetRenderVSync(renderer,1);
     std::unique_ptr<alpha::StartupSequence> startup;
-    const bool normalStartup=verifyMix.empty()&&!exerciseSaveIsolation&&!exerciseNativeGoldOptions&&output.empty()&&launchKey.empty()&&!exerciseRecovery&&!exerciseMax&&!exerciseHyperMax&&exerciseHandheld.empty()&&!exerciseCarousel&&!exerciseVideo;
     bool continueStartup=true;
-    if(normalStartup){startup=std::make_unique<alpha::StartupSequence>(renderer,data.parent_path()/"menu");continueStartup=startup->run();}
-    if(continueStartup){App app(window,renderer,std::make_shared<alpha::Assets>(data),forceSize);if(!launchKey.empty())app.launchGame(launchKey);if(exerciseNativeGoldOptions)app.checkNativeOptions(output,exerciseNativeGoldCold);if(exerciseSaveIsolation)app.checkAlpha3UpperSaveIsolation182(output,exerciseSaveIsolationCold);if(exerciseRecovery)app.checkGameRecovery();if(forceAspect)app.displayMode(requestedMode);if(forceFilter)app.videoFilter(requestedFilter);if(exerciseMax){app.checkMaxLaunch(script,output.empty()?std::filesystem::path("MAX_Desktop_Integrated.bmp"):output.parent_path()/"MAX_Desktop_Integrated.bmp");script.clear();}if(!exerciseHandheld.empty())app.checkHandheldLaunch(exerciseHandheld);if(exerciseCarousel)app.checkCarouselControls();if(exerciseHyperMax)app.checkHyperMaxLaunch();if(exerciseVideo&&output.empty())app.checkVideoControls();if(!verifyMix.empty())app.checkMix(verifyMix);else if(exerciseNativeGoldOptions||exerciseSaveIsolation||(exerciseHyperMax&&output.empty())){}else if(output.empty())app.run(startup.get());else app.capture(frames,script,output,menu,menuPage,exerciseOptions,exerciseAudio,exerciseRecords,exerciseFeedback,exercisePause,menuSelection,exerciseVideo);}
+    if(normalStartup){startup=std::make_unique<alpha::StartupSequence>(renderer,data.parent_path()/"menu",startupOptions.intro);continueStartup=startup->run();}
+    if(continueStartup){App app(window,renderer,std::make_shared<alpha::Assets>(data),forceSize,normalStartup&&!forceSize?&startupOptions:nullptr,startup?startup->liveFullscreen():std::nullopt);if(!launchKey.empty())app.launchGame(launchKey);if(exerciseNativeGoldOptions)app.checkNativeOptions(output,exerciseNativeGoldCold);if(exerciseSaveIsolation)app.checkAlpha3UpperSaveIsolation182(output,exerciseSaveIsolationCold);if(exerciseRecovery)app.checkGameRecovery();if(forceAspect)app.displayMode(requestedMode);if(forceFilter)app.videoFilter(requestedFilter);if(exerciseMax){app.checkMaxLaunch(script,output.empty()?std::filesystem::path("MAX_Desktop_Integrated.bmp"):output.parent_path()/"MAX_Desktop_Integrated.bmp");script.clear();}if(!exerciseHandheld.empty())app.checkHandheldLaunch(exerciseHandheld);if(exerciseCarousel)app.checkCarouselControls();if(exerciseHyperMax)app.checkHyperMaxLaunch();if(exerciseVideo&&output.empty())app.checkVideoControls();if(!verifyMix.empty())app.checkMix(verifyMix);else if(exerciseNativeGoldOptions||exerciseSaveIsolation||(exerciseHyperMax&&output.empty())){}else if(output.empty())app.run(startup.get());else app.capture(frames,script,output,menu,menuPage,exerciseOptions,exerciseAudio,exerciseRecords,exerciseFeedback,exercisePause,menuSelection,exerciseVideo);}
     startup.reset();
     SDL_DestroyRenderer(renderer);SDL_DestroyWindow(window);SDL_Quit();alpha::crash::finish();return 0;
 } catch(const std::exception &e){alpha::crash::report(e.what());std::cerr<<e.what()<<"\n";

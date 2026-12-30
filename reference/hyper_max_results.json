@@ -61,6 +61,27 @@
       "opcode": "D6C0",
       "before": "c.a[3] += S16((c.d[0] & 0xFFFF));",
       "after": "c.a[3] += S16(alpha::hyper_max_results::recordId(c.d[0] & 0xff));"
+    },
+    {
+      "unit": "native_001.cpp",
+      "pc": "0089F4",
+      "opcode": "1010",
+      "before": "Set8(c.d[0], value);",
+      "after": "Set8(c.d[0], alpha::hyper_max_results::recordId(value));"
+    },
+    {
+      "unit": "native_001.cpp",
+      "pc": "008A32",
+      "opcode": "1010",
+      "before": "Set8(c.d[0], value);",
+      "after": "Set8(c.d[0], alpha::hyper_max_results::recordId(value));"
+    },
+    {
+      "unit": "native_001.cpp",
+      "pc": "008CDE",
+      "opcode": "D0F0 0000",
+      "before": "c.a[0] += S16(R16(c, ea1));",
+      "after": "if (const auto added = alpha::hyper_max_results::highlightText(c.d[0] & 0xffffu)) c.a[0] = added;\n        else c.a[0] += S16(R16(c, ea1));"
     }
   ]
 }

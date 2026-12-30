@@ -22,12 +22,11 @@ inline cps2recomp::wide::Ends Ends(cps2recomp::M68K&c){
  if(stage>=std::size(stageEnds))throw std::runtime_error("Invalid original CP Changer stage viewport");
  return stageEnds[stage];
 }
-// The stock pushbox fits the collision body, but the idle sprites extend
-// further. Keep a native tile of clearance at both ends of the wide view.
-inline int FighterInset(const cps2recomp::M68K&c){return Side(c)?16:0;}
-inline uint16_t Origin(cps2recomp::M68K&c,uint16_t original){return uint16_t(original-Side(c)+FighterInset(c));}
+// Preserve the game's own player origin and separation. Only the
+// camera and offscreen object tests need the extra visible columns.
+inline uint16_t Origin(cps2recomp::M68K&,uint16_t original){return original;}
 inline unsigned Width(cps2recomp::M68K&c,unsigned original){return original+2*Side(c);}
-inline unsigned FighterWidth(cps2recomp::M68K&c,unsigned original){return Width(c,original)-2*FighterInset(c);}
+inline unsigned FighterWidth(cps2recomp::M68K&,unsigned original){return original;}
 inline unsigned CullPadding(cps2recomp::M68K&c,unsigned original){return original+Side(c);}
 // The stock writers saturate each sprite cell at raster column 448. With
 // the right wing visible, that would stack separate cells over one another.

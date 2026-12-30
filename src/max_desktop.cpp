@@ -1,3 +1,5 @@
+#include "window_shortcut.h"
+#include "display_prefs.h"
 // Native MAX desktop host. All original CPU entry points are AOT C functions.
 #define SDL_MAIN_HANDLED
 #include "exit_game_prompt.h"
@@ -105,12 +107,16 @@ class Desktop {
     }
     void save(){settings_.original=settings_.integerPixels;std::string error;if(!atomic_write(preferences_/"max-settings.ini",settings_.encode(),error))throw std::runtime_error(error);}
     void audioSettings(){if(audio_){audio_->gain(settings_.muted?0:settings_.volume);audio_->mono(settings_.mono);}}
+    alpha::shell::FullscreenShortcut fullscreenShortcut_;
     void fullscreen(){if(!SDL_SetWindowFullscreen(window_,!settings_.fullscreen))throw std::runtime_error(SDL_GetError());settings_.fullscreen=!settings_.fullscreen;redraw_=true;logPacing();save();}
     void size(int d){constexpr std::array<std::pair<unsigned,unsigned>,4> sizes{{{1280,720},{1920,1080},{2560,1440},{3840,2160}}};
         unsigned i=1;for(unsigned n=0;n<sizes.size();++n)if(sizes[n]==std::pair{settings_.windowWidth,settings_.windowHeight})i=n;
         auto next=sizes[(i+(d<0?3:1))%sizes.size()];if(!SDL_SetWindowSize(window_,next.first,next.second))throw std::runtime_error(SDL_GetError());
         settings_.windowWidth=next.first;settings_.windowHeight=next.second;save();}
+    alpha::DisplayPrefs display_;
     Page page(std::string_view id){
+        if(id=="filters")return display_.page(menu_,[this]{if(wide())wideRequest_=false;settings_.integerPixels=false;save();},wide());
+
         if(id==alpha::exitGamePageId)return alpha::exitGamePage(menu_,[this]{running_=false;});
         Page p;
         if(id=="root"||id=="pause"){
@@ -120,15 +126,16 @@ class Desktop {
                 action("exit","RETURN TO GAME SELECT",[this]{alpha::requestGameExit(menu_);})};
         }else if(id=="video"){
             p.title="VIDEO OPTIONS";p.description="DIRECT3D / 59.637405 HZ / 1080P PRESENTATION";
-            p.rows.push_back(choice("screen","GAME SCREEN SIZE",[this]{return wide()?"16:9":"4:3";},[this](int){wideRequest_=!wide();}));
-            p.rows.push_back(choice("integer","INTEGER PIXELS",[this]{return settings_.integerPixels?"ON":"OFF";},[this](int){settings_.integerPixels=!settings_.integerPixels;save();}));
-            p.rows.push_back(choice("filter","FILTER",[this]{return alpha::videoFilterNames[unsigned(settings_.filter)];},[this](int d){settings_.filter=alpha::VideoFilter((unsigned(settings_.filter)+(d<0?4:1))%5);save();}));
+            p.rows.push_back(choice("screen","GAME SCREEN SIZE",[this]{return wide()?"16:9":"4:3";},[this](int){display_.clearFill();wideRequest_=!wide();}));
+            p.rows.push_back(choice("integer","INTEGER PIXELS",[this]{return settings_.integerPixels?"ON":"OFF";},[this](int){display_.clearFill();settings_.integerPixels=!settings_.integerPixels;save();}));
+            p.rows.push_back(alpha::DisplayPrefs::link(menu_));
             p.rows.push_back(choice("fullscreen","FULLSCREEN",[this]{return settings_.fullscreen?"ON":"OFF";},[this](int){fullscreen();}));
             auto window=choice("size","WINDOW SIZE",[this]{return std::to_string(settings_.windowWidth)+" x "+std::to_string(settings_.windowHeight);},[this](int d){size(d);});window.enabled=[this]{return !settings_.fullscreen;};p.rows.push_back(window);
             auto sync=choice("vsync","VSYNC",[this]{return vsyncSupported_?(settings_.vsync?"ON":"OFF"):"UNAVAILABLE";},[this](int){if(vsyncSupported_){if(!SDL_SetRenderVSync(renderer_,!settings_.vsync))throw std::runtime_error(SDL_GetError());settings_.vsync=!settings_.vsync;logPacing();save();}});sync.enabled=[this]{return vsyncSupported_;};p.rows.push_back(sync);
-            p.rows.push_back(action("defaults","RESTORE VIDEO DEFAULTS",[this]{if(settings_.fullscreen)fullscreen();settings_.integerPixels=false;settings_.filter=alpha::VideoFilter::Normal2x;settings_.windowWidth=1920;settings_.windowHeight=1080;if(!SDL_SetWindowSize(window_,1920,1080))throw std::runtime_error(SDL_GetError());if(vsyncSupported_){if(!SDL_SetRenderVSync(renderer_,true))throw std::runtime_error(SDL_GetError());settings_.vsync=true;}logPacing();save();}));
+            p.rows.push_back(action("defaults","RESTORE VIDEO DEFAULTS",[this]{if(settings_.fullscreen)fullscreen();settings_.integerPixels=false;display_.set(false,alpha::DisplayPrefs::normal);settings_.filter=alpha::VideoFilter::Normal2x;settings_.windowWidth=1920;settings_.windowHeight=1080;if(!SDL_SetWindowSize(window_,1920,1080))throw std::runtime_error(SDL_GetError());if(vsyncSupported_){if(!SDL_SetRenderVSync(renderer_,true))throw std::runtime_error(SDL_GetError());settings_.vsync=true;}logPacing();save();}));
             p.rows.push_back(choice("fps","FPS COUNTER / F10",[this]{return showFps_?"ON":"OFF";},[this](int){showFps_=!showFps_;}));
             p.rows.push_back(choice("bezel","BEZEL ART",[this]{return settings_.bezel?"ON":"OFF";},[this](int){settings_.bezel=!settings_.bezel;save();}));
+            alpha::DisplayPrefs::guard(p.rows.back(),display_.allowArt(wide()));
         }else if(id=="audio"){
             p.title="AUDIO OPTIONS";p.description=audio_?"NATIVE GAME AUDIO":"NO AUDIO OUTPUT DEVICE AVAILABLE";
             p.rows.push_back(choice("volume","MASTER VOLUME",[this]{return std::to_string(settings_.volume)+"%";},[this](int d){settings_.volume=std::clamp(int(settings_.volume)+(d<0?-5:5),0,100);audioSettings();save();}));
@@ -147,8 +154,8 @@ class Desktop {
         return p;
     }
     rhk::FilterFlags filters()const{
-        constexpr rhk::FilterFlags flags[]{0,rhk::filter_normal2x,rhk::filter_bilinear,rhk::filter_sharp,rhk::filter_crt};
-        return flags[unsigned(settings_.filter)];
+
+        return display_.flags;
     }
     bool wide()const{int request=wideRequest_.load();return request<0?originalWide_.load():bool(request);}
     void drainGraphics(){graphics_.drain([this](const auto& p){auto start=SDL_GetTicksNS();gpu_.submit(p);submitNs_+=SDL_GetTicksNS()-start;++packetCount_;primitiveCount_+=p.commands.size();},[this](auto target){auto start=SDL_GetTicksNS();auto result=gpu_.readEncoded(target);readbackNs_+=SDL_GetTicksNS()-start;++readbackCount_;return result;});}
@@ -158,15 +165,17 @@ class Desktop {
         const bool nativeWide=frameWide_.load();const unsigned sourceWidth=nativeWide?512:ALPHA_MAX_WIDTH;
         auto mode=settings_.integerPixels?alpha::DisplayMode::IntegerPixels:nativeWide?alpha::DisplayMode::Wide:alpha::DisplayMode::Authentic;
         auto v=alpha::VideoViewport(w,h,sourceWidth,ALPHA_MAX_HEIGHT,mode);
+        v=display_.view(v,w,h,nativeWide);
         SDL_SetRenderDrawColor(renderer_,0,0,0,255);SDL_RenderClear(renderer_);
-        if(!nativeWide&&settings_.original&&settings_.bezel)bezel_.draw(renderer_,w,h,v);
         gpu_.draw(0x04088000u,nativeWide?0:48,0,sourceWidth,ALPHA_MAX_HEIGHT,{float(v.x),float(v.y),float(v.width),float(v.height)},filters());
+        if(settings_.bezel&&!menu_.active()&&display_.allowArt(wide())&&!nativeWide)bezel_.draw(renderer_,w,h,v);
         if(menu_.active())overlay_.draw(menu_);
         if(showFps_&&!menu_.active())overlay_.canvas([this](auto& painter){char label[48];if(measuredFps_>0)std::snprintf(label,sizeof(label),"%.2f FPS",measuredFps_);else std::snprintf(label,sizeof(label),"-- FPS");painter.rect(1740,16,160,40,0x10141cce);painter.text(label,1754,20,0xffffffff,true);});
     }
     void events(double dt){
         bool before=menu_.is_open();SDL_Event event;
         while(SDL_PollEvent(&event)){
+            if(fullscreenShortcut_.handle(event,[&]{fullscreen();}))continue;
             if(event.type==SDL_EVENT_QUIT){alpha::requestGameExit(menu_);continue;}
             if(event.type==SDL_EVENT_WINDOW_EXPOSED||event.type==SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED)redraw_=true;
             if(event.type==SDL_EVENT_WINDOW_DISPLAY_CHANGED||event.type==SDL_EVENT_WINDOW_DISPLAY_SCALE_CHANGED){redraw_=true;logPacing();}
@@ -197,7 +206,9 @@ public:
         char *path=SDL_GetPrefPath("NativeRecomp","AlphaAnthology");if(!path)throw std::runtime_error(SDL_GetError());preferences_=fs::u8path(path);SDL_free(path);
         std::string error;input_.load(preferences_/"controllers.ini",error);
         std::ifstream f(preferences_/"max-settings.ini",std::ios::binary|std::ios::ate);
+        display_.load(preferences_,"max",settings_.filter);
         if(f){if(f.tellg()<0||f.tellg()>4096)throw std::runtime_error("Invalid MAX preferences");std::string text(size_t(f.tellg()),'\0');f.seekg(0);f.read(text.data(),text.size());settings_=alpha::PresentationOptions::decode(text);}
+        if(display_.fill)wideRequest_=false;
         settings_.original=settings_.integerPixels; // Normal/Wide belongs to the original game; this host field tracks integer presentation only.
         if(!SDL_SetWindowSize(window_,settings_.windowWidth,settings_.windowHeight))throw std::runtime_error(SDL_GetError());
         if(settings_.fullscreen&&!SDL_SetWindowFullscreen(window_,true))throw std::runtime_error(SDL_GetError());
@@ -281,8 +292,10 @@ public:
             if(menu_.is_open()){pacing_.reset(now);fpsStart_=fpsFrames_=0;measuredFps_=0;
                 buildNs_=buildCount_=0;submitNs_=readbackNs_=presentNs_=packetCount_=primitiveCount_=readbackCount_=0;}
             const auto sequence=published_.load();bool fresh=false;
-            if(!menu_.is_open()&&sequence>consumed_&&(fast||pacing_.ready(now))){
-                drainGraphics();consumed_=sequence;fresh=true;pacing_.released(now);
+            if(!menu_.is_open()&&sequence>consumed_&&(fast||bootFrame_.load()||pacing_.ready(now))){
+                drainGraphics();consumed_=sequence;fresh=true;
+                // Skip presentation waits only while the native boot loader is hidden.
+                if(bootFrame_.load())pacing_.reset(now);else pacing_.released(now);
             }
             now=SDL_GetTicksNS();
             const bool terminal=fresh&&stopWaits&&frameNumber_.load()>=stopWaits;
@@ -306,9 +319,9 @@ public:
             }
             if(!fast){
                 const auto clock=SDL_GetTicksNS(),due=pacing_.deadline();
-                if(!menu_.is_open()&&published_.load()>consumed_&&due>clock){SDL_DelayPrecise(due-clock);continue;}
+                if(!bootFrame_.load()&&!menu_.is_open()&&published_.load()>consumed_&&due>clock){SDL_DelayPrecise(due-clock);continue;}
                 const auto delay=due>clock?std::min<uint64_t>(1000000,due-clock):1000000;
-                std::unique_lock lock(frameMutex_);frameWake_.wait_for(lock,std::chrono::nanoseconds(delay),[&]{return stop_||graphics_.pending()||(!menu_.is_open()&&published_.load()>consumed_&&pacing_.ready(SDL_GetTicksNS()));});
+                std::unique_lock lock(frameMutex_);frameWake_.wait_for(lock,std::chrono::nanoseconds(delay),[&]{return stop_||graphics_.pending()||(!menu_.is_open()&&published_.load()>consumed_&&(bootFrame_.load()||pacing_.ready(SDL_GetTicksNS())));});
             }
         }
         if(checkControls)checkHostControls();
@@ -352,7 +365,7 @@ int main(int argc,char **argv)try{
     if(!capture.empty()&&!frames)throw std::runtime_error("A bounded MAX capture requires --frames");
     if(!input.empty()){std::ifstream f(input);uint64_t frame;uint32_t buttons;while(f>>std::dec>>frame>>std::hex>>buttons){if(script.size()>=128||(!script.empty()&&frame<script.back().frame))throw std::runtime_error("Invalid MAX input script");script.push_back({frame,buttons});}if(!f.eof())throw std::runtime_error("Cannot read MAX input script");}
     SDL_SetMainReady();if(sodium_init()<0||!SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO|SDL_INIT_GAMEPAD))throw std::runtime_error(SDL_GetError());
-    SDL_Window *window=SDL_CreateWindow("Street Fighter Alpha 3 MAX — " ALPHA_BETA_LABEL,1920,1080,SDL_WINDOW_RESIZABLE);if(!window)throw std::runtime_error(SDL_GetError());SDL_SetWindowMinimumSize(window,640,360);
+    SDL_Window *window=SDL_CreateWindow(alpha::shell::title,1920,1080,SDL_WINDOW_RESIZABLE);if(!window)throw std::runtime_error(SDL_GetError());SDL_SetWindowMinimumSize(window,640,360);
     alpha::gpu::coreRole(0,"MAX window and GPU submission");
     SDL_Renderer *renderer=SDL_CreateRenderer(window,"direct3d11");if(!renderer)throw std::runtime_error(SDL_GetError());
     {Desktop app(window,renderer);desktop=&app;app.prepare(fs::absolute(data));app.run(frames,capture,captureMenu,checkControls);desktop=nullptr;}

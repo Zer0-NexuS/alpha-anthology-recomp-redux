@@ -15,6 +15,7 @@ enum { ALPHA_MAX_WIDTH = 384, ALPHA_MAX_HEIGHT = 224 };
  * 0xAABBGGRR. There is no resampling, filtering, or HUD rearrangement here. */
 int alpha_max_video_read(uint32_t *pixels, size_t capacity);
 int alpha_max_video_capture(const char *path);
+int alpha_max_video_patch_labels(void);
 void alpha_max_video_startup_step(uint32_t address);
 int alpha_max_video_startup_hidden(void);
 

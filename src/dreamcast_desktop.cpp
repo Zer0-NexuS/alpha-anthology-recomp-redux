@@ -1,7 +1,10 @@
+#include "window_shortcut.h"
+#include "display_prefs.h"
 #define SDL_MAIN_HANDLED
 #include "exit_game_prompt.h"
 #include "dreamcast/build_version.h"
 #include "dreamcast/session.h"
+#include "dreamcast/language_resources.h"
 #include "naomi/d3d11_video.h"
 #include "naomi/window_queue.h"
 #include "naomi/presentation.h"
@@ -11,6 +14,7 @@
 #include "gpu/core_budget.h"
 #include "gpu/presentation_flags.h"
 #include "menu_brand.h"
+#include "dreamcast/bezel.h"
 #include "launch_notice.h"
 #include "control_catalog.h"
 #include "crash_report.h"
@@ -37,7 +41,7 @@ std::uint32_t controls(std::uint32_t bits){std::uint32_t out=0;constexpr unsigne
 struct Event {std::uint64_t frame;std::uint32_t players[2];};
 class Desktop {
     SDL_Window* window_;SDL_Renderer* renderer_;alpha::naomi::D3D11Video gpu_;alpha::naomi::WindowQueue graphics_;
-    alpha::MenuBrand brand_;SdlOverlay overlay_;InputMapper input_{alpha::controlActions()};Menu menu_{[this](auto id){return page(id);},theme()};
+    alpha::MenuBrand brand_;alpha::dreamcast::Bezel bezel_;SdlOverlay overlay_;InputMapper input_{alpha::controlActions()};Menu menu_{[this](auto id){return page(id);},theme()};
     fs::path preferences_,saveDirectory_;alpha::GameLanguage language_;alpha::naomi::NativePresentationOptions settings_=alpha::naomi::presentation_defaults();SDL_AudioStream* audio_=nullptr;
     std::thread worker_;std::atomic<bool> stopping_=false,done_=false,audioPrimed_=false;std::array<std::atomic<std::uint32_t>,2> inputs_{};
     std::mutex mutex_;std::condition_variable wake_;std::uint64_t published_=0,released_=0;std::string workerError_;
@@ -66,15 +70,20 @@ class Desktop {
     Row choice(std::string id,std::string label,std::function<std::string()> value,std::function<void(int)> fn){auto r=action(std::move(id),std::move(label),[fn]{fn(1);});r.kind=Kind::Choice;r.value=std::move(value);r.adjust=[this,fn](int d){try{fn(d);}catch(const std::exception& e){menu_.notice(e.what());}};return r;}
     void save(){std::string error;if(!atomic_write(preferences_/"dreamcast-settings.ini",alpha::naomi::encode_presentation(settings_),error))throw std::runtime_error(error);}
     void gain(){if(audio_&&!SDL_SetAudioStreamGain(audio_,settings_.muted?0.f:float(settings_.volume)/100.f))throw std::runtime_error(SDL_GetError());}
+    alpha::shell::FullscreenShortcut fullscreenShortcut_;
     void fullscreen(){settings_.fullscreen=!settings_.fullscreen;if(!SDL_SetWindowFullscreen(window_,settings_.fullscreen))throw std::runtime_error(SDL_GetError());save();}
-    Page page(std::string_view id){Page p;
+    alpha::DisplayPrefs display_;
+    Page page(std::string_view id){
+        if(id=="filters")return display_.page(menu_,[this]{settings_.integerPixels=false;save();},false);
+        Page p;
         if(id==alpha::exitGamePageId)return alpha::exitGamePage(menu_,[this]{running_=false;});
         if(id=="root"||id=="pause") {p.title="ZERO 3 FOR MATCHING SERVICE";p.root=true;p.rows={action("resume","RESUME",[this]{menu_.close();}),action("video","VIDEO OPTIONS",[this]{menu_.navigate("video");}),action("audio","AUDIO OPTIONS",[this]{menu_.navigate("audio");}),action("controls","CONTROLS",[this]{menu_.navigate("controls");}),action("vmu","DIGITAL VMU",[this]{menu_.navigate("vmu");}),action("exit","RETURN TO GAME SELECT",[this]{alpha::requestGameExit(menu_);})};}
         else if(id=="vmu"){auto p=alpha::naomi::vmu_page({[this]{return std::to_string(vmuPlayer_+1);},[this]{std::lock_guard lock(vmuMutex_);return vmuCards_[vmuPlayer_].empty()?"EMPTY":"INSERTED";},[this](int){vmuPlayer_^=1;},action("vmu-insert","",[this]{insertVmu();}).activate,action("vmu-export","",[this]{exportVmu();}).activate,action("vmu-eject","",[this]{rememberVmu(vmuPlayer_,{});menu_.notice("VMU EJECTED");}).activate});p.description="DREAMCAST VMU / AUTOMATIC SAVING / PLAYER 1 A1 / PLAYER 2 B1";p.rows.insert(p.rows.begin()+2,action("vmu-create","CREATE EMPTY VMU",[this]{auto target=saveDirectory_/"vmu"/("Player"+std::to_string(vmuPlayer_+1)+"-"+std::to_string(SDL_GetTicksNS())+".bin");alpha::naomi::vmu::write(target,alpha::naomi::vmu::blank());rememberVmu(vmuPlayer_,target);menu_.notice("EMPTY VMU READY — RESUME TO INSERT");}));return p;}
         else if(id=="video") {p.title="VIDEO OPTIONS";p.description="DREAMCAST / DIRECT3D11 / 60 HZ";
-            p.rows.push_back(choice("render-mode","RENDER MODE",[this]{return alpha::naomi::renderModeLabel(settings_.renderMode);},[this](int){settings_.renderMode=settings_.renderMode==alpha::naomi::RenderMode::Original?alpha::naomi::RenderMode::Full224:alpha::naomi::RenderMode::Original;gpu_.setRenderMode(settings_.renderMode);save();redraw_=true;}));
-            p.rows.push_back(choice("filter","FILTER",[this]{return alpha::videoFilterNames[unsigned(settings_.filter)];},[this](int d){settings_.filter=alpha::VideoFilter((unsigned(settings_.filter)+(d<0?4:1))%5);save();}));
-            p.rows.push_back(choice("integer","INTEGER PIXELS",[this]{return settings_.renderMode==alpha::naomi::RenderMode::Full224?"4:3 FULL":settings_.integerPixels?"ON":"OFF";},[this](int){if(settings_.renderMode==alpha::naomi::RenderMode::Original){settings_.integerPixels=!settings_.integerPixels;save();}}));
+            p.rows.push_back(choice("render-mode","RENDER MODE",[this]{return alpha::naomi::renderModeLabel(settings_.renderMode);},[this](int){settings_.renderMode=settings_.renderMode==alpha::naomi::RenderMode::Original?alpha::naomi::RenderMode::Full224:alpha::naomi::RenderMode::Original;gpu_.setRenderMode(settings_.renderMode);alpha::dreamcast::set_original_dialogue(settings_.renderMode==alpha::naomi::RenderMode::Original);save();redraw_=true;}));
+            p.rows.push_back(alpha::DisplayPrefs::link(menu_));
+            p.rows.push_back(choice("integer","INTEGER PIXELS",[this]{return settings_.renderMode==alpha::naomi::RenderMode::Full224?"4:3 FULL":settings_.integerPixels?"ON":"OFF";},[this](int){if(settings_.renderMode==alpha::naomi::RenderMode::Original){display_.clearFill();settings_.integerPixels=!settings_.integerPixels;save();}}));
+            p.rows.push_back(bezel_.option(menu_));alpha::DisplayPrefs::guard(p.rows.back(),!display_.fill);
             p.rows.push_back(choice("fullscreen","FULLSCREEN",[this]{return settings_.fullscreen?"ON":"OFF";},[this](int){fullscreen();}));
             p.rows.push_back(choice("vsync","VSYNC",[this]{return sync_?(settings_.vsync?"ON":"OFF"):"UNAVAILABLE";},[this](int){if(sync_){if(!SDL_SetRenderVSync(renderer_,!settings_.vsync))throw std::runtime_error(SDL_GetError());settings_.vsync=!settings_.vsync;save();}}));
             p.rows.push_back(choice("fps","FPS COUNTER / F10",[this]{return fpsVisible_?"ON":"OFF";},[this](int){fpsVisible_=!fpsVisible_;}));
@@ -87,8 +96,9 @@ class Desktop {
         }else if(id=="binding") {p.title="BIND CONTROL";p.rows={action("keyboard","KEYBOARD",[this]{input_.capture(Capture::Keyboard,player_,action_);menu_.notice("PRESS A KEY / ESC TO CANCEL");}),action("pad","GAMEPAD",[this]{input_.capture(Capture::Gamepad,player_,action_);menu_.notice("PRESS A GAMEPAD CONTROL / ESC TO CANCEL");})};}
         else throw std::runtime_error("Unknown DREAMCAST menu page");return p;
     }
-    void events(double dt){bool wasOpen=menu_.is_open();SDL_Event e;
+    void events(double dt){bool wasOpen=menu_.is_open(),wasActive=menu_.active();SDL_Event e;
         while(SDL_PollEvent(&e)) {
+            if(fullscreenShortcut_.handle(e,[&]{fullscreen();}))continue;
             if(e.type==SDL_EVENT_QUIT){alpha::requestGameExit(menu_);continue;}
             if(e.type==SDL_EVENT_WINDOW_EXPOSED||e.type==SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED)redraw_=true;
             if(e.type==SDL_EVENT_WINDOW_FOCUS_LOST){if(!menu_.is_open())menu_.open(false,"pause");continue;}
@@ -96,26 +106,29 @@ class Desktop {
             if(e.type==SDL_EVENT_KEY_DOWN&&!e.key.repeat){if(e.key.scancode==SDL_SCANCODE_F11){fullscreen();continue;}if(e.key.scancode==SDL_SCANCODE_F10){fpsVisible_=!fpsVisible_;continue;}if(e.key.scancode==SDL_SCANCODE_F12){screenshot_=true;continue;}if(e.key.scancode==SDL_SCANCODE_ESCAPE&&!menu_.is_open()){menu_.open(false,"pause");continue;}}
             overlay_.event(e,menu_);
         }
-        overlay_.update(dt,menu_);if(wasOpen&&!menu_.is_open())block_=true;
+        overlay_.update(dt,menu_);if(wasActive!=menu_.active())redraw_=true;if(wasOpen&&!menu_.is_open())block_=true;
         auto p1=input_.sample(0),p2=input_.sample(1);if(block_){if(!(p1|p2))block_=false;p1=p2=0;}
         if(script_.empty()){inputs_[0]=menu_.is_open()?0:controls(p1);inputs_[1]=menu_.is_open()?0:controls(p2);}
         const bool pauseAudio=menu_.is_open()||!audioPrimed_;if(audio_&&audioPaused_!=pauseAudio){if(!(pauseAudio?SDL_PauseAudioStreamDevice(audio_):SDL_ResumeAudioStreamDevice(audio_)))throw std::runtime_error(SDL_GetError());audioPaused_=pauseAudio;}
     }
     void drain(){while(auto request=graphics_.take()){try{auto feedback=gpu_.submit(request->packet);request->result.set_value(std::move(feedback));++packets_;}catch(...){request->result.set_exception(std::current_exception());throw;}}}
     void draw(){if(preparing_){SDL_SetRenderDrawColor(renderer_,12,15,23,255);SDL_RenderClear(renderer_);overlay_.canvas([this](auto& painter){painter.text("PREPARING DREAMCAST",550,450,0xffffffff,true);char text[48];std::snprintf(text,sizeof(text),"READING GAME — %u%%",preparation_.load());painter.text(text,550,540,0xb4c4e8ff,true);painter.rect(550,600,800,8,0x202840ff);painter.rect(550,600,8*preparation_.load(),8,0xffb41aff);});return;}int w,h;if(!SDL_GetRenderOutputSize(renderer_,&w,&h))throw std::runtime_error(SDL_GetError());auto v=alpha::VideoViewport(w,h,640,480,settings_.integerPixels&&settings_.renderMode==alpha::naomi::RenderMode::Original?alpha::DisplayMode::IntegerPixels:alpha::DisplayMode::Authentic);SDL_SetRenderDrawColor(renderer_,0,0,0,255);SDL_RenderClear(renderer_);
-        const unsigned flags=alpha::gpu::presentationFlags(settings_.filter);
+        v=display_.view(v,w,h,false);
+        const unsigned flags=display_.flags;
         gpu_.draw({float(v.x),float(v.y),float(v.width),float(v.height)},flags);
+        if(!display_.fill)bezel_.draw(renderer_,w,h,v,menu_);
         if(menu_.active())overlay_.draw(menu_);if(fpsVisible_&&!menu_.active())overlay_.canvas([this](auto& painter){char label[48];std::snprintf(label,sizeof(label),"%.2f FPS",fps_);painter.rect(1740,16,160,40,0x10141cce);painter.text(label,1754,20,0xffffffff,true);});
     }
     void screenshot(const fs::path& path){auto* surface=SDL_RenderReadPixels(renderer_,nullptr);if(!surface)throw std::runtime_error(SDL_GetError());fs::create_directories(path.parent_path());bool ok=SDL_SaveBMP(surface,utf8(path).c_str());SDL_DestroySurface(surface);if(!ok)throw std::runtime_error(SDL_GetError());}
 public:
-    Desktop(SDL_Window* w,SDL_Renderer* r,const fs::path& preferences,alpha::GameLanguage language):window_(w),renderer_(r),gpu_(r),brand_(r),overlay_(r),preferences_(preferences),saveDirectory_(alpha::languageSaveDirectory(preferences,"dreamcast",language)),language_(language){
+    Desktop(SDL_Window* w,SDL_Renderer* r,const fs::path& preferences,alpha::GameLanguage language,bool bezelDefault):window_(w),renderer_(r),gpu_(r),brand_(r),bezel_(preferences,bezelDefault),overlay_(r),preferences_(preferences),saveDirectory_(alpha::languageSaveDirectory(preferences,"dreamcast",language)),language_(language){
         alpha::naomi::vmu::migrate_japanese_storage(preferences,"dreamcast","dreamcast-platform.save");fs::create_directories(saveDirectory_);
         fs::create_directories(preferences_);overlay_.set_brand(brand_.texture());std::string error;input_.load(preferences_/"controllers.ini",error);
         for(unsigned p=0;p<2;++p){std::ifstream f(saveDirectory_/("vmu-player"+std::to_string(p+1)+".txt"),std::ios::binary|std::ios::ate);if(f&&f.tellg()>0&&f.tellg()<=32768){std::string text(std::size_t(f.tellg()),'\0');f.seekg(0);f.read(text.data(),text.size());if(f){auto card=fs::u8path(text);std::error_code e;if(fs::is_regular_file(card,e)&&fs::file_size(card,e)==alpha::naomi::vmu::imageSize)vmuCards_[p]=card;}}}
         if(!fs::exists(saveDirectory_/"vmu-player1.txt")){auto card=saveDirectory_/"vmu/Player1.bin";if(!fs::exists(card))alpha::naomi::vmu::write(card,alpha::naomi::vmu::blank());rememberVmu(0,card);}
         std::ifstream f(preferences_/"dreamcast-settings.ini",std::ios::binary|std::ios::ate);if(f){if(f.tellg()<0||f.tellg()>4096)throw std::runtime_error("Invalid DREAMCAST preferences");std::string text(std::size_t(f.tellg()),'\0');f.seekg(0);f.read(text.data(),text.size());settings_=alpha::naomi::decode_presentation(text);}
-        gpu_.setRenderMode(settings_.renderMode);
+        display_.load(preferences_,"dreamcast",settings_.filter);
+        gpu_.setRenderMode(settings_.renderMode);alpha::dreamcast::set_original_dialogue(settings_.renderMode==alpha::naomi::RenderMode::Original);
         if(!SDL_SetWindowSize(window_,settings_.windowWidth,settings_.windowHeight))throw std::runtime_error(SDL_GetError());if(settings_.fullscreen&&!SDL_SetWindowFullscreen(window_,true))throw std::runtime_error(SDL_GetError());sync_=SDL_SetRenderVSync(renderer_,settings_.vsync);
         SDL_AudioSpec spec{SDL_AUDIO_S16,2,44100};audio_=SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK,&spec,nullptr,nullptr);if(!audio_)throw std::runtime_error(SDL_GetError());gain();graphics_.on_ready=[this]{wake_.notify_all();};
     }
@@ -161,10 +174,10 @@ public:
 };
 }
 int main(int argc,char** argv)try{
-    alpha::crash::initialize(argc?argv[0]:"AlphaDreamcast","AlphaDreamcast");alpha::crash::select("dreamcast","native startup");fs::path game,preferences,capture,script;std::uint64_t frames=0;auto language=alpha::GameLanguage::English;
-    for(int i=1;i<argc;++i){std::string a=argv[i];if(a=="--game"&&i+1<argc)game=fs::u8path(argv[++i]);else if(a=="--language"&&i+1<argc)language=alpha::parseGameLanguage(argv[++i]);else if(a=="--preferences"&&i+1<argc)preferences=fs::u8path(argv[++i]);else if(a=="--frames"&&i+1<argc)frames=std::stoull(argv[++i]);else if(a=="--capture"&&i+1<argc)capture=fs::u8path(argv[++i]);else if(a=="--script"&&i+1<argc)script=fs::u8path(argv[++i]);else throw std::runtime_error("Invalid DREAMCAST command-line option");}
+    alpha::crash::initialize(argc?argv[0]:"AlphaDreamcast","AlphaDreamcast");alpha::crash::select("dreamcast","native startup");fs::path game,preferences,capture,script;std::uint64_t frames=0;bool bezelDefault=true;auto language=alpha::GameLanguage::English;
+    for(int i=1;i<argc;++i){std::string a=argv[i];if(a=="--game"&&i+1<argc)game=fs::u8path(argv[++i]);else if(a=="--bezel-default"&&i+1<argc){std::string arg=argv[++i];if(arg!="on"&&arg!="off")throw std::runtime_error("Invalid bezel default");bezelDefault=arg=="on";}else if(a=="--language"&&i+1<argc)language=alpha::parseGameLanguage(argv[++i]);else if(a=="--preferences"&&i+1<argc)preferences=fs::u8path(argv[++i]);else if(a=="--frames"&&i+1<argc)frames=std::stoull(argv[++i]);else if(a=="--capture"&&i+1<argc)capture=fs::u8path(argv[++i]);else if(a=="--script"&&i+1<argc)script=fs::u8path(argv[++i]);else throw std::runtime_error("Invalid DREAMCAST command-line option");}
     if(game.empty())throw std::runtime_error("Select the DREAMCAST disc from Alpha Anthology");SDL_SetMainReady();if(sodium_init()<0||!SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO|SDL_INIT_GAMEPAD))throw std::runtime_error(SDL_GetError());
     if(preferences.empty()){char* path=SDL_GetPrefPath("NativeRecomp","AlphaAnthology");if(!path)throw std::runtime_error(SDL_GetError());preferences=fs::u8path(path);SDL_free(path);}
-    alpha::gpu::coreRole(0,"DREAMCAST window and GPU submission");auto* window=SDL_CreateWindow("Zero 3 for Matching Service / Dreamcast — " ALPHA_DREAMCAST_BETA_LABEL,1920,1080,SDL_WINDOW_RESIZABLE);if(!window)throw std::runtime_error(SDL_GetError());SDL_SetWindowMinimumSize(window,640,360);auto* renderer=SDL_CreateRenderer(window,"direct3d11");if(!renderer)throw std::runtime_error(SDL_GetError());
-    {Desktop app(window,renderer,preferences,language);alpha::LanguageSaveNotice notice(renderer,language,"ZERO 3 FOR MATCHING SERVICE / DREAMCAST");if(notice.run()){app.start(fs::absolute(game),script,language);app.run(frames,capture);}}SDL_DestroyRenderer(renderer);SDL_DestroyWindow(window);SDL_Quit();alpha::crash::finish();return 0;
+    alpha::gpu::coreRole(0,"DREAMCAST window and GPU submission");auto* window=SDL_CreateWindow(alpha::shell::title,1920,1080,SDL_WINDOW_RESIZABLE);if(!window)throw std::runtime_error(SDL_GetError());SDL_SetWindowMinimumSize(window,640,360);auto* renderer=SDL_CreateRenderer(window,"direct3d11");if(!renderer)throw std::runtime_error(SDL_GetError());
+    {Desktop app(window,renderer,preferences,language,bezelDefault);alpha::LanguageSaveNotice notice(renderer,language,"ZERO 3 FOR MATCHING SERVICE / DREAMCAST");if(notice.run()){app.start(fs::absolute(game),script,language);app.run(frames,capture);}}SDL_DestroyRenderer(renderer);SDL_DestroyWindow(window);SDL_Quit();alpha::crash::finish();return 0;
 }catch(const std::exception& e){alpha::crash::report(e.what());std::fprintf(stderr,"DREAMCAST_NATIVE_ERROR %s\n",e.what());SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR,"Alpha Anthology / DREAMCAST",e.what(),nullptr);return 2;}

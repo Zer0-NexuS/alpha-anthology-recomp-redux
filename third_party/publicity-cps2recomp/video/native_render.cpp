@@ -144,6 +144,27 @@ void Raster::Objects(const ObjectList &list, const PictureOptions &options) {
 
 void Raster::DrawScroll(int which, int rasterLine, const Layers &layers, const uint8_t *videoRam, const PictureOptions &options, int width,
                         uint16_t *pens, uint8_t *priority, uint8_t mark, const uint8_t *scrollExtra, uint8_t *high) const {
+    if(m_cps1 && which==0 && options.side==64 && options.outboardMeters && rasterLine>=32 && rasterLine<80){
+        auto plain=options;plain.outboardMeters=false;
+        uint16_t layer[512];std::fill_n(layer,512,0xffff);
+        uint8_t marks[512]{},front[512]{};
+        DrawScroll(which,rasterLine,layers,videoRam,plain,width,layer,marks,mark,scrollExtra,front);
+        for(int x=0;x<width;++x){
+            const int edge=std::min(x,511-x);
+            int src=edge;
+            if(rasterLine<47){
+                if(edge<32)src=edge+64;
+                else if(edge<240)src=96+2*(((edge-32)/2*72+36)/104)+(edge&1);
+            }else if(edge<168){
+                if(edge>=104)continue;
+                src=edge+64;
+            }
+            if(x>=256)src=511-src;
+            if(layer[src]==0xffff)continue;
+            pens[x]=layer[src];priority[x]|=marks[src];if(high)high[x]=front[src];
+        }
+        return;
+    }
     if (m_cps1 && which == 2 && options.side == 64 && SuperFinishBackdrop(layers)) {
         auto original = options;
         original.side = 0;
@@ -151,7 +172,8 @@ void Raster::DrawScroll(int which, int rasterLine, const Layers &layers, const u
         uint16_t layer[kWidth];
         std::fill_n(layer, kWidth, 0xffff);
         uint8_t marks[kWidth]{}, front[kWidth]{};
-        DrawScroll(which, rasterLine, layers, videoRam, original, kWidth, layer, marks, mark, scrollExtra, front);
+        constexpr int first=16;
+        DrawScroll(which, first + 28 + (rasterLine-first)*3/4, layers, videoRam, original, kWidth, layer, marks, mark, scrollExtra, front);
         for (int x = 0; x < width; ++x) {
             const int source = x * 3 / 4;
             if (layer[source] == 0xffff) continue;
@@ -409,6 +431,23 @@ void Raster::LineCps1(int line, const Layers &layers, const uint8_t *videoRam, c
     // The layer control's four places, back to front, the objects (0) among them
     const uint16_t control = layers.layerControl, videoControl = layers.videoControl;
     const unsigned order[4] = {(control >> 6) & 3u, (control >> 8) & 3u, (control >> 10) & 3u, (control >> 12) & 3u};
+    // The comparison raster uses the same paired-cell rule as the GPU.
+    const bool wideHud=options.side==64&&options.outboardMeters&&(options.layerMask&2u)&&
+                       (control&m_enable[0]);
+    const bool health=wideHud&&line>=19&&line<=28;
+    const bool power=wideHud&&line>=208&&line<=213;
+    const bool panel=wideHud&&((line>=16&&line<64)||line>=200);
+    uint8_t shield[kMaxWidth]{};
+    if(panel){
+        uint16_t overlay[kMaxWidth];std::fill_n(overlay,width,0xffff);
+        uint8_t ignored[kMaxWidth]{};
+        DrawScroll(0,rasterLine,layers,videoRam,options,width,overlay,ignored,1,nullptr,nullptr);
+        for(int x=0;x<width;++x){
+            const int edge=std::min(x,width-1-x);
+            const bool grid=(health||power)&&edge>=32&&edge<(health?240:176);
+            shield[x]=overlay[x]!=0xffff||(grid&&overlay[x^1]!=0xffff);
+        }
+    }
     for (int n = 0; n < 4; n++) {
         const unsigned layer = order[n];
         if (layer == 0) {
@@ -450,7 +489,7 @@ void Raster::LineCps1(int line, const Layers &layers, const uint8_t *videoRam, c
                         if (options.objectEntries) {
                             options.objectEntries[static_cast<size_t>(line) * width + px] = static_cast<uint16_t>(t.entry + 1);
                         }
-                        if (!high[px]) {
+                        if (!high[px] && !shield[px]) {
                             pens[px] = static_cast<uint16_t>(t.colour + pen);
                             if (options.markObjects) {
                                 drawn[px] = pens[px];

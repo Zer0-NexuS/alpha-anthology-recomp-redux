@@ -9,7 +9,8 @@ import subprocess
 from verify_release_inventory import sha
 
 ROOT = Path(__file__).resolve().parents[1]
-BRANDED_PLAYERS = ('AlphaAnthology.exe', 'AlphaMax.exe', 'AlphaPublicity.exe', 'AlphaSaturn.exe')
+BRANDED_PLAYERS = ('AlphaAnthology.exe', 'AlphaMax.exe', 'AlphaPublicity.exe', 'AlphaSaturn.exe',
+                   'AlphaDreamcast.exe', 'AlphaNaomi.exe')
 TARGET_RENDERERS = {'AlphaAnthology.exe': 'direct3d11', 'AlphaMax.exe': 'direct3d11',
                     'AlphaSaturn.exe': 'direct3d11', 'AlphaPublicity.exe': 'vulkan'}
 EXTRA_EDITIONS = {'gemfighter': ('AlphaAnthology.exe', [str(n) for n in range(8)]),
@@ -56,13 +57,14 @@ def verify_labels(install):
     text = (ROOT/'src/build_version.h').read_text()
     labels = re.findall(r'^#define ALPHA_BETA_LABEL "([^"]+)"$', text, re.M)
     require(len(labels) == 1, 'The collection must have one unconditional release label')
-    expected = 'Street Fighter Alpha Anthology (' + labels[0] + ')'
+    expected = 'Street Fighter Alpha Anthology ' + labels[0]
     for name in BRANDED_PLAYERS:
         payload = (install/name).read_bytes()
         require(expected.encode() in payload or expected.encode('utf-16le') in payload,
                 'Incorrect collection release label in ' + name)
-        for old in re.findall(rb'Street Fighter Alpha Anthology \(RC[^)\x00]{1,32}\)', payload):
-            require(old == expected.encode(), 'Conflicting collection release labels in ' + name)
+        for encoding in ('ascii', 'utf-16le'):
+            require('Street Fighter Alpha Anthology (RC'.encode(encoding) not in payload,
+                    'Conflicting collection release labels in ' + name)
     return labels[0]
 
 
@@ -134,7 +136,7 @@ def verify_visuals(install, proof, proof_path, source_tree):
                 'Target Windows GPU evidence is missing for ' + edition)
         label = re.search(r'^#define ALPHA_BETA_LABEL "([^"]+)"$',
                           (ROOT/'src/build_version.h').read_text(), re.M).group(1)
-        require(label in result.get('window_title', ''), 'Stale Windows title bar in ' + edition)
+        require(result.get('window_title') == 'Street Fighter Alpha Anthology ' + label, 'Stale Windows title bar in ' + edition)
         layouts = result.get('layouts', {})
         require(set(layouts) == required_layouts(edition), 'Alignment screen coverage is incomplete for ' + edition)
         for screen, modes in layouts.items():

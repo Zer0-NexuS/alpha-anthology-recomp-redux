@@ -168,10 +168,13 @@ void alpha_saturn_viewport_player(sh2 *cpu,uint32_t pc,uint16_t word){
   unsigned margin=(uint16_t)high16(s,player+184);int32_t origin=high16(s,camera+16);
   uint32_t delta=(uint32_t)high16(s,player+16)-margin-(uint32_t)origin;
   if(cpu->r[5]!=margin || cpu->r[0]!=(uint32_t)origin || cpu->r[4]!=delta){fault(c,physical,(int32_t)cpu->r[4]);return;}
-  cpu->r[4]+=(uint32_t)(((int)width-384)/2);
+  // Keep the retail player delta and width together on the logical
+  // 384-column field centered inside the 512-column presentation.
+  // The separate camera, culling and meter hooks retain the wide viewport.
+  if(width==512u)return;
  }else{
   if(cpu->r[2]!=384u){fault(c,physical,(int32_t)cpu->r[2]);return;}
-  cpu->r[2]=width;
+  if(width==512u)return;
  }
  ++c->status.player_adjusted[site];
 }

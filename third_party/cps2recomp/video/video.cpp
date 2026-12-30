@@ -1,3 +1,5 @@
+#include "mix_knockout.h"
+#include "edge_palette.h"
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Tommy McLeroy. Part of cps2recomp.
 
@@ -178,7 +180,8 @@ void Video::DrawScroll(int which, int rasterLine, uint16_t *pens, uint8_t *prior
         if (gap > 0 && gap < 16) scrollY += gap;
     }
     const int width = kWide ? Width() : +kWidth;
-    const int sourceWidth = kWide && (which == wide.plateLayer || wide.plateLayer == -1) && wide.plateSourceWidth
+    // Layer -2 fits the distant 8/32-pixel pair without scaling the 16-pixel terrain or objects.
+    const int sourceWidth = kWide && (which == wide.plateLayer || wide.plateLayer == -1 || (wide.plateLayer == -2 && which != 1)) && wide.plateSourceWidth
         ? wide.plateSourceWidth : width;
     const bool resample = sourceWidth < width;
     const int inset = resample ? (width - sourceWidth) / 2 : 0;
@@ -324,6 +327,10 @@ void Video::DrawObjects(int rasterLine, uint16_t *pens, uint8_t *priority, const
     const int xOffset = 64 - m_src.objectRegs[kObjXOffset];
     const int yOffset = 16 - m_src.objectRegs[kObjYOffset];
     const int width = kWide ? Width() : +kWidth;
+    const auto *mix=kWide && m_src.board.cps2Turbo ? MixKnockout::active : nullptr;
+    constexpr int stripTop=kTurboFirstLine+(kTurboHeight-16)/2;
+    const bool mixRow=mix && mix->video==this && rasterLine>=stripTop && rasterLine<stripTop+16;
+    bool mixNotice=false;
     uint32_t continuedRibbons = 0;
     const bool indexed = indexObjectRows && anthology && !hideObject &&
         (!placeObject || placeObjectKeepsY) && rasterLine >= 0 && rasterLine < 1024 &&
@@ -339,6 +346,18 @@ void Video::DrawObjects(int rasterLine, uint16_t *pens, uint8_t *priority, const
         const uint32_t code = m_objects[i + 2] + bank +
                               (anthology ? ((x & 0x0C00u) << 8) : 0);
         const uint16_t attr = m_objects[i + 3];
+        // The fixed-width MIX program omits the banner but retains
+        // all six cells in its own graphics. Bind it to the actual KO,
+        // PERFECT and WIN announcements and their original palette.
+        if(mixRow && level==7 && (attr&31)==30){
+            // The four solid placeholders at the handoff to PERFECT
+            // occupy the same row. Replace them with the moving cells.
+            if(code==0x49000u && (attr==0x21eu || attr==0x31eu)){
+                mixNotice=true;
+                continue;
+            }
+            if(code>=0x3f592u && code<=0x3f68fu)mixNotice=true;
+        }
         if (hideObject && hideObject(code, attr)) {
             continue;
         }
@@ -367,10 +386,13 @@ void Video::DrawObjects(int rasterLine, uint16_t *pens, uint8_t *priority, const
         const size_t graphicsSize = extra ? m_extraGraphicsSize : m_src.graphicsSize;
         // (where the first column drawn is in the object's own count across, which wraps at 1024)
         const bool cover = kWide && wide.coverObject && wide.coverObject(code, attr);
+        const bool upperGauge = cover && width==512 &&
+            wide.coverObject==native_video::upperHealthStrip;
         const int objectWidth = cover ? kWidth : width;
         const int side = cover ? 0 : (m_src.board.cps2Turbo ? (kTurboWidth - kWidth) / 2 : wide.side);
         const int first = kWide ? kFirstColumn - side - (wide.object ? wide.object(code, attr, i / 4) : 0) - 16 : 0;
         const auto project = [&](int sample) {
+            if(upperGauge)return native_video::upperHealthBoundary(sample);
             return cover ? (sample * width + kWidth - 1) / kWidth : sample;
         };
         for (int ty = 0; ty < down; ty++) {
@@ -442,6 +464,25 @@ void Video::DrawObjects(int rasterLine, uint16_t *pens, uint8_t *priority, const
                     continuedRibbons |= ribbonBit;
                 }
             }
+        }
+    }
+    if(mixNotice && m_src.graphicsSize>=0x47220u*128u){
+        // Match the moving row's native three columns per two fields.
+        // Exclude the large foreground announcement. Scenery props can
+        // have object priority too, so do not let them punch holes in
+        // the banner. The game's sprite list and palette stay untouched.
+        const int phase=int((mix->frame%64u)*3u/2u);
+        const int origin=(kTurboWidth-kWidth)/2+phase;
+        for(int x=0;x<width;++x){
+            if(priority[x]==31 && pens[x]/16==30)continue;
+            const int local=(x+192-origin)%96;
+            const unsigned at=(0x4721au+unsigned(local/16))*128u+
+                unsigned(rasterLine-stripTop)*8u+unsigned((local&8)/2);
+            const uint8_t *p=m_src.graphics+at;
+            const unsigned bit=7u-(local&7);
+            const unsigned ink=((p[0]>>bit)&1u)|(((p[1]>>bit)&1u)<<1)|
+                               (((p[2]>>bit)&1u)<<2)|(((p[3]>>bit)&1u)<<3);
+            if(ink!=15)pens[x]=uint16_t(30*16+ink);
         }
     }
 }
@@ -754,7 +795,26 @@ void Video::RenderLineAs(int line, uint32_t *out) {
     if (m_montageLight) {
         for (int x = 0; x < width; ++x) out[x] = MontageColour(pens[x]);
     } else {
-        for (int x = 0; x < width; ++x) out[x] = m_palette[pens[x]];
+        int first=0;
+        if constexpr (kWide) {
+            // Resolve the original pen only after layer and object priority.
+            // Require the exact alternate bank. Keep fades, flashes and all
+            // other color changes under the game's palette control.
+            const auto* edge=EdgePalette::active;
+            if(edge && edge->video==this && edge->base<=0xc00-16 && edge->width<=unsigned(width)){
+                bool paired=true;
+                for(unsigned i=0;i<15;++i)
+                    if(m_palette[edge->base+i]!=DecodeColour(0xf000|edge->alternate[i])){paired=false;break;}
+                if(paired){
+                    for(;first<int(edge->width);++first){
+                        const auto pen=pens[first];
+                        const unsigned shade=unsigned(pen)-edge->base;
+                        out[first]=shade<15 ? DecodeColour(0xf000|edge->original[shade]) : m_palette[pen];
+                    }
+                }
+            }
+        }
+        for (int x=first; x<width; ++x) out[x]=m_palette[pens[x]];
     }
     if (markFront) {
         // (in front: an object marked so, or a scroll screen's pixel an object of the fighters' level is behind)

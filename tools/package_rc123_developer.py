@@ -61,6 +61,8 @@ def main(argv=None):
     baseline = json.loads(args.baseline_manifest.read_text())
     old = checked_paths(baseline['files'])
     contract = verify_players(install)
+    need(contract['version'].startswith('RC 1.2.3'),
+         'The RC 1.2.3 packager requires its matching source checkout and player contract')
     proof = json.loads(args.verification.read_text())
     # Inventory and native-host checks alone never authorize a Windows release.
     # This includes unchanged carried-forward components and both aspect modes.

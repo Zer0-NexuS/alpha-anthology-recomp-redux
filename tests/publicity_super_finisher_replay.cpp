@@ -69,7 +69,7 @@ int main(int argc, char** argv) try {
                 plate.options.scroll[2] = 0;
                 cps2recomp::NativeVideo::DrawFrame(plate, expected.data(), 384);
                 for (unsigned y = 0; y < 224; ++y) for (unsigned x = 0; x < 512; ++x) {
-                    if (actual[y * 512 + x] != expected[y * 384 + x * 3 / 4])
+                    if (actual[y * 512 + x] != expected[(28 + y * 3 / 4) * 384 + x * 3 / 4])
                         throw std::runtime_error("The finish effect plate splits or samples stage artwork");
                 }
             }

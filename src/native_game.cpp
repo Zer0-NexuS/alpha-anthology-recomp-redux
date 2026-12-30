@@ -1,3 +1,5 @@
+#include "../third_party/cps2recomp/video/mix_knockout.h"
+#include "max/native_stage_view.h"
 #include "native_game.h"
 #include "hyper_palette_contract183.h"
 #include "ro3_program.h"
@@ -338,7 +340,7 @@ void NativeGame::create() {
 #ifdef ALPHA_COLLECTION_GEMFIGHTER
     if(assets->gemfighter){board->cpu.nativeCode=&cps2recomp::k_gemfighter_NativeCode;board->soundCpu.nativeCode=&cps2recomp::k_gemfighter_Z80Code;}
 #endif
-    board->Reset(); board->video.indexObjectRows=assets->hyperMax;
+    board->Reset(); board->video.indexObjectRows=assets->hyper;
     resources=std::make_unique<Ro3Resources>(*board,assets->tables,assets->gemfighter?ResourceProfile::GemFighter():assets->alpha1?ResourceProfile::Alpha():assets->alpha2||assets->zero2alpha?ResourceProfile::Alpha2():assets->hyperMax?ResourceProfile::HyperMax():assets->hyper?ResourceProfile::Hyper():assets->gold?ResourceProfile::Gold():assets->upper?ResourceProfile::Upper():ResourceProfile{},assets->hyperAudioDirectory,assets->hyperMaxVoices);
     if(assets->gemfighter&&!gemfighterPaletteData.empty())board->SetProgramData(0x172680,gemfighterPaletteData);
     if(assets->hyper&&!assets->hyperMax&&!hyperPaletteData.empty())board->SetProgramData(0x12b3a0,hyperPaletteData);
@@ -682,8 +684,63 @@ void NativeGame::bindServices(){
         if(self.wideArena&&self.assets->hasArenaHooks())for(const auto &site:(self.assets->hyperMax ? std::span<const arena::Site>(arena::hyperMaxSites) : arena::sites(self.assets->upper,self.assets->gold,self.assets->hyper,self.assets->alpha2,self.assets->alpha1,self.assets->zero2alpha))){
             if(site.pc!=pc)continue;
             const int stage=self.board->Read16(self.assets->alpha1?0xFFAE00:0xFF8100)/2;
-            const bool classicHyper=arena::usesHyperArenas(c,stage,self.assets->hyper);
-            return arena::execute(c,site,arena::battleTravel(stage,self.assets->alpha2Family(),self.assets->alpha1,classicHyper));
+            // MAX keeps native fighter limits in the middle of the 512-column
+            // picture. Let the original KeepIn, pair and throw instructions
+            // run as one group. Keep the wide camera and all object visibility
+            // and lifetime checks. Each program has independently pinned PCs.
+            // Keep the per-program retail fighter comparisons. The stage
+            // limits, object lifetime and offscreen culling still use 512.
+            if(self.assets->alpha1 || self.assets->alpha2Family()){
+                constexpr std::array<uint32_t,5> alpha{0x010D50,0x010D9C,0x010E08,0x010E26,0x010E2C};
+                constexpr std::array<uint32_t,5> alpha2{0x04B198,0x04B1E2,0x04B252,0x04B270,0x04B276};
+                constexpr std::array<uint32_t,5> zero2{0x03BA00,0x03BA4A,0x03BABA,0x03BAD8,0x03BADE};
+                constexpr std::array<uint32_t,5> gold{0x03BBCE,0x03BC18,0x03BC88,0x03BCA6,0x03BCAC};
+                const auto& bounds=self.assets->alpha1?alpha:self.assets->gold?gold:self.assets->zero2alpha?zero2:alpha2;
+                if(std::find(bounds.begin(),bounds.end(),pc)!=bounds.end())return false;
+            }
+            if(self.assets->isAlpha3()){
+                constexpr std::array<uint32_t,9> fighterSites{
+                    0x04806C,0x048084,0x048120,0x04813E,0x048144,0x075EE8,0x075EFA,0x07885E,0x078870};
+                if(std::find(fighterSites.begin(),fighterSites.end(),pc)!=fighterSites.end())return false;
+            }
+            if(self.assets->upper){
+                // Anthology Upper has its own program offsets. Retain native
+                // limits for single, paired and held fighters as a unit.
+                constexpr std::array<uint32_t,9> upperFighterSites{
+                    0x052702,0x05271A,0x0527B6,0x0527D4,0x0527DA,0x08170E,0x081720,0x084080,0x084092};
+                if(std::find(upperFighterSites.begin(),upperFighterSites.end(),pc)!=upperFighterSites.end())return false;
+            }
+            if(self.assets->hyper){
+                constexpr std::array<uint32_t,9> standardFighterSites{
+                    0x05C536,0x05C548,0x05FB26,0x05FB38,0x06CF6C,0x06CF84,0x06D028,0x06D046,0x06D04C};
+                constexpr std::array<uint32_t,9> maxFighterSites{
+                    0x062F3C,0x062F4E,0x066650,0x066662,0x073BCE,0x073BE6,0x073C8A,0x073CA8,0x073CAE};
+                const auto &fighterSites=self.assets->hyperMax?maxFighterSites:standardFighterSites;
+                if(std::find(fighterSites.begin(),fighterSites.end(),pc)!=fighterSites.end())return false;
+            }
+            // Standard's version table maps arena 1 to the waterfall.
+            // The fan build can also load Ken's resort at the same index.
+            const bool classicHyper=(self.assets->hyper&&!self.assets->hyperMax&&stage==1) ||
+                arena::usesHyperArenas(c,stage,self.assets->hyper);
+            auto limits=arena::battleTravel(stage,self.assets->alpha2Family(),self.assets->alpha1,classicHyper);
+            // In the two MAX arenas where the inherited wall excludes the
+            // opening camera, keep the original midpoint through FIGHT.
+            // These maps already draw that view during the introduction.
+            if(self.assets->hyperMax&&!classicHyper){
+                if(stage==1)limits.left=128;   // Ken, 448 instead of 494
+                if(stage==12)limits.right=128; // Dan, 448 instead of 442
+            }
+            if(self.assets->isAlpha3() && (site.op==arena::Op::CameraBegin ||
+               site.op==arena::Op::RightEnd || site.op==arena::Op::LeftEnd)){
+                const int low=self.board->Read16(0xFF82C4), high=self.board->Read16(0xFF82C6);
+                if(high>low){
+                    int left,right;
+                    alpha_max_stage_camera_bounds(stage,low,high,&left,&right);
+                    limits.left=left-low-limits.wing;
+                    limits.right=high-right-limits.wing;
+                }
+            }
+            return arena::execute(c,site,limits);
         }
         return false; // retain the recovered service's instruction/return flow
     };
@@ -825,7 +882,13 @@ rhk::net::Output NativeGame::step(rhk::net::Pads pads) {
         if((main==0x10||main==0x28)&&board->Read16(0xff8004)==2)
             introStripe=15; // The original purple plate repeats every sixteen 32-dot cells.
     }
-    board->RunFrame();
+    if(assets->mix && board->drawing && board->Read16(0xff8000)==2 &&
+       board->Read16(0xff8004)==4 && board->Read16(0xff8008)==6 &&
+       board->Read16(0xff800c)>=8){
+        const cps2recomp::MixKnockout scope{&board->video,board->frame};
+        const cps2recomp::MixKnockout::Bind bind(scope);
+        board->RunFrame();
+    }else board->RunFrame();
     if(resources)resources->AudioFrame();
     if(assets->hasOptionOverlay()&&!assets->gold&&!assets->alpha2&&!assets->isAlpha3()&&!assets->upper&&!assets->hyper)settings.applyAtMenu(*board,assets->upper,assets->hyper);
     rhk::net::Output out; out.audio=std::move(board->audio); board->audio.clear(); return out;

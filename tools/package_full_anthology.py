@@ -18,6 +18,7 @@ from zlib import crc32
 from build_cache_guard import sha, verify_link
 from prepare_frontend_fonts import approved_fonts
 from prepare_frontend_menu import MENU_MUSIC_NAME, MENU_MUSIC_SHA256
+from prepare_startup_intro import verify as verify_startup_intro
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -132,9 +133,11 @@ def check_soundtrack(audio):
 
 
 def check_install(install, readobj, no_hyper_audio=False, no_music=False):
-    from verify_release_inventory import CONTRACT, verify_players
-    if CONTRACT.is_file():
-        verify_players(install)
+    verify_startup_intro(install/'data/menu/SFAA-Intro.mp4')
+    from verify_release_inventory import verify_players
+    from verify_release_visuals import verify_labels
+    verify_players(install)
+    verify_labels(install)
     for relative, digest in ART.items():
         need(sha(install / relative) == digest, f'Approved artwork differs in {relative}')
     if no_music:

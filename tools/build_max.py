@@ -67,6 +67,11 @@ def main():
         stem='max_boot_probe' if source==ROOT/'tests/max_boot.c' else source.stem
         obj=work/(stem+'.o'); tag=obj.with_suffix('.sha256');depfile=obj.with_suffix('.d')
         source_flags=['-std=c++20' if source.suffix=='.cpp' and flag=='-std=gnu11' else flag for flag in flags]
+        # This unit only registers the generated function table. Optimizing its
+        # large straight-line initializer wastes compiler memory; keep every
+        # translated gameplay instruction unit at the normal optimization level.
+        if source.name=='max_register.c':
+            source_flags=['-O0' if flag=='-O1' else flag for flag in source_flags]
         if source in native_sources:source_flags+=['-ffp-contract=off','-I'+str(ROOT/'src'),'-I'+str(ROOT/'src/max'),'-I'+str(source.parent)]
         if source in sas_sources:source_flags+=['-I'+str(ROOT/'src')]
         if args.native_layout and source in [ROOT/'tests/max_boot.c',ROOT/'tests/max_wide_reference.cpp',ROOT/'src/max_desktop.cpp',ROOT/'src/max_runtime.c',ROOT/'src/max/graphics_bridge.cpp']:source_flags+=['-DALPHA_MAX_NATIVE_LAYOUT=1']
@@ -108,20 +113,18 @@ def main():
         else:platform_libs+=['-Wl,-rpath,'+str(args.sdl_library.resolve().parent)]
     command=[args.compiler,*map(str,sorted(objects)),str(runtime),*platform_libs,
         '-Wl,--gc-sections','-Wl,--wrap=psp_unimplemented','-Wl,--wrap=psp_syscall',
-        '-Wl,--wrap=psp_hle_call','-Wl,--wrap=psp_trace_enter','-o',str(exe.with_suffix('.partial'))]
-    subprocess.run(command,check=True)
+        '-Wl,--wrap=psp_hle_call','-Wl,--wrap=psp_trace_enter','-o',str(exe)]
+    record_link(exe,args.compiler,command,sorted(objects),[runtime,*([args.sdl_library.resolve(),args.sodium_library.resolve()]if args.desktop else [])])
     if args.desktop and args.windows:
-        data=exe.with_suffix('.partial').read_bytes();pe=struct.unpack_from('<I',data,0x3c)[0]
+        data=exe.read_bytes();pe=struct.unpack_from('<I',data,0x3c)[0]
         if data[:2]!=b'MZ' or data[pe:pe+6]!=b'PE\0\0d\x86' or struct.unpack_from('<H',data,pe+24+68)[0]!=2:
             raise ValueError('MAX player must be Windows x64 GUI subsystem, without a console window')
     if args.desktop:
         nm=Path(args.compiler).parent/'llvm-nm'
-        symbols=subprocess.check_output([str(nm),'--defined-only',str(exe.with_suffix('.partial'))],text=True)
+        symbols=subprocess.check_output([str(nm),'--defined-only',str(exe)],text=True)
         forbidden=['psp_render_software','psp_tex_fetch','sw_draw','sw_tri','sw_sprite']
         found=[name for name in forbidden if any(line.split()[-1]==name for line in symbols.splitlines() if line.split())]
         if found:raise ValueError('The player requires a --gpu-only PSP SDK; software symbols remain: '+', '.join(found))
-    exe.with_suffix('.partial').replace(exe)
-    record_link(exe,args.compiler,command,sorted(objects),[runtime,*([args.sdl_library.resolve(),args.sodium_library.resolve()]if args.desktop else [])])
     print(json.dumps(dict(executable=str(exe),translation_units=len(sources),rebuilt=rebuilt,
         sha256=hashlib.file_digest(exe.open('rb'),'sha256').hexdigest())))
 

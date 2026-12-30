@@ -1,4 +1,6 @@
 static const uint SAGAT_BACKGROUND=2u;
+static const uint BLANKA_BACKGROUNDS=4u;
+static const uint CAVE_BACKGROUNDS=10u;
 static const uint STAGE_SKY_GAPS=5u;
 static const uint T_HAWK_CLOUDS=6u;
 static const uint DHALSIM_TEMPLE=7u;
@@ -10,6 +12,8 @@ static const int VEGA_FAR_STEP=254;
 
 int background_travel_y(int layer,int screeny)
 {
+    if(layer==2&&regs[256]==512u&&regs[793]==CAVE_BACKGROUNDS)
+        return 192+(screeny-192)*238/256;
     if(layer==1&&regs[256]==512u&&regs[793]==T_HAWK_CLOUDS)
         return 160+(screeny-160)*T_HAWK_CLOUD_STEP/256;
     if(layer==2&&regs[256]==512u&&regs[793]==DHALSIM_TEMPLE)
@@ -31,7 +35,7 @@ int fitted_background_x(int layer,int scrollfx,int screenx,int step)
 // A background camera has a smaller travel budget in the wider viewport.
 // Fit its original scroll interval to that budget with one affine mapping.
 // Player/world coordinates, vertical sampling and the interior dot stride stay
-// unchanged. The arena camera limits enforce the available coverage.
+// unchanged. Finite distant layers have independent coverage budgets.
 int background_travel_x(int n,int scrollfx,int screenx,int nativefx)
 {
     if(regs[256]!=512u||n<1||n>3||regs[793]==STAGE_SKY_GAPS)return nativefx;
@@ -43,7 +47,10 @@ int background_travel_x(int n,int scrollfx,int screenx,int nativefx)
         int parallax_limit=int(regs[799])*256;
         return window_anchor+clamp(scrollfx-window_anchor,-parallax_limit,parallax_limit)+screenx*256;
     }
-    if(n==2&&regs[793]==4u)return (int(regs[797])+screenx)*256;
+    if(regs[793]==CAVE_BACKGROUNDS&&(n==1||n==2))
+        return fitted_background_x(n,scrollfx,screenx,n==1?256:238);
+    if(regs[793]==BLANKA_BACKGROUNDS&&(n==1||n==2))
+        return fitted_background_x(n,scrollfx,screenx,256);
     if(regs[793]==SAGAT_BACKGROUND&&n==1&&(vr(0x9a)&2u)!=0u){
         // NBG1 ornaments are cut to the statue on NBG0. The first line's
         // NBG0 phase is the statue's horizontal position, above the floor.

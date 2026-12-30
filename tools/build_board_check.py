@@ -21,7 +21,7 @@ def verify_restored_generated_cache(receipt):
     checks = {row['path'].split(prefix, 1)[1]: row['sha256'] for row in inputs if prefix in row['path']}
     if len(checks) != configuration['restored_generated_files']:
         raise ValueError('The restored collection receipt has an incomplete generated inventory')
-    cache = ROOT / 'cache/aot'
+    cache = (ROOT / 'cache/aot').resolve()
     for name, digest in checks.items():
         path = (cache / name).resolve()
         if not path.is_relative_to(cache) or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
@@ -130,6 +130,9 @@ def main():
             from prepare_hyper_max_stage_data import prepare
             units,checked_inputs=prepare(units,a.work/'hyper-max-stage-data')
             derived_inputs.update(checked_inputs)
+            from prepare_hyper_max_music import prepare as prepare_music
+            units,checked_music_inputs=prepare_music(units,a.work/'hyper-max-music')
+            derived_inputs.update(checked_music_inputs)
         linked_sources[name]=units;sources+=units
     if a.app:
         if not all([a.vendor,a.sdl_library,a.sodium_library]): raise ValueError('Provide the SDL3/libsodium SDK and libraries')
@@ -139,7 +142,7 @@ def main():
         subprocess.run(online,check=True)
         sources.remove(ROOT/'tests/ro3_board.cpp')
         sources += [ROOT/'src/native_game.cpp',ROOT/'src/game_options.cpp',ROOT/'src/game_records.cpp',ROOT/'src/scene_composition.cpp',
-                    ROOT/'src/audio_output.cpp',ROOT/'src/presentation_options.cpp',ROOT/'src/sound_preview.cpp',ROOT/'src/menu_music.cpp',ROOT/'src/controller_feedback.cpp',ROOT/'src/windows_app.cpp']
+                    ROOT/'src/audio_output.cpp',ROOT/'src/presentation_options.cpp',ROOT/'src/sound_preview.cpp',ROOT/'src/menu_music.cpp',ROOT/'src/controller_feedback.cpp',ROOT/'src/startup_movie.cpp',ROOT/'src/windows_app.cpp']
         recipe=json.loads((ROOT/'reference/original_options_gold157.json').read_text())
         for name,digest in recipe['outputs'].items():
             if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=digest:
@@ -236,7 +239,7 @@ def main():
     if restored_sources:
         for source in sources + generated:
             location = source.resolve()
-            if location.is_relative_to(ROOT/'cache/aot') and location not in restored_sources:
+            if location.is_relative_to((ROOT/'cache/aot').resolve()) and location not in restored_sources:
                 raise ValueError('Unverified compilation input in the restored cache: ' + str(source))
     flags = ['-std=c++20','-O1','-g0','-ffunction-sections','-fdata-sections','-DCPS2RECOMP_STRICT_NATIVE',
              '-I'+str(base/'runtime'),'-I'+str(base/'machine'),'-I'+str(base/'recomp-common'),'-I'+str(a.generated),'-I'+str(a.sound_generated)]
@@ -324,7 +327,7 @@ def main():
     link_flags = ['-Wl,--gc-sections'] + (['-static','-Wl,--no-insert-timestamp'] if windows else [])
     if a.app: link_flags += [str(a.sdl_library),str(a.sodium_library)]
     if a.app and not windows: link_flags += ['-Wl,-rpath,'+str(a.sdl_library.parent),'-Wl,-rpath-link,'+str(a.sdl_library.parent)]
-    if windows and a.app: link_flags += ['-mwindows','-lws2_32','-liphlpapi','-lwinhttp','-lbcrypt','-ladvapi32']
+    if windows and a.app: link_flags += ['-mwindows','-lws2_32','-liphlpapi','-lwinhttp','-lbcrypt','-ladvapi32','-lmfuuid','-lole32','-loleaut32','-lgdi32']
     link_command=[a.compiler,*map(str,objects),*link_flags,'-o',str(target)]
     # record_link performs the single link under complete before/after checks.
     library_inputs=[a.sdl_library,a.sodium_library]if a.app else []

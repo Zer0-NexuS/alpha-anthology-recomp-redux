@@ -120,10 +120,28 @@ Ro3Resources::Ro3Resources(cps2recomp::Machine &machine, const std::filesystem::
             if (profile.videoPageSelectors) {
                 // Gem Fighter's three scroll maps, row table and CLUT are selected
                 // in work RAM. Recovery relocated these pages from 680000 to 900000.
-                const unsigned firstLivePage = gemStageUsesPagedScroll(m) ? 1 : 0;
+                const bool wasFinish = m.cpsA[3] == 0x9240;
+                const bool paged = gemStageUsesPagedScroll(m);
+                const unsigned firstLivePage = paged && m.cpsA[1] != 0x9200 ? 1 : 0;
                 for (unsigned page = firstLivePage; page < 5; ++page) {
                     const auto bank = gemVideoBank(m.Read16(profile.videoPageSelectors + 2 * page));
                     if (bank) m.cpsA[page + 1] = bank;
+                }
+                // Gem's finish routine at 0x8836 overrides the normal map
+                // selectors in D3/D2 without storing them in the stage table.
+                const bool fight = gemfighter::StagePicture(m);
+                const bool request = m.ram[0x81a4] && m.Read16(0xff803e) == 0x1111 &&
+                                     (m.Read16(0xff8036) & 0x3fc0) == 0x3600;
+                const bool finish = fight && m.objectRegs[2] == 0x1111 && (request || wasFinish);
+                if (finish) {
+                    m.cpsA[1] = gemVideoBank(0x6a00);
+                    m.cpsA[3] = gemVideoBank(0x6a40);
+                }
+                // Priority arrives one field ahead of the scrolls. At either
+                // boundary pair it with the queued coordinates from 0x1556.
+                if (fight && finish != wasFinish) {
+                    for (unsigned i : {6u, 7u, 10u, 11u})
+                        m.cpsA[i] = m.Read16(0xff804e + (i - 6) * 2);
                 }
             }
             m.video.CopyPalette();
@@ -279,12 +297,19 @@ void Ro3Resources::Publish(uint32_t page, uint32_t end) {
     const unsigned montagePart = montage ? m.Read16(0xff8008) : 0;
     const bool fireWipe = m.video.anthologyMontageLighting && (phase == 0x10 || phase == 0x28) &&
                           m.Read16(0xff8004) == 0 && m.Read16(0xff8008) == 12;
+    const unsigned secondFighter=m.Read8(0xff8903);
+    const bool secondGoldBank=profile.nativeAnthologyAudio&&secondFighter>=0x60u&&secondFighter<0x80u;
     for (uint32_t at = page; at + 8 <= end; at += 8) {
         unsigned i = (at - 0x700000) / 2;
         if (ages[i] < int64_t(m.frame) - 3) continue;
         auto x = objects[i], y = objects[i+1], code = objects[i+2], attr = objects[i+3];
         const unsigned bank = (y >> 13) & 7;
         auto table = slot[bank];
+        // Gold-era Hyper actors retain the original shared bank-2 tag on
+        // both sides. Their five per-player CLUTs identify the P2 stream;
+        // resolve it through P2's atlas before expanding the native block.
+        const unsigned palette=attr&31u;
+        if(secondGoldBank&&bank==2&&palette>=5u&&palette<10u)table=slot[3];
         const bool sweep = (montagePart == 4 || montagePart == 6) &&
                            bank == 1 && (attr & 0xff1f) == 0x0716;
         const bool flame = fireWipe && (x >> 13) == 7 && (attr & 0x9f) == 0;

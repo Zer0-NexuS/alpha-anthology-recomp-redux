@@ -124,6 +124,7 @@ class NativeSound {
  static constexpr unsigned voice_banks[40]={314,315,316,317,318,319,320,321,322,323,324,325,326,327,328,329,330,331,318,331,320,332,333,314,334,335,336,337,338,339,333,333,340,341,342,343,316,332,344,314};
 public:
  size_t audio_storage_bytes()const{size_t n=announcer_data.size();for(auto& p:music)n+=p.second->compressed.size()+(p.second->source?p.second->source->resident_bytes():0);for(auto& p:announcers)n+=p.second->compressed.size();for(auto& p:banks){n+=p.second->compressed.size();for(auto& w:p.second->waves)if(w)n+=w->pcm.size()*2;}return n;}
+ bool hasMusic(unsigned id)const{return music.find(id)!=music.end();}
  unsigned active_voices()const{return voices.size();}unsigned looping_effects()const{unsigned n=0;for(auto& v:voices)n+=v.role==0&&v.loop;return n;}
  unsigned commands=0,unmapped=0,music_commands=0,effect_commands=0,announcer_commands=0;explicit NativeSound(Loader loader,StreamLoader streams={}):load(loader),stream_load(std::move(streams)){
   voices.reserve(48);accumulator.reserve(4096);announcer_data=load("X_0313.raw");

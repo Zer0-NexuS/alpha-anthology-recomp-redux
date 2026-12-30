@@ -1,5 +1,6 @@
 // Native Windows PUBLICITY host. The private capture target uses the same GPU renderer.
 #define SDL_MAIN_HANDLED
+#include "window_shortcut.h"
 #include "publicity/game_data.h"
 #include "control_catalog.h"
 #include "publicity/build_version.h"
@@ -64,7 +65,7 @@ int main(int argc,char**argv){try{
     if(headless)SDL_SetHint(SDL_HINT_VIDEO_DRIVER,"offscreen");
     if(!SDL_Init(SDL_INIT_VIDEO|SDL_INIT_GAMEPAD|(headless?0:SDL_INIT_AUDIO)))throw std::runtime_error(SDL_GetError());
     SDL_Window* window=nullptr;
-    if(!headless){window=SDL_CreateWindow(japan?"Street Fighter Zero (Japan / Capcom Power System Changer) — " ALPHA_PUBLICITY_LABEL:"Street Fighter Alpha: Warriors' Dreams (Capcom Power System Changer) — " ALPHA_PUBLICITY_LABEL,settings.windowWidth,settings.windowHeight,SDL_WINDOW_RESIZABLE|SDL_WINDOW_HIGH_PIXEL_DENSITY);if(!window)throw std::runtime_error(SDL_GetError());}
+    if(!headless){window=SDL_CreateWindow(alpha::shell::title,settings.windowWidth,settings.windowHeight,SDL_WINDOW_RESIZABLE|SDL_WINDOW_HIGH_PIXEL_DENSITY);if(!window)throw std::runtime_error(SDL_GetError());}
     auto* device=SDL_CreateGPUDevice(SDL_GPU_SHADERFORMAT_SPIRV,false,"vulkan");if(!device)throw std::runtime_error(std::string("PUBLICITY requires a hardware Vulkan GPU: ")+SDL_GetError());
     if(window&&(!SDL_ClaimWindowForGPUDevice(device,window)||!SDL_SetGPUSwapchainParameters(device,window,SDL_GPU_SWAPCHAINCOMPOSITION_SDR,settings.vsync?SDL_GPU_PRESENTMODE_VSYNC:SDL_GPU_PRESENTMODE_IMMEDIATE)))throw std::runtime_error(SDL_GetError());
     port::GpuPicture picture;std::string error;if(!picture.Open(device,rom.graphics.data(),rom.graphics.size(),error))throw std::runtime_error(error);
@@ -76,6 +77,7 @@ int main(int argc,char**argv){try{
     rhk::ui::InputMapper input(alpha::controlActions());input.load(prefs/"controllers.ini",error);
     SDL_AudioSpec spec{SDL_AUDIO_S16,2,cps2recomp::QSound::kSampleRate};auto* audio=headless?nullptr:SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK,&spec,nullptr,nullptr);if(!headless&&!audio)throw std::runtime_error(SDL_GetError());
     if(audio)SDL_ResumeAudioStreamDevice(audio);
+    alpha::shell::FullscreenShortcut fullscreenShortcut_;
     bool running=true,paused=false,shot=false,showFps=false,blockUntilNeutral=true;uint64_t frame=0,epoch=SDL_GetTicksNS(),pausedAt=0;unsigned gpuFrames=0;
     auto saveSettings=[&]{std::string error;if(!rhk::ui::atomic_write(prefs/"publicity-settings.ini",settings.encode(),error))throw std::runtime_error(error);};
     auto applySettings=[&]{
@@ -93,6 +95,7 @@ int main(int argc,char**argv){try{
 #endif
     while(running&&(!frames||frame<frames)){
         SDL_Event e;while(SDL_PollEvent(&e)){
+            if(fullscreenShortcut_.handle(e,[&]{if(window){settings.fullscreen=!settings.fullscreen;applySettings();saveSettings();}}))continue;
             auto mapped=input.event(e);if(mapped==rhk::ui::InputEvent::Changed){if(pauseMenu)pauseMenu->menu.notice(input.save(prefs/"controllers.ini",error)?"BINDING SAVED":error);continue;}if(mapped==rhk::ui::InputEvent::Capturing||mapped==rhk::ui::InputEvent::Cancelled)continue;
             if(e.type==SDL_EVENT_QUIT){if(pauseMenu)alpha::requestGameExit(pauseMenu->menu);else running=false;continue;}
             if(e.type==SDL_EVENT_WINDOW_RESIZED&&window&&!settings.fullscreen){int w=0,h=0;SDL_GetWindowSize(window,&w,&h);settings.windowWidth=std::clamp(w,640,8192);settings.windowHeight=std::clamp(h,360,8192);saveSettings();}
@@ -145,12 +148,12 @@ int main(int argc,char**argv){try{
             auto* texture=picture.DrawKept(commands,nullptr,false);if(!texture)throw std::runtime_error("PUBLICITY GPU frame is unavailable");++gpuFrames;
             SDL_GPUTexture* swap=nullptr;Uint32 w=settings.windowWidth,h=settings.windowHeight;
             if(window){Uint32 sw=0,sh=0;if(!SDL_WaitAndAcquireGPUSwapchainTexture(commands,window,&swap,&sw,&sh))throw std::runtime_error(SDL_GetError());if(swap){w=sw;h=sh;}}
-            auto* shown=presentation.draw(commands,texture,picture.KeptWidth(),224,w,h,settings);
+            auto* shown=presentation.draw(commands,texture,picture.KeptWidth(),224,w,h,settings,pauseMenu?&pauseMenu->display:nullptr);
             if(swap){SDL_GPUBlitInfo blit{};blit.source.texture=shown;blit.source.w=w;blit.source.h=h;blit.destination.texture=swap;blit.destination.w=w;blit.destination.h=h;blit.load_op=SDL_GPU_LOADOP_CLEAR;blit.clear_color={0,0,0,1};blit.filter=SDL_GPU_FILTER_NEAREST;SDL_BlitGPUTexture(commands,&blit);}
+            if(swap&&showFps&&pauseMenu)pauseMenu->fpsBadge(commands,swap,w,h,frame/std::max(.001,double(SDL_GetTicksNS()-epoch)/1e9));
             if(!SDL_SubmitGPUCommandBuffer(commands))throw std::runtime_error(SDL_GetError());
             if(save){auto folder=captures.empty()?prefs/"screenshots":captures;auto name=(japan?"Japan_":"USA_")+std::to_string(frame)+".png";capture(device,shown,w,h,folder/name);if(captureNative)capture(device,texture,picture.KeptWidth(),224,folder/"native"/name);shot=false;}
         }
-        if(window&&frame%60==0){char title[192];const double elapsed=double(SDL_GetTicksNS()-epoch)/1e9;std::snprintf(title,sizeof(title),"%s — " ALPHA_PUBLICITY_LABEL " | %.2f FPS | 59.6294 Hz",japan?"Street Fighter Zero (Japan / Capcom Power System Changer)":"Street Fighter Alpha: Warriors' Dreams (Capcom Power System Changer)",frame/std::max(0.001,elapsed));SDL_SetWindowTitle(window,showFps?title:(japan?"Street Fighter Zero (Japan / Capcom Power System Changer) — " ALPHA_PUBLICITY_LABEL:"Street Fighter Alpha: Warriors' Dreams (Capcom Power System Changer) — " ALPHA_PUBLICITY_LABEL));}
         if(frame%600==0){log<<"frame="<<frame<<" main_interpreted="<<board.cpu.interpreted<<" sound_interpreted="<<board.soundCpu.interpreted<<" gpu_frames="<<gpuFrames<<" region_value="<<board.Read16(0xff8190)<<'\n';log.flush();}
     }
     log<<"PUBLICITY_COMPLETE frames="<<frame<<" main_interpreted="<<board.cpu.interpreted<<" sound_interpreted="<<board.soundCpu.interpreted<<" gpu_frames="<<gpuFrames<<'\n';log.flush();

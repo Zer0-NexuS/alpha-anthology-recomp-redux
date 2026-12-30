@@ -19,6 +19,9 @@ public:
         std::vector<std::string> args{naomi::files::utf8(executable()),"--game",naomi::files::utf8(std::filesystem::absolute(game)),"--preferences",naomi::files::utf8(std::filesystem::absolute(prefs))};args.insert(args.end(),extra.begin(),extra.end());return args;
     }
     NaomiLauncher()=default;NaomiLauncher(const NaomiLauncher&)=delete;~NaomiLauncher(){stop();}
+    Uint32 processId()const{
+        return process_?Uint32(SDL_GetNumberProperty(SDL_GetProcessProperties(process_),SDL_PROP_PROCESS_PID_NUMBER,0)):0;
+    }
     bool active()const{return process_!=nullptr;}
     void launch(const std::filesystem::path& data,const std::filesystem::path& prefs,std::span<const std::string> extra={}){
         if(active())throw std::runtime_error("NAOMI is already running");auto text=arguments(data,prefs,extra);std::vector<const char*> args;for(const auto& s:text)args.push_back(s.c_str());args.push_back(nullptr);process_=SDL_CreateProcess(args.data(),false);if(!process_)throw std::runtime_error(SDL_GetError());

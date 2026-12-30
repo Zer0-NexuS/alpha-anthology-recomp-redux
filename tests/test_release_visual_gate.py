@@ -1,4 +1,4 @@
-"""Release blockers for the RC 1.2.3 packaging bypass."""
+"""Release blockers for the Windows collection."""
 
 import json
 from pathlib import Path
@@ -8,7 +8,7 @@ import subprocess
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'tools'))
-from verify_release_visuals import verify_visuals, target_gpu, required_layouts, capture_context
+from verify_release_visuals import verify_labels, BRANDED_PLAYERS, verify_visuals, target_gpu, required_layouts, capture_context
 from package_rc123_developer import evidence_group, PREFIX
 from collection_launcher import PLAYERS, launcher_bytes, verify_launcher
 
@@ -69,7 +69,24 @@ class ReleaseVisualGate(unittest.TestCase):
                 with self.subTest(header=header, macros=macros):
                     output = subprocess.check_output(['g++', '-E', '-P', '-x', 'c++', *macros,
                         '-include', str(root/header), '-'], input=label+'\n', text=True)
-                    self.assertEqual(output.strip(), '"RC1.2.3"')
+                    self.assertEqual(output.strip(), '"v1.3"')
+
+    def test_every_player_needs_the_current_label_only(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as work:
+            root = Path(work)
+            title = 'Street Fighter Alpha Anthology v1.3'
+            self.assertEqual(len(BRANDED_PLAYERS), 6)
+            for i, name in enumerate(BRANDED_PLAYERS):
+                (root/name).write_bytes(title.encode('utf-16le' if i % 2 else 'ascii'))
+            self.assertEqual(verify_labels(root), 'v1.3')
+            for name in BRANDED_PLAYERS:
+                for encoding in ('ascii', 'utf-16le'):
+                    stale = 'Street Fighter Alpha Anthology (RC1.2.3)'.encode(encoding)
+                    (root/name).write_bytes(title.encode() + stale)
+                    with self.assertRaisesRegex(ValueError, 'Conflicting'):
+                        verify_labels(root)
+                    (root/name).write_bytes(title.encode())
 
     def test_target_backend_matches_each_actual_player(self):
         self.assertTrue(target_gpu({'platform': 'Windows', 'renderer': 'Vulkan',

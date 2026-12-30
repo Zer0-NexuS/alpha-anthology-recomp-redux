@@ -34,7 +34,14 @@ int main(){
    const auto damagedSector=(p.bytes-1)/2048;try{localize_resource_read(std::uint32_t(p.disk/2048)+damagedSector,1,staging+damagedSector*2048,memory);}catch(const std::runtime_error&){rejected=true;}
    assert(rejected);++slots;
   }
-  for(const auto& table:english_resources::victory_tables)for(unsigned index=0;index<8;++index)assert(english_victory_offset(table.original_table,index*2)==(table.offsets[index]&~1u));
+  for(bool original:{false,true}){
+   set_original_dialogue(original);
+   for(const auto& table:english_resources::victory_tables)for(unsigned index=0;index<8;++index){
+    auto exact=table.offsets[index];
+    assert(english_victory_offset(table.original_table,index*2)==
+      ((original&&table.original_table==0x8c10aff0u)?exact:(exact&~1u)));
+   }
+  }
   bool invalid=false;try{english_victory_offset(english_resources::victory_tables[0].original_table,16);}catch(const std::runtime_error&){invalid=true;}assert(invalid);
   assert(!english_text(0x0c000000));assert(!english_text(0xa0001000));
  }

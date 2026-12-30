@@ -156,7 +156,19 @@ static int trace_stage_pixel(gaddr st, const Grid *g, unsigned *px, unsigned *py
    text=text.replace('int sprite_grid_clip_x;','int sprite_grid_hud_health_side;\nint sprite_grid_clip_x;')
    if text.count(anchor)!=1:raise ValueError('Native sprite emission boundary changed')
    text=text.replace(anchor,anchor+'\n'+health)
-  if name=='object/super_backdrop.c':text=text.replace('1.25f','(4.0f/3.0f)')
+  if name=='object/super_backdrop.c':
+   # Use the same centered, isotropic projection for every drawable kind.
+   start=text.index('    if (rt_widescreen && kind != 3')
+   end=text.index('    sprite_grid_wide_strip = 0;',start)
+   text=text[:start]+"""    if (rt_widescreen) {
+        // Center on the original 384x224 canvas and fill 512 columns.
+        sprite_grid_scale = (4.0f/3.0f); sprite_grid_ax = 192.0f; sprite_grid_ay = 112.0f; sprite_grid_scale_all = 1;
+        draw_pictures(c, ds, pic, list);
+        sprite_grid_scale = 0.0f; sprite_grid_scale_all = 0;
+        return;
+    }
+    sprite_grid_wide_edges = 0;
+"""+text[end:]
   if name=='object/draw_kinds.c':
    text=text.replace('#define WIDE_SIDE 48','#define WIDE_SIDE 64')
   if name=='object/sprite.c':

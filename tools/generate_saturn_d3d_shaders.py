@@ -198,7 +198,12 @@ bool cram_msb(uint index)
         // The blue burst fills the wider Kanji framing from valid authored
         // pixels. Keep the centred foreground's proportions and full shape.
         if(kanjiScene&&n==1)samplep=int2(clamp(((p.x-36)*4)/5,0,351),clamp(28+((p.y-7)*4)/5,28,195));
-        samplep.y=background_travel_y(n,samplep.y);''')
+        samplep.y=background_travel_y(n,samplep.y);
+        // Project the middle 168 rows of the stock 384x224 finisher.
+        // Account for the source origin on the standard canvas.
+        if(n==1 && W==512 && regs[790]!=0u)
+            samplep=int2((p.x*3)/4-(384-int(regs[786]))/2,
+                         28+(p.y*3)/4-int(regs[785]));''')
   text=text.replace('Dot bitmap_dot(', (ROOT/'src/widescreen_travel.inc').read_text().replace('ALPHA_WIDE_FN ','')+'\n'+(OUT/'background_travel.hlsli').read_text()+'\nDot bitmap_dot(',1)
   change('void push_layer(', (OUT/'background_edge.hlsli').read_text()+'\nvoid push_layer(')
   change('    scanout[up]=float4(colour,1.0);','''    if(W==512&&regs[793]==STAGE_SKY_GAPS&&l0==5&&(colour.r+colour.g+colour.b)==0.0){

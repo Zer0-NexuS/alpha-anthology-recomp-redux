@@ -85,8 +85,9 @@ inline Ends ends(int stage,bool gold,bool alpha1=false){
         if(stage>=0&&stage<13){auto e=stage_view::alphaEnds[stage];return {e.left,e.right};}return {};
     }
     if(gold){
-        constexpr Ends limits[]={{118,128},{10,10},{6,6},{76,0},{8,10},{0,0},{35,36},{118,66},{80,2},
-            {8,8},{162,89},{114,88},{106,16},{58,128},{29,29},{122,110},{0,0},{0,0}};
+        constexpr Ends limits[]={{0, 0},   {10, 10}, {6, 6},   {0, 0},   {8, 10},  {0, 0},
+                                           {35, 36}, {14, 12}, {7, 2},   {8, 8},   {0, 0},   {29, 36},
+                                           {17, 16}, {5, 5},   {29, 29}, {19, 19}, {0, 0},   {0, 0}};
         return stage>=0&&stage<int(std::size(limits))?limits[stage]:Ends{};
     }
     stage=alpha3Backdrop(stage);
@@ -98,14 +99,13 @@ inline Ends ends(int stage,bool gold,bool alpha1=false){
     return {};
 }
 
-// The arcade far-plane projection remains tied to the original scroll
-// measurement. Battle travel ends sooner on console maps whose outer
-// cells are empty or contain incomplete scenery.
+// Terrain bounds follow the original near-plane art. Finite distant planes
+// have their own presentation travel and do not shorten these fighting areas.
 inline Ends battleTravel(int stage, bool alpha2, bool alpha1, bool classicHyper){
+    if(!alpha1&&!classicHyper&&!alpha2&&alpha3Backdrop(stage)==2)return {17,17}; // Original near-plane/floor envelope; far layers have independent travel.
     if(alpha1 || alpha2 || classicHyper)return ends(stage,alpha2,alpha1);
     switch(alpha3Backdrop(stage)){
     case 1: return {174,14};  // Ken's resort
-    case 2: return {50,138};  // Akuma and Evil Ryu
     case 3: return {74,32};   // Charlie's hangar ceiling
     case 4: return {128,59};  // Chun-Li's market
     case 7: return {88,0};    // Guy's arches and skyline
@@ -113,7 +113,7 @@ inline Ends battleTravel(int stage, bool alpha2, bool alpha1, bool classicHyper)
     case 13:case 29:return {70,26}; // Sakura and Karin's shopping street
     case 15:return {47,48};   // Dhalsim's temple foreground
     case 24:return {23,10};   // E. Honda's bath house
-    case 25:return {214,8};   // Blanka's village
+    case 25:return ends(stage,false,false); // Native terrain ends; far planes are fitted in presentation.
     case 34:return {72,8};    // Dee Jay's club
     case 37:return {88,88};   // Balrog's casino
     }

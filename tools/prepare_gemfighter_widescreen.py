@@ -32,12 +32,31 @@ INSTRUCTIONS = {
 }
 
 
+def finish_dispatch(original):
+    # 04671C loads D1 from the finish callback table. D2 holds the duration
+    # from 067C00, which incorrectly branches into the next routine's data.
+    assert hashlib.sha256(original.encode()).hexdigest() == '6068314cc96b8a0b6804db74c64a0da27816b3b1921f8531b8bb2a7bf724f23e'
+    old = '// 046720: jsr $46728(pc,d2.w)    4EBB 2006'
+    ea = '0x46722u + S16(c.d[2]) + 0x6'
+    if original.count(old) != 1 or original.count(ea) != 1:
+        raise ValueError('Unexpected Gem Fighter finish dispatch')
+    return original.replace(old, old.replace('d2.w', 'd1.w').replace('2006', '1006')).replace(ea, ea.replace('[2]', '[1]'))
+
+
 def prepare(sources, directory):
     pins = json.loads((ROOT / 'reference/gemfighter_native_aot184.json').read_text())['outputs']
     directory.mkdir(parents=True, exist_ok=True)
     found = set()
     result = []
     for source in sources:
+        if source.name == 'native_015.cpp':
+            text = finish_dispatch(source.read_text())
+            declaration = Path(os.path.relpath(source.parent / 'native_decl.h', directory)).as_posix()
+            target = directory / source.name
+            target.write_text(text.replace('#include "native_decl.h"', f'#include "{declaration}"', 1))
+            result.append(target)
+            found.add(source.name)
+            continue
         if source.name not in INSTRUCTIONS:
             result.append(source)
             continue
@@ -61,6 +80,6 @@ def prepare(sources, directory):
             target.write_text(text)
         result.append(target)
         found.add(source.name)
-    if found != INSTRUCTIONS.keys():
+    if found != set(INSTRUCTIONS) | {'native_015.cpp'}:
         raise ValueError('Incomplete Gem Fighter native widescreen inputs')
     return result

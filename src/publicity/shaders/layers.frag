@@ -130,6 +130,22 @@ bool Screen(uint which, uint x, uint line, uint l, out uint pen, out uint penVal
             return ScreenSource(which, uint(source), line, l, pen, penValue, tileAttr, code);
         }
     }
+    // CP Changer scroll 1, measured independently on both board sets.
+    // Sample the native gauge with a fixed timer and unscaled portrait.
+    if (which == 0u && line >= 16u && line < 64u && (lines[l + 31u] & 1u) != 0u) {
+        uint edge = min(x,511u-x);
+        uint src = edge;
+        if (line < 31u) {
+            if(edge < 32u) src = 64u+edge;
+            else if(edge < 240u) src = 96u+2u*(((edge-32u)/2u*72u+36u)/104u)+(edge&1u);
+        } else if(edge < 168u) {
+            // Include the complete blue endcap in the outward shift.
+            if(edge >= 104u) return false;
+            src = edge+64u;
+        }
+        uint cell;
+        return ScreenSource(which,x<256u?src:511u-src,line,l,pen,penValue,tileAttr,cell);
+    }
     uint basePen, baseValue, baseAttr, baseCode;
     const bool base = ScreenSource(which, x, line, l, basePen, baseValue, baseAttr, baseCode);
     if (which == 0u && line >= 200u && (lines[l + 31u] & 1u) != 0u) {
@@ -153,6 +169,7 @@ uint Cps1(uint x, uint line, uint l) {
     const uint enable = lines[l + L_ENABLE];
     uint below = 0xBFFu, above = 0u, high = 0u;
     bool passed = false, objects = false, anyAbove = false;
+    bool hudForeground = false;
     for (uint n = 0u; n < 4u; n++) {
         const uint layer = (control >> (6u + 2u * n)) & 3u;
         if (layer == 0u) {
@@ -168,6 +185,21 @@ uint Cps1(uint x, uint line, uint l) {
         const bool belowObjects = n < 3u && ((control >> (6u + 2u * (n + 1u))) & 3u) == 0u;
         uint pen, value, attr;
         const bool drawn = Screen(layer - 1u, x, line, l, pen, value, attr);
+        if (layer == 1u && (lines[l + 31u] & 1u) != 0u) {
+            const uint edge = min(x,511u-x);
+            const bool health = line>=19u && line<=28u && edge>=32u && edge<240u;
+            const bool power = line>=208u && line<=213u && edge>=32u && edge<176u;
+            // Respect actual scroll-1 ink along portraits, names and meter rims.
+            // Leave genuine gaps between those elements open.
+            if (drawn && ((line >= 16u && line < 64u) || line >= 200u))
+                hudForeground = true;
+            // A punched-out cell shows scenery only. Confirm its paired
+            // scroll-1 pixel so that hidden gauges leave actors untouched.
+            if (!hudForeground && (health || power)) {
+                uint pairedPen, pairedValue, pairedAttr;
+                hudForeground = Screen(0u,x^1u,line,l,pairedPen,pairedValue,pairedAttr);
+            }
+        }
         if (belowObjects) {
             high = drawn ? (lines[l + L_MASKS + ((attr >> 7) & 3u)] >> value) & 1u : 0u;
         }
@@ -180,7 +212,7 @@ uint Cps1(uint x, uint line, uint l) {
             }
         }
     }
-    return below | (high << 12) | (objects ? 1u << 13 : 0u) | (above << 16) | (anyAbove ? 0x80000000u : 0u);
+    return below | (high << 12) | (objects && !hudForeground ? 1u << 13 : 0u) | (above << 16) | (anyAbove ? 0x80000000u : 0u);
 }
 
 void main() {

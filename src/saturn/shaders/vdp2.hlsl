@@ -138,6 +138,8 @@ int alpha_wide_view_shift(int camera,int left,int right,int side){
 
 
 static const uint SAGAT_BACKGROUND=2u;
+static const uint BLANKA_BACKGROUNDS=4u;
+static const uint CAVE_BACKGROUNDS=10u;
 static const uint STAGE_SKY_GAPS=5u;
 static const uint T_HAWK_CLOUDS=6u;
 static const uint DHALSIM_TEMPLE=7u;
@@ -149,6 +151,8 @@ static const int VEGA_FAR_STEP=254;
 
 int background_travel_y(int layer,int screeny)
 {
+    if(layer==2&&regs[256]==512u&&regs[793]==CAVE_BACKGROUNDS)
+        return 192+(screeny-192)*238/256;
     if(layer==1&&regs[256]==512u&&regs[793]==T_HAWK_CLOUDS)
         return 160+(screeny-160)*T_HAWK_CLOUD_STEP/256;
     if(layer==2&&regs[256]==512u&&regs[793]==DHALSIM_TEMPLE)
@@ -170,7 +174,7 @@ int fitted_background_x(int layer,int scrollfx,int screenx,int step)
 // A background camera has a smaller travel budget in the wider viewport.
 // Fit its original scroll interval to that budget with one affine mapping.
 // Player/world coordinates, vertical sampling and the interior dot stride stay
-// unchanged. The arena camera limits enforce the available coverage.
+// unchanged. Finite distant layers have independent coverage budgets.
 int background_travel_x(int n,int scrollfx,int screenx,int nativefx)
 {
     if(regs[256]!=512u||n<1||n>3||regs[793]==STAGE_SKY_GAPS)return nativefx;
@@ -182,7 +186,10 @@ int background_travel_x(int n,int scrollfx,int screenx,int nativefx)
         int parallax_limit=int(regs[799])*256;
         return window_anchor+clamp(scrollfx-window_anchor,-parallax_limit,parallax_limit)+screenx*256;
     }
-    if(n==2&&regs[793]==4u)return (int(regs[797])+screenx)*256;
+    if(regs[793]==CAVE_BACKGROUNDS&&(n==1||n==2))
+        return fitted_background_x(n,scrollfx,screenx,n==1?256:238);
+    if(regs[793]==BLANKA_BACKGROUNDS&&(n==1||n==2))
+        return fitted_background_x(n,scrollfx,screenx,256);
     if(regs[793]==SAGAT_BACKGROUND&&n==1&&(vr(0x9a)&2u)!=0u){
         // NBG1 ornaments are cut to the statue on NBG0. The first line's
         // NBG0 phase is the statue's horizontal position, above the floor.
@@ -606,6 +613,11 @@ void main(uint3 gl_GlobalInvocationID : SV_DispatchThreadID)
         // pixels. Keep the centred foreground's proportions and full shape.
         if(kanjiScene&&n==1)samplep=int2(clamp(((p.x-36)*4)/5,0,351),clamp(28+((p.y-7)*4)/5,28,195));
         samplep.y=background_travel_y(n,samplep.y);
+        // Project the middle 168 rows of the stock 384x224 finisher.
+        // Account for the source origin on the standard canvas.
+        if(n==1 && W==512 && regs[790]!=0u)
+            samplep=int2((p.x*3)/4-(384-int(regs[786]))/2,
+                         28+(p.y*3)/4-int(regs[785]));
         if((mzctl&(1u<<uint(n)))!=0u)samplep-=int2(((samplep.x%mzw)+mzw)%mzw,((samplep.y%mzh)+mzh)%mzh);
         uint ch=n<2?(vr(0x28)>>uint(n*8)):(vr(0x2a)>>uint((n-2)*4));Dot d;if(n<2&&(ch&2u)!=0u)d=bitmap_dot(n,samplep,ch,vr(0x3c));else d=cell_dot(n,false,samplep);
         if(d.opaque!=0){dotcc[n]=dot_color_calc(n,d);uint mode=(vr(0xea)>>uint(n*2))&3u;if(mode==1u)pri=(pri&~1)|d.sp;else if(mode==2u&&d.sp!=0&&d.code>=0){uint bank=(vr(0x24)>>uint(n))&1u;pri=(pri&~1)|int((vr(0x26)>>(bank*8u+uint(d.code)))&1u);}push_layer(n,pri,d.c,k0,l0,c0,k1,l1,c1,k2,l2,c2);}
