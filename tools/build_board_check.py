@@ -72,6 +72,8 @@ def main():
     p.add_argument('--zero2alpha-store-trace',action='store_true',help='Private direct-store trace; never used by Windows release builds')
     p.add_argument('--jobs', type=int, default=2)
     p.add_argument('--app', action='store_true')
+    p.add_argument('--frontend-only', action='store_true',
+                   help='Prepare collection inputs and compile the four main frontend units without linking')
     p.add_argument('--scene-proof', action='store_true')
     p.add_argument('--test-source', type=Path)
     p.add_argument('--vendor', type=Path)
@@ -80,6 +82,8 @@ def main():
     p.add_argument('--restored-receipt', type=Path,
                    help='Verify the owner cache against its archived Windows link receipt, including native development replays')
     a = p.parse_args(); a.work.mkdir(parents=True, exist_ok=True)
+    if a.frontend_only and (not a.app or a.test_source or a.scene_proof):
+        p.error('--frontend-only requires --app without a test or scene proof')
     if a.restored_receipt and not a.app:
         p.error('--restored-receipt requires the collection app SDK options')
     restored_sources = verify_restored_generated_cache(a.restored_receipt) if a.restored_receipt else None
@@ -117,7 +121,8 @@ def main():
     for name,main,sound in a.linked_game:
         if not re.fullmatch('[a-z][a-z0-9_]*',name) or name=='upper':raise ValueError('Invalid or reserved linked-game name')
         if name in linked_sources:raise ValueError('Duplicate linked-game name')
-        units=sorted(Path(main).glob('native_*.cpp'))+sorted(Path(sound).glob('z80_*.cpp'))
+        units=sorted(Path(main).glob('native_*.cpp'))
+        if sound != '-':units+=sorted(Path(sound).glob('z80_*.cpp'))
         if not units:raise ValueError('Missing linked game AOT')
         if a.app and name=='gemfighter':
             if restored_sources and any(unit.resolve() not in restored_sources for unit in units):
@@ -246,7 +251,8 @@ def main():
     windows = 'mingw' in a.compiler
     if windows and a.zero2alpha_store_trace:raise ValueError('Private store tracing cannot be linked into a Windows player')
     if windows: flags += ['-static','-D_WIN32_WINNT=0x0A00']
-    if a.app: flags += ['-DSODIUM_STATIC','-I'+str(a.vendor/'include'),'-I'+str(ROOT/'third_party/RecompHostKit/include')]
+    if a.app: flags += ['-DSODIUM_STATIC','-I'+str(a.vendor/'include'),'-I'+str(ROOT/'third_party/RecompHostKit/include'),
+                        '-I'+str(ROOT/'src'),'-I'+str(ROOT/'licenses/A3MX/Native_Layout_Source')]
     if a.additional_generated:flags+=['-DALPHA_COLLECTION_UPPER']
     for name in linked_sources:
         if name not in {'alpha2','zero2alpha','gemfighter','sfz3mix'}:flags+=['-DALPHA_COLLECTION_'+name.upper()]
@@ -315,11 +321,17 @@ def main():
     # Generated units use the same compiler/flag/transitive dependency checks
     # as every other source. Never bypass those checks after a CPU ABI change.
     sources = generated + sources; objects = []
+    if a.frontend_only:
+        print(f'Prepared {len(sources)} collection units. Checking the frontend only.',flush=True)
+        sources = [ROOT/'src'/name for name in ('windows_app.cpp','native_game.cpp','scene_composition.cpp','startup_movie.cpp')]
     with concurrent.futures.ThreadPoolExecutor(max_workers=a.jobs) as pool:
         for index,obj in enumerate(pool.map(compile_one,sources),1):
             objects.append(obj)
             if index%32==0 or index==len(sources):
                 print(f'Collection objects {index}/{len(sources)}',flush=True)
+    if a.frontend_only:
+        print('Frontend compiled. No executable linked.',flush=True)
+        return
     name = 'AlphaAnthology' if a.app else 'ro3_board_check'
     if a.scene_proof: name = 'scene_proof'
     if a.test_source: name = a.test_source.stem

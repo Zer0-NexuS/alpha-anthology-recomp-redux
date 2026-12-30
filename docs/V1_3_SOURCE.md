@@ -13,7 +13,7 @@ This Windows x64 source snapshot brings the collection and its companion players
 
 ## Development setup
 
-Start with [the build guide](BUILD.md) and [media requirements](RC1_2_MEDIA_REFERENCE.txt). Prepare licensed inputs, locally generated game code, compiler, SDK and caches separately. The three handheld and console emulator profiles use an external player. The source checkout contains no new game media or release executables.
+Start with [the v1.3 build guide](BUILD_V1_3.md) and [media requirements](RC1_2_MEDIA_REFERENCE.txt). Prepare licensed inputs, locally generated game code, compiler, SDK and caches separately. The three handheld and console emulator profiles use an external player. The source checkout contains no new game media or release executables.
 
 For an installed collection, the opening movie belongs at `data/menu/SFAA-Intro.mp4` relative to the launcher. Enable **Startup → Video Intro** and restart. For development, use the approved 1080p H.264/AAC file in `assets/source/SFAA-Intro.mp4`. Run `python3 -B tools/prepare_startup_intro.py` to verify the file and stage it in the menu cache. The script rejects the older master before changing the destination. Windows N editions require Media Feature Pack support.
 
@@ -36,6 +36,19 @@ bash tests/check_v13_display.sh "$SDL3_PREFIX" "$MENU_DIRECTORY" "$OUTPUT_DIRECT
 | Per-game settings | 1,152 combinations across 18 settings keys, 1,728 disabled bezel checks and 195 portable keyboard and fullscreen configurations passed. All 32 filter masks were checked in both orders. |
 | Rendering and audio | 12 shader bindings verified across Saturn, MAX and CP Changer. HYPER music checks covered 2,240 lookups and 124 unchanged original indices. |
 | Localization | 36 story slots and 37 victory slots passed the English resource tests, including split reads, relocation, buffer reuse and language isolation. |
+
+## Windows x64 build helper verification
+
+The [build guide](BUILD_V1_3.md) covers both tested commands. The launcher built from a clean source export with LLVM-MinGW and the Windows libsodium SDK. The main player built from the consolidated source with verified local inputs. All 1,254 objects were compiled locally, including the four from the frontend test. Each target produced the same digest again in its own working directory.
+
+| Build | Objects | SHA-256 measured on this build host |
+| --- | ---: | --- |
+| AlphaAnthologyDisc.exe | 19 | `268a5e240e6459423a5e4eb8ff90ff03e9db9a42f211e972f15c6ff29715be8f` |
+| AlphaAnthology.exe | 1,254 | `e842ed618884b3e2fdee9dfa738ffbd6f824ce0d4f2196c871d318b61602062c` |
+
+Compared with the original main player, 1,250 object files matched byte for byte. The other four had identical machine-code sections before linking. The two linked executables differed in 203 bytes covering diagnostic paths, a string address and its symbol, the online ID and the linker debug ID. Keep the [original release contract](../reference/v1_3_release_contract.json) separate from these measurements. Use matching builds for online play.
+
+All six helper tests, eight cache tests and fifteen release safeguard tests passed. These results cover compilation and build integrity. The Windows hardware checks below remain open.
 
 ## Open checks
 

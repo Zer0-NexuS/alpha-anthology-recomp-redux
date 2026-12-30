@@ -1,0 +1,15 @@
+{
+  "statement": {
+    "format": "alpha-anthology-source-checkout-v2",
+    "project": "Street Fighter Alpha Anthology",
+    "release": "v1.3 source snapshot",
+    "credit": "Jayde SheLion (Alpha Anthology Dev)",
+    "sha256": "96075ad2d40b192859260ec4f42f0dc9d9f70ccb5b81ffc2cc267aad218bf0e0",
+    "file_count": 6004,
+    "parent_git_commit": "103f7647b12430ec55a6bf5c15c52d38d1dba5d9",
+    "prior_source_record_sha256": "aa1e219c8a7ccf2da50dcc566bfc645ebce3b846c58b0aabbfd8745a046f510b",
+    "scope": "Consolidated source and tests for the collection and five companion players. Generated game code and private media excluded. Windows hardware verification pending."
+  },
+  "ed25519_public_key": "48ebfa9108251c04ac7fabb11c5f00b905dfe7d7784faab5074985b3aab099ad",
+  "ed25519_signature": "9385ab5841da3e5b65e13defb39bd4637614ff089a955c379348dc6cf46061d7b4df34e8d6a6c0fbe145c7387fe6fdeb37fa5a44687b84e5d8b5baf13dffbe04"
+}

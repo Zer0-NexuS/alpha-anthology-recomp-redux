@@ -10,6 +10,10 @@ A Windows x64 fan project with the Alpha series, Super Gem Fighter Mini Mix and 
 
 Read the [v1.3 changes, build inputs and test results](docs/V1_3_SOURCE.md). This is a source update. Windows hardware verification and release approval remain open. The [reference hashes](reference/v1_3_release_contract.json) identify the original Windows build.
 
+## Build v1.3 for Windows x64
+
+Follow the [build guide](docs/BUILD_V1_3.md) to set up LLVM-MinGW and run the [Python helper](tools/build_v13.py). The `launcher` target builds the disc import UI with the public source and libsodium SDK. The `collection` target builds `AlphaAnthology.exe` with SDL3 and the verified local development inputs. Use `--check` to see what is missing before compiling.
+
 ## Earlier RC 1.2.3 regression candidate
 
 MIX service-menu crashes in System Configuration, Memory Check and Save & Exit are corrected. The [current service-menu verification record](docs/QA_2026_12_17_MIX_SERVICE_MENU.md) identifies the Windows EXE, native menu tests and all 150 matching stage/startup frames. The earlier MIX gameplay and HYPER MAX corrections remain included. Use the matching source/cache and Windows candidate together; the separate HYPER MAX line and Saturn edge/string reports remain under investigation.
@@ -63,11 +67,11 @@ See [credits](credit.md), the [fan project disclaimer](DISCLAIMER.md) and the [c
 
 ## Source provenance
 
-The source record credits Jayde SheLion (Alpha Anthology Dev) for project integration. This snapshot uses a fresh, one-time Ed25519 key. The signature verifies the checkout against this fingerprint. The [previous signed record](reference/provenance/RC1.2.3_Gold_103f764.json) is retained for the parent commit. Run these commands on an unmodified checkout before preparing any local files.
+The source record credits Jayde SheLion (Alpha Anthology Dev) for project integration. This snapshot uses a fresh, one-time Ed25519 key. The signature verifies the checkout against this fingerprint. The [previous signed record](reference/provenance/v1.3_328126a.json) is retained for the parent commit. Run these commands on an unmodified checkout before preparing any local files.
 
 ```sh
 python -m pip install cryptography
-python -B tools/verify_source_provenance.py . --fingerprint 6cd9ad2a51a4391c06a0d293216320c77c0d49af98798c2850dfb92b57252a05
+python -B tools/verify_source_provenance.py . --fingerprint f9a392869c1d7b93413a45ed9851f55505409cc0a77f0e112fbe635a6195d247
 ```
 
 ## RC 1.2.3 verification history
